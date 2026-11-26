@@ -47,8 +47,7 @@ const MultipleChoice = () => {
                           label={`Option ${i + 1}`}
                           control={control}
                           name={`data.options.${i}.label`}
-                          commands={["ruby"]}
-                          showHeader={false}
+                          commands={["image", "ruby"]}
                         />
                       </Box>
                       <ActionIcon
