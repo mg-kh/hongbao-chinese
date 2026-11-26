@@ -1,4 +1,6 @@
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
+import { QUESTION_TYPE_ILLUSTRATIONS } from "@/components/icons/questionTypeIllustrations";
+import { cn } from "@/utils/cn";
 import { Group, Radio, SimpleGrid, Text } from "@mantine/core";
 import { Controller, useFormContext } from "react-hook-form";
 import { QuestionType } from "@repo/shared";
@@ -39,21 +41,38 @@ const QuestionTypeSelector = () => {
             >
               <SimpleGrid cols={{ base: 1, xs: 2, sm: 3, md: 4 }}>
                 {questionTypes?.map((q) => {
+                  const selected = value === q.value;
+                  const { illustration: Illustration, tile } =
+                    QUESTION_TYPE_ILLUSTRATIONS[q.value];
                   return (
                     <Radio.Card
                       key={q.value}
-                      p={20}
-                      withBorder={false}
-                      bdrs={15}
+                      p={8}
+                      bdrs={12}
                       value={q.value}
-                      bg="gray.1"
-                      c={value === q.value ? "blue.7" : ""}
+                      className={cn(
+                        "border-2! transition-colors! duration-200!",
+                        selected
+                          ? "border-blue-500! bg-blue-50/40!"
+                          : "border-gray-100! hover:border-gray-300!",
+                      )}
                     >
-                      <Group wrap="nowrap" align="flex-start">
-                        <Radio.Indicator mt={3} />
-                        <div>
-                          <Text fw={"bold"}>{q.label}</Text>
+                      <Group wrap="nowrap" gap={12}>
+                        <div
+                          className={cn(
+                            "flex! h-12! w-[76px]! shrink-0! items-center! justify-center! rounded-md! p-1.5!",
+                            tile,
+                          )}
+                        >
+                          <Illustration className="h-full! w-full!" />
                         </div>
+                        <Text
+                          fw={"bold"}
+                          size="sm"
+                          c={selected ? "blue.7" : undefined}
+                        >
+                          {q.label}
+                        </Text>
                       </Group>
                     </Radio.Card>
                   );

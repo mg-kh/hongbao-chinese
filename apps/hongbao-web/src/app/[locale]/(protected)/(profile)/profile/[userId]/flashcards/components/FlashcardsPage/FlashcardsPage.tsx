@@ -2,6 +2,7 @@
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { Button, Center, Loader, Paper, Stack, Text } from "@mantine/core";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import FlashcardTile from "../FlashcardTile/FlashcardTile";
@@ -13,21 +14,35 @@ const FlashcardsPage = () => {
 
   return (
     <Stack gap={20} className="flex-1!">
-      <CustomBreadCrumb
-        title={t("title")}
-        links={[
-          {
-            label: t("breadcrumb_profile"),
-            href: `/profile/${userId}`,
-            isActive: true,
-          },
-          {
-            label: t("breadcrumb_flashcards"),
-            href: `/profile/${userId}/flashcards`,
-            isActive: false,
-          },
-        ]}
-      />
+      {/* page header */}
+      <div className="flex! flex-wrap! items-center! justify-between! gap-3!">
+        <CustomBreadCrumb
+          title={t("title")}
+          links={[
+            {
+              label: t("breadcrumb_profile"),
+              href: `/profile/${userId}`,
+              isActive: true,
+            },
+            {
+              label: t("breadcrumb_flashcards"),
+              href: `/profile/${userId}/flashcards`,
+              isActive: false,
+            },
+          ]}
+        />
+        <Button
+          component={Link}
+          href="/shop?type=flashcard"
+          color="hongbao-red"
+          radius="md"
+          size="sm"
+          rightSection={<ArrowRightIcon size={14} />}
+          className="w-full! shrink-0! sm:w-auto!"
+        >
+          {t("buy")}
+        </Button>
+      </div>
 
       {isLoading ? (
         <Center py={60}>

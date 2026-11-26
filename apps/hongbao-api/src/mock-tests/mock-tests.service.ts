@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { sumBy } from 'lodash';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateQuizDto } from '../quiz/dto/create-quiz.dto';
 import { UpdateQuizDto } from '../quiz/dto/update-quiz.dto';
@@ -33,17 +34,17 @@ export class MockTestsService {
         orderBy: { createdAt: 'desc' },
         include: {
           ...categoryInclude,
-          quiz: {
+          quizzes: {
             include: {
               quiz: { include: { _count: { select: { questions: true } } } },
             },
           },
         },
       });
-      const data = res.map(({ quiz, ...mockTest }) => ({
+      const data = res.map(({ quizzes, ...mockTest }) => ({
         ...mockTest,
-        quizId: quiz?.quizId ?? null,
-        testCount: quiz?.quiz._count.questions ?? 0,
+        quizCount: quizzes.length,
+        testCount: sumBy(quizzes, (q) => q.quiz._count.questions),
       }));
       return successResponse({ data });
     });
@@ -55,7 +56,8 @@ export class MockTestsService {
         where: { id },
         include: {
           ...categoryInclude,
-          quiz: {
+          quizzes: {
+            orderBy: { quiz: { createdAt: 'asc' } },
             include: {
               quiz: {
                 include: { questions: { orderBy: { order: 'asc' } } },
@@ -119,6 +121,7 @@ export class MockTestsService {
 
       const res = await this.prisma.mockTestQuiz.findMany({
         where: { mockTestId },
+        orderBy: { quiz: { createdAt: 'asc' } },
         include: {
           quiz: {
             include: {
@@ -159,8 +162,7 @@ export class MockTestsService {
     const link = await this.prisma.mockTestQuiz.findUnique({
       where: { mockTestId_quizId: { mockTestId, quizId } },
     });
-    if (!link)
-      throw new NotFoundException('Quiz not found for this mock test');
+    if (!link) throw new NotFoundException('Quiz not found for this mock test');
   }
 
   async findOneQuiz(mockTestId: string, quizId: string) {
