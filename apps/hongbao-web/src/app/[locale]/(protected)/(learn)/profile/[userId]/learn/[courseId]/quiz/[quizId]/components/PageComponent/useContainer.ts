@@ -68,6 +68,8 @@ const suggestionKeyFor = (g: TGradedQuestion) => {
       return "rearrange";
     case QuestionType.TRUE_OR_FALSE:
       return "true_or_false";
+    case QuestionType.MATCHING:
+      return "matching";
     default:
       return "default";
   }

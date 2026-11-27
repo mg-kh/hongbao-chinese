@@ -10,16 +10,12 @@ import {
   Box,
   Button,
   Group,
-  Paper,
-  Stack,
-  Text,
 } from "@mantine/core";
 import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
-import { QuestionType } from "../../../../components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
 import { TQuestion } from "../../../../types/question.type";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
+import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
 import useContainer from "./useContainer";
-import { normalizeRearrange } from "@/utils/normalizeRearrange";
 
 const Questions = () => {
   const {
@@ -77,36 +73,7 @@ const Questions = () => {
                 {
                   id: "question",
                   header: "Question",
-                  element: (v) => {
-                    return (
-                      <>
-                        <Stack gap={5}>
-                          <div
-                            dangerouslySetInnerHTML={{
-                              __html: v?.data?.question,
-                            }}
-                          ></div>
-                          {v?.type === QuestionType.REARRANGE && (
-                            <Stack>
-                              <Text>{v?.title}</Text>
-                              <Group gap={5}>
-                                {normalizeRearrange(
-                                  v?.data?.questions,
-                                ).questions.map((q) => {
-                                  return (
-                                    <Paper withBorder key={q.value} px={4}>
-                                      <Text size="xs">{q.label}</Text>
-                                    </Paper>
-                                  );
-                                })}
-                              </Group>
-                            </Stack>
-                          )}
-                        </Stack>
-                      </>
-                    );
-                  },
-                  columnClass: "min-w-[80px]! max-w-[120px]!",
+                  element: (v) => <QuestionPreviewCell question={v} />,
                 },
                 {
                   id: "type",

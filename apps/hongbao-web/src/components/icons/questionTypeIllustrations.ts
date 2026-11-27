@@ -1,5 +1,6 @@
 import { QuestionType } from "@repo/shared";
 import type React from "react";
+import MatchingIllustration from "./MatchingIllustration";
 import MultipleChoiceIllustration from "./MultipleChoiceIllustration";
 import RearrangeIllustration from "./RearrangeIllustration";
 import TrueFalseIllustration from "./TrueFalseIllustration";
@@ -26,5 +27,9 @@ export const QUESTION_TYPE_ILLUSTRATIONS: Record<
   [QuestionType.REARRANGE]: {
     illustration: RearrangeIllustration,
     tile: "bg-hongbao-orange-50! text-hongbao-orange-600!",
+  },
+  [QuestionType.MATCHING]: {
+    illustration: MatchingIllustration,
+    tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
   },
 };

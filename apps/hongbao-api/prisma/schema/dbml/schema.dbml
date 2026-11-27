@@ -398,6 +398,7 @@ Enum QuestionType {
   MULTIPLE_CHOICES
   TRUE_OR_FALSE
   REARRANGE
+  MATCHING
 }
 
 Enum Role {

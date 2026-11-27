@@ -7,11 +7,13 @@ import React from "react";
 interface Props {
   id: string;
   label: string;
+  /** 1-based place of the word in the answer. */
+  position: number;
 }
 
-/** Answer slot: looks like a question slot (input with a grip on the left),
- * but read-only since its word comes from the question. */
-const SortableWord: React.FC<Props> = ({ id, label }) => {
+/** Answer word slot: styled like the question slot, but read-only because its
+ * word comes from the question. Drag the handle to reorder. */
+const SortableWord: React.FC<Props> = ({ id, label, position }) => {
   const {
     attributes,
     listeners,
@@ -30,24 +32,24 @@ const SortableWord: React.FC<Props> = ({ id, label }) => {
         transition,
         zIndex: isDragging ? 1 : undefined,
       }}
-      className={`relative ${isDragging ? "opacity-80 shadow-md" : ""}`}
+      className={`relative rounded-md ${isDragging ? "opacity-80 shadow-lg" : ""}`}
     >
       <TextInput
         value={label}
         readOnly
-        tabIndex={-1}
-        w={90}
+        w={120}
+        radius="md"
         leftSectionPointerEvents="auto"
-        leftSectionWidth={24}
+        leftSectionWidth={28}
         leftSection={
           <span
             ref={setActivatorNodeRef}
             {...attributes}
             {...listeners}
-            aria-label="Drag to reorder"
-            className="flex cursor-grab touch-none items-center text-gray-400 active:cursor-grabbing"
+            aria-label={`${label}, position ${position}. Drag to reorder`}
+            className="flex cursor-grab touch-none items-center text-gray-400 hover:text-gray-600 active:cursor-grabbing"
           >
-            <IconGripVertical size={14} />
+            <IconGripVertical size={16} />
           </span>
         }
       />

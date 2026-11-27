@@ -47,18 +47,87 @@ const TrueOrFalseSchema = z.object({
   }),
 });
 
+/** Letter for the option at `index`: 0 → "A", 1 → "B", ... */
+export const getMatchingLetter = (index: number) =>
+  String.fromCharCode(65 + index);
+/** A new matching question starts with options A–D. */
+const MATCHING_INITIAL_OPTIONS = 4;
+export const MATCHING_MIN_OPTIONS = 2;
+export const MATCHING_MAX_OPTIONS = 26; // A–Z
+/** How many rows a new matching question starts with. */
+const MATCHING_INITIAL_QUESTIONS = 5;
+
+const MatchingSchema = z.object({
+  type: z.literal(QuestionType.MATCHING),
+  title: z.string(), // Match each sentence with the correct option
+  data: z
+    .object({
+      question: z.string(), // shared prompt, e.g. the A–D pictures / passage
+      options: z
+        .array(z.string())
+        .min(
+          MATCHING_MIN_OPTIONS,
+          `Add at least ${MATCHING_MIN_OPTIONS} options`,
+        )
+        .max(MATCHING_MAX_OPTIONS), // ["A", "B", "C", "D"]
+      questions: z
+        .array(
+          z.object({
+            value: z.nanoid(),
+            label: z.string().min(1, "Question can't be empty"),
+            answer: z.string().min(1, "Choose an answer for every question"),
+          }),
+        )
+        .min(1, "Add at least one question"), // [{ value: id, label: "...", answer: "B" }, ...]
+    })
+    .superRefine(({ options, questions }, ctx) => {
+      // An answer must point at an option that still exists.
+      questions.forEach((q, i) => {
+        if (q.answer && !options.includes(q.answer)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["questions", i, "answer"],
+            message: "Choose an answer for every question",
+          });
+        }
+      });
+    }),
+});
+
 export const QuizSchema = z.discriminatedUnion("type", [
   MultipleChoiceSchema,
   TrueOrFalseSchema,
   RearrangeSchema,
+  MatchingSchema,
 ]);
 export type QuizFormField = z.infer<typeof QuizSchema>;
+export type QuizMatchingQuestion = z.infer<
+  typeof MatchingSchema
+>["data"]["questions"][number];
 
 const REARRANGE_INITIAL_SLOTS = 4;
 
 /** The fixed True / False options, each with its own id. */
 export const getTrueOrFalseOptions = () =>
   ["True", "False"].map((label) => ({ value: nanoid(), label }));
+
+/** One blank matching row. */
+export const getEmptyMatchingQuestion = () => ({
+  value: nanoid(),
+  label: "",
+  // Blank until a letter is checked; validation rejects it on submit.
+  answer: "",
+});
+
+/** The options a new matching question starts with: A, B, C, D. */
+export const getEmptyMatchingOptions = () =>
+  Array.from({ length: MATCHING_INITIAL_OPTIONS }, (_, i) =>
+    getMatchingLetter(i),
+  );
+
+/** The blank rows a new matching question starts with. */
+export const getEmptyMatchingQuestions = () =>
+  Array.from({ length: MATCHING_INITIAL_QUESTIONS }, getEmptyMatchingQuestion);
 
 /** Blank form values for a question type. Switching type resets to these so
  * every field is defined (an untouched `undefined` field fails validation). */
@@ -82,6 +151,16 @@ export const getEmptyValues = (type: QuestionType): QuizFormField => {
         type,
         title: "Choose true or false",
         data: { question: "", options: getTrueOrFalseOptions(), answer: "" },
+      };
+    case QuestionType.MATCHING:
+      return {
+        type,
+        title: "Match each sentence with the correct option",
+        data: {
+          question: "",
+          options: getEmptyMatchingOptions(),
+          questions: getEmptyMatchingQuestions(),
+        },
       };
     default:
       return {

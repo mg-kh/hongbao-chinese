@@ -2,6 +2,7 @@ import {
   QuestionType,
   TAnswer,
   TGradedQuestion,
+  TMatchingRow,
   TQuizQuestion,
 } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 import {
@@ -26,48 +27,108 @@ const rearrangeSentence = (q: TQuizQuestion, ids: string[] = []) => {
 const rearrangeAnswerIds = (q: TQuizQuestion) =>
   normalizeRearrange(q.data.questions, q.data.answers).answers;
 
+/** MATCHING: the question's rows, in the order learners see them. */
+export const matchingRows = (q: TQuizQuestion) =>
+  (q.data.questions ?? []) as TMatchingRow[];
+
+/** MATCHING: one letter per row, in row order (missing rows → ""). */
+const matchingLetters = (q: TQuizQuestion, value: TAnswer) =>
+  matchingRows(q).map((_, i) => (Array.isArray(value) ? (value[i] ?? "") : ""));
+
+/** MATCHING display text: "1. B · 2. C · 3. -" (- for an unpicked row). */
+const matchingLabel = (letters: string[]) =>
+  letters.map((l, i) => `${i + 1}. ${l || "-"}`).join(" · ");
+
 /** An answer flattened to one comparable string - option codes for
- * single-choice, the resolved sentence for re-arrange. For grading, not display. */
-const toValue = (q: TQuizQuestion, value: TAnswer) =>
-  Array.isArray(value) ? rearrangeSentence(q, value) : stripHtml(value ?? "");
+ * single-choice, the resolved sentence for re-arrange, the letters for
+ * matching. For grading, not display. */
+const toValue = (q: TQuizQuestion, value: TAnswer) => {
+  if (q.type === QuestionType.MATCHING) {
+    const letters = matchingLetters(q, value);
+    // Every row needs a pick before the answer can be right.
+    return letters.every(Boolean) ? letters.join(",") : "";
+  }
+  return Array.isArray(value)
+    ? rearrangeSentence(q, value)
+    : stripHtml(value ?? "");
+};
 
 /** Resolves an answer to display text: a single-choice option's label
- * (options carry nanoid values, not words) or the sentence for re-arrange.
+ * (options carry nanoid values, not words), the sentence for re-arrange, or
+ * the per-row letters for matching.
  * May contain rich text (e.g. ruby) - render it as HTML. */
 export const answerLabelOf = (q: TQuizQuestion, value: TAnswer) => {
+  if (q.type === QuestionType.MATCHING) {
+    return isAnswerGiven(value) ? matchingLabel(matchingLetters(q, value)) : "";
+  }
   if (Array.isArray(value)) return rearrangeSentence(q, value);
   const option = (q.data.options || []).find((o) => o.value === value);
   return option?.label ?? value ?? "";
 };
 
 /** The expected answer's raw value(s), for the correctness check. */
-const correctValueOf = (q: TQuizQuestion) =>
-  q.type === QuestionType.REARRANGE
-    ? rearrangeSentence(q, rearrangeAnswerIds(q))
-    : stripHtml(q.data.answer ?? "");
+const correctValueOf = (q: TQuizQuestion) => {
+  switch (q.type) {
+    case QuestionType.REARRANGE:
+      return rearrangeSentence(q, rearrangeAnswerIds(q));
+    case QuestionType.MATCHING:
+      return matchingRows(q)
+        .map((r) => r.answer)
+        .join(",");
+    default:
+      return stripHtml(q.data.answer ?? "");
+  }
+};
 
 /** The expected answer as display text for the review screen. */
-const correctLabelOf = (q: TQuizQuestion) =>
-  q.type === QuestionType.REARRANGE
-    ? rearrangeSentence(q, rearrangeAnswerIds(q))
-    : answerLabelOf(q, q.data.answer);
+const correctLabelOf = (q: TQuizQuestion) => {
+  switch (q.type) {
+    case QuestionType.REARRANGE:
+      return rearrangeSentence(q, rearrangeAnswerIds(q));
+    case QuestionType.MATCHING:
+      return matchingLabel(matchingRows(q).map((r) => r.answer));
+    default:
+      return answerLabelOf(q, q.data.answer);
+  }
+};
 
-/** Whether the learner gave any answer (a pick, or at least one word). */
+/** Whether the learner gave any answer (a pick, at least one word, or at
+ * least one matching row). */
 export const isAnswerGiven = (value: TAnswer) =>
-  Array.isArray(value) ? value.length > 0 : !!value;
+  Array.isArray(value) ? value.some(Boolean) : !!value;
 
 /** Converts a legacy true/false question (plain option strings, answer stored
  * as the option text) to id-based options so picking and grading use ids. */
-export const normalizeQuestion = (q: TQuizQuestion): TQuizQuestion =>
-  q.type === QuestionType.TRUE_OR_FALSE
-    ? {
+export const normalizeQuestion = (q: TQuizQuestion): TQuizQuestion => {
+  switch (q.type) {
+    case QuestionType.TRUE_OR_FALSE:
+      return {
         ...q,
         data: {
           ...q.data,
           ...normalizeTrueOrFalse(q.data.options, q.data.answer),
         },
-      }
-    : q;
+      };
+    case QuestionType.MATCHING: {
+      // Matching stores bare letters; give them the same { label, value }
+      // shape as other options so the card can render them alike.
+      const letters = (q.data.options ?? []) as unknown as Array<
+        string | { label: string; value: string }
+      >;
+      return {
+        ...q,
+        data: {
+          ...q.data,
+          options: letters.map((l) =>
+            typeof l === "string" ? { label: l, value: l } : l,
+          ),
+        },
+      };
+    }
+    default:
+      return q;
+  }
+};
 
 /** Grades one answer against the question's expected answer. */
 export const gradeQuestion = (

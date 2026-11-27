@@ -976,6 +976,7 @@
         "skipped": "You skipped this one. Give it a try on your retake.",
         "rearrange": "Word order tripped you up. Read the correct sentence aloud a few times to lock in the pattern.",
         "true_or_false": "Re-read the statement carefully - one word usually decides true from false.",
+        "matching": "Every row has to match. Compare each of your letters with the correct one and re-read the rows you missed.",
         "default": "Compare your choice with the correct answer and note what makes it fit."
       }
     },

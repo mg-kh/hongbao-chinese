@@ -12,7 +12,10 @@ import { TMultipleChoiceOption, TQuestion } from "../../types/question.type";
 import { QuestionType } from "./components/QuestionTypeSelector/QuestionTypeSelector";
 import {
   QuizFormField,
+  QuizMatchingQuestion,
   QuizSchema,
+  getEmptyMatchingOptions,
+  getEmptyMatchingQuestions,
   getEmptyValues,
   getFirstErrorMessage,
 } from "./quiz-editor-schema";
@@ -120,6 +123,21 @@ const useContainer = () => {
                 questionDetail?.data?.questions,
                 questionDetail?.data?.answers,
               ),
+            });
+            break;
+          case QuestionType.MATCHING:
+            reset({
+              type: QuestionType.MATCHING,
+              title: questionDetail?.title,
+              data: {
+                question: questionDetail?.data?.question,
+                options: isEmpty(questionDetail?.data?.options)
+                  ? getEmptyMatchingOptions()
+                  : (questionDetail?.data?.options as string[]),
+                questions: isEmpty(questionDetail?.data?.questions)
+                  ? getEmptyMatchingQuestions()
+                  : (questionDetail?.data?.questions as QuizMatchingQuestion[]),
+              },
             });
             break;
         }

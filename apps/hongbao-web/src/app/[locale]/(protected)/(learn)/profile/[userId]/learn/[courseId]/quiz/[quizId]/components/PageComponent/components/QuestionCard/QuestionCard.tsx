@@ -7,6 +7,7 @@ import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
 import { QuizAnswersFormField } from "../../quiz-answers-schema";
 import { QuestionType, TAnswer, TQuizQuestion } from "../../types/quiz.type";
+import MatchingAnswer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/MatchingAnswer/MatchingAnswer";
 
 interface Props {
   question: TQuizQuestion;
@@ -30,6 +31,7 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
     });
 
   const isRearrange = question.type === QuestionType.REARRANGE;
+  const isMatching = question.type === QuestionType.MATCHING;
   const picked = Array.isArray(answer) ? answer : [];
   // Words carry ids (legacy plain-string questions are converted), and the
   // learner's answer is the ordered list of picked word ids.
@@ -77,7 +79,13 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
           />
         )}
 
-        {isRearrange ? (
+        {isMatching ? (
+          <MatchingAnswer
+            question={question}
+            answer={answer}
+            setAnswer={setAnswer}
+          />
+        ) : isRearrange ? (
           <Stack gap={14}>
             {/* the sentence being built - tap a word to send it back */}
             <Box

@@ -9,6 +9,7 @@ export const QUESTION_TYPE_META: Record<
   [QuestionType.MULTIPLE_CHOICES]: { label: "Multiple Choice", color: "blue" },
   [QuestionType.TRUE_OR_FALSE]: { label: "True or False", color: "indigo" },
   [QuestionType.REARRANGE]: { label: "Re-arrange", color: "green" },
+  [QuestionType.MATCHING]: { label: "Matching", color: "grape" },
 };
 
 interface Props extends Omit<BadgeProps, "children" | "color"> {

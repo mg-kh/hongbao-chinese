@@ -21,6 +21,10 @@ const questionTypes = [
     label: "Re-arrange",
     value: QuestionType.REARRANGE,
   },
+  {
+    label: "Matching",
+    value: QuestionType.MATCHING,
+  },
 ];
 
 const QuestionTypeSelector = () => {
