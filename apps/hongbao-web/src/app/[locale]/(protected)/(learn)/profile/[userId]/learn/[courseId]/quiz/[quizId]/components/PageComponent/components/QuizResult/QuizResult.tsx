@@ -20,6 +20,7 @@ import {
   XCircleIcon,
 } from "@phosphor-icons/react";
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
+import { reviewPromptOf } from "@/utils/quizGrading";
 import { useTranslations } from "next-intl";
 import { TGradedQuestion } from "../../types/quiz.type";
 
@@ -301,27 +302,15 @@ const QuizResult: React.FC<Props> = ({
                   >
                     {t("question_number", { number: i + 1 })}
                   </Text>
-                  {g.question.data.question ? (
-                    <Text
-                      component="div"
-                      fw={700}
-                      size="sm"
-                      className="text-gray-900! leading-snug! [&_p]:m-0!"
-                      dangerouslySetInnerHTML={{
-                        __html: decodeEscapedHtml(g.question.data.question),
-                      }}
-                    />
-                  ) : (
-                    <Text
-                      component="div"
-                      fw={700}
-                      size="sm"
-                      className="text-gray-900! leading-snug! [&_p]:m-0!"
-                      dangerouslySetInnerHTML={{
-                        __html: decodeEscapedHtml(g.question.title),
-                      }}
-                    />
-                  )}
+                  <Text
+                    component="div"
+                    fw={700}
+                    size="sm"
+                    className="text-gray-900! leading-snug! [&_p]:m-0! whitespace-pre-wrap!"
+                    dangerouslySetInnerHTML={{
+                      __html: decodeEscapedHtml(reviewPromptOf(g.question)),
+                    }}
+                  />
                 </Stack>
 
                 {/* their answer, then the right one when they differ */}
@@ -341,7 +330,7 @@ const QuizResult: React.FC<Props> = ({
                         size="xs"
                         fw={600}
                         c={g.isCorrect ? "green.7" : "red.7"}
-                        className="flex-1! leading-snug! [&_p]:m-0!"
+                        className="flex-1! leading-snug! [&_p]:m-0! whitespace-pre-wrap!"
                         dangerouslySetInnerHTML={{
                           __html: decodeEscapedHtml(g.givenLabel),
                         }}
@@ -373,7 +362,7 @@ const QuizResult: React.FC<Props> = ({
                         size="xs"
                         fw={700}
                         c="var(--hb-success-text)"
-                        className="flex-1! leading-snug! [&_p]:m-0!"
+                        className="flex-1! leading-snug! [&_p]:m-0! whitespace-pre-wrap!"
                         dangerouslySetInnerHTML={{
                           __html: decodeEscapedHtml(g.correct),
                         }}

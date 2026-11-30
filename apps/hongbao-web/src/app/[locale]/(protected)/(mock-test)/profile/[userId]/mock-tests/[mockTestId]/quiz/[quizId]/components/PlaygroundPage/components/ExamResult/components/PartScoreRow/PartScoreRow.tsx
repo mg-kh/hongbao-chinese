@@ -11,7 +11,7 @@ interface Props {
 /** One part's score as a labelled bar. */
 const PartScoreRow: React.FC<Props> = ({ result, partNumber }) => {
   const t = useTranslations("MockTestPlay");
-  const total = result.graded.length;
+  const total = result.total;
   const percent = total ? Math.round((result.score / total) * 100) : 0;
   const color =
     percent >= 85 ? "green" : percent >= 60 ? "hongbao-gold" : "hongbao-red";

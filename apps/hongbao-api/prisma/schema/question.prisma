@@ -20,4 +20,5 @@ enum QuestionType {
   TRUE_OR_FALSE
   REARRANGE
   MATCHING
+  FILL_IN_THE_BLANK
 }

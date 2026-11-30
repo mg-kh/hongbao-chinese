@@ -2,7 +2,7 @@ import {
   TAnswer,
   TQuizQuestion,
 } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
-import { matchingRows } from "@/utils/quizGrading";
+import { matchingRowNumber, matchingRows } from "@/utils/quizGrading";
 
 interface Params {
   question: TQuizQuestion;
@@ -27,7 +27,7 @@ const useContainer = ({ question, answer, setAnswer }: Params) => {
       ),
     );
 
-  return { rows, letters, picks, onPick };
+  return { rows, letters, picks, onPick, rowNumber: matchingRowNumber };
 };
 
 export default useContainer;

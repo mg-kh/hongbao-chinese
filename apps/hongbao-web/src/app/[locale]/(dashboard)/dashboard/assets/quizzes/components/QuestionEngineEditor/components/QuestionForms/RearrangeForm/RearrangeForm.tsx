@@ -1,10 +1,11 @@
+import CustomRichTextEditor from "@/components/Inputs/CustomRichTextEditor/CustomRichTextEditor";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import { closestCenter, DndContext } from "@dnd-kit/core";
 import {
   horizontalListSortingStrategy,
   SortableContext,
 } from "@dnd-kit/sortable";
-import { Button, Paper, Text } from "@mantine/core";
+import { Button, Paper, Text, Tooltip } from "@mantine/core";
 import { IconArrowsShuffle, IconPlus } from "@tabler/icons-react";
 import SortableQuestionSlot from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/RearrangeForm/components/SortableQuestionSlot/SortableQuestionSlot";
 import SortableWord from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/RearrangeForm/components/SortableWord/SortableWord";
@@ -18,6 +19,8 @@ const RearrangeForm = () => {
     sensors,
     handleAddWord,
     handleRemoveWord,
+    handleShuffle,
+    canShuffle,
     handleQuestionDragEnd,
     handleAnswerDragEnd,
   } = useContainer();
@@ -31,6 +34,11 @@ const RearrangeForm = () => {
         placeholder="Re-arrange to get the correct answer"
         label="Title"
       />
+      <CustomRichTextEditor
+        control={control}
+        name="data.question"
+        label="Question (optional)"
+      />
 
       <Paper withBorder radius="md" p="md">
         <div className="mb-4 flex items-start justify-between gap-3">
@@ -43,10 +51,30 @@ const RearrangeForm = () => {
               </Text>
             </div>
           </div>
-          <Text size="xs" c="dimmed" className="shrink-0">
-            {questionFields.length}{" "}
-            {questionFields.length === 1 ? "slot" : "slots"}
-          </Text>
+          <div className="flex shrink-0 items-center gap-3">
+            <Text size="xs" c="dimmed" className="shrink-0">
+              {questionFields.length}{" "}
+              {questionFields.length === 1 ? "slot" : "slots"}
+            </Text>
+            <Tooltip
+              label="Fill in at least 2 words to shuffle"
+              withArrow
+              disabled={canShuffle}
+            >
+              <Button
+                variant="default"
+                size="xs"
+                leftSection={<IconArrowsShuffle size={14} />}
+                // data-disabled (not disabled) so the tooltip still shows on hover
+                data-disabled={!canShuffle || undefined}
+                onClick={(e) =>
+                  canShuffle ? handleShuffle() : e.preventDefault()
+                }
+              >
+                Shuffle
+              </Button>
+            </Tooltip>
+          </div>
         </div>
         <DndContext
           sensors={sensors}

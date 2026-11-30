@@ -4,6 +4,7 @@ import MultipleChoice from "../QuestionForms/MultipleChoice/MultipleChoice";
 import RearrangeForm from "../QuestionForms/RearrangeForm/RearrangeForm";
 import { QuestionType } from "../QuestionTypeSelector/QuestionTypeSelector";
 import MatchingForm from "../QuestionForms/MatchingForm/MatchingForm";
+import FillInTheBlankForm from "../QuestionForms/FillInTheBlankForm/FillInTheBlankForm";
 import TrueOrFalseForm from "../QuestionForms/TrueOrFalseForm/TrueOrFalseForm";
 
 const QuestionSection = () => {
@@ -21,6 +22,8 @@ const QuestionSection = () => {
       {type === QuestionType.REARRANGE && <RearrangeForm />}
 
       {type === QuestionType.MATCHING && <MatchingForm />}
+
+      {type === QuestionType.FILL_IN_THE_BLANK && <FillInTheBlankForm />}
     </FormSectionWrapper>
   );
 };

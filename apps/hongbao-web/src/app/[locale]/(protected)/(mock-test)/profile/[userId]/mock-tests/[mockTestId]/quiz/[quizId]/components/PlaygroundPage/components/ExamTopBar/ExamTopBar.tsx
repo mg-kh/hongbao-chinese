@@ -33,10 +33,10 @@ const ExamTopBar: React.FC<Props> = ({
   return (
     <Paper
       withBorder
-      bdrs={18}
-      className="sticky! top-[88px]! z-20! border-gray-200! bg-surface/95! p-3! shadow-sm! backdrop-blur-md! sm:p-4!"
+      bdrs={14}
+      className="sticky! top-[88px]! z-20! border-gray-200! bg-surface/95! px-3! py-2! shadow-sm! backdrop-blur-md! sm:px-4!"
     >
-      <div className="flex! items-center! gap-3!">
+      <div className="flex! items-center! gap-2! sm:gap-3!">
         <Button
           variant="subtle"
           color="gray"
@@ -50,11 +50,11 @@ const ExamTopBar: React.FC<Props> = ({
           <XIcon size={18} />
         </Button>
 
-        <div className="flex! min-w-0! flex-1! flex-col! gap-0.5!">
+        <div className="flex! min-w-0! flex-1! flex-col! sm:flex-row! sm:items-baseline! sm:gap-3!">
           <Text size="sm" fw={700} c="gray.8" lineClamp={1}>
             {title}
           </Text>
-          <Text size="xs" c="gray.6">
+          <Text size="xs" c="gray.6" className="shrink-0!">
             {t("part_of", { number: partNumber, total: partCount })}
             <span className="mx-1.5! text-gray-300!">·</span>
             {t("answered", { answered: answeredCount, total: totalQuestions })}
@@ -66,7 +66,7 @@ const ExamTopBar: React.FC<Props> = ({
           role="timer"
           aria-live="off"
           aria-label={t("time_left")}
-          className={`flex! shrink-0! items-center! gap-1.5! rounded-xl! px-3! py-1.5! font-mono! text-sm! font-bold! tabular-nums! transition-colors! duration-300! ${
+          className={`flex! shrink-0! items-center! gap-1.5! rounded-lg! px-2.5! py-1! font-mono! text-sm! font-bold! tabular-nums! transition-colors! duration-300! ${
             timeLeft === null
               ? "bg-gray-100! text-gray-500!"
               : isTimeLow
@@ -74,11 +74,12 @@ const ExamTopBar: React.FC<Props> = ({
                 : "bg-hongbao-red-50! text-hongbao-red-700! dark:text-night-red!"
           }`}
         >
-          <TimerIcon size={16} weight="bold" />
+          <TimerIcon size={14} weight="bold" />
           {timeLeft ?? t("untimed")}
         </div>
 
         <Button
+          size="xs"
           radius="md"
           color="hongbao-red"
           variant="light"
@@ -92,10 +93,10 @@ const ExamTopBar: React.FC<Props> = ({
 
       <Progress
         value={totalQuestions ? (answeredCount / totalQuestions) * 100 : 0}
-        size={4}
+        size={3}
         radius="xl"
         color="hongbao-red"
-        mt={12}
+        mt={8}
         className="bg-gray-100!"
         aria-hidden
       />

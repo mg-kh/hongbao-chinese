@@ -1,5 +1,6 @@
 import { TGradedQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
+import { reviewPromptOf } from "@/utils/quizGrading";
 import { Paper, Text } from "@mantine/core";
 import {
   CheckCircleIcon,
@@ -18,7 +19,7 @@ interface Props {
 /** One question on the review list: their answer, the right one, and why. */
 const ReviewItem: React.FC<Props> = ({ graded: g, number }) => {
   const t = useTranslations("MockTestPlay.Result");
-  const prompt = g.question.data.question || g.question.title;
+  const prompt = reviewPromptOf(g.question);
 
   return (
     <Paper
@@ -65,7 +66,7 @@ const ReviewItem: React.FC<Props> = ({ graded: g, number }) => {
               component="div"
               fw={700}
               size="sm"
-              className="leading-snug! text-gray-900! [&_p]:m-0!"
+              className="leading-snug! text-gray-900! [&_p]:m-0! whitespace-pre-wrap!"
               dangerouslySetInnerHTML={{ __html: decodeEscapedHtml(prompt) }}
             />
           </div>
@@ -86,7 +87,7 @@ const ReviewItem: React.FC<Props> = ({ graded: g, number }) => {
                   size="xs"
                   fw={600}
                   c={g.isCorrect ? "green.7" : "red.7"}
-                  className="flex-1! leading-snug! [&_p]:m-0!"
+                  className="flex-1! leading-snug! [&_p]:m-0! whitespace-pre-wrap!"
                   dangerouslySetInnerHTML={{
                     __html: decodeEscapedHtml(g.givenLabel),
                   }}
@@ -112,7 +113,7 @@ const ReviewItem: React.FC<Props> = ({ graded: g, number }) => {
                   size="xs"
                   fw={700}
                   c="var(--hb-success-text)"
-                  className="flex-1! leading-snug! [&_p]:m-0!"
+                  className="flex-1! leading-snug! [&_p]:m-0! whitespace-pre-wrap!"
                   dangerouslySetInnerHTML={{
                     __html: decodeEscapedHtml(g.correct),
                   }}
@@ -132,7 +133,7 @@ const ReviewItem: React.FC<Props> = ({ graded: g, number }) => {
                 component="div"
                 size="xs"
                 c="gray.7"
-                className="flex-1! leading-relaxed! [&_p]:m-0!"
+                className="flex-1! leading-relaxed! [&_p]:m-0! whitespace-pre-wrap!"
                 dangerouslySetInnerHTML={{
                   __html: decodeEscapedHtml(g.question.explanation),
                 }}

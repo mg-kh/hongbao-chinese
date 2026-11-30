@@ -17,7 +17,11 @@ const RichTextContent: React.FC<Props> = ({ html, className }) => {
 
   return (
     <>
-      <div ref={containerRef} className={className} dangerouslySetInnerHTML={{ __html: html }} />
+      <div
+        ref={containerRef}
+        // Keep author-typed spacing, matching the editor (.ProseMirror is pre-wrap).
+        className={`flow-root whitespace-pre-wrap ${className ?? ""}`}
+        dangerouslySetInnerHTML={{ __html: html }} />
       {advertisementSlots.map((slot, index) => createPortal(<AdsenseBanner key={index} />, slot))}
     </>
   );

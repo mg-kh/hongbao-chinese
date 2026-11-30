@@ -11,8 +11,9 @@ interface Props {
   position: number;
 }
 
-/** Answer word chip: the whole chip is the drag handle; its word comes from
- * the question, so it isn't editable here. */
+/** Answer word chip, laid out in one row: drag handle, position, word. The
+ * whole chip is draggable; its word comes from the question, so it isn't
+ * editable here. */
 const SortableWord: React.FC<Props> = ({ id, label, position }) => {
   const {
     attributes,
@@ -36,15 +37,20 @@ const SortableWord: React.FC<Props> = ({ id, label, position }) => {
         transition,
         zIndex: isDragging ? 1 : undefined,
       }}
-      className={`flex cursor-grab touch-none items-center gap-2 py-1.5 pl-1.5 pr-3 select-none active:cursor-grabbing ${
+      className={`flex! flex-row! flex-nowrap! cursor-grab touch-none items-center! gap-2! py-1.5 pl-2 pr-3 select-none whitespace-nowrap active:cursor-grabbing ${
         isDragging ? "opacity-80 shadow-lg" : "hover:shadow-sm"
       }`}
     >
-      <Badge size="md" radius="sm" variant="light" className="min-w-6!">
+      <IconGripVertical size={14} className="shrink-0 text-gray-400" />
+      <Badge
+        size="md"
+        radius="sm"
+        variant="light"
+        className="min-w-6! shrink-0"
+      >
         {position}
       </Badge>
       <Text fw={500}>{label}</Text>
-      <IconGripVertical size={14} className="text-gray-400" />
     </Paper>
   );
 };

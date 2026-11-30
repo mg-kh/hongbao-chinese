@@ -19,6 +19,7 @@ import { useParams, useRouter } from "next/navigation";
 import EditSectionDrawer from "../EditSectionDrawer/EditSectionDrawer";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
 import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
+import QuestionOverviewButton from "@/components/MiscellaneousComponents/QuestionOverviewButton/QuestionOverviewButton";
 import useContainer from "./useContainer";
 import { TQuestion } from "../../../../../../types/question.type";
 import Link from "next/link";
@@ -87,6 +88,12 @@ const SectionDetailPage = () => {
           isLoading={isQuestionsLoading}
           onTableRowClick={(v) => router.push(`${editorPath}/${v.id}`)}
           columns={[
+            {
+              id: "overview",
+              header: "Overview",
+              element: (v) => <QuestionOverviewButton question={v} compact />,
+              columnClass: "w-[90px]!",
+            },
             {
               id: "question",
               header: "Question",

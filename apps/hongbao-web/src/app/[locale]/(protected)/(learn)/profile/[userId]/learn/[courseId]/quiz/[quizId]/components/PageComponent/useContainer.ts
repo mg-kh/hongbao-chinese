@@ -70,6 +70,8 @@ const suggestionKeyFor = (g: TGradedQuestion) => {
       return "true_or_false";
     case QuestionType.MATCHING:
       return "matching";
+    case QuestionType.FILL_IN_THE_BLANK:
+      return "fill_in_the_blank";
     default:
       return "default";
   }

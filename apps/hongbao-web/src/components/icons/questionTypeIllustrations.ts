@@ -1,5 +1,6 @@
 import { QuestionType } from "@repo/shared";
 import type React from "react";
+import FillInTheBlankIllustration from "./FillInTheBlankIllustration";
 import MatchingIllustration from "./MatchingIllustration";
 import MultipleChoiceIllustration from "./MultipleChoiceIllustration";
 import RearrangeIllustration from "./RearrangeIllustration";
@@ -31,5 +32,9 @@ export const QUESTION_TYPE_ILLUSTRATIONS: Record<
   [QuestionType.MATCHING]: {
     illustration: MatchingIllustration,
     tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
+  },
+  [QuestionType.FILL_IN_THE_BLANK]: {
+    illustration: FillInTheBlankIllustration,
+    tile: "bg-hongbao-gold-50! text-hongbao-gold-700!",
   },
 };

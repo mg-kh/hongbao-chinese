@@ -12,6 +12,8 @@ interface Props {
   unansweredCount: number;
   onClose: () => void;
   onConfirm: () => void;
+  /** The confirmed step is in flight (submitting for grading). */
+  loading?: boolean;
 }
 
 /** One dialog for the three irreversible steps: next part, submit, exit. */
@@ -20,6 +22,7 @@ const ExamConfirmModal: React.FC<Props> = ({
   unansweredCount,
   onClose,
   onConfirm,
+  loading = false,
 }) => {
   const t = useTranslations("MockTestPlay.Exam");
   const { shown, isExit } = useContainer(kind);
@@ -53,6 +56,7 @@ const ExamConfirmModal: React.FC<Props> = ({
             radius="md"
             color={isExit ? "gray" : "hongbao-red"}
             onClick={onConfirm}
+            loading={loading}
           >
             {t(`confirm_${shown}`)}
           </Button>

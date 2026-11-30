@@ -3,6 +3,13 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  gradeAnswer,
+  toPlayableQuestion,
+  type TQuestionData,
+  type TQuizSubmitResult,
+} from '@repo/shared';
+import { type Prisma } from '@prisma/client';
 import { sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
@@ -16,6 +23,10 @@ import { withErrorHandling } from '../../utils/withErrorHandling';
 /** Sent in `errors.code` of the 403 from learn/mock-test-detail. */
 export type MockTestAccessErrorCode =
   'ENROLLMENT_EXPIRED' | 'ENROLLMENT_PENDING' | 'NOT_ENROLLED';
+
+/** Question `data` is free-form JSON; anything but an object reads as empty. */
+const asQuestionData = (data: Prisma.JsonValue): TQuestionData =>
+  data && typeof data === 'object' && !Array.isArray(data) ? data : {};
 
 const accessDenied = (
   code: MockTestAccessErrorCode,
@@ -189,8 +200,8 @@ export class ClientMockTestService {
 
   /**
    * One old question set to answer: its sections (audio, time limit) and every
-   * question with its answer, graded on the client. Same access rule as
-   * getLearnMockTestDetail.
+   * question WITHOUT its answer or explanation - submitLearnMockTestQuiz
+   * grades. Same access rule as getLearnMockTestDetail.
    */
   async getLearnMockTestQuiz(id: string, quizId: string, userId: string) {
     return withErrorHandling(async () => {
@@ -204,7 +215,7 @@ export class ClientMockTestService {
             select: {
               ...selectFromResponse(['id', 'title', 'description']),
               sections: {
-                orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
+                orderBy: { createdAt: 'asc' },
                 select: {
                   id: true,
                   title: true,
@@ -215,11 +226,10 @@ export class ClientMockTestService {
                 },
               },
               questions: {
-                orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
+                orderBy: { createdAt: 'asc' },
                 select: {
                   id: true,
                   title: true,
-                  explanation: true,
                   order: true,
                   type: true,
                   data: true,
@@ -233,7 +243,10 @@ export class ClientMockTestService {
       if (!link) throw new NotFoundException('Question set not found');
 
       const { mockTest, quiz } = link;
-      const { questions, sections, ...rest } = quiz;
+      const { questions: rawQuestions, sections, ...rest } = quiz;
+      const questions = rawQuestions.map(({ data, ...q }) =>
+        toPlayableQuestion({ ...q, data: asQuestionData(data) }),
+      );
       const sectionIds = new Set(sections.map((s) => s.id));
       const data = {
         ...rest,
@@ -246,6 +259,55 @@ export class ClientMockTestService {
         questions: questions.filter(
           (q) => !q.sectionId || !sectionIds.has(q.sectionId),
         ),
+      };
+      return successResponse({ data });
+    });
+  }
+
+  /**
+   * Grades one attempt at a question set and returns the score with each
+   * question's correct answer and explanation. Nothing is stored - learners
+   * can retake as often as they like. Same access rule as the quiz itself.
+   */
+  async submitLearnMockTestQuiz(
+    id: string,
+    quizId: string,
+    userId: string,
+    answers: Record<string, string | string[]>,
+  ) {
+    return withErrorHandling(async () => {
+      await this.assertActiveEnrollment(id, userId);
+
+      const link = await this.prisma.mockTestQuiz.findUnique({
+        where: { mockTestId_quizId: { mockTestId: id, quizId } },
+        select: {
+          quiz: {
+            select: {
+              questions: {
+                orderBy: { createdAt: 'asc' },
+                select: { id: true, type: true, data: true, explanation: true },
+              },
+            },
+          },
+        },
+      });
+      if (!link) throw new NotFoundException('Question set not found');
+
+      // Only the set's own questions are graded; unknown ids are ignored.
+      const results = link.quiz.questions.map((q) => ({
+        questionId: q.id,
+        explanation: q.explanation,
+        ...gradeAnswer(
+          { type: q.type, data: asQuestionData(q.data) },
+          answers[q.id],
+        ),
+      }));
+      // Scored per sub question (matching row / multiple-choice block).
+      const subs = results.flatMap((r) => r.subs);
+      const data: TQuizSubmitResult = {
+        score: subs.filter((s) => s.isCorrect).length,
+        total: subs.length,
+        results,
       };
       return successResponse({ data });
     });

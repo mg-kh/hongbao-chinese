@@ -977,12 +977,14 @@
         "rearrange": "Word order tripped you up. Read the correct sentence aloud a few times to lock in the pattern.",
         "true_or_false": "Re-read the statement carefully - one word usually decides true from false.",
         "matching": "Every row has to match. Compare each of your letters with the correct one and re-read the rows you missed.",
+        "fill_in_the_blank": "Check your spelling and characters against the correct answer, then re-read the sentence around the blank.",
         "default": "Compare your choice with the correct answer and note what makes it fit."
       }
     },
     "QuestionCard": {
       "rearrange_hint": "Tap the words below to build your sentence.",
-      "undo_last_word": "Undo last word"
+      "undo_last_word": "Undo last word",
+      "fill_in_the_blank_placeholder": "Type your answer"
     },
     "QuizResult": {
       "correct_count": "{count} correct",
@@ -1051,6 +1053,8 @@
       "time_up_title": "Time's up",
       "time_up_next": "Moving on to part {number}.",
       "time_up_submit": "Your test has been submitted.",
+      "submit_failed_title": "Couldn't submit",
+      "submit_failed_body": "Check your connection and press Submit again. Your answers are still here.",
       "confirm_next_title": "Move to the next part?",
       "confirm_next_body": "You won't be able to come back to this part.",
       "confirm_submit_title": "Submit your test?",

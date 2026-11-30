@@ -8,7 +8,7 @@ import { isEmpty, isUndefined } from "lodash";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
-import { TMultipleChoiceOption, TQuestion } from "../../types/question.type";
+import { TQuestion } from "../../types/question.type";
 import { QuestionType } from "./components/QuestionTypeSelector/QuestionTypeSelector";
 import {
   QuizFormField,
@@ -21,6 +21,7 @@ import {
 } from "./quiz-editor-schema";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
 import { normalizeTrueOrFalse } from "@/utils/normalizeTrueOrFalse";
+import { normalizeMultipleChoice } from "@/utils/normalizeMultipleChoice";
 import { nanoid } from "nanoid";
 
 const useContainer = () => {
@@ -120,11 +121,15 @@ const useContainer = () => {
               type: QuestionType.MULTIPLE_CHOICES,
               title: questionDetail?.title,
               data: {
-                question: questionDetail?.data?.question,
-                options:
-                  (questionDetail?.data?.options as TMultipleChoiceOption[]) ??
-                  [],
-                answer: questionDetail?.data?.answer,
+                // Shared optional prompt. Legacy single-question data kept its
+                // block text in `data.question`, which moves into the block.
+                question: Array.isArray(questionDetail?.data?.questions)
+                  ? (questionDetail?.data?.question ?? "")
+                  : "",
+                // Legacy single-question data becomes a one-block list.
+                questions: normalizeMultipleChoice(questionDetail?.data, () =>
+                  nanoid(),
+                ),
               },
             });
             break;
@@ -146,10 +151,13 @@ const useContainer = () => {
             reset({
               type: QuestionType.REARRANGE,
               title: questionDetail?.title,
-              data: normalizeRearrange(
-                questionDetail?.data?.questions,
-                questionDetail?.data?.answers,
-              ),
+              data: {
+                question: questionDetail?.data?.question ?? "",
+                ...normalizeRearrange(
+                  questionDetail?.data?.questions,
+                  questionDetail?.data?.answers,
+                ),
+              },
             });
             break;
           case QuestionType.MATCHING:
@@ -164,6 +172,16 @@ const useContainer = () => {
                 questions: isEmpty(questionDetail?.data?.questions)
                   ? getEmptyMatchingQuestions()
                   : (questionDetail?.data?.questions as QuizMatchingQuestion[]),
+              },
+            });
+            break;
+          case QuestionType.FILL_IN_THE_BLANK:
+            reset({
+              type: QuestionType.FILL_IN_THE_BLANK,
+              title: questionDetail?.title,
+              data: {
+                question: questionDetail?.data?.question ?? "",
+                answer: questionDetail?.data?.answer ?? "",
               },
             });
             break;

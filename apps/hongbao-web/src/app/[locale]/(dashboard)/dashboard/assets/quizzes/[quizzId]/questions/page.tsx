@@ -15,6 +15,7 @@ import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { TQuestion } from "../../types/question.type";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
 import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
+import QuestionOverviewButton from "@/components/MiscellaneousComponents/QuestionOverviewButton/QuestionOverviewButton";
 import useContainer from "./useContainer";
 
 const Questions = () => {
@@ -70,6 +71,12 @@ const Questions = () => {
               }}
               rows={questions || []}
               columns={[
+                {
+                  id: "overview",
+                  header: "Overview",
+                  element: (v) => <QuestionOverviewButton question={v} />,
+                  columnClass: "w-[90px]!",
+                },
                 {
                   id: "question",
                   header: "Question",

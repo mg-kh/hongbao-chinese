@@ -3,24 +3,39 @@ import { z } from "zod";
 import { QuestionType } from "@repo/shared";
 import { nanoid } from "nanoid";
 
-const MultipleChoiceSchema = z.object({
-  type: z.literal(QuestionType.MULTIPLE_CHOICES),
-  title: z.string(), // Choose the correct answer
-  data: z.object({
-    question: z.string(), // Nice ---- meet you
-    options: z.array(
+/** One question block of a multiple-choice item. */
+const MultipleChoiceItemSchema = z.object({
+  value: z.nanoid(),
+  // Optional custom number shown instead of the block position, e.g. "41".
+  number: z.string().trim().max(10, "Keep the number short").optional(),
+  question: z.string(), // Nice ---- meet you
+  options: z
+    .array(
       z.object({
         value: z.nanoid(),
         label: z.string(),
       }),
-    ), // a.) to b.) in c.)or d.)up
-    answer: z.nanoid(), // to
+    )
+    .min(2, "Add at least 2 options to every question"), // a.) to b.) in c.)or d.)up
+  answer: z.nanoid("Choose the correct answer for every question"), // id of the correct option
+});
+
+const MultipleChoiceSchema = z.object({
+  type: z.literal(QuestionType.MULTIPLE_CHOICES),
+  title: z.string(), // Choose the correct answer
+  data: z.object({
+    question: z.string().optional(), // optional shared prompt shown above the blocks
+    // Each block is its own question + options + answer.
+    questions: z
+      .array(MultipleChoiceItemSchema)
+      .min(1, "Add at least one question"),
   }),
 });
 const RearrangeSchema = z.object({
   type: z.literal(QuestionType.REARRANGE),
   title: z.string(), // Re-arrange to get the correct answer
   data: z.object({
+    question: z.string().optional(), // optional prompt shown above the word bank
     questions: z.array(
       z.object({
         value: z.string(),
@@ -74,6 +89,12 @@ const MatchingSchema = z.object({
         .array(
           z.object({
             value: z.nanoid(),
+            // Optional custom number shown instead of the row position, e.g. "41".
+            number: z
+              .string()
+              .trim()
+              .max(10, "Keep the number short")
+              .optional(),
             label: z.string().min(1, "Question can't be empty"),
             answer: z.string().min(1, "Choose an answer for every question"),
           }),
@@ -94,13 +115,24 @@ const MatchingSchema = z.object({
     }),
 });
 
+const FillInTheBlankSchema = z.object({
+  type: z.literal(QuestionType.FILL_IN_THE_BLANK),
+  title: z.string(), // Fill in the blank
+  data: z.object({
+    question: z.string(), // 我____学生。
+    answer: z.string().trim().min(1, "Type the correct answer"), // 是
+  }),
+});
+
 export const QuizSchema = z.discriminatedUnion("type", [
   MultipleChoiceSchema,
   TrueOrFalseSchema,
   RearrangeSchema,
   MatchingSchema,
+  FillInTheBlankSchema,
 ]);
 export type QuizFormField = z.infer<typeof QuizSchema>;
+export type QuizMultipleChoiceItem = z.infer<typeof MultipleChoiceItemSchema>;
 export type QuizMatchingQuestion = z.infer<
   typeof MatchingSchema
 >["data"]["questions"][number];
@@ -111,9 +143,23 @@ const REARRANGE_INITIAL_SLOTS = 4;
 export const getTrueOrFalseOptions = () =>
   ["True", "False"].map((label) => ({ value: nanoid(), label }));
 
+/** One blank multiple-choice question block (options are added from its
+ * "Add options" button). */
+export const getEmptyMultipleChoiceItem = (): QuizMultipleChoiceItem => ({
+  value: nanoid(),
+  // Blank = show the block position (Q1, Q2...).
+  number: "",
+  question: "",
+  options: [],
+  // Blank until an option is marked correct; validation rejects it on submit.
+  answer: "",
+});
+
 /** One blank matching row. */
 export const getEmptyMatchingQuestion = () => ({
   value: nanoid(),
+  // Blank = show the row position (1, 2, 3...).
+  number: "",
   label: "",
   // Blank until a letter is checked; validation rejects it on submit.
   answer: "",
@@ -139,6 +185,7 @@ export const getEmptyValues = (type: QuestionType): QuizFormField => {
         title: "Re-arrange to get the correct answer",
         // Start with 4 empty word slots; answers fill in as words are typed.
         data: {
+          question: "",
           questions: Array.from({ length: REARRANGE_INITIAL_SLOTS }, () => ({
             value: nanoid(),
             label: "",
@@ -162,11 +209,17 @@ export const getEmptyValues = (type: QuestionType): QuizFormField => {
           questions: getEmptyMatchingQuestions(),
         },
       };
+    case QuestionType.FILL_IN_THE_BLANK:
+      return {
+        type,
+        title: "Fill in the blank",
+        data: { question: "", answer: "" },
+      };
     default:
       return {
         type: QuestionType.MULTIPLE_CHOICES,
         title: "Choose the correct answer",
-        data: { question: "", options: [], answer: "" },
+        data: { question: "", questions: [getEmptyMultipleChoiceItem()] },
       };
   }
 };

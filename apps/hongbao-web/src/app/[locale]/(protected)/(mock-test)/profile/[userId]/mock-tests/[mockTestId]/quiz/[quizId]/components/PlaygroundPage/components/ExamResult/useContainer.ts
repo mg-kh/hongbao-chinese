@@ -7,10 +7,11 @@ const useContainer = (partResults: TPartResult[], elapsed: number) => {
   const [filter, setFilter] = useState<TReviewFilter>("all");
 
   const counts = useMemo(() => {
-    const all = partResults.flatMap((r) => r.graded);
+    // Counted per sub question, like the score.
+    const all = partResults.flatMap((r) => r.graded.flatMap((g) => g.subs));
     return {
-      wrong: all.filter((g) => g.isAnswered && !g.isCorrect).length,
-      skipped: all.filter((g) => !g.isAnswered).length,
+      wrong: all.filter((s) => s.isAnswered && !s.isCorrect).length,
+      skipped: all.filter((s) => !s.isAnswered).length,
     };
   }, [partResults]);
 

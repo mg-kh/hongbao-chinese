@@ -7,14 +7,18 @@ import {
   TPartResult,
 } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
+import useMutationQuery from "@/hooks/fetching/useMutationQuery";
 import { toAccessError } from "@/hooks/global-data-fetching/useLearnMockTestDetail";
 import { useRouter } from "@/i18n/navigation";
 import {
-  gradeQuestion,
+  answerLabelOf,
+  countSubQuestions,
   isAnswerGiven,
   normalizeQuestion,
+  subQuestionsAnswered,
 } from "@/utils/quizGrading";
 import { notifications } from "@mantine/notifications";
+import { SubmitQuizAnswersRequest, TQuizSubmitResult } from "@repo/shared";
 import { isAxiosError } from "axios";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
@@ -54,13 +58,17 @@ const buildParts = (quiz?: TMockTestQuiz): TExamPart[] => {
   ].filter((p) => p.questions.length > 0);
 
   let next = 1;
+  let nextSub = 1;
   return raw.map((p) => {
+    const questions = p.questions.map(normalizeQuestion);
     const part = {
       ...p,
-      questions: p.questions.map(normalizeQuestion),
+      questions,
       startNumber: next,
+      subStartNumber: nextSub,
     };
-    next += p.questions.length;
+    next += questions.length;
+    nextSub += countSubQuestions(questions);
     return part;
   });
 };
@@ -112,7 +120,11 @@ const useContainer = () => {
   const isError = !!error && !accessError && !isNotFound;
 
   const parts = useMemo(() => buildParts(quiz), [quiz]);
-  const totalQuestions = parts.reduce((n, p) => n + p.questions.length, 0);
+  // Counted per sub question (matching row / multiple-choice block).
+  const totalQuestions = parts.reduce(
+    (n, p) => n + countSubQuestions(p.questions),
+    0,
+  );
   const totalMinutes = parts.reduce((n, p) => n + (p.timeLimit ?? 0), 0);
   const hasUntimedPart = parts.some((p) => !p.timeLimit);
 
@@ -120,14 +132,18 @@ const useContainer = () => {
   const form = useForm<QuizAnswersFormField>({
     defaultValues: { answers: {} },
   });
-  const { control, reset } = form;
+  const { control, reset, getValues } = form;
   const answers = useWatch({ control, name: "answers" }) ?? EMPTY_ANSWERS;
   const isAnswered = (questionId: string) => isAnswerGiven(answers[questionId]);
+  /** Per sub question (matching row / multiple-choice block) answered state. */
+  const answeredSubs = (question: TExamPart["questions"][number]) =>
+    subQuestionsAnswered(question, answers[question.id]);
 
-  const answeredCount = parts.reduce(
-    (n, p) => n + p.questions.filter((q) => isAnswered(q.id)).length,
-    0,
-  );
+  /** Answered sub questions among `questions`. */
+  const answeredIn = (questions: TExamPart["questions"]) =>
+    questions.reduce((n, q) => n + answeredSubs(q).filter(Boolean).length, 0);
+
+  const answeredCount = parts.reduce((n, p) => n + answeredIn(p.questions), 0);
 
   // ---------- exam flow ----------
   const [status, setStatus] = useState<TExamStatus>("intro");
@@ -145,7 +161,7 @@ const useContainer = () => {
   const part = parts[partIndex];
   const isLastPart = partIndex === parts.length - 1;
   const partUnanswered = part
-    ? part.questions.filter((q) => !isAnswered(q.id)).length
+    ? countSubQuestions(part.questions) - answeredIn(part.questions)
     : 0;
   const totalUnanswered = totalQuestions - answeredCount;
 
@@ -168,12 +184,43 @@ const useContainer = () => {
     enterPart(0);
   };
 
-  const finish = () => {
+  // The API grades: the questions we got carry no answers. Nothing is saved
+  // there, so a retake is just another submit.
+  const [submission, setSubmission] = useState<{
+    answers: QuizAnswersFormField["answers"];
+    result: TQuizSubmitResult;
+  } | null>(null);
+  const { mutateAsync: submitAnswers, isPending: isSubmitting } =
+    useMutationQuery<{ data: TQuizSubmitResult }, SubmitQuizAnswersRequest>({
+      url: `learn/mock-test-detail/${mockTestId}/quiz/${quizId}/submit`,
+    });
+
+  /** Sends the answers for grading. Returns whether the results are in; on a
+   * failure the learner stays in the exam and can submit again. */
+  const finish = async () => {
     setDeadline(null);
+    const submitted = getValues("answers") ?? {};
+    // JSON drops undefined anyway; keep only real answers.
+    const payload: SubmitQuizAnswersRequest["answers"] = {};
+    Object.entries(submitted).forEach(([id, value]) => {
+      if (value !== undefined) payload[id] = value;
+    });
+    try {
+      const res = await submitAnswers({ answers: payload });
+      setSubmission({ answers: submitted, result: res.data });
+    } catch {
+      notifications.show({
+        title: t("Exam.submit_failed_title"),
+        message: t("Exam.submit_failed_body"),
+        color: "hongbao-red",
+      });
+      return false;
+    }
     setConfirm(null);
     setElapsed(Math.round((Date.now() - startedAt.current) / 1000));
     setStatus("submitted");
     scrollToTop();
+    return true;
   };
 
   const goNextPart = () => {
@@ -181,14 +228,15 @@ const useContainer = () => {
     enterPart(partIndex + 1);
   };
 
-  const handleTimeUp = () => {
+  const handleTimeUp = async () => {
     if (isLastPart) {
-      finish();
-      notifications.show({
-        title: t("Exam.time_up_title"),
-        message: t("Exam.time_up_submit"),
-        color: "hongbao-red",
-      });
+      if (await finish()) {
+        notifications.show({
+          title: t("Exam.time_up_title"),
+          message: t("Exam.time_up_submit"),
+          color: "hongbao-red",
+        });
+      }
       return;
     }
     setConfirm(null);
@@ -213,7 +261,7 @@ const useContainer = () => {
       setNow(at);
       if (at >= deadline && firedDeadline.current !== deadline) {
         firedDeadline.current = deadline;
-        onTimeUp.current();
+        void onTimeUp.current();
       }
     }, 250);
     return () => window.clearInterval(id);
@@ -239,47 +287,69 @@ const useContainer = () => {
   const closeConfirm = () => setConfirm(null);
   const handleConfirm = () => {
     if (confirm === "next") goNextPart();
-    else if (confirm === "submit") finish();
+    else if (confirm === "submit") void finish();
     else if (confirm === "exit") {
       setConfirm(null);
       router.push(backHref);
     }
   };
 
-  const scrollToQuestion = (questionId: string) =>
-    document
-      .getElementById(`question-${questionId}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  /** Scrolls to a sub question inside the card when it has one, else to
+   * the card itself. */
+  const scrollToQuestion = (questionId: string, sub = 0) => {
+    const card = document.getElementById(`question-${questionId}`);
+    const target =
+      card?.querySelector(`[data-sub-question="${sub}"]`) ?? card;
+    target?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   const retake = () => {
     reset({ answers: {} });
+    setSubmission(null);
     setStatus("intro");
     setPartIndex(0);
     scrollToTop();
   };
 
   // ---------- results ----------
-  const partResults = useMemo<TPartResult[]>(
-    () =>
-      status !== "submitted"
-        ? EMPTY_RESULTS
-        : parts.map((p) => {
-            const graded = p.questions.map((q) =>
-              gradeQuestion(q, answers[q.id]),
-            );
-            return {
-              part: p,
-              graded,
-              score: graded.filter((g) => g.isCorrect).length,
-            };
-          }),
-    [status, parts, answers],
-  );
+  const partResults = useMemo<TPartResult[]>(() => {
+    if (status !== "submitted" || !submission) return EMPTY_RESULTS;
+    const byId = new Map(
+      submission.result.results.map((r) => [r.questionId, r]),
+    );
+    return parts.map((p) => {
+      const graded = p.questions.map((q) => {
+        const given = submission.answers[q.id];
+        const r = byId.get(q.id);
+        return {
+          question: { ...q, explanation: r?.explanation ?? null },
+          given,
+          givenLabel: answerLabelOf(q, given),
+          correct: r?.correct ?? "",
+          isAnswered: r?.isAnswered ?? isAnswerGiven(given),
+          isCorrect: r?.isCorrect ?? false,
+          // Ungraded (shouldn't happen): every sub question counts as wrong.
+          subs:
+            r?.subs ??
+            subQuestionsAnswered(q, given).map((answered) => ({
+              isAnswered: answered,
+              isCorrect: false,
+            })),
+        };
+      });
+      const subs = graded.flatMap((g) => g.subs);
+      return {
+        part: p,
+        graded,
+        score: subs.filter((s) => s.isCorrect).length,
+        total: subs.length,
+      };
+    });
+  }, [status, parts, submission]);
 
   const score = partResults.reduce((n, r) => n + r.score, 0);
-  const percent = totalQuestions
-    ? Math.round((score / totalQuestions) * 100)
-    : 0;
+  const scoreTotal = partResults.reduce((n, r) => n + r.total, 0);
+  const percent = scoreTotal ? Math.round((score / scoreTotal) * 100) : 0;
   const { key: bandKey, tone } = bandFor(percent);
   const band = {
     title: t(`Result.band.${bandKey}.title`),
@@ -301,6 +371,7 @@ const useContainer = () => {
     // answering
     form,
     isAnswered,
+    answeredSubs,
     answeredCount,
     // flow
     status,
@@ -317,10 +388,12 @@ const useContainer = () => {
     requestConfirm,
     closeConfirm,
     handleConfirm,
+    isSubmitting,
     scrollToQuestion,
     // results
     partResults,
     score,
+    scoreTotal,
     percent,
     band,
     elapsed,

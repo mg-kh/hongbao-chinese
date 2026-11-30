@@ -38,6 +38,7 @@ export class QuestionService {
           ],
           ...(query.sectionId && { sectionId: query.sectionId }),
         },
+        orderBy: { createdAt: 'asc' },
         // select: {
         //   ...selectFromResponse(['id', 'title', 'type', 'data']),
         // },

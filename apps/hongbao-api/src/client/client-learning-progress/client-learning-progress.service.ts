@@ -113,7 +113,7 @@ export class ClientLearningProgressService {
         select: {
           ...selectFromResponse(['id', 'title', 'description']),
           questions: {
-            orderBy: { order: 'asc' },
+            orderBy: { createdAt: 'asc' },
             select: selectFromResponse([
               'id',
               'title',

@@ -5,6 +5,7 @@ import {
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { MockTestTypeIcon } from "@/components/icons/productTypeIcons";
 import { Link } from "@/i18n/navigation";
+import { countSubQuestions } from "@/utils/quizGrading";
 import { Button, Paper, Text } from "@mantine/core";
 import {
   ArrowLeftIcon,
@@ -21,7 +22,6 @@ import React from "react";
 interface Props {
   quiz: TMockTestQuiz;
   parts: TExamPart[];
-  totalQuestions: number;
   totalMinutes: number;
   hasUntimedPart: boolean;
   onStart: () => void;
@@ -33,7 +33,6 @@ interface Props {
 const ExamIntro: React.FC<Props> = ({
   quiz,
   parts,
-  totalQuestions,
   totalMinutes,
   hasUntimedPart,
   onStart,
@@ -43,6 +42,11 @@ const ExamIntro: React.FC<Props> = ({
   const t = useTranslations("MockTestPlay");
   const hasAudio = parts.some((p) => p.audioUrl);
   const hasTimedPart = parts.some((p) => p.timeLimit);
+  // Counts every sub question (matching rows, multiple-choice blocks).
+  const totalQuestions = parts.reduce(
+    (n, p) => n + countSubQuestions(p.questions),
+    0,
+  );
 
   const stats = [
     {
@@ -148,7 +152,9 @@ const ExamIntro: React.FC<Props> = ({
                       {part.title ?? t("Exam.default_part")}
                     </Text>
                     <Text size="xs" c="gray.6">
-                      {t("Intro.questions", { count: part.questions.length })}
+                      {t("Intro.questions", {
+                        count: countSubQuestions(part.questions),
+                      })}
                     </Text>
                   </div>
                   <div className="flex! shrink-0! items-center! gap-2!">

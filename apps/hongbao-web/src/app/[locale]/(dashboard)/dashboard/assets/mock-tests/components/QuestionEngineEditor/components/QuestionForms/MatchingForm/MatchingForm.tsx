@@ -7,6 +7,7 @@ import {
   Divider,
   Paper,
   Text,
+  TextInput,
   Tooltip,
 } from "@mantine/core";
 import {
@@ -127,12 +128,44 @@ const MatchingForm = () => {
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <Badge size="lg" radius="sm" variant="filled" color="gray">
-                      {i + 1}
-                    </Badge>
-                    <Text fw={500} className="truncate">
-                      Question {i + 1}
-                    </Text>
+                    {/* Custom number: blank falls back to the row position. */}
+                    <Controller
+                      control={control}
+                      name={`data.questions.${i}.number`}
+                      render={({ field, fieldState: numberState }) => (
+                        <>
+                          <Tooltip
+                            label={
+                              numberState.error?.message ??
+                              "Custom number (leave blank to auto-number)"
+                            }
+                            withArrow
+                          >
+                            <TextInput
+                              {...field}
+                              value={field.value ?? ""}
+                              placeholder={String(i + 1)}
+                              size="xs"
+                              radius="sm"
+                              w={56}
+                              error={!!numberState.error}
+                              aria-label={`Custom number for question ${i + 1}`}
+                              // Same red chip as the number on the student side.
+                              classNames={{
+                                input:
+                                  "bg-hongbao-red-50! text-hongbao-red-600! placeholder:text-hongbao-red-300! dark:text-night-red!",
+                              }}
+                              styles={{
+                                input: { textAlign: "center", fontWeight: 600 },
+                              }}
+                            />
+                          </Tooltip>
+                          <Text fw={500} className="truncate">
+                            Question {field.value?.trim() || i + 1}
+                          </Text>
+                        </>
+                      )}
+                    />
                     {value ? (
                       <Badge
                         variant="light"

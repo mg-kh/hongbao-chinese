@@ -1,6 +1,7 @@
 import { QuestionType } from "@repo/shared";
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
+import { normalizeMultipleChoice } from "@/utils/normalizeMultipleChoice";
 
 /** How many matching rows to show in a preview. */
 const MATCHING_PREVIEW_ROWS = 3;
@@ -60,6 +61,18 @@ export const getQuestionPreview = (question?: TPreviewQuestion | null) => {
       // only when it has real text.
       const lead = prompt && prompt !== IMAGE_PLACEHOLDER ? `${prompt} — ` : "";
       return `${lead}${shown}${rest}`.trim();
+    }
+    case QuestionType.MULTIPLE_CHOICES: {
+      // One line per item: the questions' text, joined, led by the optional
+      // shared prompt when it has real text.
+      const items: { question?: string }[] = normalizeMultipleChoice(data);
+      const shown = items
+        .map((item) => htmlToPlainText(item.question))
+        .filter(Boolean)
+        .join(" / ");
+      const prompt = htmlToPlainText(data.question);
+      const lead = prompt && prompt !== IMAGE_PLACEHOLDER ? `${prompt} — ` : "";
+      return `${lead}${shown}`.trim();
     }
     default:
       return htmlToPlainText(data.question);

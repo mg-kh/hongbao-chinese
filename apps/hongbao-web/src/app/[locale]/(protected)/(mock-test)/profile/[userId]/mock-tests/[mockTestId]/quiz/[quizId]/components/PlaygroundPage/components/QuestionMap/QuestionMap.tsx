@@ -1,3 +1,4 @@
+import { TQuizQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 import { TExamPart } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import { Paper, Text } from "@mantine/core";
 import { CheckIcon, LockSimpleIcon } from "@phosphor-icons/react";
@@ -7,16 +8,18 @@ import React from "react";
 interface Props {
   parts: TExamPart[];
   partIndex: number;
-  isAnswered: (questionId: string) => boolean;
-  /** Scrolls to a question in the current part. */
-  onJump: (questionId: string) => void;
+  /** Answered state of each sub question (matching row / multiple-choice
+   * block) of a question; one entry for single-answer types. */
+  answeredSubs: (question: TQuizQuestion) => boolean[];
+  /** Scrolls to a (sub) question in the current part. */
+  onJump: (questionId: string, sub: number) => void;
 }
 
-/** Every question number by part; only the current part is clickable. */
+/** Every sub question number by part; only the current part is clickable. */
 const QuestionMap: React.FC<Props> = ({
   parts,
   partIndex,
-  isAnswered,
+  answeredSubs,
   onJump,
 }) => {
   const t = useTranslations("MockTestPlay");
@@ -24,18 +27,29 @@ const QuestionMap: React.FC<Props> = ({
   return (
     <Paper
       withBorder
-      bdrs={20}
-      className="flex! flex-col! gap-4! border-gray-200! bg-surface! p-4! lg:sticky! lg:top-[196px]! lg:max-h-[calc(100vh-216px)]! lg:overflow-y-auto!"
+      bdrs={14}
+      className="flex! flex-col! gap-3! border-gray-200! bg-surface! p-3! lg:sticky! lg:top-[160px]! lg:max-h-[calc(100vh-176px)]! lg:overflow-y-auto!"
     >
-      <Text size="sm" fw={700} c="gray.8">
+      <Text size="xs" fw={700} c="gray.8">
         {t("Exam.question_map")}
       </Text>
 
       {parts.map((part, pi) => {
         const isCurrent = pi === partIndex;
         const isDone = pi < partIndex;
+        // One cell per sub question, numbered across the whole exam.
+        let next = part.subStartNumber;
+        const cells = part.questions.flatMap((q) =>
+          answeredSubs(q).map((answered, sub) => ({
+            key: `${q.id}-${sub}`,
+            questionId: q.id,
+            sub,
+            answered,
+            number: next++,
+          })),
+        );
         return (
-          <div key={part.id} className="flex! flex-col! gap-2!">
+          <div key={part.id} className="flex! flex-col! gap-1.5!">
             <Text
               size="xs"
               fw={600}
@@ -48,18 +62,16 @@ const QuestionMap: React.FC<Props> = ({
                 <span className="font-normal!">· {t("Exam.locked")}</span>
               )}
             </Text>
-            <div className="grid! grid-cols-6! gap-1.5!">
-              {part.questions.map((q, qi) => {
-                const number = part.startNumber + qi;
-                const answered = isAnswered(q.id);
+            <div className="grid! grid-cols-8! gap-1! sm:grid-cols-12! lg:grid-cols-6!">
+              {cells.map(({ key, questionId, sub, answered, number }) => {
                 return (
                   <button
-                    key={q.id}
+                    key={key}
                     type="button"
                     disabled={!isCurrent}
-                    onClick={() => onJump(q.id)}
+                    onClick={() => onJump(questionId, sub)}
                     aria-label={t("Exam.go_to_question", { number })}
-                    className={`relative! flex! aspect-square! items-center! justify-center! rounded-lg! text-xs! font-bold! transition-all! duration-150! ${
+                    className={`relative! flex! aspect-square! items-center! justify-center! rounded-md! text-[11px]! font-bold! transition-all! duration-150! ${
                       !isCurrent
                         ? answered
                           ? "cursor-not-allowed! bg-gray-200! text-gray-500!"
@@ -85,7 +97,7 @@ const QuestionMap: React.FC<Props> = ({
         );
       })}
 
-      <div className="flex! flex-wrap! gap-x-3! gap-y-1! border-t! border-gray-100! pt-3! text-[11px]! text-gray-500!">
+      <div className="flex! flex-wrap! gap-x-3! gap-y-1! border-t! border-gray-100! pt-2! text-[11px]! text-gray-500!">
         <span className="flex! items-center! gap-1.5!">
           <span className="h-2.5! w-2.5! rounded-sm! bg-hongbao-red-600!" />
           {t("Exam.legend_answered")}

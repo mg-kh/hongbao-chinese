@@ -60,7 +60,7 @@ export class MockTestsService {
             orderBy: { quiz: { createdAt: 'asc' } },
             include: {
               quiz: {
-                include: { questions: { orderBy: { order: 'asc' } } },
+                include: { questions: { orderBy: { createdAt: 'asc' } } },
               },
             },
           },
@@ -127,7 +127,7 @@ export class MockTestsService {
             include: {
               _count: { select: { questions: true } },
               sections: {
-                orderBy: { order: 'asc' },
+                orderBy: { createdAt: 'asc' },
                 select: {
                   ...selectFromResponse([
                     'id',
@@ -172,7 +172,7 @@ export class MockTestsService {
         where: { id: quizId },
         include: {
           sections: {
-            orderBy: { order: 'asc' },
+            orderBy: { createdAt: 'asc' },
             select: selectFromResponse([
               'id',
               'title',
@@ -180,7 +180,7 @@ export class MockTestsService {
               'audioUrl',
             ]),
           },
-          questions: { orderBy: { order: 'asc' } },
+          questions: { orderBy: { createdAt: 'asc' } },
         },
       });
       return successResponse({ data: quiz });

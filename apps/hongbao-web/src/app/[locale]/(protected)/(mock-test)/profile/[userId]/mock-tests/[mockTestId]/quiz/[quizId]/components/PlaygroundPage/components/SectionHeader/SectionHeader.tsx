@@ -5,6 +5,13 @@ import { ClockIcon, HeadphonesIcon, PlayIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
 
+/** Hides the player's ⋮ menu items (download, playback speed, cast); the
+ * right-click "Save audio as…" is blocked separately. Spread because React's
+ * types don't list these attributes yet. */
+const AUDIO_LOCKDOWN = {
+  controlsList: "nodownload noplaybackrate noremoteplayback",
+};
+
 interface Props {
   part: TExamPart;
   partNumber: number;
@@ -21,11 +28,11 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
   return (
     <Paper
       withBorder
-      bdrs={20}
-      className="flex! flex-col! gap-4! border-gray-200! bg-surface! p-5! sm:p-6!"
+      bdrs={14}
+      className="flex! flex-col! gap-3! border-gray-200! bg-surface! p-4!"
     >
-      <div className="flex! flex-col! gap-2!">
-        <div className="flex! flex-wrap! items-center! gap-2!">
+      <div className="flex! flex-col! gap-1.5!">
+        <div className="flex! flex-wrap! items-center! gap-1.5!">
           <Badge size="sm" radius="sm" variant="filled" color="hongbao-red">
             {t("Intro.part", { number: partNumber })}
           </Badge>
@@ -47,12 +54,12 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
             </Badge>
           )}
         </div>
-        <Text fw={800} size="lg" c="gray.9" className="leading-snug!">
+        <Text fw={800} size="md" c="gray.9" className="leading-snug!">
           {part.title ?? t("Exam.default_part")}
         </Text>
         {part.description && (
           <Text
-            size="sm"
+            size="xs"
             c="gray.6"
             className="whitespace-pre-line! leading-relaxed!"
           >
@@ -62,13 +69,13 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
       </div>
 
       {part.audioUrl && (
-        <div className="flex! flex-col! gap-2.5! rounded-2xl! border! border-hongbao-gold-200! bg-hongbao-gold-50/60! p-3.5! sm:p-4!">
+        <div className="flex! flex-col! gap-2! rounded-xl! border! border-hongbao-gold-200! bg-hongbao-gold-50/60! p-2.5!">
           <Text
-            size="sm"
+            size="xs"
             fw={700}
-            className="flex! items-center! gap-2! text-hongbao-gold-800! dark:text-night-gold!"
+            className="flex! items-center! gap-1.5! text-hongbao-gold-800! dark:text-night-gold!"
           >
-            <HeadphonesIcon size={18} weight="fill" />
+            <HeadphonesIcon size={15} weight="fill" />
             {t("Exam.listen")}
           </Text>
           <audio
@@ -76,8 +83,10 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
             controls
             preload="auto"
             src={part.audioUrl}
+            {...AUDIO_LOCKDOWN}
+            onContextMenu={(e) => e.preventDefault()}
             onPlay={onAudioPlay}
-            className="h-10! w-full!"
+            className="h-9! w-full!"
           >
             {t("Exam.audio_unsupported")}
           </audio>

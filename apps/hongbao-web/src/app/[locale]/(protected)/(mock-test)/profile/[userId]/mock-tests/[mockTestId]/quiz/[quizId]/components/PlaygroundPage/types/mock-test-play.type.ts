@@ -38,6 +38,9 @@ export type TExamPart = {
   questions: TQuizQuestion[];
   /** 1-based number of this part's first question across the whole exam. */
   startNumber: number;
+  /** 1-based number of this part's first sub question (matching row /
+   * multiple-choice block) across the whole exam, for the question map. */
+  subStartNumber: number;
 };
 
 export type TExamStatus = "intro" | "playing" | "submitted";
@@ -47,5 +50,8 @@ export type TExamConfirm = "next" | "submit" | "exit" | null;
 export type TPartResult = {
   part: TExamPart;
   graded: TGradedQuestion[];
+  /** Correct sub questions (matching rows / multiple-choice blocks). */
   score: number;
+  /** All sub questions in the part. */
+  total: number;
 };

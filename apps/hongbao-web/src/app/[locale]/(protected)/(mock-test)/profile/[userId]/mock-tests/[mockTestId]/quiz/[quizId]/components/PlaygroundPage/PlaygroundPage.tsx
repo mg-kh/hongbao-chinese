@@ -29,7 +29,7 @@ const PlaygroundPage: React.FC = () => {
     totalMinutes,
     hasUntimedPart,
     form,
-    isAnswered,
+    answeredSubs,
     answeredCount,
     status,
     part,
@@ -45,9 +45,11 @@ const PlaygroundPage: React.FC = () => {
     requestConfirm,
     closeConfirm,
     handleConfirm,
+    isSubmitting,
     scrollToQuestion,
     partResults,
     score,
+    scoreTotal,
     percent,
     band,
     elapsed,
@@ -98,7 +100,6 @@ const PlaygroundPage: React.FC = () => {
         <ExamIntro
           quiz={quiz}
           parts={parts}
-          totalQuestions={totalQuestions}
           totalMinutes={totalMinutes}
           hasUntimedPart={hasUntimedPart}
           onStart={start}
@@ -108,7 +109,7 @@ const PlaygroundPage: React.FC = () => {
       )}
 
       {status === "playing" && part && (
-        <div className="flex! flex-col! gap-5!">
+        <div className="flex! flex-col! gap-3!">
           <ExamTopBar
             title={quiz.title}
             partNumber={partIndex + 1}
@@ -121,8 +122,8 @@ const PlaygroundPage: React.FC = () => {
             onSubmit={() => requestConfirm("submit")}
           />
 
-          <div className="grid! grid-cols-1! items-start! gap-5! lg:grid-cols-[minmax(0,1fr)_272px]!">
-            <div className="flex! min-w-0! flex-col! gap-4!">
+          <div className="grid! grid-cols-1! items-start! gap-3! lg:grid-cols-[minmax(0,1fr)_232px]!">
+            <div className="flex! min-w-0! flex-col! gap-3!">
               <SectionHeader
                 key={part.id}
                 part={part}
@@ -133,23 +134,19 @@ const PlaygroundPage: React.FC = () => {
                 <div
                   key={question.id}
                   id={`question-${question.id}`}
-                  className="flex! scroll-mt-40! flex-col! gap-2!"
+                  aria-label={t("Exam.question_number", {
+                    number: part.startNumber + i,
+                  })}
+                  className="scroll-mt-40!"
                 >
-                  <Text
-                    size="xs"
-                    fw={700}
-                    c="gray.5"
-                    className="uppercase! tracking-[0.12em]!"
-                  >
-                    {t("Exam.question_number", {
-                      number: part.startNumber + i,
-                    })}
-                  </Text>
-                  <QuestionCard question={question} />
+                  <QuestionCard
+                    question={question}
+                    compact
+                  />
                 </div>
               ))}
 
-              <div className="flex! flex-col! items-stretch! gap-3! pt-2! sm:flex-row! sm:items-center! sm:justify-between!">
+              <div className="flex! flex-col! items-stretch! gap-3! pt-1! sm:flex-row! sm:items-center! sm:justify-between!">
                 <Text size="sm" c="gray.6">
                   {partUnanswered > 0
                     ? t("Exam.unanswered_warning", { count: partUnanswered })
@@ -158,12 +155,13 @@ const PlaygroundPage: React.FC = () => {
                 {isLastPart ? (
                   <Button
                     key="submit"
-                    size="md"
+                    size="sm"
                     radius="md"
                     color="hongbao-red"
                     rightSection={
                       <PaperPlaneTiltIcon size={16} weight="fill" />
                     }
+                    loading={isSubmitting}
                     onClick={() => requestConfirm("submit")}
                   >
                     {t("Exam.submit")}
@@ -171,7 +169,7 @@ const PlaygroundPage: React.FC = () => {
                 ) : (
                   <Button
                     key="next"
-                    size="md"
+                    size="sm"
                     radius="md"
                     color="hongbao-red"
                     rightSection={<ArrowRightIcon size={16} />}
@@ -186,7 +184,7 @@ const PlaygroundPage: React.FC = () => {
             <QuestionMap
               parts={parts}
               partIndex={partIndex}
-              isAnswered={isAnswered}
+              answeredSubs={answeredSubs}
               onJump={scrollToQuestion}
             />
           </div>
@@ -198,7 +196,7 @@ const PlaygroundPage: React.FC = () => {
           quizTitle={quiz.title}
           partResults={partResults}
           score={score}
-          total={totalQuestions}
+          total={scoreTotal}
           percent={percent}
           band={band}
           elapsed={elapsed}
@@ -212,6 +210,7 @@ const PlaygroundPage: React.FC = () => {
         unansweredCount={confirm === "next" ? partUnanswered : totalUnanswered}
         onClose={closeConfirm}
         onConfirm={handleConfirm}
+        loading={isSubmitting}
       />
     </FormProvider>
   );
