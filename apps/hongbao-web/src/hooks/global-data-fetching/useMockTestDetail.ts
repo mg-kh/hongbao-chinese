@@ -1,0 +1,48 @@
+import { useParams } from "next/navigation";
+import useApiQuery from "../fetching/useApiQuery";
+
+export type TMockTestDetailQuiz = {
+  id: string;
+  title: string;
+  description: string | null;
+};
+
+/**
+ * Public pre-purchase preview from `mock-test-detail/:id` - the test's info
+ * and the old question sets it includes, never question content or answers.
+ */
+export type TMockTestDetail = {
+  id: string;
+  title: string;
+  description: string | null;
+  /** Price for `perTime` months of access. */
+  price: number | null;
+  perTime: number | null;
+  category: { id: string; name: string } | null;
+  /** Old question sets in the test, in creation order. */
+  quizzes: TMockTestDetailQuiz[];
+  /** Total questions across every quiz. */
+  questionCount: number;
+};
+
+const useMockTestDetail = () => {
+  const { mockTestId } = useParams();
+  const {
+    data: mockTestDetail,
+    isFetching,
+    isLoading,
+  } = useApiQuery<{ data: TMockTestDetail }, TMockTestDetail>({
+    url: `mock-test-detail/${mockTestId}`,
+    enabled: !!mockTestId,
+    select: (data) => data?.data,
+    key: ["mock-test-detail", mockTestId],
+  });
+
+  return {
+    mockTestDetail,
+    isFetching,
+    isLoading,
+  };
+};
+
+export default useMockTestDetail;

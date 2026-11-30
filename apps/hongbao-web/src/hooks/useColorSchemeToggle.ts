@@ -16,7 +16,9 @@ const useColorSchemeToggle = () => {
     getInitialValueInEffect: true,
   });
 
-  const isDark = computed === "dark";
+  // Mantine reads an explicit "dark" choice from localStorage synchronously on
+  // the client, so gate on mount to keep the first render equal to the server's
+  const isDark = mounted && computed === "dark";
 
   const toggle = () => setColorScheme(isDark ? "light" : "dark");
 

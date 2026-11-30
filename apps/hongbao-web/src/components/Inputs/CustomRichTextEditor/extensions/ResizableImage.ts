@@ -1,5 +1,24 @@
 import { mergeAttributes } from "@tiptap/core";
 import TiptapImage, { type ImageOptions } from "@tiptap/extension-image";
+import { NodeSelection } from "@tiptap/pm/state";
+
+export type ImageWrap = "none" | "left" | "right";
+
+export const IMAGE_WRAPS: ImageWrap[] = ["none", "left", "right"];
+
+declare module "@tiptap/core" {
+  interface Commands<ReturnType> {
+    resizableImage: {
+      /** Sets how text flows around the selected image (Word-style
+       * "In line with text" / "Square" wrapping on either side). */
+      setImageWrap: (wrap: ImageWrap) => ReturnType;
+    };
+  }
+}
+
+// A wrapped image wider than this share of the editor leaves no room for text
+// beside it - wrapping shrinks it down to this width (like Word does).
+const MAX_WRAPPED_WIDTH_RATIO = 0.5;
 
 type ResizeDirection = "top-left" | "top-right" | "bottom-left" | "bottom-right";
 
@@ -39,12 +58,52 @@ const ResizableImage = TiptapImage.extend<ResizableImageOptions>({
   addAttributes() {
     return {
       ...this.parent?.(),
+      // Text wrapping. Stored as `data-wrap` on the <img> and laid out purely
+      // with CSS floats (see globals.css), so the saved HTML wraps the same
+      // way in RichTextContent without any JS.
+      wrap: {
+        default: "none",
+        parseHTML: (element) => {
+          const value = element.getAttribute("data-wrap") as ImageWrap | null;
+          return value && IMAGE_WRAPS.includes(value) ? value : "none";
+        },
+        renderHTML: (attributes) =>
+          attributes.wrap && attributes.wrap !== "none" ? { "data-wrap": attributes.wrap } : {},
+      },
       mediaId: {
         default: null,
         parseHTML: (element) => element.getAttribute("data-media-id"),
         renderHTML: (attributes) =>
           attributes.mediaId ? { "data-media-id": attributes.mediaId } : {},
       },
+    };
+  },
+
+  addCommands() {
+    return {
+      ...this.parent?.(),
+      setImageWrap:
+        (wrap) =>
+        ({ state, view, commands }) => {
+          const attrs: Record<string, unknown> = { wrap };
+          const { selection } = state;
+
+          if (
+            wrap !== "none" &&
+            selection instanceof NodeSelection &&
+            selection.node.type.name === this.name
+          ) {
+            const img = (view.nodeDOM(selection.from) as HTMLElement | null)?.querySelector("img");
+            const maxWidth = Math.round(view.dom.clientWidth * MAX_WRAPPED_WIDTH_RATIO);
+            if (img && img.offsetWidth > maxWidth) {
+              const ratio = img.offsetHeight / img.offsetWidth || 1;
+              attrs.width = maxWidth;
+              attrs.height = Math.round(maxWidth * ratio);
+            }
+          }
+
+          return commands.updateAttributes(this.name, attrs);
+        },
     };
   },
 
@@ -69,7 +128,14 @@ const ResizableImage = TiptapImage.extend<ResizableImageOptions>({
       // text-align has no effect on an image element.
       const mergedAttributes = mergeAttributes(this.options.HTMLAttributes, HTMLAttributes);
       Object.entries(mergedAttributes).forEach(([key, value]) => {
-        if (value == null || key === "width" || key === "height" || key === "style") return;
+        if (
+          value == null ||
+          key === "width" ||
+          key === "height" ||
+          key === "style" ||
+          key === "data-wrap"
+        )
+          return;
         img.setAttribute(key, value);
       });
       if (mergedAttributes.src != null) img.src = mergedAttributes.src;
@@ -104,8 +170,17 @@ const ResizableImage = TiptapImage.extend<ResizableImageOptions>({
         container.style.justifyContent = (align && JUSTIFY_CONTENT[align]) || "flex-start";
       };
 
+      // Floating is applied to the outer container (the node's own DOM) so
+      // the following paragraphs flow around it, same as the <img> does in
+      // the saved HTML.
+      const applyWrap = (wrap?: ImageWrap | null) => {
+        if (wrap && wrap !== "none") container.dataset.wrap = wrap;
+        else delete container.dataset.wrap;
+      };
+
       applySize(node.attrs.width, node.attrs.height);
       applyAlign(node.attrs.textAlign);
+      applyWrap(node.attrs.wrap);
 
       container.style.visibility = "hidden";
       container.style.pointerEvents = "none";
@@ -235,6 +310,7 @@ const ResizableImage = TiptapImage.extend<ResizableImageOptions>({
           if (updatedNode.type !== node.type) return false;
           if (!isResizing) applySize(updatedNode.attrs.width, updatedNode.attrs.height);
           applyAlign(updatedNode.attrs.textAlign);
+          applyWrap(updatedNode.attrs.wrap);
           return true;
         },
         destroy: () => {

@@ -1,5 +1,6 @@
 import GlobalProvider from "@/providers/GlobalProvider";
-import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
+import SafeColorSchemeScript from "@/components/MiscellaneousComponents/SafeColorSchemeScript/SafeColorSchemeScript";
+import { mantineHtmlProps } from "@mantine/core";
 import "@vidstack/react/player/styles/base.css";
 import "@vidstack/react/player/styles/default/layouts/video.css";
 import "@vidstack/react/player/styles/default/theme.css";
@@ -53,7 +54,7 @@ export default async function RootLayout({
     >
       <head>
         <title>Hong Bao - Chinese Online Class</title>
-        <ColorSchemeScript />
+        <SafeColorSchemeScript />
       </head>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>

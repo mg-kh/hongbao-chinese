@@ -10,7 +10,7 @@ import useContainer from "./useContainer";
 const QuestionEditor = () => {
   const { form, handleFormSubmit, isLoading, quizzId } = useContainer();
   return (
-    <Stack p={10} className="h-[calc(100vh-60px)]">
+    <Stack p={10} className="min-h-[calc(100vh-60px)]">
       <Group justify="space-between">
         <CustomBreadCrumb
           title="Questions Editor"

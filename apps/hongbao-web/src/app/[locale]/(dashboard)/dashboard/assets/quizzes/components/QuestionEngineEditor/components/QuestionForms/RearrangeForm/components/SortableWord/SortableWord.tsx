@@ -1,57 +1,57 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { TextInput } from "@mantine/core";
+import { Badge, Paper, Text } from "@mantine/core";
 import { IconGripVertical } from "@tabler/icons-react";
 import React from "react";
 
 interface Props {
   id: string;
   label: string;
+  /** 1-based place of the word in the answer. */
+  position: number;
 }
 
-/** Answer slot: looks like a question slot (input with a grip on the left),
- * but read-only since its word comes from the question. */
-const SortableWord: React.FC<Props> = ({ id, label }) => {
+/** Answer word chip, laid out in one row: drag handle, position, word. The
+ * whole chip is draggable; its word comes from the question, so it isn't
+ * editable here. */
+const SortableWord: React.FC<Props> = ({ id, label, position }) => {
   const {
     attributes,
     listeners,
     setNodeRef,
-    setActivatorNodeRef,
     transform,
     transition,
     isDragging,
   } = useSortable({ id });
 
   return (
-    <div
+    <Paper
       ref={setNodeRef}
+      withBorder
+      radius="md"
+      {...attributes}
+      {...listeners}
+      aria-label={`${label}, position ${position}. Drag to reorder`}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
         zIndex: isDragging ? 1 : undefined,
       }}
-      className={`relative ${isDragging ? "opacity-80 shadow-md" : ""}`}
+      className={`flex! flex-row! flex-nowrap! cursor-grab touch-none items-center! gap-2! py-1.5 pl-2 pr-3 select-none whitespace-nowrap active:cursor-grabbing ${
+        isDragging ? "opacity-80 shadow-lg" : "hover:shadow-sm"
+      }`}
     >
-      <TextInput
-        value={label}
-        readOnly
-        tabIndex={-1}
-        w={90}
-        leftSectionPointerEvents="auto"
-        leftSectionWidth={24}
-        leftSection={
-          <span
-            ref={setActivatorNodeRef}
-            {...attributes}
-            {...listeners}
-            aria-label="Drag to reorder"
-            className="flex cursor-grab touch-none items-center text-gray-400 active:cursor-grabbing"
-          >
-            <IconGripVertical size={14} />
-          </span>
-        }
-      />
-    </div>
+      <IconGripVertical size={14} className="shrink-0 text-gray-400" />
+      <Badge
+        size="md"
+        radius="sm"
+        variant="light"
+        className="min-w-6! shrink-0"
+      >
+        {position}
+      </Badge>
+      <Text fw={500}>{label}</Text>
+    </Paper>
   );
 };
 

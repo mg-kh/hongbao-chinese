@@ -233,6 +233,19 @@
   transition: outline-color 120ms ease;
 }
 
+/* Make the wrapper hug the image exactly. As an inline element the <img>
+   leaves a baseline gap underneath, and @mantine/tiptap gives editor images a
+   bottom margin - both sit inside the wrapper, pushing the outline and the
+   bottom resize handles below the image. The spacing moves to the container. */
+[data-resize-wrapper] img {
+  display: block;
+  margin: 0;
+}
+
+[data-resize-container]:not([data-wrap]) {
+  margin-bottom: 10px;
+}
+
 .ProseMirror:not([contenteditable="false"]) [data-resize-wrapper]:hover,
 .ProseMirror-selectednode [data-resize-wrapper] {
   outline: 2px solid var(--color-hongbao-red-500);
@@ -319,6 +332,44 @@
   display: none;
 }
 
+/* CustomRichTextEditor - image text wrapping (ResizableImage `wrap`).
+   In the editor the float goes on the node view's container; in saved HTML
+   it's on the <img> itself. Unscoped so RichTextContent wraps the same way. */
+[data-resize-container][data-wrap="left"],
+img[data-wrap="left"] {
+  float: left;
+  margin: 0.25em 1em 0.5em 0;
+}
+
+[data-resize-container][data-wrap="right"],
+img[data-wrap="right"] {
+  float: right;
+  margin: 0.25em 0 0.5em 1em;
+}
+
+/* Wrapped images can be dragged to a new spot in the text (the image node
+   is draggable) - hint that while it's selected. */
+.ProseMirror:not([contenteditable="false"]) .ProseMirror-selectednode[data-wrap] img {
+  cursor: grab;
+}
+
+/* Contain floats so a wrapped image never spills out of its editor, column
+   or rendered block, and keep lists/quotes from sliding underneath it
+   (their markers/border would otherwise overlap the image). */
+.ProseMirror,
+.rte-content {
+  display: flow-root;
+}
+
+.ProseMirror ul,
+.ProseMirror ol,
+.ProseMirror blockquote,
+.rte-content ul,
+.rte-content ol,
+.rte-content blockquote {
+  display: flow-root;
+}
+
 /* CustomRichTextEditor - pinyin ruby annotations.
    The pinyin is drawn from the data-rt attribute via ::after rather than a
    real <rt> child so the mark's DOM stays a plain [tag, hole] wrapper - the
@@ -346,33 +397,106 @@ ruby[data-rt]::after {
   user-select: none;
 }
 
+/* CustomRichTextEditor - saved HTML rendered outside the editor.
+   Mirrors the typography of the editor's content area (Mantine body font
+   size/line-height + @mantine/tiptap's paragraph spacing) so what learners
+   see matches exactly what was authored. Inline font sizes set via the
+   editor's font-size control still win over this base size. */
+.rte-content {
+  font-size: var(--mantine-font-size-md);
+  line-height: var(--mantine-line-height);
+  overflow-wrap: anywhere;
+  /* Same as the editor's .ProseMirror: keep spaces typed by the author
+     (multiple / leading / trailing) instead of HTML's default collapsing. */
+  white-space: pre-wrap;
+}
+
+.rte-content p {
+  margin-top: 0;
+  margin-bottom: calc(0.4375rem * var(--mantine-scale));
+}
+
+.rte-content li > p {
+  margin: 0;
+}
+
+.rte-content > *:last-child {
+  margin-bottom: 0;
+}
+
 /* CustomRichTextEditor - bullet/ordered lists and blockquote.
    Tailwind's preflight resets `ul, ol { list-style: none }` globally, and
    Mantine's own tiptap stylesheet additionally sets `list-style-type: none`
    plus `display: flex` on every <li> (for its task-list checkboxes) - both
    combine to strip markers from plain bullet/ordered lists entirely, so
    toggling them looked like nothing happened. Restored explicitly here. */
-.ProseMirror ul:not([data-type="taskList"]) {
+.ProseMirror ul:not([data-type="taskList"]),
+.rte-content ul {
   list-style-type: disc;
   padding-inline-start: 1.5em;
 }
 
-.ProseMirror ol {
+.ProseMirror ol,
+.rte-content ol {
   list-style-type: decimal;
   padding-inline-start: 1.5em;
 }
 
 .ProseMirror ul:not([data-type="taskList"]) > li,
-.ProseMirror ol > li {
+.ProseMirror ol > li,
+.rte-content ul > li,
+.rte-content ol > li {
   display: list-item;
 }
 
-.ProseMirror blockquote {
+.ProseMirror blockquote,
+.rte-content blockquote {
   border-inline-start: 3px solid var(--color-hongbao-red-300);
   padding-inline-start: 1em;
   margin-inline-start: 0;
   color: var(--color-hongbao-brown-700);
   font-style: italic;
+}
+
+/* CustomRichTextEditor - column layouts (extensions/Columns.ts).
+   Unscoped so saved HTML lays out the same in RichTextContent. Rendered
+   content stacks into a single column on narrow screens; the editor always
+   keeps the authored layout so admins can see what they're building. */
+[data-type="columns"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: calc(0.4375rem * var(--mantine-scale));
+}
+
+@media (min-width: 40rem) {
+  [data-type="columns"][data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-type="columns"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-type="columns"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ProseMirror [data-type="columns"][data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ProseMirror [data-type="columns"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ProseMirror [data-type="columns"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+[data-type="column"] {
+  display: flow-root;
+  min-width: 0;
+}
+
+[data-type="column"] > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Column boundaries are only drawn while editing, not in preview/output. */
+.ProseMirror:not([contenteditable="false"]) [data-type="column"] {
+  padding: 0.5rem;
+  border-radius: var(--mantine-radius-sm);
+  outline: 1px dashed var(--mantine-color-gray-4);
+}
+
+:where([data-mantine-color-scheme="dark"]) .ProseMirror:not([contenteditable="false"]) [data-type="column"] {
+  outline-color: var(--mantine-color-dark-3);
 }
 
 /* CustomRichTextEditor - bubble menu framing.
@@ -451,7 +575,8 @@ a[data-type="pdf-attachment"]:hover {
   color: var(--color-night-red);
 }
 
-:where([data-mantine-color-scheme="dark"]) .ProseMirror blockquote {
+:where([data-mantine-color-scheme="dark"]) .ProseMirror blockquote,
+:where([data-mantine-color-scheme="dark"]) .rte-content blockquote {
   border-inline-start-color: #5a2a2c;
   color: var(--color-night-brown);
 }

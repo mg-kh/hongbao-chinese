@@ -10,6 +10,9 @@ import {
 
 const PAGE_LIMIT = 10;
 
+/** Product types `purchase/my-enrollments` can be narrowed to. */
+export type TEnrollmentTypeFilter = "all" | TMyCourse["type"];
+
 /**
  * The API never writes EXPIRED - an enrollment stays APPROVED and only its
  * `expiredAt` passes - so derive it here. Null `expiredAt` means lifetime.
@@ -50,10 +53,10 @@ const toCourse = (e: TMyEnrollment, now = Date.now()): TMyCourse => {
  * The user's enrolments (courses + mock tests) from
  * `purchase/my-enrollments`, one page at a time. The status filter is applied
  * server-side; `stats` are server-side totals that ignore the status filter.
- * Shared by the profile overview (stat tiles) and the My courses page
- * (filter tabs).
+ * Shared by the profile overview (stat tiles), the My courses page and the
+ * Mock tests page (`type: "mock-test"`).
  */
-const useMyCourses = () => {
+const useMyCourses = (type: TEnrollmentTypeFilter = "all") => {
   const [page, setPage] = useState(1);
   const [filter, setFilterState] = useState<CourseFilter>("ALL");
 
@@ -72,7 +75,7 @@ const useMyCourses = () => {
     params: {
       page,
       limit: PAGE_LIMIT,
-      type: "all",
+      type,
       ...(filter !== "ALL" && { status: filter }),
     },
     select: (res) => res?.data,

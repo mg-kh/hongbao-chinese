@@ -84,10 +84,9 @@ const useContainer = (data: TMyCourse) => {
   const isExpired = data.status === "EXPIRED";
   const isMuted = isExpired || data.status === "REJECTED";
 
-  const href = {
+  const href: string | null = {
     course: `/profile/${userId}/learn/${data.productId}`,
-    // mock tests have no player page yet, so their card isn't a link
-    "mock-test": null,
+    "mock-test": `/profile/${userId}/mock-tests/${data.productId}`,
     flashcard: `/profile/${userId}/flashcards/${data.productId}`,
   }[data.type];
 

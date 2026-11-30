@@ -146,14 +146,14 @@ Table MockTest {
   createdAt DateTime [default: `now()`, not null]
   updatedAt DateTime [not null]
   category Category [not null]
-  quiz MockTestQuiz
+  quizzes MockTestQuiz [not null]
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
 }
 
 Table MockTestQuiz {
   quizId String [unique, not null]
-  mockTestId String [unique, not null]
+  mockTestId String [not null]
   mockTest MockTest [not null]
   quiz Quiz [not null]
 
@@ -398,6 +398,8 @@ Enum QuestionType {
   MULTIPLE_CHOICES
   TRUE_OR_FALSE
   REARRANGE
+  MATCHING
+  FILL_IN_THE_BLANK
 }
 
 Enum Role {
@@ -429,7 +431,7 @@ Ref: Lesson.courseId > Course.id [delete: Cascade]
 
 Ref: MockTest.categoryId > Category.id [delete: Cascade]
 
-Ref: MockTestQuiz.mockTestId - MockTest.id [delete: Cascade]
+Ref: MockTestQuiz.mockTestId > MockTest.id [delete: Cascade]
 
 Ref: MockTestQuiz.quizId - Quiz.id [delete: Cascade]
 

@@ -31,7 +31,7 @@ export class QuizService {
         where: { isMockTest: false },
         include: {
           sections: {
-            orderBy: { order: 'asc' },
+            orderBy: { createdAt: 'asc' },
             select: {
               ...selectFromResponse(['id', 'title']),
               questions: {
@@ -83,7 +83,7 @@ export class QuizService {
         },
         include: {
           sections: {
-            orderBy: { order: 'asc' },
+            orderBy: { createdAt: 'asc' },
             select: {
               ...selectFromResponse(['id', 'title', 'timeLimit', 'audioUrl']),
             },

@@ -18,6 +18,8 @@ import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useParams, useRouter } from "next/navigation";
 import EditSectionDrawer from "../EditSectionDrawer/EditSectionDrawer";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
+import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
+import QuestionOverviewButton from "@/components/MiscellaneousComponents/QuestionOverviewButton/QuestionOverviewButton";
 import useContainer from "./useContainer";
 import { TQuestion } from "../../../../../../types/question.type";
 import Link from "next/link";
@@ -87,20 +89,15 @@ const SectionDetailPage = () => {
           onTableRowClick={(v) => router.push(`${editorPath}/${v.id}`)}
           columns={[
             {
+              id: "overview",
+              header: "Overview",
+              element: (v) => <QuestionOverviewButton question={v} compact />,
+              columnClass: "w-[90px]!",
+            },
+            {
               id: "question",
               header: "Question",
-              element: (v) => {
-                return (
-                  <Stack gap={2}>
-                    <Text fw={500}>{v.title}</Text>
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: v?.data?.question,
-                      }}
-                    ></div>
-                  </Stack>
-                );
-              },
+              element: (v) => <QuestionPreviewCell question={v} />,
             },
             {
               id: "type",

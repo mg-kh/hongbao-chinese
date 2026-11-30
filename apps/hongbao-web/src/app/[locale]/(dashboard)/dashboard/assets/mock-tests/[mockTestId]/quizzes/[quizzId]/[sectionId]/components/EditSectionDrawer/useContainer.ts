@@ -38,6 +38,22 @@ const getFileIdFromUrl = (url?: string | null) => {
   }
 };
 
+// Reads an audio file's duration (seconds) in the browser; null if unreadable.
+const getAudioDuration = (file: File) =>
+  new Promise<number | null>((resolve) => {
+    const objectUrl = URL.createObjectURL(file);
+    const audio = new Audio();
+    const done = (value: number | null) => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(value);
+    };
+    audio.preload = "metadata";
+    audio.onloadedmetadata = () =>
+      done(Number.isFinite(audio.duration) ? audio.duration : null);
+    audio.onerror = () => done(null);
+    audio.src = objectUrl;
+  });
+
 interface Props {
   section: TSectionFormField;
 }
@@ -82,9 +98,19 @@ const useContainer = ({ section }: Props) => {
     if (!file) return;
     setIsUploading(true);
     try {
-      const { id, url } = await uploadMedia(file, "dashboard/upload-audio");
+      const [{ id, url }, duration] = await Promise.all([
+        uploadMedia(file, "dashboard/upload-audio"),
+        getAudioDuration(file),
+      ]);
       setUploadedFile({ id, url, name: file.name, size: file.size });
       setValue("audioUrl", url, { shouldDirty: true, shouldValidate: true });
+      // Time limit is in whole minutes; round up so the audio always fits.
+      if (duration) {
+        setValue("timeLimit", Math.max(1, Math.ceil(duration / 60)), {
+          shouldDirty: true,
+          shouldValidate: true,
+        });
+      }
     } catch (e) {
       showErrorNoti((e as TErrorOptions)?.message);
     } finally {

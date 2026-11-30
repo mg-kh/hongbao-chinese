@@ -5,17 +5,22 @@ import React from "react";
 interface Props {
   /** `lifetime`: one-off price, no per-month caption. */
   data: { price: number; perTime: number; isFree: boolean; lifetime?: boolean };
-  size?: "lg" | "sm";
+  size?: "lg" | "md" | "sm";
 }
 
 const PriceText: React.FC<Props> = ({ data, size = "lg" }) => {
   const t = useTranslations("Shared.PriceText");
   const months = data?.perTime || 1;
-  const priceClassName =
-    size === "lg"
-      ? "text-[40px]! text-hongbao-red-600! dark:text-night-red!"
-      : "text-[17px]! text-hongbao-red-600! dark:text-night-red!";
-  const captionSize = size === "lg" ? "sm" : "10px";
+  const priceSize = {
+    lg: "text-[40px]!",
+    md: "text-[24px]!",
+    sm: "text-[17px]!",
+  }[size];
+  const priceClassName = `${priceSize} text-hongbao-red-600! dark:text-night-red!`;
+  const captionSize = { lg: "sm", md: "xs", sm: "10px" }[size];
+  const currencySize = { lg: "text-sm!", md: "text-xs!", sm: "text-[10px]!" }[
+    size
+  ];
 
   if (data?.isFree) {
     return (
@@ -38,11 +43,7 @@ const PriceText: React.FC<Props> = ({ data, size = "lg" }) => {
       <Text
         component="span"
         fw={700}
-        className={
-          size === "lg"
-            ? "text-sm! uppercase! tracking-wider! text-hongbao-red-400!"
-            : "text-[10px]! uppercase! tracking-wider! text-hongbao-red-400!"
-        }
+        className={`${currencySize} uppercase! tracking-wider! text-hongbao-red-400!`}
       >
         MMK
       </Text>

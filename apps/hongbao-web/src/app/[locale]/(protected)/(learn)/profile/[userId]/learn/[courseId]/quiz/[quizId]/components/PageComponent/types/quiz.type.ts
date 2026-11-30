@@ -1,7 +1,14 @@
-import { TRearrangeWord } from "@/utils/normalizeRearrange";
-import { QuestionType } from "@repo/shared";
+import {
+  QuestionType,
+  TAnswer,
+  TMatchingRow,
+  TQuestionData,
+  TSubGrade,
+} from "@repo/shared";
 
 export { QuestionType };
+
+export type { TMatchingRow };
 
 /** Mirrors the question shape the dashboard's question engine produces. */
 export type TQuizQuestion = {
@@ -12,18 +19,7 @@ export type TQuizQuestion = {
   explanation?: string | null;
   order?: number;
   type: QuestionType | string;
-  data: {
-    /** Rich text (HTML) for MULTIPLE_CHOICES and TRUE_OR_FALSE. */
-    question?: string;
-    /** Rich text (HTML) for MULTIPLE_CHOICES; plain text for TRUE_OR_FALSE. */
-    options?: Array<{ label: string; value: string }>;
-    /** Always plain text, even when `options` is HTML. */
-    answer?: string;
-    /** REARRANGE: the word bank (legacy questions store plain strings). */
-    questions?: string[] | TRearrangeWord[];
-    /** REARRANGE: the word ids in their correct order (legacy: the words). */
-    answers?: string[];
-  };
+  data: TQuestionData;
   sectionId?: string | null;
 };
 
@@ -35,8 +31,7 @@ export type TQuiz = {
   questions: TQuizQuestion[];
 };
 
-/** What the learner picked. Rearrange answers are an ordered list. */
-export type TAnswer = string | string[] | undefined;
+export type { TAnswer };
 
 export type TGradedQuestion = {
   question: TQuizQuestion;
@@ -45,6 +40,9 @@ export type TGradedQuestion = {
   givenLabel: string;
   isCorrect: boolean;
   isAnswered: boolean;
+  /** Per sub question (matching row / multiple-choice block); one entry
+   * for single-answer types. */
+  subs: TSubGrade[];
 };
 
 /** Submit-ready payload, shaped from the form's `answers` map on submit. */
