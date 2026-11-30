@@ -1,22 +1,41 @@
+"use client";
+
 import { cn } from "@/utils/cn";
-import { Center, Loader, LoaderProps, Paper } from "@mantine/core";
+import { Center } from "@mantine/core";
+import dynamic from "next/dynamic";
 import React from "react";
 
-interface Props extends LoaderProps {
+// The Lottie engine needs the DOM, so render it on the client only.
+const Lottie = dynamic(() => import("lottie-react").then((m) => m.Lottie), {
+  ssr: false,
+});
+
+interface Props {
   h?: number | string;
+  size?: number;
   wrapperClass?: string;
 }
 
 const LoaderComponent: React.FC<Props> = ({
   h = 100,
+  size = 120,
   wrapperClass = "",
-  ...props
 }) => {
   return (
-    <Center className={cn(wrapperClass)} h={h}>
-      <Paper bg="var(--hb-surface)" py={20} px={30} bdrs={15}>
-        <Loader color="blue" {...props} />
-      </Paper>
+    <Center
+      className={cn(wrapperClass)}
+      h={h}
+      role="status"
+      aria-label="Loading"
+    >
+      <div style={{ width: size, height: size }}>
+        <Lottie
+          src="/assets/hongbao-loading.json"
+          autoplay
+          loop
+          className="h-full w-full"
+        />
+      </div>
     </Center>
   );
 };
