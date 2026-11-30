@@ -5,9 +5,10 @@ import {
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'crypto';
+import sharp from 'sharp';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
 
@@ -17,6 +18,11 @@ const ALLOWED_IMAGE_MIME_TYPES = [
   'image/webp',
   'image/gif',
 ];
+
+// Longest side (px) an uploaded image is scaled down to - plenty for quiz and
+// lesson content, and keeps phone photos from being several MB each.
+const MAX_IMAGE_DIMENSION = 1600;
+const WEBP_QUALITY = 80;
 
 const ALLOWED_PDF_MIME_TYPES = ['application/pdf'];
 
@@ -33,6 +39,7 @@ const ALLOWED_AUDIO_MIME_TYPES = [
 
 @Injectable()
 export class R2Service {
+  private readonly logger = new Logger(R2Service.name);
   private readonly client: S3Client;
   private readonly bucket: string;
   private readonly publicUrl: string;
@@ -65,10 +72,14 @@ export class R2Service {
       const now = new Date();
       const year = now.getFullYear();
       const month = String(now.getMonth() + 1).padStart(2, '0');
-      const ext = file.mimetype.split('/')[1]; // e.g. 'jpeg', 'png'
+      const { buffer, mimetype } = await this.compressImage(
+        file.buffer,
+        file.mimetype,
+      );
+      const ext = mimetype.split('/')[1]; // e.g. 'webp', 'png'
       const key = `images/${year}/${month}/${randomUUID()}.${ext}`;
 
-      await this.uploadFile(key, file.buffer, file.mimetype);
+      await this.uploadFile(key, buffer, mimetype);
 
       return successResponse({
         data: { id: key, url: `${this.publicUrl}/${key}` },
@@ -121,6 +132,43 @@ export class R2Service {
         data: { id: key, url: `${this.publicUrl}/${key}` },
       });
     });
+  }
+
+  /**
+   * Shrinks an uploaded image before it goes to R2: fixes phone-photo
+   * rotation, caps the longest side at MAX_IMAGE_DIMENSION and re-encodes as
+   * WebP. Falls back to the original bytes when the image is animated (WebP
+   * re-encoding would keep only the first frame here), when compressing
+   * wouldn't make it smaller, or when sharp can't process it.
+   */
+  private async compressImage(
+    input: Buffer,
+    mimetype: string,
+  ): Promise<{ buffer: Buffer; mimetype: string }> {
+    const original = { buffer: input, mimetype };
+    try {
+      const { pages = 1 } = await sharp(input).metadata();
+      if (pages > 1) return original;
+
+      const output = await sharp(input)
+        .rotate()
+        .resize({
+          width: MAX_IMAGE_DIMENSION,
+          height: MAX_IMAGE_DIMENSION,
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+        .webp({ quality: WEBP_QUALITY })
+        .toBuffer();
+
+      if (output.length >= input.length) return original;
+      return { buffer: output, mimetype: 'image/webp' };
+    } catch (error) {
+      this.logger.warn(
+        `Image compression failed, uploading original: ${String(error)}`,
+      );
+      return original;
+    }
   }
 
   async deleteFileService(key: string) {

@@ -99,6 +99,23 @@ const useContainer = () => {
     questions.remove(index);
   };
 
+  // Shuffle the order learners see. The answer is tracked by word id, so it
+  // is unaffected. Re-rolls until the order actually changes.
+  const handleShuffle = () => {
+    const current: TRearrangeWord[] = getValues("data.questions") ?? [];
+    const canChange = new Set(current.map((w) => w.label)).size > 1;
+    let next = current;
+    do {
+      next = [...current];
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+    } while (canChange && next.every((w, i) => w.label === current[i].label));
+    questions.replace(next);
+  };
+  const canShuffle = words.filter((w) => w.label?.trim()).length > 1;
+
   // Reordering question slots only changes what learners see; the answer is
   // tracked by word id, so it is unaffected.
   const handleQuestionDragEnd = ({ active, over }: DragEndEvent) => {
@@ -129,6 +146,8 @@ const useContainer = () => {
     sensors,
     handleAddWord,
     handleRemoveWord,
+    handleShuffle,
+    canShuffle,
     handleQuestionDragEnd,
     handleAnswerDragEnd,
   };

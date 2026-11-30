@@ -55,6 +55,7 @@ const useShopProducts = ({ type, categoryId }: Filters) => {
             ? {
                 isFree: p.price === 0,
                 testCount: p.testCount,
+                detailHref: `/mock-test-detail/${p.id}`,
               }
             : {
                 isFree: p.price === 0,

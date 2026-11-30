@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import Advertisement from "../../extensions/Advertisement";
 import Audio from "../../extensions/Audio";
 import AudioPlaceholder from "../../extensions/AudioPlaceholder";
+import { Column, Columns } from "../../extensions/Columns";
 import ImagePlaceholder from "../../extensions/ImagePlaceholder";
 import PdfAttachment from "../../extensions/PdfAttachment";
 import PdfPlaceholder from "../../extensions/PdfPlaceholder";
@@ -25,8 +26,10 @@ import {
 } from "../../types/richTextEditor.type";
 import AdvertisementControl from "./components/AdvertisementControl/AdvertisementControl";
 import AudioControl from "./components/AudioControl/AudioControl";
+import ColumnsControl from "./components/ColumnsControl/ColumnsControl";
 import FontSizeControl from "./components/FontSizeControl/FontSizeControl";
 import ImageControl from "./components/ImageControl/ImageControl";
+import ImageWrapControl from "./components/ImageWrapControl/ImageWrapControl";
 import PdfControl from "./components/PdfControl/PdfControl";
 import RubyControl from "./components/RubyControl/RubyControl";
 
@@ -76,6 +79,8 @@ const editorExtensions = [
   PdfAttachment,
   PdfPlaceholder,
   Advertisement,
+  Columns,
+  Column,
   TextStyleKit.configure({
     color: false,
     backgroundColor: false,
@@ -87,6 +92,15 @@ const editorExtensions = [
     alignments: ["left", "center", "right"],
   }),
 ];
+
+/**
+ * ProseMirror's HTML parser collapses runs of spaces and strips leading /
+ * trailing spaces in a block by default, so any spacing typed by the user was
+ * lost as soon as the saved HTML was loaded back into the editor (initial
+ * `content` and the external-value `setContent` sync). `true` keeps spaces
+ * as-is while still normalizing newlines, so saved HTML round-trips intact.
+ */
+const EDITOR_PARSE_OPTIONS = { preserveWhitespace: true } as const;
 
 interface Props {
   value?: string;
@@ -131,6 +145,7 @@ const RichTextEditorField: React.FC<Props> = ({
     immediatelyRender: false,
     extensions: editorExtensions,
     content: initialValue || "",
+    parseOptions: EDITOR_PARSE_OPTIONS,
     onUpdate: ({ editor: updatedEditor }) => {
       debouncedOnChange(updatedEditor.getHTML());
     },
@@ -164,7 +179,10 @@ const RichTextEditorField: React.FC<Props> = ({
 
     const currentHtml = editor.getHTML();
     if ((value || "") !== currentHtml) {
-      editor.commands.setContent(value || "", { emitUpdate: false });
+      editor.commands.setContent(value || "", {
+        emitUpdate: false,
+        parseOptions: EDITOR_PARSE_OPTIONS,
+      });
     }
   }, [value, editor]);
 
@@ -254,6 +272,12 @@ const RichTextEditorField: React.FC<Props> = ({
                   </RichTextEditor.ControlsGroup>
                 )}
 
+                {isEnabled("columns") && (
+                  <RichTextEditor.ControlsGroup>
+                    <ColumnsControl />
+                  </RichTextEditor.ControlsGroup>
+                )}
+
                 {anyEnabled("image", "audio", "pdf", "advertisement") && (
                   <RichTextEditor.ControlsGroup>
                     {isEnabled("image") && <ImageControl />}
@@ -307,6 +331,9 @@ const RichTextEditorField: React.FC<Props> = ({
                   <RubyControl />
                 </RichTextEditor.ControlsGroup>
               )}
+
+              {/* Only renders while an image is selected. */}
+              {isEnabled("image") && <ImageWrapControl />}
             </RichTextEditor.Toolbar>
           </BubbleMenu>
         )}

@@ -1,3 +1,4 @@
+import { sumBy } from 'lodash';
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -27,7 +28,7 @@ const mockTestSelect = {
   perTime: true,
   createdAt: true,
   category: categorySelect,
-  quiz: {
+  quizzes: {
     select: {
       quiz: { select: { _count: { select: { questions: true } } } },
     },
@@ -81,10 +82,10 @@ export class ShopService {
           ...course,
           type: ProductType.COURSE,
         })),
-        ...mockTests.map(({ quiz, ...mockTest }) => ({
+        ...mockTests.map(({ quizzes, ...mockTest }) => ({
           ...mockTest,
           type: ProductType.MOCK_TEST,
-          testCount: quiz?.quiz._count.questions ?? 0,
+          testCount: sumBy(quizzes, (q) => q.quiz._count.questions),
         })),
         // Decks have no description or access period: sold for lifetime access.
         ...flashcards.map(({ name, _count, ...flashcard }) => ({

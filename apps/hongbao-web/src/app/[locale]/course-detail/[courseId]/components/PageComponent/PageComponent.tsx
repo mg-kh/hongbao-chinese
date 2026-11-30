@@ -1,36 +1,30 @@
 "use client";
 
+import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
 import RichTextContent from "@/components/RichTextContent/RichTextContent";
-import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import {
   Accordion,
-  Anchor,
   Badge,
+  Button,
   Box,
-  Divider,
   Flex,
   Group,
-  Modal,
-  Paper,
   Stack,
   Text,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
 import {
   BookOpenIcon,
-  ImageIcon,
   SealQuestionIcon,
   VideoIcon,
 } from "@phosphor-icons/react";
 import {
-  IconChevronRight,
-  IconCheck,
   IconPlayerPlayFilled,
-  IconShare,
+  IconShoppingBagCheck,
+  IconShoppingBagPlus,
   IconSparkles,
 } from "@tabler/icons-react";
 import { MediaPlayer, MediaProvider } from "@vidstack/react";
@@ -88,9 +82,8 @@ const CurriculumRow: React.FC<{ title?: string; type: "video" | "quiz" }> = ({
 
 const PageComponent = () => {
   const t = useTranslations("CourseDetail.PageComponent");
-  const { courseDetail, isFetching } = useContainer();
-  const [previewOpened, { open: openPreview, close: closePreview }] =
-    useDisclosure(false);
+  const { courseDetail, isFetching, inCart, handleBuyNow, handleToggleCart } =
+    useContainer();
   const previewVideo = courseDetail?.videos?.[0];
 
   const totalQuizCount =
@@ -111,15 +104,16 @@ const PageComponent = () => {
         <LoaderComponent wrapperClass="absolute -translate-y-1/2! top-1/2! -translate-x-1/2 left-1/2" />
       ) : (
         <Stack py={{ base: 20, md: 30 }} gap={24}>
-          <Group gap={6}>
-            <Anchor component={Link} href="/" c="gray.6" size="sm">
-              {t("home")}
-            </Anchor>
-            <IconChevronRight size={14} className="text-gray-400!" />
-            <Text size="sm" c="gray.7" fw={600} lineClamp={1}>
-              {courseDetail?.title}
-            </Text>
-          </Group>
+          <CustomBreadCrumb
+            links={[
+              { label: t("home"), href: "/", isActive: true },
+              {
+                label: courseDetail?.title || "",
+                href: "",
+                isActive: false,
+              },
+            ]}
+          />
 
           <Flex
             gap={30}
@@ -128,7 +122,7 @@ const PageComponent = () => {
           >
             <Stack className="flex-1! w-full!" gap={36}>
               {/* header */}
-              <Stack gap={14}>
+              <Stack gap={14} className="w-full! lg:mx-auto! lg:w-2/3!">
                 {courseDetail?.level && (
                   <Badge
                     size="lg"
@@ -154,60 +148,25 @@ const PageComponent = () => {
                     className="text-gray-600! leading-relaxed! [&_p]:mb-3! [&_strong]:font-semibold! [&_strong]:text-gray-900! [&_ul]:list-disc! [&_ul]:pl-5! [&_ol]:list-decimal! [&_ol]:pl-5! [&_a]:text-hongbao-red-600! [&_a]:underline!"
                   />
                 )}
-
-                <Group gap={24} className="pt-2!">
-                  <Group gap={8}>
-                    <BookOpenIcon
-                      size={18}
-                      className="text-hongbao-red-600! dark:text-night-red!"
-                    />
-                    <Text size="sm" fw={600} c={"gray.7"}>
-                      {t("lessons", { count: courseDetail?.lessonCount || 0 })}
-                    </Text>
-                  </Group>
-                  <Group gap={8}>
-                    <VideoIcon
-                      size={18}
-                      className="text-hongbao-red-600! dark:text-night-red!"
-                    />
-                    <Text size="sm" fw={600} c={"gray.7"}>
-                      {t("videos", { count: courseDetail?.videoCount || 0 })}
-                    </Text>
-                  </Group>
-                </Group>
               </Stack>
 
               {/* course preview */}
-              <Stack gap={12}>
+              <Stack gap={12} className="w-full! lg:mx-auto! lg:w-2/3!">
                 <Text fw={700} size="lg">
                   {t("course_preview")}
                 </Text>
                 {previewVideo ? (
-                  <Paper
-                    bdrs={20}
-                    withBorder
-                    className="overflow-hidden! border-gray-200! shadow-sm!"
+                  <MediaPlayer
+                    title={previewVideo.title}
+                    src={previewVideo.url || ""}
+                    viewType="video"
+                    className="aspect-video! w-full! overflow-hidden! rounded-[20px]!"
                   >
-                    <MediaPlayer
-                      title={previewVideo.title}
-                      src={previewVideo.url || ""}
-                      viewType="video"
-                      className="aspect-video!"
-                    >
-                      <MediaProvider />
-                      <DefaultVideoLayout icons={defaultLayoutIcons} />
-                    </MediaPlayer>
-                    <Stack gap={4} p={20}>
-                      <Text fw={700}>{previewVideo.title}</Text>
-                      {previewVideo.description && (
-                        <Text size="sm" c={"gray.6"}>
-                          {previewVideo.description}
-                        </Text>
-                      )}
-                    </Stack>
-                  </Paper>
+                    <MediaProvider />
+                    <DefaultVideoLayout icons={defaultLayoutIcons} />
+                  </MediaPlayer>
                 ) : (
-                  <Box className="relative! aspect-video! rounded-[20px]! overflow-hidden! bg-gradient-to-br! from-hongbao-maroon-700! via-hongbao-red-600! to-hongbao-brown-700!">
+                  <Box className="relative! aspect-video! w-full! rounded-[20px]! overflow-hidden! bg-gradient-to-br! from-hongbao-maroon-700! via-hongbao-red-600! to-hongbao-brown-700!">
                     <Box className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.15)_1px,transparent_0)] bg-[length:22px_22px]" />
                     <Box className="absolute! inset-0! flex! flex-col! items-center! justify-center! gap-3!">
                       <Box className="flex! items-center! justify-center! w-16! h-16! rounded-full! bg-white/15! ring-1! ring-white/30!">
@@ -230,7 +189,7 @@ const PageComponent = () => {
               </Stack>
 
               {/* curriculum */}
-              <Stack gap={16}>
+              <Stack gap={16} className="w-full! lg:mx-auto! lg:w-2/3!">
                 <Stack gap={10}>
                   <Text fw={700} size="lg">
                     {t("course_curriculum")}
@@ -406,148 +365,52 @@ const PageComponent = () => {
                   )}
                 </Accordion>
               </Stack>
-            </Stack>
 
-            {/* purchase card */}
-            <Paper
-              bdrs={24}
-              withBorder
-              className="w-full! lg:w-[360px]! lg:shrink-0! lg:sticky! lg:top-24! overflow-hidden! border-gray-200! shadow-lg!"
-            >
-              {/* image placeholder / preview trigger */}
-              <Box
-                onClick={previewVideo ? openPreview : undefined}
-                className={`relative! h-40! w-full! bg-gradient-to-br! from-hongbao-red-500! to-hongbao-maroon-600! ${previewVideo ? "cursor-pointer! group!" : ""}`}
-              >
-                <Box className="absolute! inset-0! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.3)_1px,transparent_0)]! bg-[length:18px_18px]!" />
-                <Box className="absolute! inset-0! flex! items-center! justify-center!">
-                  {previewVideo ? (
-                    <Box className="flex! items-center! justify-center! w-16! h-16! rounded-full! bg-surface! shadow-xl! transition-transform! duration-200! ease-out! group-hover:scale-110!">
-                      <IconPlayerPlayFilled
-                        size={26}
-                        className="text-hongbao-red-600! dark:text-night-red! translate-x-[2px]!"
-                      />
-                    </Box>
-                  ) : (
-                    <ImageIcon
-                      size={44}
-                      weight="light"
-                      className="text-white/50!"
-                    />
-                  )}
-                </Box>
-                {previewVideo && (
-                  <Text
-                    size="xs"
-                    fw={600}
-                    c="white"
-                    className="absolute! bottom-3! left-1/2! -translate-x-1/2!"
-                  >
-                    {t("preview_this_course")}
-                  </Text>
-                )}
-                {courseDetail?.level && (
-                  <Badge
-                    size="lg"
-                    radius="md"
-                    className="absolute! top-3! left-3! bg-surface/95! text-hongbao-red-700! dark:text-night-red!"
-                  >
-                    {courseDetail.level}
-                  </Badge>
-                )}
-                {courseDetail?.isFree ? (
-                  <Badge
-                    size="lg"
-                    radius="md"
-                    color="dark.9"
-                    className="absolute! top-3! right-3! text-white!"
-                  >
-                    {t("free")}
-                  </Badge>
-                ) : (
-                  (courseDetail?.discount || 0) > 0 && (
-                    <Badge
+              {/* purchase */}
+              <div className="w-full! lg:mx-auto! lg:w-2/3!">
+                <Flex
+                  gap={16}
+                  justify="space-between"
+                  align={{ base: "stretch", sm: "center" }}
+                  direction={{ base: "column", sm: "row" }}
+                >
+                  <PriceText
+                    data={{
+                      price: courseDetail?.price || 0,
+                      perTime: courseDetail?.perTime || 2,
+                      isFree: courseDetail?.isFree || false,
+                    }}
+                  />
+                  <Group gap={10} wrap="nowrap" className="w-full! sm:w-auto!">
+                    <Button
                       size="lg"
                       radius="md"
-                      color="hongbao-gold.6"
-                      className="absolute! top-3! right-3! text-white!"
+                      variant={inCart ? "light" : "default"}
+                      color="hongbao-red"
+                      onClick={handleToggleCart}
+                      className="flex-1! sm:flex-none!"
+                      leftSection={
+                        inCart ? (
+                          <IconShoppingBagCheck size={18} />
+                        ) : (
+                          <IconShoppingBagPlus size={18} />
+                        )
+                      }
                     >
-                      {t("percent_off", { pct: courseDetail?.discount || 0 })}
-                    </Badge>
-                  )
-                )}
-              </Box>
-
-              <Stack gap={24} p={28}>
-                <PriceText
-                  data={{
-                    price: courseDetail?.price || 0,
-                    perTime: courseDetail?.perTime || 2,
-                    isFree: courseDetail?.isFree || false,
-                  }}
-                />
-
-                <RubyButtonComponent
-                  size="xl"
-                  fullWidth
-                  component={Link}
-                  href="/shop?type=course"
-                >
-                  {t("buy_now")}
-                </RubyButtonComponent>
-
-                <Divider />
-
-                <Stack gap={12}>
-                  <Text fw={700} size="sm">
-                    {t("whats_included")}
-                  </Text>
-                  <Stack gap={10}>
-                    {courseDetail?.includedAssets?.map((asset) => (
-                      <Group key={asset} gap={10} wrap="nowrap">
-                        <Box className="flex! items-center! justify-center! w-5! h-5! rounded-full! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red! shrink-0!">
-                          <IconCheck size={12} stroke={3} />
-                        </Box>
-                        <Text size="sm" c={"gray.7"}>
-                          {asset}
-                        </Text>
-                      </Group>
-                    ))}
-                  </Stack>
-                </Stack>
-
-                <Divider />
-
-                <button className="flex! items-center! justify-center! gap-2! text-gray-500! hover:text-hongbao-red-600! dark:hover:text-night-red! transition-colors! duration-200! cursor-pointer!">
-                  <IconShare size={14} />
-                  <Text size="xs" fw={600}>
-                    {t("share_course")}
-                  </Text>
-                </button>
-              </Stack>
-            </Paper>
+                      {inCart ? t("in_cart") : t("add_to_cart")}
+                    </Button>
+                    <RubyButtonComponent
+                      size="lg"
+                      onClick={handleBuyNow}
+                      className="flex-1! sm:flex-none! sm:min-w-[180px]!"
+                    >
+                      {t("buy_now")}
+                    </RubyButtonComponent>
+                  </Group>
+                </Flex>
+              </div>
+            </Stack>
           </Flex>
-
-          {previewVideo && (
-            <Modal
-              opened={previewOpened}
-              onClose={closePreview}
-              title={t("course_preview")}
-              size="xl"
-              radius={16}
-              centered
-            >
-              <MediaPlayer
-                title={previewVideo.title}
-                src={previewVideo.url || ""}
-                viewType="video"
-                className="aspect-video!"
-              >
-                <MediaProvider />
-                <DefaultVideoLayout icons={defaultLayoutIcons} />
-              </MediaPlayer>
-            </Modal>
-          )}
         </Stack>
       )}
     </ClientLayout>

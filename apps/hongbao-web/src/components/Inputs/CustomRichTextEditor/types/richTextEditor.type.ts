@@ -15,7 +15,8 @@ export type RichTextEditorCommand =
   | "audio"
   | "pdf"
   | "advertisement"
-  | "ruby";
+  | "ruby"
+  | "columns";
 
 export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
   "bold",
@@ -35,4 +36,5 @@ export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
   "pdf",
   "advertisement",
   "ruby",
+  "columns",
 ];

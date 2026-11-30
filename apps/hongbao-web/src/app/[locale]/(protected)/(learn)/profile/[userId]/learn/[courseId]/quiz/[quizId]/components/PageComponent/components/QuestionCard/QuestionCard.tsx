@@ -1,21 +1,28 @@
 import { Box, Group, Paper, Stack, Text } from "@mantine/core";
-import { ArrowCounterClockwiseIcon, CheckIcon } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useFormContext, useWatch } from "react-hook-form";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
+import { htmlToPlainText } from "@/utils/questionPreview";
 import { QuizAnswersFormField } from "../../quiz-answers-schema";
 import { QuestionType, TAnswer, TQuizQuestion } from "../../types/quiz.type";
+import FillInTheBlankAnswer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/FillInTheBlankAnswer/FillInTheBlankAnswer";
+import MultipleChoiceAnswer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/MultipleChoiceAnswer/MultipleChoiceAnswer";
+import ChoiceOption from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/ChoiceOption/ChoiceOption";
+import MatchingAnswer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/MatchingAnswer/MatchingAnswer";
 
 interface Props {
   question: TQuizQuestion;
+  /** Denser layout for long exams (mock tests). */
+  compact?: boolean;
 }
 
-/** A - B - C … so options are referable and easier to scan. */
-const optionLetter = (i: number) => String.fromCharCode(65 + i);
-
-const QuestionCard: React.FC<Props> = ({ question }) => {
+const QuestionCard: React.FC<Props> = ({
+  question,
+  compact = false,
+}) => {
   const t = useTranslations("Learn.QuestionCard");
   const { control, setValue } = useFormContext<QuizAnswersFormField>();
   const answer = useWatch({
@@ -29,7 +36,18 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
       shouldValidate: true,
     });
 
+  // An optional rich-text question that was typed then cleared is saved as
+  // empty markup like "<p></p>"; skip it so it doesn't leave a gap.
+  const questionHtml = question.data.question;
+  const hasQuestion =
+    !!questionHtml &&
+    (!!htmlToPlainText(questionHtml) ||
+      /<(img|audio|video|iframe)\b/i.test(questionHtml));
+
   const isRearrange = question.type === QuestionType.REARRANGE;
+  const isMatching = question.type === QuestionType.MATCHING;
+  const isFillInTheBlank = question.type === QuestionType.FILL_IN_THE_BLANK;
+  const isMultipleChoice = question.type === QuestionType.MULTIPLE_CHOICES;
   const picked = Array.isArray(answer) ? answer : [];
   // Words carry ids (legacy plain-string questions are converted), and the
   // learner's answer is the ordered list of picked word ids.
@@ -50,38 +68,61 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
   return (
     <Paper
       withBorder
-      bdrs={20}
-      p={{ base: 18, sm: 28 }}
-      className="border-gray-200! bg-surface! shadow-sm!"
+      bdrs={compact ? 14 : 20}
+      p={compact ? { base: 14, sm: 18 } : { base: 18, sm: 28 }}
+      className={`border-gray-200! bg-surface! ${compact ? "" : "shadow-sm!"}`}
     >
-      <Stack gap={18}>
-        <Group gap={10} wrap="wrap">
-          <QuestionTypeBadge size="sm" type={question.type} />
+      <Stack gap={compact ? 12 : 18}>
+        <Group gap={compact ? 8 : 10} wrap="wrap">
+          <QuestionTypeBadge
+            size={compact ? "xs" : "sm"}
+            type={question.type}
+          />
           <Text
             component="div"
             size="sm"
             c="gray.6"
-            className="[&_p]:m-0!"
+            className="[&_p]:m-0! whitespace-pre-wrap!"
             dangerouslySetInnerHTML={{
               __html: decodeEscapedHtml(question.title),
             }}
           />
         </Group>
 
-        {question.data.question && (
+        {hasQuestion && questionHtml && (
           <div
-            className="text-lg! sm:text-2xl! leading-snug! text-gray-900! [&_p]:m-0!"
+            className="rte-content text-gray-900!"
             dangerouslySetInnerHTML={{
-              __html: decodeEscapedHtml(question.data.question),
+              __html: decodeEscapedHtml(questionHtml),
             }}
           />
         )}
 
-        {isRearrange ? (
-          <Stack gap={14}>
+        {isMultipleChoice ? (
+          <MultipleChoiceAnswer
+            question={question}
+            answer={answer}
+            setAnswer={setAnswer}
+            compact={compact}
+          />
+        ) : isFillInTheBlank ? (
+          <FillInTheBlankAnswer
+            answer={answer}
+            setAnswer={setAnswer}
+            compact={compact}
+          />
+        ) : isMatching ? (
+          <MatchingAnswer
+            question={question}
+            answer={answer}
+            setAnswer={setAnswer}
+            compact={compact}
+          />
+        ) : isRearrange ? (
+          <Stack gap={compact ? 10 : 14}>
             {/* the sentence being built - tap a word to send it back */}
             <Box
-              className={`min-h-[64px]! rounded-2xl! border-2! border-dashed! p-3! transition-colors! duration-200! ${
+              className={`${compact ? "min-h-[48px]! rounded-xl! p-2!" : "min-h-[64px]! rounded-2xl! p-3!"} border-2! border-dashed! transition-colors! duration-200! ${
                 picked.length
                   ? "border-hongbao-red-200! bg-hongbao-cream-50/50!"
                   : "border-gray-200! bg-gray-50/60!"
@@ -92,13 +133,13 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
                   {t("rearrange_hint")}
                 </Text>
               ) : (
-                <Group gap={8} wrap="wrap">
+                <Group gap={compact ? 6 : 8} wrap="wrap">
                   {picked.map((id, i) => (
                     <button
                       key={id}
                       type="button"
                       onClick={() => onPopWordAt(i)}
-                      className="rounded-xl! bg-hongbao-red-600! px-3.5! py-2! text-sm! font-semibold! text-white! cursor-pointer! transition-transform! duration-150! hover:-translate-y-0.5! active:scale-95!"
+                      className={`${compact ? "rounded-lg! px-2.5! py-1.5!" : "rounded-xl! px-3.5! py-2!"} bg-hongbao-red-600! text-sm! font-semibold! text-white! cursor-pointer! transition-transform! duration-150! hover:-translate-y-0.5! active:scale-95!`}
                     >
                       {labelOf(id)}
                     </button>
@@ -108,13 +149,13 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
             </Box>
 
             {remaining.length > 0 && (
-              <Group gap={8} wrap="wrap">
+              <Group gap={compact ? 6 : 8} wrap="wrap">
                 {remaining.map((word) => (
                   <button
                     key={word.value}
                     type="button"
                     onClick={() => onPushWord(word.value)}
-                    className="rounded-xl! border! border-gray-200! bg-surface! px-3.5! py-2! text-sm! font-semibold! text-gray-700! cursor-pointer! transition-all! duration-150! hover:border-hongbao-red-300! hover:text-hongbao-red-600! dark:hover:text-night-red! active:scale-95!"
+                    className={`${compact ? "rounded-lg! px-2.5! py-1.5!" : "rounded-xl! px-3.5! py-2!"} border! border-gray-200! bg-surface! text-sm! font-semibold! text-gray-700! cursor-pointer! transition-all! duration-150! hover:border-hongbao-red-300! hover:text-hongbao-red-600! dark:hover:text-night-red! active:scale-95!`}
                   >
                     {word.label}
                   </button>
@@ -134,45 +175,24 @@ const QuestionCard: React.FC<Props> = ({ question }) => {
             )}
           </Stack>
         ) : (
-          <Stack gap={10}>
-            {(question.data.options || []).map((option, i) => {
-              const selected = answer === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => onSelect(option.value)}
-                  aria-pressed={selected}
-                  className={`flex! items-center! gap-3! w-full! appearance-none! overflow-visible! text-left! rounded-2xl! border! px-4! py-3.5! cursor-pointer! transition-all! duration-200! ease-out! ${
-                    selected
-                      ? "border-hongbao-red-500! bg-hongbao-cream-50! ring-1! ring-hongbao-red-300!"
-                      : "border-gray-200! bg-surface! hover:border-hongbao-red-200! hover:bg-gray-50!"
-                  }`}
-                >
-                  <Box
-                    className={`flex! items-center! justify-center! shrink-0! w-8! h-8! rounded-lg! text-xs! font-bold! transition-colors! duration-200! ${
-                      selected
-                        ? "bg-hongbao-red-600! text-white!"
-                        : "bg-gray-100! text-gray-500!"
-                    }`}
-                  >
-                    {selected ? (
-                      <CheckIcon size={15} weight="bold" />
-                    ) : (
-                      optionLetter(i)
-                    )}
-                  </Box>
-                  <Text
-                    component="div"
-                    className="flex-1! leading-snug! [&_p]:m-0!"
-                    dangerouslySetInnerHTML={{
-                      __html: decodeEscapedHtml(option.label),
-                    }}
-                  />
-                </button>
-              );
-            })}
-          </Stack>
+          <div
+            className={
+              compact
+                ? "grid! grid-cols-1! gap-2! sm:grid-cols-2!"
+                : "flex! flex-col! gap-2.5!"
+            }
+          >
+            {(question.data.options || []).map((option, i) => (
+              <ChoiceOption
+                key={option.value}
+                index={i}
+                label={option.label}
+                selected={answer === option.value}
+                onClick={() => onSelect(option.value)}
+                compact={compact}
+              />
+            ))}
+          </div>
         )}
       </Stack>
     </Paper>

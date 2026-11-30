@@ -15,6 +15,8 @@ export const QuestionType = {
   MULTIPLE_CHOICES: "MULTIPLE_CHOICES",
   TRUE_OR_FALSE: "TRUE_OR_FALSE",
   REARRANGE: "REARRANGE",
+  MATCHING: "MATCHING",
+  FILL_IN_THE_BLANK: "FILL_IN_THE_BLANK",
 } as const;
 export type QuestionType = (typeof QuestionType)[keyof typeof QuestionType];
 

@@ -265,6 +265,11 @@
     }
   },
   "Shared": {
+    "ShareButton": {
+      "share": "Share",
+      "copy_link": "Copy link",
+      "copied": "Link copied"
+    },
     "LanguageSelector": {
       "title": "Language",
       "description": "Choose the language used across the site."
@@ -572,8 +577,24 @@
       "free": "Free",
       "percent_off": "{pct}% off",
       "buy_now": "Buy Now",
+      "add_to_cart": "Add to cart",
+      "in_cart": "In cart",
       "whats_included": "What's included",
       "share_course": "Share this course"
+    }
+  },
+  "MockTestDetail": {
+    "PageComponent": {
+      "home": "Home",
+      "shop": "Shop",
+      "not_found": "This mock test isn't available.",
+      "back_to_shop": "Back to mock tests",
+      "outline_coming_soon": "Past papers will be added soon.",
+      "buy_now": "Buy Now",
+      "add_to_cart": "Add to cart",
+      "in_cart": "In cart",
+      "included_papers": "Old questions",
+      "level": "Level"
     }
   },
   "Profile": {
@@ -582,6 +603,7 @@
       "home_page": "Home",
       "my_courses": "My courses",
       "my_courses_short": "My courses",
+      "mock_tests": "Mock tests",
       "purchase_history": "Purchase history",
       "flashcards": "Flashcards",
       "memo_space": "Memo Space",
@@ -685,6 +707,7 @@
       "breadcrumb_flashcards": "Flashcards",
       "breadcrumb_cards": "Cards",
       "browse": "Browse flashcards",
+      "buy": "Buy flashcards",
       "play_pronunciation": "Play pronunciation",
       "show_pinyin": "Show pinyin",
       "List": {
@@ -791,6 +814,34 @@
         "approved": "In progress",
         "pending": "Pending",
         "expired": "Expired"
+      }
+    },
+    "MockTests": {
+      "title": "My mock tests",
+      "breadcrumb_profile": "Profile",
+      "buy": "Buy mock tests",
+      "empty": "You haven't purchased any mock tests yet."
+    },
+    "MockTestDetail": {
+      "breadcrumb_profile": "Profile",
+      "breadcrumb_mock_tests": "My mock tests",
+      "summary": "{sets, plural, one {# question set} other {# question sets}} · {questions, plural, one {# question} other {# questions}}",
+      "access_until": "Access until {date}",
+      "lifetime": "Lifetime access",
+      "question_sets": "Old question sets",
+      "empty": "No question sets in this mock test yet.",
+      "question_count": "{count, plural, one {# question} other {# questions}}",
+      "access": {
+        "expired_title": "Your access has expired",
+        "pending_title": "Waiting for admin approval",
+        "no_access_title": "You don't have access to this mock test",
+        "expired_description_on": "Your access ended on {date}. Renew to keep practicing.",
+        "expired_description": "Your access has ended. Renew to keep practicing.",
+        "pending_description": "Your purchase is being reviewed. You can start once it's approved.",
+        "no_access_description": "Purchase this mock test to see its question sets.",
+        "renew": "Renew",
+        "go_to_shop": "Go to shop",
+        "back": "Back to my mock tests"
       }
     },
     "Settings": {
@@ -925,12 +976,15 @@
         "skipped": "You skipped this one. Give it a try on your retake.",
         "rearrange": "Word order tripped you up. Read the correct sentence aloud a few times to lock in the pattern.",
         "true_or_false": "Re-read the statement carefully - one word usually decides true from false.",
+        "matching": "Every row has to match. Compare each of your letters with the correct one and re-read the rows you missed.",
+        "fill_in_the_blank": "Check your spelling and characters against the correct answer, then re-read the sentence around the blank.",
         "default": "Compare your choice with the correct answer and note what makes it fit."
       }
     },
     "QuestionCard": {
       "rearrange_hint": "Tap the words below to build your sentence.",
-      "undo_last_word": "Undo last word"
+      "undo_last_word": "Undo last word",
+      "fill_in_the_blank_placeholder": "Type your answer"
     },
     "QuizResult": {
       "correct_count": "{count} correct",
@@ -941,6 +995,103 @@
       "back_to_course": "Back to course",
       "retake_quiz": "Retake quiz",
       "review_your_answers": "Review your answers",
+      "question_number": "Question {number}",
+      "your_answer": "Your answer",
+      "not_answered": "Not answered",
+      "correct_answer": "Correct answer"
+    }
+  },
+  "MockTestPlay": {
+    "breadcrumb_mock_tests": "My mock tests",
+    "back_to_sets": "Back to question sets",
+    "not_found_title": "Question set not found",
+    "not_found_description": "It may have been removed from this mock test.",
+    "error_title": "Couldn't load this question set",
+    "error_description": "Something went wrong on our side. Please try again in a moment.",
+    "no_questions_title": "No questions yet",
+    "no_questions_description": "This question set doesn't have any questions added to it.",
+    "Intro": {
+      "parts": "{count, plural, one {# part} other {# parts}}",
+      "questions": "{count, plural, one {# question} other {# questions}}",
+      "total_time": "{minutes} min",
+      "total_time_plus": "{minutes} min + untimed parts",
+      "untimed": "No time limit",
+      "part": "Part {number}",
+      "minutes": "{minutes} min",
+      "no_limit": "No limit",
+      "listening": "Listening",
+      "whats_inside": "What's inside",
+      "before_you_start": "Before you start",
+      "rule_timer": "Timed parts end automatically when the clock runs out.",
+      "rule_forward": "Once you move on to the next part, you can't go back.",
+      "rule_audio": "Listening audio starts automatically when its part begins - use headphones if you can.",
+      "rule_stay": "Stay on this page. Leaving or reloading loses your answers.",
+      "start": "Start test"
+    },
+    "Exam": {
+      "part_of": "Part {number} of {total}",
+      "answered": "{answered}/{total} answered",
+      "time_left": "Time left",
+      "untimed": "Untimed",
+      "exit": "Exit test",
+      "submit": "Submit test",
+      "next_part": "Next part",
+      "question_number": "Question {number}",
+      "question_range": "Q{from}-{to}",
+      "default_part": "Questions",
+      "listen": "Listen to the audio",
+      "audio_unsupported": "Your browser can't play this audio.",
+      "audio_blocked": "Your browser didn't start the audio automatically. Tap play to begin.",
+      "play_audio": "Play audio",
+      "question_map": "Question map",
+      "locked": "finished",
+      "go_to_question": "Go to question {number}",
+      "legend_answered": "Answered",
+      "legend_unanswered": "Not answered",
+      "part_done": "All questions in this part are answered.",
+      "unanswered_warning": "{count, plural, one {# question is} other {# questions are}} still unanswered.",
+      "time_up_title": "Time's up",
+      "time_up_next": "Moving on to part {number}.",
+      "time_up_submit": "Your test has been submitted.",
+      "submit_failed_title": "Couldn't submit",
+      "submit_failed_body": "Check your connection and press Submit again. Your answers are still here.",
+      "confirm_next_title": "Move to the next part?",
+      "confirm_next_body": "You won't be able to come back to this part.",
+      "confirm_submit_title": "Submit your test?",
+      "confirm_submit_body": "You can't change your answers after submitting.",
+      "confirm_exit_title": "Leave the test?",
+      "confirm_exit_body": "Your answers so far won't be saved.",
+      "confirm_next": "Next part",
+      "confirm_submit": "Submit",
+      "confirm_exit": "Leave",
+      "keep_working": "Keep working"
+    },
+    "Result": {
+      "band": {
+        "excellent": {
+          "title": "Excellent result!",
+          "body": "You're well above the pass mark. Try a harder set or keep this level sharp."
+        },
+        "pass": {
+          "title": "You passed",
+          "body": "A solid pass. Review the questions you missed below to push your score higher."
+        },
+        "fail": {
+          "title": "Not quite there yet",
+          "body": "Go through the review below, then retake this set - the weak parts show you where to focus."
+        }
+      },
+      "correct_count": "{count} correct",
+      "wrong_count": "{count} wrong",
+      "skipped_count": "{count} skipped",
+      "elapsed_minutes": "{minutes}m {seconds}s",
+      "elapsed_seconds": "{seconds}s",
+      "by_part": "Score by part",
+      "retake": "Retake test",
+      "review": "Review your answers",
+      "filter_all": "All",
+      "filter_missed": "Missed",
+      "nothing_missed": "Nothing missed - every answer was correct.",
       "question_number": "Question {number}",
       "your_answer": "Your answer",
       "not_answered": "Not answered",

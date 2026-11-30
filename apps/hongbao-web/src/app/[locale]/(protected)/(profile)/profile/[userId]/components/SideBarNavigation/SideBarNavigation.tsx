@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
+  MockTestTypeIcon,
 } from "@/components/icons/productTypeIcons";
 import {
   BrainIcon,
@@ -44,16 +45,22 @@ const SideBarNavigation = () => {
       icon: <CourseTypeIcon size={17} weight="fill" />,
     },
     {
-      label: t("purchase_history"),
-      href: `/profile/${userId}/purchase-history`,
-      match: "purchase-history",
-      icon: <ReceiptIcon size={17} weight="fill" />,
+      label: t("mock_tests"),
+      href: `/profile/${userId}/mock-tests`,
+      match: "mock-tests",
+      icon: <MockTestTypeIcon size={17} weight="fill" />,
     },
     {
       label: t("flashcards"),
       href: `/profile/${userId}/flashcards`,
       match: "flashcards",
       icon: <FlashcardTypeIcon size={17} weight="fill" />,
+    },
+    {
+      label: t("purchase_history"),
+      href: `/profile/${userId}/purchase-history`,
+      match: "purchase-history",
+      icon: <ReceiptIcon size={17} weight="fill" />,
     },
     {
       label: t("memo_space"),

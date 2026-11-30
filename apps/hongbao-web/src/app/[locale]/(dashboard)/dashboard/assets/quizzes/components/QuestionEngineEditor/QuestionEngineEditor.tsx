@@ -11,7 +11,7 @@ import useContainer from "./useContainer";
 const QuestionEngineEditor = () => {
   const { form, handleFormSubmit, isLoading, quizzId } = useContainer();
   return (
-    <Stack className="h-[calc(100vh-60px)]">
+    <Stack className="min-h-[calc(100vh-60px)]">
       {isLoading ? (
         <LoaderComponent />
       ) : (

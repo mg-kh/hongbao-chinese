@@ -1,7 +1,7 @@
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ActionIcon } from "@mantine/core";
+import { ActionIcon, Tooltip } from "@mantine/core";
 import { IconGripVertical, IconX } from "@tabler/icons-react";
 import React from "react";
 import { Control, FieldValues } from "react-hook-form";
@@ -37,35 +37,40 @@ const SortableQuestionSlot: React.FC<Props> = ({
         transition,
         zIndex: isDragging ? 1 : undefined,
       }}
-      className={`relative ${isDragging ? "opacity-80 shadow-md" : ""}`}
+      className={`group relative rounded-md ${isDragging ? "opacity-80 shadow-lg" : ""}`}
     >
       <CustomTextInput
         control={control}
         name={name}
-        placeholder="-"
-        w={90}
+        placeholder="Word"
+        w={120}
+        radius="md"
         leftSectionPointerEvents="auto"
-        leftSectionWidth={24}
+        leftSectionWidth={28}
         leftSection={
           <span
             ref={setActivatorNodeRef}
             {...attributes}
             {...listeners}
             aria-label="Drag to reorder"
-            className="flex cursor-grab touch-none items-center text-gray-400 active:cursor-grabbing"
+            className="flex cursor-grab touch-none items-center text-gray-400 hover:text-gray-600 active:cursor-grabbing"
           >
-            <IconGripVertical size={14} />
+            <IconGripVertical size={16} />
           </span>
         }
       />
-      <ActionIcon
-        size="xs"
-        color="red"
-        className="absolute! -right-1.25 -top-2.25"
-        onClick={onRemove}
-      >
-        <IconX size={10} />
-      </ActionIcon>
+      <Tooltip label="Remove word" withArrow>
+        <ActionIcon
+          size="sm"
+          radius="xl"
+          color="red"
+          aria-label="Remove word"
+          className="absolute! -right-2 -top-2 shadow-sm"
+          onClick={onRemove}
+        >
+          <IconX size={12} />
+        </ActionIcon>
+      </Tooltip>
     </div>
   );
 };
