@@ -25,7 +25,7 @@ const DashboardNavbar: React.FC<Props> = ({ burgerComponent }) => {
         <Group gap={10} wrap="nowrap">
           <ColorSchemeToggle />
           <Group className="hidden! md:flex!">
-          {/* <Menu shadow="md" width={200} offset={5}>
+            {/* <Menu shadow="md" width={200} offset={5}>
             <Menu.Target>
               <Group gap={5}>
                 <Avatar

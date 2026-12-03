@@ -5,10 +5,7 @@ import { z } from "zod";
  * translated where they're displayed (see `ContactDetails` / `UploadProof`).
  */
 export type TCheckoutErrorKey =
-  | "name_required"
-  | "email_invalid"
-  | "phone_invalid"
-  | "transaction_digits";
+  "name_required" | "email_invalid" | "phone_invalid" | "transaction_digits";
 
 const msg = (key: TCheckoutErrorKey) => key;
 
@@ -23,8 +20,9 @@ export const ContactSchema = z.object({
 });
 
 export const PaymentSchema = z.object({
-  // Keep in sync with the account list in `../components/PaymentMethod/PaymentMethod.tsx`.
-  payment_type: z.enum(["kpay", "wavepay"]),
+  // Id of the chosen bank account (Dashboard > General > Bank Accounts);
+  // sent to the API as its bank name.
+  payment_type: z.string().min(1),
 });
 
 export const ProofSchema = z.object({

@@ -8,6 +8,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
+import usePublicBankAccounts from "./hooks/usePublicBankAccounts";
 import { checkoutSteps } from "./schema/checkout.schema";
 
 const useContainer = (onSubmitted: () => void) => {
@@ -16,6 +17,7 @@ const useContainer = (onSubmitted: () => void) => {
   const { control, setValue, getValues, trigger } = form;
   const [opened, { open, close }] = useDisclosure(false);
   const { items, total, clearCart, getItemPromo } = useCart();
+  const { accounts } = usePublicBankAccounts();
 
   const step = useWatch({ control, name: "step" });
   const values = useWatch({ control });
@@ -47,7 +49,10 @@ const useContainer = (onSubmitted: () => void) => {
         promoCode: getItemPromo(i.product.id)?.promo.code,
       })),
       totalAmount: total,
-      paymentType: v.payment_type,
+      // The form holds the account id; orders record the bank / wallet name.
+      paymentType:
+        accounts.find((a) => a.id === v.payment_type)?.bankName ??
+        v.payment_type,
       transactionNo: v.transaction_no,
       contact: { name: v.full_name, email: v.email, phone: v.phone },
     };

@@ -1,5 +1,6 @@
 import {
   ATTACH_QUIZ,
+  BANK_ACCOUNTS,
   BLOG_CATEGORY_LIST,
   BLOG_LIST,
   BLOG_SUB_CATEGORY_LIST,
@@ -16,6 +17,7 @@ import {
   PURCHASES_APPROVED,
   QUIZZES_LIST,
   REVENUE,
+  REVIEW_FORM_LINKS,
   SUB_LESSON_LIST,
   USERS,
   VIDEO_LIST,
@@ -24,6 +26,7 @@ import {
   IconBooks,
   IconLayoutDashboard,
   IconMoneybagPlus,
+  IconSettings,
   IconTools,
   IconUsers,
 } from "@tabler/icons-react";
@@ -118,6 +121,16 @@ export const getSidebarSections = (
       // { label: "Pricing - Course", href: PRICING_COURSE },
       // { label: "Pricing - Flash Cards", href: PRICING_FLASHCARD },
       // { label: "Mock Tests", href: PRICING_MOCK_TEST },
+    ],
+  },
+  {
+    id: "general",
+    label: "General",
+    icon: IconSettings,
+    segment: "general",
+    links: [
+      { label: "Bank Accounts", href: BANK_ACCOUNTS },
+      { label: "Review Form Links", href: REVIEW_FORM_LINKS },
     ],
   },
   {

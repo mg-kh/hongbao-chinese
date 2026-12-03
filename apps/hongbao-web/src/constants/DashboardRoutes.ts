@@ -39,3 +39,7 @@ export const GENERATE_COUPONS = "/dashboard/promotion/generate-coupons";
 export const PRICING_COURSE = "/dashboard/pricing/course";
 export const PRICING_FLASHCARD = "/dashboard/pricing/flash_card";
 export const PRICING_MOCK_TEST = "/dashboard/pricing/mock_test";
+
+// General (ADMIN only)
+export const BANK_ACCOUNTS = "/dashboard/general/bank-accounts";
+export const REVIEW_FORM_LINKS = "/dashboard/general/review-form-links";
