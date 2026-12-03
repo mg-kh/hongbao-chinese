@@ -20,7 +20,7 @@ import useContainer from "./useContainer";
 
 const Footer = () => {
   const t = useTranslations("Footer");
-  const { courses } = useContainer();
+  const { courses, reviewFormLinks } = useContainer();
   return (
     <footer>
       <Box py={{ base: 60, md: 100 }} bg={"dark.9"}>
@@ -135,6 +135,24 @@ const Footer = () => {
                       {t("privacy_policy")}
                     </Text>
                   </Link>
+                  {/* Managed in Dashboard > General > Review Form Links. */}
+                  {reviewFormLinks.map((link) => (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={link.description ?? undefined}
+                    >
+                      <Text
+                        c={"gray"}
+                        size="sm"
+                        className="transition-colors! duration-200! hover:text-hongbao-red-300!"
+                      >
+                        {link.title}
+                      </Text>
+                    </a>
+                  ))}
                 </Stack>
               </div>
               <div className="hidden lg:block">

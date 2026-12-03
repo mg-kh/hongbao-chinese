@@ -1,0 +1,33 @@
+// Accounts shoppers transfer payment to at checkout. Managed by ADMIN only.
+// `bankName` is what gets stored on `Purchase.paymentType` for an order.
+model BankAccount {
+  id            String   @id @default(uuid())
+  bankName      String
+  accountName   String
+  accountNumber String
+  // Optional QR image (R2 public URL); removed from R2 when replaced/deleted.
+  qrImageUrl    String?
+  note          String?
+  // Inactive accounts are hidden from checkout but kept for reference.
+  isActive      Boolean  @default(true)
+  // Lower comes first at checkout.
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+// External review/survey form links (e.g. Google Forms). Managed by ADMIN only.
+model ReviewFormLink {
+  id          String   @id @default(uuid())
+  title       String
+  url         String
+  description String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}

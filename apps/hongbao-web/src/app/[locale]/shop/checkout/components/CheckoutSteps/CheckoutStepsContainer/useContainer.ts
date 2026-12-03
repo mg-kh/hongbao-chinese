@@ -4,10 +4,7 @@ import useProfile from "@/hooks/global-data-fetching/useProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import {
-  CheckoutFormFields,
-  CheckoutSchema,
-} from "../schema/checkout.schema";
+import { CheckoutFormFields, CheckoutSchema } from "../schema/checkout.schema";
 
 const useContainer = () => {
   const { data: profile } = useProfile();
@@ -20,7 +17,8 @@ const useContainer = () => {
       full_name: "",
       email: "",
       phone: "",
-      payment_type: "kpay",
+      // Set to the first available account by `PaymentMethod`.
+      payment_type: "",
       transaction_no: undefined,
     },
   });

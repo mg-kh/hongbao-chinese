@@ -20,8 +20,7 @@ const CheckoutProgress: React.FC<Props> = ({ steps, current, onStepClick }) => (
     {steps.map((label, i) => {
       const done = i < current;
       const active = i === current;
-      const lineBefore =
-        i <= current ? "bg-hongbao-red-500!" : "bg-gray-200!";
+      const lineBefore = i <= current ? "bg-hongbao-red-500!" : "bg-gray-200!";
       const lineAfter = i < current ? "bg-hongbao-red-500!" : "bg-gray-200!";
 
       return (

@@ -26,7 +26,11 @@ const CheckoutPage = () => {
               <Text fw={800} className="text-xl!" c="var(--hb-accent-strong)">
                 {t("order_received")}
               </Text>
-              <Text size="sm" c="gray.6" className="mt-2! max-w-[420px]! mx-auto! leading-relaxed!">
+              <Text
+                size="sm"
+                c="gray.6"
+                className="mt-2! max-w-[420px]! mx-auto! leading-relaxed!"
+              >
                 {t("order_received_body")}
               </Text>
               <Stack gap={10} className="mt-6! max-w-[280px]! mx-auto!">

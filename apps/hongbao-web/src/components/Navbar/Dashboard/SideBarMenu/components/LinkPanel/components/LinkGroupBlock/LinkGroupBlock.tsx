@@ -26,9 +26,7 @@ const LinkGroupBlock: React.FC<Props> = ({
         isLabeled && "pl-1.5",
         // each following labeled group is split off with a divider line
         index > 0 &&
-          (isLabeled
-            ? "mt-4 border-t border-gray-200 pt-4"
-            : "mt-2.5"),
+          (isLabeled ? "mt-4 border-t border-gray-200 pt-4" : "mt-2.5"),
       )}
     >
       {isLabeled && (
