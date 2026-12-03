@@ -1,14 +1,7 @@
 "use client";
 
 import CustomTable from "@/components/CustomTable/CustomTable";
-import {
-  Badge,
-  Button,
-  Modal,
-  Progress,
-  Select,
-  Text,
-} from "@mantine/core";
+import { Badge, Button, Modal, Progress, Select, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconDownload, IconFileTypeCsv, IconUpload } from "@tabler/icons-react";
 import React from "react";
@@ -126,7 +119,9 @@ const ImportCsvModal: React.FC<Props> = ({ opened, onClose }) => {
 
             {isImporting && (
               <Progress
-                value={(processed / Math.max(counts.total - counts.invalid, 1)) * 100}
+                value={
+                  (processed / Math.max(counts.total - counts.invalid, 1)) * 100
+                }
                 animated
               />
             )}

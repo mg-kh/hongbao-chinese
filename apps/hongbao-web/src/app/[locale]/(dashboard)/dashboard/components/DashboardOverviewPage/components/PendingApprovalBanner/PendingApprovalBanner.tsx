@@ -36,7 +36,13 @@ const PendingApprovalBanner: React.FC<Props> = ({ pendingCount }) => {
           </div>
         </Group>
 
-        <Button component={Link} href={PURCHASES_PENDING} color="yellow" variant="filled" size="xs">
+        <Button
+          component={Link}
+          href={PURCHASES_PENDING}
+          color="yellow"
+          variant="filled"
+          size="xs"
+        >
           Review now
         </Button>
       </Group>

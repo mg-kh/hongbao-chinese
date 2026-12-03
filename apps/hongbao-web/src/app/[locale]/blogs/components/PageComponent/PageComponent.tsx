@@ -2,95 +2,186 @@
 
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
+import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
+import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
-import { TBlogCategory } from "@/types/blog.type";
-import { Box, Container, Stack, Text, TextInput } from "@mantine/core";
+import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
+import FeaturedArticle from "@/app/[locale]/blogs/components/PageComponent/components/FeaturedArticle/FeaturedArticle";
+import { Container, Select, Text, TextInput } from "@mantine/core";
 import { ArticleIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { blogCategories, categoryLabelKey } from "../../blogs.data";
-import ArticleRow from "./components/ArticleRow/ArticleRow";
-import useContainer from "./useContainer";
+import useContainer, {
+  ALL_CATEGORIES,
+} from "@/app/[locale]/blogs/components/PageComponent/useContainer";
 
 const PageComponent = () => {
-  const { search, setSearch, category, setCategory, results, total } =
-    useContainer();
+  const {
+    search,
+    setSearch,
+    categoryId,
+    setCategoryId,
+    categories,
+    subCategoryId,
+    setSubCategoryId,
+    subCategoryOptions,
+    featured,
+    rest,
+    total,
+    isLoading,
+  } = useContainer();
   const t = useTranslations("Blogs.ListPage");
-  const tCategory = useTranslations("Blogs.categories");
-
-  const filters: (TBlogCategory | "All")[] = ["All", ...blogCategories];
+  const filters = [
+    { id: ALL_CATEGORIES, label: t("all") },
+    ...categories.map((c) => ({ id: c.id, label: c.name })),
+  ];
 
   return (
     <ClientLayout size={"100%"} p={0} hideFooterOnMobile>
-      <Container size={"sm"} px={{ base: 16, sm: 24 }}>
-        <Stack gap={0} className="pb-10! pt-8! sm:pt-12!">
-          {/* header */}
-          <Text
-            component="h1"
-            fw={800}
-            className="text-[1.9rem]! leading-[1.1]! tracking-tight! text-gray-900! sm:text-[2.4rem]!"
-          >
-            {t("title")}
-          </Text>
-          <Text c="gray.6" className="mt-2! leading-relaxed!">
-            {t("subtitle")}
-          </Text>
+      {/* masthead: same warm mesh + grain as the article hero */}
+      <header className="hb-article-hero relative! overflow-hidden!">
+        <div className="hb-grain pointer-events-none! absolute! inset-0!" />
 
-          {/* sticky topic bar */}
-          <div className="sticky! top-20! z-20! -mx-4! mt-6! border-b! border-gray-200! bg-gray-50/95! px-4! pb-3! pt-3! backdrop-blur-md! sm:-mx-6! sm:px-6!">
-            <TextInput
-              value={search}
-              onChange={(e) => setSearch(e.currentTarget.value)}
-              placeholder={t("search_placeholder")}
-              size="sm"
-              radius="xl"
-              aria-label={t("search_aria")}
-              leftSection={<MagnifyingGlassIcon size={16} />}
-              classNames={{
-                input:
-                  "border-0! bg-gray-100! focus:bg-surface! focus:ring-1! focus:ring-hongbao-red-200!",
-              }}
-            />
-            <div className="mt-2.5! flex! gap-2! overflow-x-auto! [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <Container size={"lg"} px={{ base: 16, sm: 24 }} className="relative!">
+          <div className="pt-12! pb-12! sm:pt-16! md:pt-20! md:pb-16!">
+            <div className="min-w-0!">
+              <Text
+                component="h1"
+                fw={700}
+                style={{ fontFamily: editorialSerifFamily }}
+                className="m-0! text-[2.25rem]! leading-[1.08]! tracking-[-0.015em]! text-balance! text-[#2a1416]! sm:text-5xl! md:text-[3.75rem]! dark:text-[#f3ece9]!"
+              >
+                {t("title")}
+              </Text>
+
+              <Text className="mt-5! max-w-[560px]! text-base! leading-relaxed! text-pretty! text-gray-600! sm:text-lg!">
+                {t("subtitle")}
+              </Text>
+
+              <div className="mt-8! max-w-[460px]!">
+                <TextInput
+                  value={search}
+                  onChange={(e) => setSearch(e.currentTarget.value)}
+                  placeholder={t("search_placeholder")}
+                  size="md"
+                  radius="xl"
+                  aria-label={t("search_aria")}
+                  leftSection={<MagnifyingGlassIcon size={17} />}
+                  classNames={{
+                    input:
+                      "border! border-hongbao-gold-200/80! bg-white/70! shadow-[0_8px_24px_-14px_rgba(122,31,31,0.3)]! backdrop-blur-md! focus:border-hongbao-gold-400! dark:border-white/10! dark:bg-white/[0.04]! dark:focus:border-night-gold/50!",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </Container>
+
+        <div className="absolute! inset-x-0! bottom-0! h-px! bg-gradient-to-r! from-transparent! via-hongbao-gold-400/60! to-transparent! dark:via-night-gold/30!" />
+      </header>
+
+      {/* sticky topic bar */}
+      <div className="sticky! top-20! z-20! border-b! border-gray-200! bg-surface/85! backdrop-blur-md!">
+        <Container size={"lg"} px={{ base: 16, sm: 24 }}>
+          <div className="flex! flex-col! gap-2! py-3! sm:flex-row! sm:items-center! sm:gap-4!">
+            <nav
+              aria-label={t("topics_aria")}
+              className="flex! min-w-0! flex-1! gap-1! overflow-x-auto! [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {filters.map((f) => {
-                const active = category === f;
+                const active = categoryId === f.id;
                 return (
                   <button
-                    key={f}
+                    key={f.id}
                     type="button"
-                    onClick={() => setCategory(f)}
+                    onClick={() => setCategoryId(f.id)}
                     aria-pressed={active}
-                    className={`shrink-0! rounded-full! px-3.5! py-1.5! text-xs! font-semibold! cursor-pointer! transition-colors! duration-200! ease-out! ${
+                    className={`shrink-0! cursor-pointer! rounded-full! border! px-4! py-1.5! text-sm! font-medium! transition-colors! duration-200! ease-out! ${
                       active
-                        ? "bg-hongbao-red-500! text-white!"
-                        : "bg-gray-100! text-gray-600! hover:bg-gray-200!"
+                        ? "border-gray-900! bg-gray-900! text-gray-50!"
+                        : "border-transparent! bg-transparent! text-gray-600! hover:border-gray-200! hover:text-gray-900!"
                     }`}
                   >
-                    {f === "All" ? t("all") : tCategory(categoryLabelKey[f])}
+                    {f.label}
                   </button>
                 );
               })}
-            </div>
+            </nav>
+            {/* only when the picked topic has sub-topics with published posts */}
+            {subCategoryOptions.length > 0 && (
+              <Select
+                aria-label={t("subtopics_aria")}
+                placeholder={t("all_subtopics")}
+                data={subCategoryOptions}
+                value={subCategoryId === ALL_CATEGORIES ? null : subCategoryId}
+                onChange={(v) => setSubCategoryId(v ?? ALL_CATEGORIES)}
+                clearable
+                size="sm"
+                radius="xl"
+                comboboxProps={{ withinPortal: true }}
+                className="w-full! shrink-0! sm:w-[220px]!"
+                classNames={{
+                  input:
+                    "border-gray-200! bg-white/70! dark:border-white/10! dark:bg-white/[0.04]!",
+                }}
+              />
+            )}
           </div>
+        </Container>
+      </div>
 
-          {/* list */}
-          {total === 0 ? (
-            <Stack align="center" gap={10} className="py-20!">
-              <Box className="flex! h-14! w-14! items-center! justify-center! rounded-2xl! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!">
+      <Container size={"lg"} px={{ base: 16, sm: 24 }}>
+        <div className="pt-10! pb-16! sm:pt-14! sm:pb-24!">
+          {isLoading ? (
+            <LoaderComponent h={320} />
+          ) : total === 0 ? (
+            <div className="flex! flex-col! items-center! gap-3! py-20! text-center!">
+              <div className="flex! h-14! w-14! items-center! justify-center! rounded-2xl! border! border-hongbao-gold-200! bg-hongbao-gold-50! text-hongbao-gold-700! dark:border-night-gold/20! dark:text-night-gold!">
                 <ArticleIcon size={26} />
-              </Box>
-              <Text fw={700}>{t("empty_title")}</Text>
-              <Text size="sm" c="gray.6" ta="center" className="max-w-[360px]!">
+              </div>
+              <Text
+                fw={700}
+                style={{ fontFamily: editorialSerifFamily }}
+                className="text-xl! text-gray-900!"
+              >
+                {t("empty_title")}
+              </Text>
+              <Text className="max-w-[360px]! text-sm! text-gray-600!">
                 {t("empty_body")}
               </Text>
-            </Stack>
-          ) : (
-            <div className="mt-2!">
-              {results.map((b) => (
-                <ArticleRow key={b.id} blog={b} />
-              ))}
             </div>
+          ) : (
+            <>
+              {featured && (
+                <div className="mb-14! sm:mb-16!">
+                  <FeaturedArticle blog={featured} />
+                </div>
+              )}
+
+              {rest.length > 0 && (
+                <>
+                  {featured && (
+                    <div className="mb-8! flex! items-center! gap-4!">
+                      <Text
+                        component="h2"
+                        fw={700}
+                        style={{ fontFamily: editorialSerifFamily }}
+                        className="m-0! shrink-0! text-2xl! text-gray-900!"
+                      >
+                        {t("latest")}
+                      </Text>
+                      <span className="h-px! flex-1! bg-gray-200!" />
+                    </div>
+                  )}
+                  <div className="grid! grid-cols-1! gap-x-8! gap-y-12! sm:grid-cols-2! lg:grid-cols-3!">
+                    {rest.map((b) => (
+                      <BlogCard key={b.id} blog={b} />
+                    ))}
+                  </div>
+                </>
+              )}
+            </>
           )}
-        </Stack>
+        </div>
       </Container>
 
       {/* mobile: replaces the footer with the shared public bottom bar */}

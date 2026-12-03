@@ -185,6 +185,22 @@ export class R2Service {
     });
   }
 
+  /**
+   * Best-effort delete of a file by its public URL. Ignores URLs outside this
+   * bucket (e.g. external links) and only logs failures, so callers can use it
+   * for cleanup without failing the main request.
+   */
+  async deleteByPublicUrl(url?: string | null) {
+    if (!url || !url.startsWith(`${this.publicUrl}/`)) return;
+    const key = decodeURIComponent(url.slice(this.publicUrl.length + 1));
+    if (!key) return;
+    try {
+      await this.deleteFile(key);
+    } catch (error) {
+      this.logger.warn(`Failed to delete R2 file ${key}: ${String(error)}`);
+    }
+  }
+
   async uploadFile(
     key: string,
     body: Buffer | Uint8Array | string,

@@ -12,7 +12,8 @@ import {
   type TCsvCardRow,
 } from "../../utils/cardCsv";
 
-export type TImportStatus = "ready" | "invalid" | "creating" | "created" | "failed";
+export type TImportStatus =
+  "ready" | "invalid" | "creating" | "created" | "failed";
 
 export type TImportRow = TCsvCardRow & {
   status: TImportStatus;

@@ -9,7 +9,12 @@ interface Props {
   isLoading?: boolean;
 }
 
-const CategoryBreakdownChart: React.FC<Props> = ({ title, unitLabel, data, isLoading }) => {
+const CategoryBreakdownChart: React.FC<Props> = ({
+  title,
+  unitLabel,
+  data,
+  isLoading,
+}) => {
   const total = data.reduce((sum, d) => sum + d.count, 0);
 
   return (
@@ -46,7 +51,9 @@ const CategoryBreakdownChart: React.FC<Props> = ({ title, unitLabel, data, isLoa
                   <Group gap={8} wrap="nowrap">
                     <span
                       className="inline-block size-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: `var(--mantine-color-${d.color.replace(".", "-")})` }}
+                      style={{
+                        backgroundColor: `var(--mantine-color-${d.color.replace(".", "-")})`,
+                      }}
                     />
                     <Text size="sm" c="dimmed" truncate>
                       {d.category}

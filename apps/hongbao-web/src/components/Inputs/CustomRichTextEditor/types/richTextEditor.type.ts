@@ -3,10 +3,13 @@ export type RichTextEditorCommand =
   | "italic"
   | "underline"
   | "strike"
+  | "highlight"
+  | "textColor"
   | "fontSize"
   | "bulletList"
   | "orderedList"
   | "blockquote"
+  | "horizontalRule"
   | "alignLeft"
   | "alignCenter"
   | "alignRight"
@@ -16,6 +19,7 @@ export type RichTextEditorCommand =
   | "pdf"
   | "advertisement"
   | "ruby"
+  | "annotation"
   | "columns";
 
 export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
@@ -23,10 +27,13 @@ export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
   "italic",
   "underline",
   "strike",
+  "highlight",
+  "textColor",
   "fontSize",
   "bulletList",
   "orderedList",
   "blockquote",
+  "horizontalRule",
   "alignLeft",
   "alignCenter",
   "alignRight",
@@ -36,5 +43,6 @@ export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
   "pdf",
   "advertisement",
   "ruby",
+  "annotation",
   "columns",
 ];

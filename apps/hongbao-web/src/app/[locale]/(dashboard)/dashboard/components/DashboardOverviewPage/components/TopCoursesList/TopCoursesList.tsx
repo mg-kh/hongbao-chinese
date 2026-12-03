@@ -1,6 +1,14 @@
 import { Link } from "@/i18n/navigation";
 import { COURSE_LIST } from "@/constants/DashboardRoutes";
-import { Anchor, Group, Paper, Progress, Skeleton, Stack, Text } from "@mantine/core";
+import {
+  Anchor,
+  Group,
+  Paper,
+  Progress,
+  Skeleton,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { TTopCourse } from "../../../../types/dashboardOverview.type";
 
 interface Props {
@@ -8,7 +16,13 @@ interface Props {
   isLoading?: boolean;
 }
 
-const RANK_COLORS = ["hongbao-red", "hongbao-gold", "hongbao-orange", "hongbao-maroon", "hongbao-brown"];
+const RANK_COLORS = [
+  "hongbao-red",
+  "hongbao-gold",
+  "hongbao-orange",
+  "hongbao-maroon",
+  "hongbao-brown",
+];
 
 const TopCoursesList: React.FC<Props> = ({ data, isLoading }) => {
   return (

@@ -222,7 +222,52 @@
   --color-amber-50: #2a2316;
 }
 
-[data-mantine-color-scheme="dark"] ::selection {
+/* ------------------------------------------------------------------
+   Blog article hero - desaturated warm mesh + fine grain.
+   Light: cream paper with a faint gold bloom.
+   Dark: charcoal that fades into the page bg, with a low wine glow.
+   ------------------------------------------------------------------ */
+.hb-article-hero {
+  background:
+    radial-gradient(
+      45% 65% at 92% 8%,
+      rgba(230, 185, 60, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 90% at 50% 125%,
+      rgba(122, 31, 31, 0.07),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #fffaf5 0%, #fff3ea 100%);
+}
+
+[data-mantine-color-scheme="dark"] .hb-article-hero {
+  background:
+    radial-gradient(
+      45% 65% at 92% 8%,
+      rgba(230, 185, 60, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 90% at 50% 125%,
+      rgba(122, 31, 31, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #1d1718 0%, #141112 100%);
+}
+
+.hb-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+[data-mantine-color-scheme="dark"] .hb-grain {
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  filter: invert(1);
+}[data-mantine-color-scheme="dark"] ::selection {
   background-color: rgba(242, 145, 138, 0.3);
   color: #fff;
 }
@@ -231,6 +276,15 @@
 [data-resize-wrapper] {
   outline-offset: 2px;
   transition: outline-color 120ms ease;
+}
+
+/* Keep the handles' / delete button's z-index (20/21 below) local to each
+   image. Without its own stacking context they competed with the whole
+   editor and painted over the sticky toolbar (z-index 1), hiding every
+   toolbar dropdown (font size, columns, link, highlight, text color...)
+   whenever it opened over an image. */
+[data-resize-container] {
+  isolation: isolate;
 }
 
 /* Make the wrapper hug the image exactly. As an inline element the <img>
@@ -397,6 +451,20 @@ ruby[data-rt]::after {
   user-select: none;
 }
 
+/* CustomRichTextEditor - popup notes (Annotation mark).
+   Dotted underline hints that the word has a note; AnnotationPopup shows it
+   on hover/tap. Unscoped so it applies in the editor and in saved HTML. */
+span[data-annotation] {
+  text-decoration: underline dotted var(--color-hongbao-red-600);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+:where([data-mantine-color-scheme="dark"]) span[data-annotation] {
+  text-decoration-color: var(--color-night-red);
+}
+
 /* CustomRichTextEditor - saved HTML rendered outside the editor.
    Mirrors the typography of the editor's content area (Mantine body font
    size/line-height + @mantine/tiptap's paragraph spacing) so what learners
@@ -456,6 +524,19 @@ ruby[data-rt]::after {
   margin-inline-start: 0;
   color: var(--color-hongbao-brown-700);
   font-style: italic;
+}
+
+/* CustomRichTextEditor - horizontal rule (StarterKit's horizontalRule).
+   Unscoped to .rte-content as well so saved HTML renders the same divider. */
+.ProseMirror hr,
+.rte-content hr {
+  border: 0;
+  border-top: 1px solid var(--mantine-color-gray-4);
+  margin: 1em 0;
+}
+
+.ProseMirror hr.ProseMirror-selectednode {
+  border-top-color: var(--color-hongbao-red-400);
 }
 
 /* CustomRichTextEditor - column layouts (extensions/Columns.ts).
@@ -568,6 +649,67 @@ a[data-type="pdf-attachment"]:hover {
 .rte-pdf-chip-name {
   font-weight: 500;
 }
+
+/* CustomRichTextEditor - text highlight + text color palettes
+   (see extensions/TextHighlight.ts, TextColor.ts, editorColors.ts).
+   Saved as <mark data-color="name">, so the color resolves per scheme here
+   rather than being baked into the HTML. Each pair keeps >= 7:1 (WCAG AAA)
+   contrast with the scheme's text color (#141414 light / #ece6e4 dark). */
+:root {
+  --rte-highlight-yellow: #fef08a;
+  --rte-highlight-orange: #fed7aa;
+  --rte-highlight-red: #fecaca;
+  --rte-highlight-pink: #fbcfe8;
+  --rte-highlight-purple: #e9d5ff;
+  --rte-highlight-blue: #bfdbfe;
+  --rte-highlight-green: #bbf7d0;
+
+  /* Text colors (see extensions/TextColor.ts): >= 6:1 on white and >= 4.5:1
+     on any light highlight above. */
+  --rte-text-yellow: #854d0e;
+  --rte-text-orange: #9a3412;
+  --rte-text-red: #b91c1c;
+  --rte-text-pink: #9d174d;
+  --rte-text-purple: #7e22ce;
+  --rte-text-blue: #1d4ed8;
+  --rte-text-green: #166534;
+}
+
+[data-mantine-color-scheme="dark"] {
+  --rte-highlight-yellow: #5c4a10;
+  --rte-highlight-orange: #6b3a14;
+  --rte-highlight-red: #702628;
+  --rte-highlight-pink: #6b2449;
+  --rte-highlight-purple: #4b2f70;
+  --rte-highlight-blue: #1f4068;
+  --rte-highlight-green: #1f5033;
+
+  /* >= 9:1 on the dark surface and >= 4.5:1 on any dark highlight above. */
+  --rte-text-yellow: #fde047;
+  --rte-text-orange: #fdba74;
+  --rte-text-red: #fca5a5;
+  --rte-text-pink: #f9a8d4;
+  --rte-text-purple: #d8b4fe;
+  --rte-text-blue: #93c5fd;
+  --rte-text-green: #86efac;
+}
+
+mark[data-color] {
+  /* Browsers default <mark> to black text, unreadable on dark highlights. */
+  color: inherit;
+  border-radius: 0.2em;
+  padding-inline: 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+mark[data-color="yellow"] { background-color: var(--rte-highlight-yellow); }
+mark[data-color="orange"] { background-color: var(--rte-highlight-orange); }
+mark[data-color="red"] { background-color: var(--rte-highlight-red); }
+mark[data-color="pink"] { background-color: var(--rte-highlight-pink); }
+mark[data-color="purple"] { background-color: var(--rte-highlight-purple); }
+mark[data-color="blue"] { background-color: var(--rte-highlight-blue); }
+mark[data-color="green"] { background-color: var(--rte-highlight-green); }
 
 /* Rich text (editor + rendered lesson/blog HTML) in dark mode - lift the
    saturated reds/browns to the softened night palette for readable ink. */

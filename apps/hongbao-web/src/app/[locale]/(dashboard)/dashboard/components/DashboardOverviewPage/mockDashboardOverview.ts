@@ -38,7 +38,12 @@ export const MOCK_DASHBOARD_OVERVIEW: TDashboardOverviewRes = {
     { id: "c1", title: "HSK 3 Intensive", enrollments: 428, fillPct: 100 },
     { id: "c2", title: "Everyday Conversation", enrollments: 356, fillPct: 83 },
     { id: "c3", title: "HSK 1 Foundations", enrollments: 312, fillPct: 73 },
-    { id: "c4", title: "Business Chinese Essentials", enrollments: 198, fillPct: 46 },
+    {
+      id: "c4",
+      title: "Business Chinese Essentials",
+      enrollments: 198,
+      fillPct: 46,
+    },
     { id: "c5", title: "Chinese for Kids", enrollments: 164, fillPct: 38 },
   ],
 };

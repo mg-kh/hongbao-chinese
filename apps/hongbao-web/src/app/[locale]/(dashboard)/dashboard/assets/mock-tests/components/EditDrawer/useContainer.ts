@@ -54,9 +54,7 @@ const useContainer = () => {
     key: "mock-test_detail",
   });
   const { mutate: save, isPending } = useMutationQuery({
-    url: currentId
-      ? `dashboard/mock-test/${currentId}`
-      : `dashboard/mock-test`,
+    url: currentId ? `dashboard/mock-test/${currentId}` : `dashboard/mock-test`,
     method: currentId ? "patch" : "post",
     invalidateKeys: ["mock-test"],
   });

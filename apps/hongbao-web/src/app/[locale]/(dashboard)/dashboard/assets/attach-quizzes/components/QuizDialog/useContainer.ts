@@ -26,9 +26,7 @@ const useContainer = () => {
   const filteredQuizzes = useMemo(() => {
     const keyword = search.trim().toLowerCase();
     if (!keyword) return quizzes;
-    return quizzes?.filter((q) =>
-      q.title.toLowerCase().includes(keyword),
-    );
+    return quizzes?.filter((q) => q.title.toLowerCase().includes(keyword));
   }, [quizzes, search]);
 
   const close = () => {
