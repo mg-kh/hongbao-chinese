@@ -39,8 +39,12 @@ const roleRoutes: Record<TRole, RegExp[]> = {
     /^\/(en|mm)\/dashboard\/create-hanzi-grid/,
     /^\/((en|mm)\/)?profile/,
   ],
-  // STAFF rules not finalized yet, keep existing access for now
-  STAFF: [/^\/(en|mm)\/dashboard/, /^\/((en|mm)\/)?profile/],
+  // STAFF rules not finalized yet, keep existing access for now,
+  // except admin-only pages (users, purchases, feedbacks, coupons)
+  STAFF: [
+    /^\/(en|mm)\/dashboard(?!\/users|\/promotion\/generate-coupons)/,
+    /^\/((en|mm)\/)?profile/,
+  ],
   // STUDENT is limited to (protected) routes
   STUDENT: [/^\/((en|mm)\/)?profile/],
 };

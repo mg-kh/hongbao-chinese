@@ -4,6 +4,7 @@ import {
 } from "@/types/purchase-order.type";
 import { durationLabel } from "@/utils/purchaseOrder";
 import { Text } from "@mantine/core";
+import { TicketIcon } from "@phosphor-icons/react";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -17,6 +18,10 @@ interface Props {
   lineTotal: string;
   /** "5,000 MMK × 2" - only for quantity > 1. */
   unitBreakdown?: string;
+  /** Coupon used on this line. */
+  coupon?: { code: string };
+  /** Line total after the coupon; set only when a coupon reduced it. */
+  netTotal?: string;
 }
 
 /** One order line on the purchase detail page. */
@@ -25,6 +30,8 @@ const PurchaseItemRow: React.FC<Props> = ({
   checkoutName,
   lineTotal,
   unitBreakdown,
+  coupon,
+  netTotal,
 }) => {
   const isMock = item.type === "mock-test";
   const isFlashcard = item.type === "flashcard";
@@ -75,11 +82,20 @@ const PurchaseItemRow: React.FC<Props> = ({
               </Text>
             )}
           </div>
+          {coupon && (
+            <div className="flex items-center gap-1 text-[var(--hb-accent-text)]">
+              <TicketIcon size={12} weight="fill" className="shrink-0!" />
+              <Text size="xs" fw={600} c="inherit">
+                Coupon{" "}
+                <span className="font-mono select-all">{coupon.code}</span>
+              </Text>
+            </div>
+          )}
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end">
         <Text size="sm" fw={700} c="gray.8">
-          {lineTotal}
+          {netTotal ?? lineTotal}
         </Text>
         {unitBreakdown && (
           <Text size="xs" c="gray.5">

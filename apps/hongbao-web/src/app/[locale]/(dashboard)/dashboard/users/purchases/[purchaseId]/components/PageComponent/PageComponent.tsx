@@ -1,8 +1,8 @@
 "use client";
 
-import CopyableText from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/CopyableText/CopyableText";
-import DetailSection from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/DetailSection/DetailSection";
-import InfoRow from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/InfoRow/InfoRow";
+import CopyableText from "@/components/CopyableText/CopyableText";
+import DetailSection from "@/components/DetailSection/DetailSection";
+import InfoRow from "@/components/InfoRow/InfoRow";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/PageComponent/useContainer";
 import PurchaseItemRow from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/PurchaseItemRow/PurchaseItemRow";
 import TransactionImage from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/TransactionImage/TransactionImage";

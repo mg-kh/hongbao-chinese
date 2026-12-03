@@ -16,6 +16,8 @@ export const CreateCouponSchema = z.object({
   startsAt: z.iso.datetime({ offset: true }).nullish(),
   expiresAt: z.iso.datetime({ offset: true }).nullish(),
   courseIds: z.array(z.string().min(1)).default([]),
+  mockTestIds: z.array(z.string().min(1)).default([]),
+  flashcardIds: z.array(z.string().min(1)).default([]),
 });
 export type CreateCouponRequest = z.input<typeof CreateCouponSchema>;
 
@@ -28,11 +30,32 @@ export const CouponToCourseSchema = z.object({
 });
 export type CouponToCourseRequest = z.input<typeof CouponToCourseSchema>;
 
-export const UseClientCouponSchema = z.object({
-  code: z
-    .string()
-    .min(1)
-    .transform((v) => v.trim().toUpperCase()),
-  courseId: z.string().min(1),
+export const CouponToMockTestSchema = z.object({
+  couponId: z.string().min(1),
+  mockTestId: z.string().min(1),
 });
+export type CouponToMockTestRequest = z.input<typeof CouponToMockTestSchema>;
+
+export const CouponToFlashcardSchema = z.object({
+  couponId: z.string().min(1),
+  flashcardId: z.string().min(1),
+});
+export type CouponToFlashcardRequest = z.input<typeof CouponToFlashcardSchema>;
+
+/** Exactly one of courseId / mockTestId / flashcardId identifies the product. */
+export const UseClientCouponSchema = z
+  .object({
+    code: z
+      .string()
+      .min(1)
+      .transform((v) => v.trim().toUpperCase()),
+    courseId: z.string().min(1).optional(),
+    mockTestId: z.string().min(1).optional(),
+    flashcardId: z.string().min(1).optional(),
+  })
+  .refine(
+    (v) =>
+      [v.courseId, v.mockTestId, v.flashcardId].filter(Boolean).length === 1,
+    { message: "Provide exactly one of courseId, mockTestId or flashcardId" },
+  );
 export type UseClientCouponRequest = z.input<typeof UseClientCouponSchema>;

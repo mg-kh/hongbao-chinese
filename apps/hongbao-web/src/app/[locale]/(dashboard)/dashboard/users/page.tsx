@@ -1,14 +1,9 @@
 "use client";
 
-import EditDrawerProvider from "@/providers/EditDrawerProvider";
 import UserPage from "./components/UserPage/UserPage";
 
 const Page = () => {
-  return (
-    <EditDrawerProvider>
-      <UserPage />
-    </EditDrawerProvider>
-  );
+  return <UserPage />;
 };
 
 export default Page;

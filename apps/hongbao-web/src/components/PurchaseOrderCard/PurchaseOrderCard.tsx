@@ -6,7 +6,12 @@ import {
   FlashcardTypeIcon,
   MockTestTypeIcon,
 } from "@/components/icons/productTypeIcons";
-import { CaretDownIcon, CreditCardIcon, InfoIcon } from "@phosphor-icons/react";
+import {
+  CaretDownIcon,
+  CreditCardIcon,
+  InfoIcon,
+  TicketIcon,
+} from "@phosphor-icons/react";
 import { format } from "date-fns";
 import {
   TPurchaseCardItem,
@@ -150,11 +155,24 @@ const PurchaseOrderCard: React.FC<Props> = ({
                       {lineMeta(t, item)}
                     </Text>
                   </div>
+                  {item.coupon && (
+                    <div className="mt-1 flex min-w-0 items-center gap-1 text-[var(--hb-accent-text)]">
+                      <TicketIcon size={12} weight="fill" className="shrink-0!" />
+                      <Text size="11px" fw={600} c="inherit" lineClamp={1}>
+                        {t("coupon", { code: item.coupon.code })}
+                      </Text>
+                    </div>
+                  )}
                 </Box>
               </div>
-              <Text size="sm" fw={600} className="shrink-0! text-gray-700!">
-                {money(item.lineTotal, order.currency)}
-              </Text>
+              <div className="flex shrink-0 flex-col items-end">
+                <Text size="sm" fw={600} className="text-gray-700!">
+                  {money(
+                    item.lineTotal - (item.coupon?.discount ?? 0),
+                    order.currency,
+                  )}
+                </Text>
+              </div>
             </div>
           ))}
         </div>

@@ -312,7 +312,8 @@
       "hide": "Hide",
       "details": "Details",
       "subtotal": "Subtotal",
-      "discount": "Discount"
+      "discount": "Discount",
+      "coupon": "Coupon {code}"
     },
     "HanziPractice": {
       "mode_watch": "Watch",
@@ -623,7 +624,8 @@
       "memo_space": "Memo Space",
       "settings": "Settings",
       "menu": "Menu",
-      "aria_profile": "Profile"
+      "aria_profile": "Profile",
+      "coupons": "My coupons"
     },
     "Overview": {
       "my_courses": "My courses",
@@ -650,7 +652,9 @@
       "purchase_history_caption": "Orders, review status & receipts",
       "settings": "Settings",
       "settings_caption": "Profile and account preferences",
-      "aria_account": "Account"
+      "aria_account": "Account",
+      "coupons": "My coupons",
+      "coupons_caption": "Discount codes given to you"
     },
     "CourseCard": {
       "renew": "Renew",
@@ -908,6 +912,32 @@
         "payment_confirmed": "Payment confirmed",
         "access_ended": "Access ended",
         "access_active": "Access active"
+      }
+    },
+    "Coupons": {
+      "title": "My coupons",
+      "breadcrumb_profile": "Profile",
+      "use_in_shop": "Use in shop",
+      "empty": "You don't have any coupons yet. Coupons given to you will show up here.",
+      "usable_title": "Ready to use",
+      "past_title": "Used & expired",
+      "no_usable": "No coupons available to use right now.",
+      "off": "off",
+      "copy": "Copy code",
+      "copied": "Copied",
+      "applies_to": "Applies to",
+      "all_products": "All products",
+      "valid_until": "Valid until {date}",
+      "starts_on": "Starts {date}",
+      "no_expiry": "No expiry",
+      "uses_left": "{count, plural, one {# use left} other {# uses left}}",
+      "status": {
+        "AVAILABLE": "Available",
+        "UPCOMING": "Upcoming",
+        "USED": "Used",
+        "EXPIRED": "Expired",
+        "INACTIVE": "Inactive",
+        "SOLD_OUT": "Sold out"
       }
     }
   },

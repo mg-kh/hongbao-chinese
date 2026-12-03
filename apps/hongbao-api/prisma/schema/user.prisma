@@ -7,6 +7,7 @@ model User {
   createdAt         DateTime           @default(now())
   imageUrl          String?
   couponRedemptions CouponRedemption[]
+  userCoupons       UserCoupon[]
   courses           Course[]
   enrollments       Enrollment[]
   purchases         Purchase[]

@@ -43,6 +43,9 @@ export const toPurchaseCardOrder = (p: TRawPurchase): TPurchaseCardOrder => {
     durationDays: i.durationDays,
     quantity: i.quantity,
     lineTotal: i.price * i.quantity,
+    coupon: i.couponCode
+      ? { code: i.couponCode, discount: i.couponDiscount ?? 0 }
+      : null,
   }));
 
   return {

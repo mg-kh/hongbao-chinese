@@ -15,6 +15,7 @@ import {
 import {
   clampMonths,
   SHOP_DEFAULT_MONTHS,
+  ShopProductType,
   TShopProduct,
 } from "@/app/[locale]/shop/types/shop.type";
 import { TErrorOptions } from "@/types/general.type";
@@ -31,7 +32,22 @@ const monthsFor = (product: TShopProduct, months: number) =>
 
 export type TItemPromo = { promo: TAppliedCoupon; discount: number };
 
-type TApplyCouponPayload = { code: string; courseId: string };
+type TApplyCouponPayload = {
+  code: string;
+  courseId?: string;
+  mockTestId?: string;
+  flashcardId?: string;
+};
+
+/** Which `coupon/apply` field carries the product id for each product type. */
+const COUPON_PRODUCT_KEY: Record<
+  ShopProductType,
+  "courseId" | "mockTestId" | "flashcardId"
+> = {
+  course: "courseId",
+  "mock-test": "mockTestId",
+  flashcard: "flashcardId",
+};
 type TApplyCouponResponse = { data: TAppliedCoupon };
 
 /**
@@ -146,7 +162,7 @@ const useCart = () => {
 
   /**
    * Validates `input` against the `coupon/apply` endpoint for a single cart
-   * line (`id` doubles as the course id). Stores the returned coupon and
+   * line (`id` is the product id; its type picks the payload field). Stores the returned coupon and
    * returns `{ ok: true }` on success, `{ ok: false, error }` otherwise.
    */
   const applyItemPromo = useCallback(
@@ -155,8 +171,12 @@ const useCart = () => {
       if (!code) {
         return { ok: false as const, error: t("enter_code") };
       }
+      const type = items.find((i) => i.product.id === id)?.product.type;
       try {
-        const res = await applyCoupon({ code, courseId: id });
+        const res = await applyCoupon({
+          code,
+          [COUPON_PRODUCT_KEY[type ?? "course"]]: id,
+        });
         setAppliedCoupons((prev) => ({ ...prev, [id]: res.data }));
         return { ok: true as const, promo: res.data };
       } catch (e) {
@@ -167,7 +187,7 @@ const useCart = () => {
         };
       }
     },
-    [applyCoupon, setAppliedCoupons, t],
+    [applyCoupon, items, setAppliedCoupons, t],
   );
 
   /**
@@ -179,8 +199,9 @@ const useCart = () => {
     (id: string) => {
       const coupon = appliedCoupons[id];
       if (!coupon) return;
+      const type = items.find((i) => i.product.id === id)?.product.type;
       removeCoupon(
-        { code: coupon.code, courseId: id },
+        { code: coupon.code, [COUPON_PRODUCT_KEY[type ?? "course"]]: id },
         {
           onSuccess: () => {
             setAppliedCoupons((prev) => {
@@ -197,7 +218,7 @@ const useCart = () => {
         },
       );
     },
-    [appliedCoupons, removeCoupon, setAppliedCoupons],
+    [appliedCoupons, items, removeCoupon, setAppliedCoupons],
   );
 
   const getItemPromo = useCallback(
