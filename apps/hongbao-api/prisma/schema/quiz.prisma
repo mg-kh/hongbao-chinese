@@ -5,10 +5,10 @@ model Quiz {
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   description   String?
-  isMockTest   Boolean        @default(false)
+  isMockTest    Boolean        @default(false)
   courseQuiz    CourseQuiz?
   lessonQuiz    LessonQuiz?
-  mockTestQuiz MockTestQuiz?
+  mockTestQuiz  MockTestQuiz?
   questions     Question[]
   user          User?          @relation(fields: [userId], references: [id])
   sections      QuizSection[]

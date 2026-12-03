@@ -13,7 +13,10 @@ model Coupon {
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
   courses       CouponCourse[]
+  mockTests     CouponMockTest[]
+  flashcards    CouponFlashcard[]
   redemptions   CouponRedemption[]
+  userCoupons   UserCoupon[]
 
   @@index([code])
 }
@@ -28,18 +31,55 @@ model CouponCourse {
   @@index([courseId])
 }
 
+model CouponMockTest {
+  couponId   String
+  mockTestId String
+  coupon     Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  mockTest   MockTest @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+
+  @@id([couponId, mockTestId])
+  @@index([mockTestId])
+}
+
+model CouponFlashcard {
+  couponId    String
+  flashcardId String
+  coupon      Coupon    @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  flashcard   Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  @@id([couponId, flashcardId])
+  @@index([flashcardId])
+}
+
+// Exactly one of courseId / mockTestId / flashcardId is set by the app.
 model CouponRedemption {
-  id        String   @id @default(uuid())
-  couponId  String
-  userId    String
-  courseId  String?
-  discount  Int
-  createdAt DateTime @default(now())
-  coupon    Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           String        @id @default(uuid())
+  couponId     String
+  userId       String
+  courseId     String?
+  mockTestId   String?
+  flashcardId  String?
+  discount     Int
+  createdAt    DateTime      @default(now())
+  coupon       Coupon        @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Set once the order using this redemption is placed.
+  purchaseItem PurchaseItem?
 
   @@index([couponId])
   @@index([userId])
+}
+
+// A coupon an admin has given to a user; shown in the user's coupon wallet.
+model UserCoupon {
+  userId     String
+  couponId   String
+  assignedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coupon     Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+
+  @@id([userId, couponId])
+  @@index([couponId])
 }
 
 enum DiscountType {

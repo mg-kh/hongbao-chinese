@@ -1,26 +1,27 @@
 model MockTest {
-  id            String         @id @default(uuid())
+  id            String           @id @default(uuid())
   title         String
   description   String?
-  price         Int?           @default(0)
-  perTime       Int?           @default(0)
-  published     Boolean        @default(false)
+  price         Int?             @default(0)
+  perTime       Int?             @default(0)
+  published     Boolean          @default(false)
   categoryId    String
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  category      Category         @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   quizzes       MockTestQuiz[]
   enrollments   Enrollment[]
   purchaseItems PurchaseItem[]
+  coupons       CouponMockTest[]
 
   @@index([categoryId])
 }
 
 model MockTestQuiz {
-  quizId      String    @unique
+  quizId     String   @unique
   mockTestId String
   mockTest   MockTest @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
-  quiz        Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quiz       Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
 
   @@id([mockTestId, quizId])
 }

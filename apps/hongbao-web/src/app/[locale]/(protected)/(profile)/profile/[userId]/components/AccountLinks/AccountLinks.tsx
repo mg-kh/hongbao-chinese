@@ -2,7 +2,12 @@
 
 import { Link } from "@/i18n/navigation";
 import { Box, Paper, Text } from "@mantine/core";
-import { CaretRightIcon, GearIcon, ReceiptIcon } from "@phosphor-icons/react";
+import {
+  CaretRightIcon,
+  GearIcon,
+  ReceiptIcon,
+  TicketIcon,
+} from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 
@@ -28,6 +33,12 @@ const AccountLinks = () => {
       caption: t("purchase_history_caption"),
       href: `/profile/${userId}/purchase-history`,
       icon: <ReceiptIcon size={17} weight="fill" />,
+    },
+    {
+      label: t("coupons"),
+      caption: t("coupons_caption"),
+      href: `/profile/${userId}/coupons`,
+      icon: <TicketIcon size={17} weight="fill" />,
     },
     {
       label: t("settings"),

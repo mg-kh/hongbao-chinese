@@ -15,6 +15,10 @@ export type TRawPurchaseItem = {
   /** `null` means lifetime access. */
   durationDays: number | null;
   quantity: number;
+  /** Coupon used on this line at checkout, if any. */
+  couponCode?: string | null;
+  /** Amount the coupon took off `price`. */
+  couponDiscount?: number;
   course: { title: string } | null;
   mockTest: { title: string } | null;
   flashcard?: { name: string } | null;
@@ -51,8 +55,10 @@ export type TPurchaseCardItem = {
   /** Access length per unit; `null` means lifetime. */
   durationDays: number | null;
   quantity: number;
-  /** Line total (price × quantity). */
+  /** Line total (price × quantity), before any coupon. */
   lineTotal: number;
+  /** Coupon applied to this line at checkout. */
+  coupon: { code: string; discount: number } | null;
 };
 
 /** What the card renders - normalised from a raw purchase. */

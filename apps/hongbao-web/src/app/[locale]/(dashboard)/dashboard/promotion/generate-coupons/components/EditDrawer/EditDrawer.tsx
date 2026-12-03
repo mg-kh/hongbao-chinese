@@ -2,16 +2,19 @@
 
 import { pluralize } from "@/utils/pluralize";
 import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
-import CustomDateTimeInput from "@/components/Inputs/CustomDateTimeInput/CustomDateTimeInput";
 import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
-import { ActionIcon, Badge, Flex, Stack } from "@mantine/core";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { Badge, Group, Stack, Text } from "@mantine/core";
+import { DatePickerInput, DatesRangeValue } from "@mantine/dates";
+import "@mantine/dates/styles.css";
+import { CalendarDotsIcon } from "@phosphor-icons/react";
 import dayjs from "dayjs";
 import { map } from "lodash";
+import { Controller } from "react-hook-form";
+import AttachProductSection from "../AttachProductSection/AttachProductSection";
 import useContainer from "./useContianer";
 
 const DISCOUNT_TYPE_OPTIONS = [
@@ -27,11 +30,20 @@ const EditDrawer = () => {
     courseFields,
     appendCourse,
     removeCourse,
+    mockTestFields,
+    appendMockTest,
+    removeMockTest,
+    flashcardFields,
+    appendFlashcard,
+    removeFlashcard,
     isFetching,
     isPending,
     isDeletePending,
     isValid,
+    attachError,
     courseRes,
+    mockTestRes,
+    flashcardRes,
   } = useContainer();
 
   const courseOptions = map(courseRes, (course) => ({
@@ -39,11 +51,23 @@ const EditDrawer = () => {
     value: course?.id,
   }));
 
-  const selectedCourseIds = map(form.watch("courses"), (c) => c?.courseId);
+  const mockTestOptions = map(mockTestRes, (mockTest) => ({
+    label: mockTest?.title,
+    value: mockTest?.id,
+  }));
 
-  const expiresAt = form.watch("expiresAt");
+  const flashcardOptions = map(flashcardRes, (flashcard) => ({
+    label: flashcard?.name,
+    value: flashcard?.id,
+  }));
+
+  const [startsAt, expiresAt] = form.watch("dateRange") ?? [null, null];
+  const today = dayjs().startOf("day");
+  const daysUntilStart = startsAt
+    ? dayjs(startsAt).startOf("day").diff(today, "day")
+    : null;
   const daysUntilExpiry = expiresAt
-    ? dayjs(expiresAt).startOf("day").diff(dayjs().startOf("day"), "day")
+    ? dayjs(expiresAt).startOf("day").diff(today, "day")
     : null;
 
   return (
@@ -71,6 +95,8 @@ const EditDrawer = () => {
               control={form.control}
               data={DISCOUNT_TYPE_OPTIONS}
               label="Discount Type"
+              // Required: re-clicking the selected option must not clear it.
+              allowDeselect={false}
             />
           </FormSectionWrapper>
           {/* Pricing */}
@@ -94,48 +120,48 @@ const EditDrawer = () => {
               min={1}
             />
           </FormSectionWrapper>
-          {/* Attach Course */}
-          <FormSectionWrapper sectionTitle="Attach Course">
-            {courseFields?.map((f, i) => (
-              <Flex key={f.id} gap={10} align="flex-end">
-                <DropDownInput
-                  name={`courses.${i}.courseId`}
-                  control={form.control}
-                  data={courseOptions.filter(
-                    (opt) =>
-                      opt.value === selectedCourseIds[i] ||
-                      !selectedCourseIds.includes(opt.value),
-                  )}
-                  label={i === 0 ? "Attach course" : undefined}
-                  placeholder="Select course"
-                  searchable
-                  className="flex-1!"
-                />
-                {i === courseFields.length - 1 ? (
-                  <ActionIcon
-                    onClick={() => {
-                      appendCourse({
-                        courseId: "",
-                      });
-                    }}
-                    variant="transparent"
-                  >
-                    <IconPlus />
-                  </ActionIcon>
-                ) : (
-                  <ActionIcon
-                    onClick={() => {
-                      removeCourse(i);
-                    }}
-                    variant="transparent"
-                    color="red"
-                  >
-                    <IconTrash />
-                  </ActionIcon>
-                )}
-              </Flex>
-            ))}
-          </FormSectionWrapper>
+          {/* Attach Products */}
+          <AttachProductSection
+            control={form.control}
+            name="courses"
+            idKey="courseId"
+            fields={courseFields}
+            options={courseOptions}
+            sectionTitle="Attach Course"
+            label="Attach course"
+            placeholder="Select course"
+            onAppend={() => appendCourse({ courseId: "" })}
+            onRemove={removeCourse}
+          />
+          <AttachProductSection
+            control={form.control}
+            name="mockTests"
+            idKey="mockTestId"
+            fields={mockTestFields}
+            options={mockTestOptions}
+            sectionTitle="Attach Mock Test"
+            label="Attach mock test"
+            placeholder="Select mock test"
+            onAppend={() => appendMockTest({ mockTestId: "" })}
+            onRemove={removeMockTest}
+          />
+          <AttachProductSection
+            control={form.control}
+            name="flashcards"
+            idKey="flashcardId"
+            fields={flashcardFields}
+            options={flashcardOptions}
+            sectionTitle="Attach Flashcard"
+            label="Attach flashcard"
+            placeholder="Select flashcard"
+            onAppend={() => appendFlashcard({ flashcardId: "" })}
+            onRemove={removeFlashcard}
+          />
+          {attachError && (
+            <Text c="red" size="sm">
+              {attachError}
+            </Text>
+          )}
           {/* Other */}
           <FormSectionWrapper sectionTitle="Other">
             <CustomSwitch
@@ -143,19 +169,48 @@ const EditDrawer = () => {
               name="isActive"
               label="Is Active?"
             />
-            <CustomDateTimeInput
-              name="expiresAt"
+            <Controller
               control={form.control}
-              label="Expire at"
-              withTime={false}
-              minDate={new Date()}
+              name="dateRange"
+              render={({ field: { value, onChange, ...field }, fieldState }) => (
+                <DatePickerInput
+                  {...field}
+                  type="range"
+                  label="Active Period"
+                  placeholder="Select start and end date"
+                  value={value as DatesRangeValue<string>}
+                  onChange={(v) => onChange(v)}
+                  valueFormat="DD-MM-YYYY"
+                  minDate={today.toDate()}
+                  allowSingleDateInRange
+                  clearable
+                  highlightToday
+                  rightSection={<CalendarDotsIcon />}
+                  error={fieldState.error?.message}
+                />
+              )}
             />
-            {daysUntilExpiry !== null && (
-              <Badge color="orange" variant="light" radius="xl">
-                {daysUntilExpiry === 0
-                  ? "Expires today"
-                  : `${pluralize(daysUntilExpiry, "day")} from now`}
-              </Badge>
+            {(daysUntilStart !== null || daysUntilExpiry !== null) && (
+              <Group gap="xs">
+                {daysUntilStart !== null && daysUntilStart > 0 && (
+                  <Badge color="blue" variant="light" radius="xl">
+                    Starts in {pluralize(daysUntilStart, "day")}
+                  </Badge>
+                )}
+                {daysUntilExpiry !== null && (
+                  <Badge
+                    color={daysUntilExpiry < 0 ? "red" : "orange"}
+                    variant="light"
+                    radius="xl"
+                  >
+                    {daysUntilExpiry < 0
+                      ? "Expired"
+                      : daysUntilExpiry === 0
+                        ? "Expires today"
+                        : `Expires in ${pluralize(daysUntilExpiry, "day")}`}
+                  </Badge>
+                )}
+              </Group>
             )}
           </FormSectionWrapper>
         </Stack>

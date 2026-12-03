@@ -86,6 +86,11 @@ const useContainer = () => {
           raw && item.quantity > 1
             ? `${money(raw.price, order.currency)} × ${item.quantity}`
             : undefined,
+        coupon: item.coupon ? { code: item.coupon.code } : undefined,
+        netTotal:
+          item.coupon && item.coupon.discount > 0
+            ? money(item.lineTotal - item.coupon.discount, order.currency)
+            : undefined,
       };
     });
   }, [purchase, order]);

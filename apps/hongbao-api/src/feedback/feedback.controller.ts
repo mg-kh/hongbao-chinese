@@ -12,9 +12,12 @@ import { BulkCreateFeedbackDto } from './dto/bulk-create-feedback.dto';
 import { CreateFeedbackDto } from './dto/create-feedback.dto';
 import { UpdateFeedbackDto } from './dto/update-feedback.dto';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 
 @ApiTags('Dashboard - Feedback')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN)
 @Controller('dashboard/feedback')
 export class FeedbackController {
   constructor(private readonly feedbackService: FeedbackService) {}

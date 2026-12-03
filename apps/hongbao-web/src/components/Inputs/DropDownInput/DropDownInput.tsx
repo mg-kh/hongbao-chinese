@@ -23,9 +23,10 @@ const DropDownInput = <T extends FieldValues>({
     <Controller
       control={control}
       name={name}
-      render={({ field: { value, onChange } }) => {
+      render={({ field: { value, onChange }, fieldState }) => {
         return (
           <Select
+            error={fieldState.error?.message}
             {...props}
             value={value}
             data={data}

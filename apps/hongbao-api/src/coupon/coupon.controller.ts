@@ -8,13 +8,18 @@ import {
   Post,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 import { CouponService } from './coupon.service';
 import { CouponToCourseDto } from './dto/coupon-to-course.dto';
+import { CouponToFlashcardDto } from './dto/coupon-to-flashcard.dto';
+import { CouponToMockTestDto } from './dto/coupon-to-mock-test.dto';
 import { CreateCouponDto } from './dto/create-coupon.dto';
 import { UpdateCouponDto } from './dto/update-coupon.dto';
 
 @ApiTags('Dashboard - Coupon')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN)
 @Controller('dashboard/coupon')
 export class CouponController {
   constructor(private readonly couponService: CouponService) {}
@@ -47,6 +52,26 @@ export class CouponController {
   @Delete('coupon-to-course')
   removeCourse(@Body() data: CouponToCourseDto) {
     return this.couponService.removeCourse(data);
+  }
+
+  @Post('coupon-to-mock-test')
+  addMockTest(@Body() data: CouponToMockTestDto) {
+    return this.couponService.addMockTest(data);
+  }
+
+  @Delete('coupon-to-mock-test')
+  removeMockTest(@Body() data: CouponToMockTestDto) {
+    return this.couponService.removeMockTest(data);
+  }
+
+  @Post('coupon-to-flashcard')
+  addFlashcard(@Body() data: CouponToFlashcardDto) {
+    return this.couponService.addFlashcard(data);
+  }
+
+  @Delete('coupon-to-flashcard')
+  removeFlashcard(@Body() data: CouponToFlashcardDto) {
+    return this.couponService.removeFlashcard(data);
   }
 
   @Delete(':id')
