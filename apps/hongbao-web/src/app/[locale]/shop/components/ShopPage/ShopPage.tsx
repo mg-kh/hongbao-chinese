@@ -1,6 +1,5 @@
 "use client";
 
-import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
@@ -64,14 +63,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     <ClientLayout size={"100%"} p={0} hideFooterOnMobile>
       <Container size={"xl"} px={{ base: 12, sm: 24 }}>
         <Stack gap={16} pt={{ base: 14, md: 20 }} pb={{ base: 32, md: 44 }}>
-          <CustomBreadCrumb
-            title={t("title")}
-            links={[
-              { label: t("home"), href: "/", isActive: true },
-              { label: t("title"), href: "", isActive: false },
-            ]}
-          />
-
           <FlashDeals deals={flashDeals} />
 
           <div className="grid! grid-cols-1! items-start! gap-6! lg:grid-cols-[260px_1fr]! lg:gap-8!">

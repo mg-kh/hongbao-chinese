@@ -1,28 +1,18 @@
-import { Card, Stack, Text } from "@mantine/core";
-import { MegaphoneSimpleIcon } from "@phosphor-icons/react";
-import { useTranslations } from "next-intl";
+import React from "react";
+import AdsensePlaceholder from "@/components/AdsenseBanner/components/AdsensePlaceholder/AdsensePlaceholder";
+import AdsenseUnit from "@/components/AdsenseBanner/components/AdsenseUnit/AdsenseUnit";
+
+const AD_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID; // "ca-pub-XXXXXXXXXXXXXXXX"
+const AD_SLOT = process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID; // in-article ad unit id
 
 /**
  * Rendered wherever a published `advertisement` node (from CustomRichTextEditor)
- * appears in content. Kept script-free for now - swap the placeholder body for
- * the real AdSense embed here once ad slots are configured, without touching
- * the editor or content-parsing code that reference this component.
+ * appears in content. Shows a real AdSense unit when the client + slot env vars
+ * are set; otherwise (local dev, previews) it falls back to a placeholder card.
  */
 const AdsenseBanner: React.FC = () => {
-  const t = useTranslations("Shared.AdsenseBanner");
-  return (
-    <Card withBorder radius="md" padding="lg" bg="var(--mantine-color-gray-0)">
-      <Stack align="center" gap={4}>
-        <MegaphoneSimpleIcon size={28} color="var(--mantine-color-dimmed)" />
-        <Text fw={600} size="sm">
-          {t("title")}
-        </Text>
-        <Text size="xs" c="dimmed">
-          {t("placeholder")}
-        </Text>
-      </Stack>
-    </Card>
-  );
+  if (!AD_CLIENT || !AD_SLOT) return <AdsensePlaceholder />;
+  return <AdsenseUnit client={AD_CLIENT} slot={AD_SLOT} />;
 };
 
 export default AdsenseBanner;

@@ -324,13 +324,6 @@
     }
   },
   "Blogs": {
-    "categories": {
-      "grammar": "Grammar",
-      "vocabulary": "Vocabulary",
-      "culture": "Culture",
-      "hsk_exam": "HSK Exam",
-      "study_tips": "Study Tips"
-    },
     "ListPage": {
       "title": "Hong Bao Journal",
       "subtitle": "Grammar breakdowns, exam strategy, and culture notes from our teaching team.",
@@ -338,24 +331,42 @@
       "search_aria": "Search articles",
       "all": "All",
       "empty_title": "No articles found",
-      "empty_body": "Try a different search term or category."
+      "empty_body": "Try a different search term or category.",
+      "eyebrow": "From the classroom",
+      "topics_aria": "Filter by topic",
+      "latest": "Latest articles"
     },
-    "ArticleRow": {
-      "min_read": "{minutes} min read"
+    "FeaturedArticle": {
+      "featured": "Featured",
+      "min_read": "{minutes} min read",
+      "read_article": "Read article"
+    },
+    "AudioBadge": {
+      "label": "Audio"
     },
     "BlogCard": {
       "min": "{minutes} min"
     },
     "DetailPage": {
+      "listen": "Listen to this article",
       "not_found_title": "Article not found",
       "not_found_body": "This article may have been moved or removed.",
       "back_to_blogs": "Back to blogs",
-      "all_articles": "All articles",
       "min_read": "{minutes} min read",
       "keep_reading": "Keep reading",
       "cta_title": "Ready to put this into practice?",
       "cta_body": "Structured HSK courses, flashcards, and spaced repetition — all in one place.",
-      "cta_button": "Explore courses"
+      "cta_button": "Explore courses",
+      "home": "Home",
+      "blogs": "Blogs",
+      "audio_available": "Audio available",
+      "audio_play": "Play audio",
+      "audio_pause": "Pause audio",
+      "audio_speed": "Change playback speed",
+      "audio_seek": "Seek audio",
+      "audio_back": "Back 15 seconds",
+      "audio_forward": "Forward 15 seconds",
+      "audio_close": "Close player"
     }
   },
   "LanguageSwitch": {

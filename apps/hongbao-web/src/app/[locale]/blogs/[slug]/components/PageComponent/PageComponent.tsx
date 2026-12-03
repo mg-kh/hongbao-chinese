@@ -1,42 +1,42 @@
 "use client";
 
+import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import RichTextContent from "@/components/RichTextContent/RichTextContent";
+import ShareButton from "@/components/ShareButton/ShareButton";
 import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import {
-  Badge,
-  Box,
-  Button,
-  Container,
-  Divider,
-  Group,
-  Paper,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Box, Button, Container, Paper, Stack, Text } from "@mantine/core";
 import {
   ArrowLeftIcon,
   ArticleIcon,
   ClockIcon,
-  UserCircleIcon,
+  HeadphonesIcon,
 } from "@phosphor-icons/react";
 import React from "react";
 import { useTranslations } from "next-intl";
-import {
-  categoryBadge,
-  categoryCover,
-  categoryLabelKey,
-} from "../../../blogs.data";
-import BlogCard from "../../../components/PageComponent/components/BlogCard/BlogCard";
+import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
+import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
+import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
+import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
+import ArticleAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/ArticleAudioPlayer";
+import ReadingProgress from "@/app/[locale]/blogs/[slug]/components/ReadingProgress/ReadingProgress";
+import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import useContainer from "./useContainer";
 
 const PageComponent = () => {
-  const { blog, related } = useContainer();
+  const { blog, articleRef, related, isLoading } = useContainer();
   const t = useTranslations("Blogs.DetailPage");
-  const tCategory = useTranslations("Blogs.categories");
+
+  if (isLoading) {
+    return (
+      <ClientLayout>
+        <LoaderComponent h={320} />
+      </ClientLayout>
+    );
+  }
 
   if (!blog) {
     return (
@@ -67,110 +67,153 @@ const PageComponent = () => {
 
   return (
     <ClientLayout size={"100%"} p={0} hideFooterOnMobile>
-      {/* cover */}
+      <ReadingProgress targetRef={articleRef} />
+
+      {/* ---------- hero: breadcrumb, category, headline, dek, byline, audio ---------- */}
       <Box
-        className={`relative! overflow-hidden! bg-gradient-to-br! ${categoryCover[blog.category]}`}
+        component="header"
+        className="hb-article-hero relative! overflow-hidden!"
       >
-        <Box className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.16)_1px,transparent_0)] bg-[length:24px_24px]" />
-        <Text className="pointer-events-none! absolute! -right-6! -bottom-10! text-[10rem]! font-bold! text-white/10! leading-none!">
-          汉
-        </Text>
+        <Box className="hb-grain pointer-events-none! absolute! inset-0!" />
 
         <Container size={"md"} px={{ base: 16, sm: 24 }} className="relative!">
-          <Stack gap={16} className="py-12! sm:py-16! md:py-20!">
-            <Link
-              href="/blogs"
-              className="flex! items-center! gap-1.5! w-fit! no-underline! text-white/70! transition-colors! duration-200! hover:text-white!"
-            >
-              <ArrowLeftIcon size={14} weight="bold" />
-              <Text size="xs" fw={600} c="white" className="opacity-90!">
-                {t("all_articles")}
-              </Text>
-            </Link>
+          <div className="mx-auto! max-w-[720px]! pt-6! pb-10! sm:pt-8! sm:pb-14!">
+            <div className="mb-8! sm:mb-12!">
+              <CustomBreadCrumb
+                links={[
+                  { label: t("home"), href: "/", isActive: true },
+                  { label: t("blogs"), href: "/blogs", isActive: true },
+                  { label: blog.title, href: "", isActive: false },
+                ]}
+              />
+            </div>
 
-            <Badge
-              size="sm"
-              radius="sm"
-              variant="white"
-              c={categoryBadge[blog.category]}
-              className="w-fit!"
-            >
-              {tCategory(categoryLabelKey[blog.category])}
-            </Badge>
+            {/* eyebrow: category pill + audio badge */}
+            <div className="mb-5! flex! flex-wrap! items-center! gap-2!">
+              <span className="max-w-full! truncate! rounded-full! border! border-hongbao-gold-300/80! bg-white/60! px-3! py-1! text-[0.68rem]! font-semibold! uppercase! tracking-[0.18em]! text-hongbao-gold-800! dark:border-night-gold/30! dark:bg-white/[0.04]! dark:text-night-gold!">
+                {blog.category.name}
+              </span>
+              {blog.audioUrl && (
+                <span className="inline-flex! items-center! gap-1.5! rounded-full! bg-hongbao-red-50! px-2.5! py-1! text-[0.68rem]! font-semibold! text-hongbao-red-700! dark:bg-night-red/10! dark:text-night-red!">
+                  <HeadphonesIcon size={12} weight="bold" />
+                  {t("audio_available")}
+                </span>
+              )}
+            </div>
 
             <Text
-              fw={800}
-              c="white"
-              className="text-2xl! sm:text-3xl! md:text-4xl! leading-tight!"
+              component="h1"
+              fw={700}
+              style={{ fontFamily: editorialSerifFamily }}
+              className="m-0! text-[2rem]! sm:text-[2.6rem]! md:text-[3rem]! leading-[1.15]! tracking-[-0.015em]! text-balance! text-[#2a1416]! dark:text-[#f3ece9]!"
             >
               {blog.title}
             </Text>
 
-            <Text
-              c="white"
-              className="opacity-80! text-sm! sm:text-base! leading-relaxed! max-w-[640px]!"
-            >
-              {blog.excerpt}
-            </Text>
-
-            <Group gap={16} wrap="wrap" pt={4}>
-              <Group gap={6} wrap="nowrap">
-                <UserCircleIcon size={16} className="text-white/70!" />
-                <Text size="xs" c="white" className="opacity-80!">
-                  {blog.author}
-                </Text>
-              </Group>
-              <Text size="xs" c="white" className="opacity-60!">
-                {formatBlogDate(blog.publishedAt)}
+            {blog.excerpt && (
+              <Text className="mt-5! text-[1.0625rem]! sm:text-[1.2rem]! leading-relaxed! text-pretty! text-gray-600!">
+                {blog.excerpt}
               </Text>
-              <Group gap={5} wrap="nowrap">
-                <ClockIcon size={14} className="text-white/70!" />
-                <Text size="xs" c="white" className="opacity-80!">
-                  {t("min_read", { minutes: blog.readMinutes })}
-                </Text>
-              </Group>
-            </Group>
-          </Stack>
+            )}
+
+            {/* byline + share */}
+            <div className="mt-8! flex! items-center! justify-between! gap-4! border-y! border-hongbao-gold-200/70! py-4! dark:border-white/10!">
+              <div className="flex! min-w-0! items-center! gap-3!">
+                <PublisherAvatar size={42} />
+                <div className="min-w-0!">
+                  <Text size="sm" fw={600} truncate className="text-gray-900!">
+                    {BLOG_PUBLISHER}
+                  </Text>
+                  <div className="flex! flex-wrap! items-center! gap-x-2! gap-y-0.5! text-gray-500!">
+                    {blog.publishedAt && (
+                      <>
+                        <Text
+                          component="time"
+                          dateTime={blog.publishedAt}
+                          className="text-xs! whitespace-nowrap!"
+                        >
+                          {formatBlogDate(blog.publishedAt)}
+                        </Text>
+                        <span className="h-1! w-1! shrink-0! rounded-full! bg-hongbao-gold-500! dark:bg-night-gold!" />
+                      </>
+                    )}
+                    <span className="inline-flex! items-center! gap-1!">
+                      <ClockIcon size={12} />
+                      <Text className="text-xs! whitespace-nowrap!">
+                        {t("min_read", { minutes: blog.readMinutes })}
+                      </Text>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="shrink-0!">
+                <ShareButton title={blog.title} text={blog.excerpt} variant="icon" />
+              </div>
+            </div>
+
+            {/* listen: right under the byline so it's seen before scrolling */}
+            {blog.audioUrl && (
+              <div className="mt-6!">
+                <ArticleAudioPlayer src={blog.audioUrl} />
+              </div>
+            )}
+          </div>
         </Container>
+
+        <Box className="absolute! inset-x-0! bottom-0! h-px! bg-gradient-to-r! from-transparent! via-hongbao-gold-400/60! to-transparent! dark:via-night-gold/30!" />
       </Box>
 
-      {/* body */}
+      {/* ---------- article body ---------- */}
       <Container size={"md"} px={{ base: 16, sm: 24 }}>
-        <Box className="py-10! sm:py-14!">
-          <RichTextContent
-            html={blog.content}
-            className="text-gray-700! leading-relaxed! [&_p]:mb-4! [&_h3]:mt-8! [&_h3]:mb-3! [&_h3]:text-lg! [&_h3]:font-bold! [&_h3]:text-gray-900! [&_strong]:font-semibold! [&_strong]:text-gray-900! [&_ul]:list-disc! [&_ul]:pl-5! [&_ul]:mb-4! [&_ul]:space-y-1.5! [&_ol]:list-decimal! [&_ol]:pl-5! [&_ol]:mb-4! [&_li]:leading-relaxed! [&_blockquote]:border-l-4! [&_blockquote]:border-hongbao-red-200! [&_blockquote]:bg-hongbao-cream-50! [&_blockquote]:rounded-r-xl! [&_blockquote]:py-3! [&_blockquote]:px-4! [&_blockquote]:my-5! [&_blockquote]:text-gray-600! [&_blockquote]:italic! [&_a]:text-hongbao-red-600! [&_a]:underline!"
-          />
-
-          {related.length > 0 && (
-            <>
-              <Divider my={{ base: 32, sm: 44 }} color="gray.2" />
-
-              <Stack gap={16}>
-                <Text size="xl" fw={"bold"} c={"hongbao-red"}>
-                  {t("keep_reading")}
-                </Text>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                  {related.map((b) => (
-                    <BlogCard key={b.id} blog={b} />
-                  ))}
-                </div>
-              </Stack>
-            </>
-          )}
-        </Box>
+        <article
+          ref={articleRef}
+          className="mx-auto! max-w-[720px]! pt-10! pb-12! sm:pt-14! sm:pb-16!"
+        >
+          {/* `rte-content` mirrors the editor's content typography, so the post
+              renders exactly as it was authored. */}
+          <RichTextContent html={blog.content} className="rte-content" />
+        </article>
       </Container>
 
-      {/* footer CTA */}
-      <Container size={"xl"} px={{ base: 16, sm: 24 }}>
+      {/* ---------- keep reading ---------- */}
+      {related.length > 0 && (
+        <section className="border-t! border-gray-200! bg-hongbao-cream-50/50! py-12! sm:py-16! dark:border-white/10! dark:bg-white/[0.02]!">
+          <Container size={"lg"} px={{ base: 16, sm: 24 }}>
+            <div className="mb-8! flex! items-center! gap-3!">
+              <span className="h-px! w-8! bg-hongbao-gold-500! dark:bg-night-gold!" />
+              <Text
+                component="h2"
+                fw={700}
+                style={{ fontFamily: editorialSerifFamily }}
+                className="m-0! text-[1.5rem]! sm:text-[1.75rem]! text-[#2a1416]! dark:text-[#f3ece9]!"
+              >
+                {t("keep_reading")}
+              </Text>
+            </div>
+            <div className="grid! grid-cols-1! gap-x-6! gap-y-10! sm:grid-cols-2! lg:grid-cols-3!">
+              {related.map((b) => (
+                <BlogCard key={b.id} blog={b} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* ---------- footer CTA ---------- */}
+      <Container size={"lg"} px={{ base: 16, sm: 24 }}>
         <Paper
           withBorder
           bdrs={24}
-          p={{ base: 24, sm: 36 }}
-          className="mb-12! border-gray-200! bg-gradient-to-br! from-hongbao-cream-50! to-hongbao-red-50/60!"
+          p={{ base: 24, sm: 40 }}
+          className="my-12! border-gray-200! bg-gradient-to-br! from-hongbao-cream-50! to-hongbao-red-50/60!"
         >
           <Stack align="center" gap={10}>
-            <Text fw={800} className="text-lg! sm:text-xl!" ta="center">
+            <Text
+              fw={700}
+              style={{ fontFamily: editorialSerifFamily }}
+              className="text-xl! sm:text-2xl!"
+              ta="center"
+            >
               {t("cta_title")}
             </Text>
             <Text size="sm" c="gray.6" ta="center" className="max-w-[420px]!">
@@ -190,7 +233,6 @@ const PageComponent = () => {
         </Paper>
       </Container>
 
-      {/* mobile: replaces the footer with the shared public bottom bar */}
       <MobileBottomNav items={publicBottomNavItems} />
     </ClientLayout>
   );

@@ -1,8 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const ADVERTISEMENT_SELECTOR = '[data-type="advertisement"]';
 
-const useContainer = (html: string) => {
+/**
+ * Restores the blank lines the editor shows but the saved HTML loses.
+ *
+ * While editing, ProseMirror appends a `<br class="ProseMirror-trailingBreak">`
+ * to every empty textblock and to any textblock that ends in a hard break, so
+ * the line has height. `editor.getHTML()` omits that helper, and in plain HTML
+ * `<p></p>` collapses to zero height and a trailing `<br>` adds no new line -
+ * so an Enter on an empty line (or a Shift+Enter at the end of a line)
+ * vanished on public pages. Re-adding the same `<br>` renders identically.
+ */
+const restoreTrailingBreaks = (html: string) =>
+  html
+    // hard break at the end of a paragraph -> the break plus its empty line
+    // (runs first so the <br> added below isn't doubled)
+    .replace(/<br\s*\/?>(?=<\/p>)/g, "<br><br>")
+    // empty paragraph -> one empty line
+    .replace(/<p(\s[^>]*)?><\/p>/g, "<p$1><br></p>");
+
+const useContainer = (rawHtml: string) => {
+  const html = useMemo(() => restoreTrailingBreaks(rawHtml), [rawHtml]);
   const containerRef = useRef<HTMLDivElement>(null);
   const [advertisementSlots, setAdvertisementSlots] = useState<HTMLElement[]>([]);
 
@@ -20,7 +39,7 @@ const useContainer = (html: string) => {
     setAdvertisementSlots(slots);
   }, [html]);
 
-  return { containerRef, advertisementSlots };
+  return { html, containerRef, advertisementSlots };
 };
 
 export default useContainer;

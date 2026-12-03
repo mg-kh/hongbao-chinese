@@ -13,7 +13,8 @@ interface Props {
  * this replaces each one with the reusable `AdsenseBanner` component.
  */
 const RichTextContent: React.FC<Props> = ({ html, className }) => {
-  const { containerRef, advertisementSlots } = useContainer(html);
+  const { html: renderedHtml, containerRef, advertisementSlots } =
+    useContainer(html);
 
   return (
     <>
@@ -21,7 +22,7 @@ const RichTextContent: React.FC<Props> = ({ html, className }) => {
         ref={containerRef}
         // Keep author-typed spacing, matching the editor (.ProseMirror is pre-wrap).
         className={`flow-root whitespace-pre-wrap ${className ?? ""}`}
-        dangerouslySetInnerHTML={{ __html: html }} />
+        dangerouslySetInnerHTML={{ __html: renderedHtml }} />
       {advertisementSlots.map((slot, index) => createPortal(<AdsenseBanner key={index} />, slot))}
     </>
   );

@@ -1,5 +1,7 @@
 import {
   ATTACH_QUIZ,
+  BLOG_CATEGORY_LIST,
+  BLOG_LIST,
   CARD_LIST,
   CATEGORY_LIST,
   COURSE_LIST,
@@ -94,7 +96,10 @@ export const getSidebarSections = (
       },
       {
         group: "Blogs",
-        links: [{ label: "Reading Blogs", href: "/" }],
+        links: [
+          { label: "Blog Categories", href: BLOG_CATEGORY_LIST },
+          { label: "Blogs", href: BLOG_LIST, segment: "blogs" },
+        ],
       },
     ],
   },
