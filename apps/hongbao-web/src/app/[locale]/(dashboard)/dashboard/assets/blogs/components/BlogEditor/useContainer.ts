@@ -5,6 +5,7 @@ import { useRouter } from "@/i18n/navigation";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useDisclosure } from "@mantine/hooks";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -26,6 +27,7 @@ const firstErrorMessage = (errors: FieldErrors<BlogFormField>) =>
 const useContainer = () => {
   const { blogId } = useParams();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const currentBlogId = blogId?.[0];
   const isEdit = !!currentBlogId;
 
@@ -52,10 +54,16 @@ const useContainer = () => {
     select: (data) => data?.data,
   });
 
-  const { mutate: save, isPending } = useMutationQuery({
+  // The detail query is not invalidated here: it is active while the editor
+  // is open, so invalidating would refetch the whole post (and reset the form)
+  // before navigating away. The PATCH response is the same shape, so it is
+  // written to the cache instead (see handleFormSubmit).
+  const { mutate: save, isPending } = useMutationQuery<{
+    data: TDashboardBlogRes;
+  }>({
     url: isEdit ? `dashboard/blog/${currentBlogId}` : "dashboard/blog",
     method: isEdit ? "patch" : "post",
-    invalidateKeys: [...BLOG_QUERY_KEYS, ["blog_detail", currentBlogId]],
+    invalidateKeys: BLOG_QUERY_KEYS,
   });
   const { mutate: deleteBlog, isPending: isDeletePending } = useMutationQuery({
     url: `dashboard/blog/${currentBlogId}`,
@@ -80,6 +88,21 @@ const useContainer = () => {
     });
   }, [slugTouched, setValue, subscribe]);
 
+  // A sub-category belongs to one category, so picking another category
+  // clears it. Only user changes count (`reset` doesn't fire `change`).
+  useEffect(
+    () =>
+      subscribe({
+        name: "categoryId",
+        formState: { values: true },
+        exact: true,
+        callback: ({ type }) => {
+          if (type === "change") setValue("subCategoryId", null);
+        },
+      }),
+    [setValue, subscribe],
+  );
+
   useEffect(() => {
     if (isEdit && blogDetail) {
       reset({
@@ -87,6 +110,7 @@ const useContainer = () => {
         slug: blogDetail.slug,
         excerpt: blogDetail.excerpt,
         categoryId: blogDetail.categoryId,
+        subCategoryId: blogDetail.subCategoryId ?? null,
         content: blogDetail.content ?? "",
         published: blogDetail.published,
         audioUrl: blogDetail.audioUrl ?? null,
@@ -99,7 +123,10 @@ const useContainer = () => {
   const handleFormSubmit = handleSubmit(
     (data) => {
       save(BlogFormSchema.parse(data), {
-        onSuccess: () => {
+        onSuccess: (res) => {
+          if (isEdit) {
+            queryClient.setQueryData(["blog_detail", currentBlogId], res);
+          }
           showSuccessNoti();
           goToList();
         },

@@ -11,7 +11,9 @@ import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import DeleteDialog from "@/components/Modals/DeleteDialog/DeleteDialog";
 import { BLOG_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
+import { useWatch } from "react-hook-form";
 import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
+import useBlogSubCategories from "../../../../hooks/data-fetching/useBlogSubCategories";
 import BlogAudioField from "./components/BlogAudioField/BlogAudioField";
 import CoverImagePreview from "./components/CoverImagePreview/CoverImagePreview";
 import EditorFooter from "./components/EditorFooter/EditorFooter";
@@ -35,6 +37,9 @@ const BlogEditor = () => {
   const { blogCategoryDropdownData, isLoading: isCategoriesLoading } =
     useBlogCategories();
   const { control } = form;
+  const categoryId = useWatch({ control, name: "categoryId" });
+  const { blogSubCategoryDropdownData, isLoading: isSubCategoriesLoading } =
+    useBlogSubCategories(categoryId);
 
   return (
     <Stack p={10} className="min-h-[calc(100vh-60px)]">
@@ -90,6 +95,22 @@ const BlogEditor = () => {
                   searchable
                   nothingFoundMessage="No categories - create one under Blog Categories"
                   withAsterisk
+                />
+                <DropDownInput
+                  control={control}
+                  name="subCategoryId"
+                  label="Sub-category"
+                  placeholder={
+                    categoryId
+                      ? "Select a sub-category (optional)"
+                      : "Select a category first"
+                  }
+                  data={blogSubCategoryDropdownData}
+                  isLoading={isSubCategoriesLoading}
+                  disabled={!categoryId}
+                  searchable
+                  clearable
+                  nothingFoundMessage="No sub-categories - create one under Blog Sub-categories"
                 />
                 <CustomTextArea
                   control={control}

@@ -15,7 +15,9 @@ const DashboardOverviewPage = () => {
     <Stack p={10} gap="lg">
       <CustomBreadCrumb title="Dashboard" />
 
-      <PendingApprovalBanner pendingCount={overview.stats.pendingPurchases.value} />
+      <PendingApprovalBanner
+        pendingCount={overview.stats.pendingPurchases.value}
+      />
 
       <StatsGrid stats={overview.stats} isLoading={isLoading} />
 

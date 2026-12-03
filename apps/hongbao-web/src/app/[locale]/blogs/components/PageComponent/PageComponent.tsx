@@ -7,7 +7,7 @@ import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
 import FeaturedArticle from "@/app/[locale]/blogs/components/PageComponent/components/FeaturedArticle/FeaturedArticle";
-import { Container, Text, TextInput } from "@mantine/core";
+import { Container, Select, Text, TextInput } from "@mantine/core";
 import { ArticleIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import useContainer, {
@@ -21,6 +21,9 @@ const PageComponent = () => {
     categoryId,
     setCategoryId,
     categories,
+    subCategoryId,
+    setSubCategoryId,
+    subCategoryOptions,
     featured,
     rest,
     total,
@@ -41,13 +44,6 @@ const PageComponent = () => {
         <Container size={"lg"} px={{ base: 16, sm: 24 }} className="relative!">
           <div className="pt-12! pb-12! sm:pt-16! md:pt-20! md:pb-16!">
             <div className="min-w-0!">
-              <div className="mb-5! flex! items-center! gap-3!">
-                <span className="h-px! w-10! shrink-0! bg-hongbao-gold-500! dark:bg-night-gold!" />
-                <Text className="text-[0.7rem]! font-semibold! uppercase! tracking-[0.22em]! text-hongbao-gold-800! dark:text-night-gold!">
-                  {t("eyebrow")}
-                </Text>
-              </div>
-
               <Text
                 component="h1"
                 fw={700}
@@ -86,29 +82,50 @@ const PageComponent = () => {
       {/* sticky topic bar */}
       <div className="sticky! top-20! z-20! border-b! border-gray-200! bg-surface/85! backdrop-blur-md!">
         <Container size={"lg"} px={{ base: 16, sm: 24 }}>
-          <nav
-            aria-label={t("topics_aria")}
-            className="flex! gap-1! overflow-x-auto! py-3! [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {filters.map((f) => {
-              const active = categoryId === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setCategoryId(f.id)}
-                  aria-pressed={active}
-                  className={`shrink-0! cursor-pointer! rounded-full! border! px-4! py-1.5! text-sm! font-medium! transition-colors! duration-200! ease-out! ${
-                    active
-                      ? "border-gray-900! bg-gray-900! text-gray-50!"
-                      : "border-transparent! bg-transparent! text-gray-600! hover:border-gray-200! hover:text-gray-900!"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-          </nav>
+          <div className="flex! flex-col! gap-2! py-3! sm:flex-row! sm:items-center! sm:gap-4!">
+            <nav
+              aria-label={t("topics_aria")}
+              className="flex! min-w-0! flex-1! gap-1! overflow-x-auto! [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {filters.map((f) => {
+                const active = categoryId === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setCategoryId(f.id)}
+                    aria-pressed={active}
+                    className={`shrink-0! cursor-pointer! rounded-full! border! px-4! py-1.5! text-sm! font-medium! transition-colors! duration-200! ease-out! ${
+                      active
+                        ? "border-gray-900! bg-gray-900! text-gray-50!"
+                        : "border-transparent! bg-transparent! text-gray-600! hover:border-gray-200! hover:text-gray-900!"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </nav>
+            {/* only when the picked topic has sub-topics with published posts */}
+            {subCategoryOptions.length > 0 && (
+              <Select
+                aria-label={t("subtopics_aria")}
+                placeholder={t("all_subtopics")}
+                data={subCategoryOptions}
+                value={subCategoryId === ALL_CATEGORIES ? null : subCategoryId}
+                onChange={(v) => setSubCategoryId(v ?? ALL_CATEGORIES)}
+                clearable
+                size="sm"
+                radius="xl"
+                comboboxProps={{ withinPortal: true }}
+                className="w-full! shrink-0! sm:w-[220px]!"
+                classNames={{
+                  input:
+                    "border-gray-200! bg-white/70! dark:border-white/10! dark:bg-white/[0.04]!",
+                }}
+              />
+            )}
+          </div>
         </Container>
       </div>
 

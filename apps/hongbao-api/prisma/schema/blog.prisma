@@ -1,38 +1,61 @@
 model Blog {
-  id          String          @id @default(uuid())
-  title       String
-  slug        String          @unique
-  excerpt     String
+  id            String           @id @default(uuid())
+  title         String
+  slug          String           @unique
+  excerpt       String
   // HTML produced by the dashboard's CustomRichTextEditor.
-  content     String
-  categoryId  String
+  content       String
+  categoryId    String
+  // Optional; must belong to `categoryId` (checked in BlogService).
+  subCategoryId String?
   // First image in `content` (http/https only), set on every save. Used as the
   // preview-card thumbnail; null falls back to the category gradient.
-  coverImage  String?
+  coverImage    String?
   // Optional listening audio (R2 public URL) played above the article body.
-  audioUrl    String?
+  audioUrl      String?
   // Estimated from `content` on every save.
-  readMinutes Int             @default(1)
-  published   Boolean         @default(false)
+  readMinutes   Int              @default(1)
+  published     Boolean          @default(false)
   // Set the first time the post is published; kept if it is unpublished later.
-  publishedAt DateTime?
-  authorId    String?
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
+  publishedAt   DateTime?
+  authorId      String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
   // Restrict: a category can't be deleted while posts still use it.
-  category    BlogCategory    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  author      User?           @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  category      BlogCategory     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  // Deleting a sub-category leaves its posts in the parent category.
+  subCategory   BlogSubCategory? @relation(fields: [subCategoryId], references: [id], onDelete: SetNull)
+  author        User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
 
   @@index([published, publishedAt])
   @@index([categoryId])
+  @@index([subCategoryId])
 }
 
 // Managed from the dashboard; separate from `Category`, which groups products.
 model BlogCategory {
-  id          String   @id @default(uuid())
-  name        String   @unique
+  id            String            @id @default(uuid())
+  name          String            @unique
+  description   String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  blogs         Blog[]
+  subCategories BlogSubCategory[]
+}
+
+// One category has many sub-categories; names are unique within a category.
+model BlogSubCategory {
+  id          String       @id @default(uuid())
+  name        String
   description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  categoryId  String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  // Cascade is safe: a category with posts can't be deleted (Blog -> Restrict),
+  // so only unused sub-categories are removed with it.
+  category    BlogCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   blogs       Blog[]
+
+  @@unique([categoryId, name])
+  @@index([categoryId])
 }

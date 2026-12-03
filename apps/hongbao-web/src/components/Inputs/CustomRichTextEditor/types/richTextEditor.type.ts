@@ -19,6 +19,7 @@ export type RichTextEditorCommand =
   | "pdf"
   | "advertisement"
   | "ruby"
+  | "annotation"
   | "columns";
 
 export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
@@ -42,5 +43,6 @@ export const ALL_RICH_TEXT_EDITOR_COMMANDS: RichTextEditorCommand[] = [
   "pdf",
   "advertisement",
   "ruby",
+  "annotation",
   "columns",
 ];

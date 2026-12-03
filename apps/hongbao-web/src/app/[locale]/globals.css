@@ -451,6 +451,20 @@ ruby[data-rt]::after {
   user-select: none;
 }
 
+/* CustomRichTextEditor - popup notes (Annotation mark).
+   Dotted underline hints that the word has a note; AnnotationPopup shows it
+   on hover/tap. Unscoped so it applies in the editor and in saved HTML. */
+span[data-annotation] {
+  text-decoration: underline dotted var(--color-hongbao-red-600);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+:where([data-mantine-color-scheme="dark"]) span[data-annotation] {
+  text-decoration-color: var(--color-night-red);
+}
+
 /* CustomRichTextEditor - saved HTML rendered outside the editor.
    Mirrors the typography of the editor's content area (Mantine body font
    size/line-height + @mantine/tiptap's paragraph spacing) so what learners

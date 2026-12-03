@@ -115,6 +115,7 @@ const useContainer = () => {
     currentTime,
     duration,
     rate: PLAYBACK_RATES[rateIndex],
+    hasStarted,
     showMiniPlayer: hasStarted && cardOutOfView && !miniDismissed,
     dismissMini,
     togglePlay,

@@ -2,14 +2,24 @@
 
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { PUBLIC_BLOG_STALE_TIME } from "@/app/[locale]/blogs/blogs.data";
-import { TBlog, TBlogCategory } from "@/types/blog.type";
-import { useMemo, useState } from "react";
+import { TBlog, TBlogCategory, TBlogSubCategory } from "@/types/blog.type";
+import { useDeferredValue, useMemo, useState } from "react";
 
 export const ALL_CATEGORIES = "All";
 
 const useContainer = () => {
   const [search, setSearch] = useState("");
-  const [categoryId, setCategoryId] = useState<string>(ALL_CATEGORIES);
+  // The input updates right away; the grid re-filters at low priority, so
+  // typing stays responsive however many cards are on screen.
+  const deferredSearch = useDeferredValue(search);
+  const [categoryId, setCategoryIdState] = useState<string>(ALL_CATEGORIES);
+  const [subCategoryId, setSubCategoryId] = useState<string>(ALL_CATEGORIES);
+
+  // Sub-categories belong to one category, so switching topic resets it.
+  const setCategoryId = (id: string) => {
+    setCategoryIdState(id);
+    setSubCategoryId(ALL_CATEGORIES);
+  };
 
   // The whole published list is small, so search/category filter client-side
   // for instant feedback instead of refetching per keystroke.
@@ -30,24 +40,44 @@ const useContainer = () => {
     return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
   }, [blogs]);
 
+  // Same idea one level down: the selected category's sub-categories that
+  // have at least one published post. Empty on "All".
+  const subCategories = useMemo<TBlogSubCategory[]>(() => {
+    if (categoryId === ALL_CATEGORIES) return [];
+    const byId = new Map<string, TBlogSubCategory>();
+    for (const b of blogs ?? []) {
+      if (b.categoryId === categoryId && b.subCategory) {
+        byId.set(b.subCategory.id, b.subCategory);
+      }
+    }
+    return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }, [blogs, categoryId]);
+
   const results = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
 
     return (blogs ?? []).filter((b) => {
       const matchesCategory =
         categoryId === ALL_CATEGORIES || b.categoryId === categoryId;
+      const matchesSubCategory =
+        subCategoryId === ALL_CATEGORIES || b.subCategoryId === subCategoryId;
       const matchesSearch =
         !q ||
         b.title.toLowerCase().includes(q) ||
         b.excerpt.toLowerCase().includes(q);
 
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesSubCategory && matchesSearch;
     });
-  }, [blogs, search, categoryId]);
+  }, [blogs, deferredSearch, categoryId, subCategoryId]);
+
+  const subCategoryOptions = useMemo(
+    () => subCategories.map((s) => ({ value: s.id, label: s.name })),
+    [subCategories],
+  );
 
   // Lead with the newest post only on the unfiltered view; once the reader
   // searches or picks a topic, every match goes into the plain grid.
-  const isFiltering = !!search.trim() || categoryId !== ALL_CATEGORIES;
+  const isFiltering = !!deferredSearch.trim() || categoryId !== ALL_CATEGORIES;
   const featured = !isFiltering ? (results[0] ?? null) : null;
   const rest = featured ? results.slice(1) : results;
 
@@ -57,6 +87,9 @@ const useContainer = () => {
     categoryId,
     setCategoryId,
     categories,
+    subCategoryId,
+    setSubCategoryId,
+    subCategoryOptions,
     featured,
     rest,
     total: results.length,

@@ -1,7 +1,12 @@
 import { REVENUE } from "@/constants/DashboardRoutes";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import { SimpleGrid } from "@mantine/core";
-import { IconBooks, IconClockHour4, IconCoin, IconUsers } from "@tabler/icons-react";
+import {
+  IconBooks,
+  IconClockHour4,
+  IconCoin,
+  IconUsers,
+} from "@tabler/icons-react";
 import { TDashboardStats } from "../../../../types/dashboardOverview.type";
 import StatCard from "../../../StatCard/StatCard";
 

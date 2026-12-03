@@ -37,11 +37,7 @@ const EditDrawer = () => {
               label="Price"
               min={0}
             />
-            <CustomSwitch
-              control={form.control}
-              name="isFree"
-              label="Free"
-            />
+            <CustomSwitch control={form.control} name="isFree" label="Free" />
             <CustomSwitch
               control={form.control}
               name="published"

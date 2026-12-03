@@ -9,6 +9,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { Noto_Sans_Myanmar } from "next/font/google";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/constants/site";
 
 const myanmarFont = Noto_Sans_Myanmar({
   subsets: ["myanmar"],
@@ -16,8 +17,13 @@ const myanmarFont = Noto_Sans_Myanmar({
 });
 
 export const metadata: Metadata = {
-  title: "Hong Bao",
+  // Lets pages use relative URLs for canonical / Open Graph / Twitter tags.
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | Hong Bao` },
   description: "Chinese online class",
+  applicationName: "Hong Bao",
+  openGraph: { type: "website", siteName: SITE_NAME },
+  twitter: { card: "summary_large_image" },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -53,7 +59,6 @@ export default async function RootLayout({
       {...mantineHtmlProps}
     >
       <head>
-        <title>Hong Bao - Chinese Online Class</title>
         <SafeColorSchemeScript />
       </head>
       <body className="min-h-full flex flex-col">

@@ -5,10 +5,12 @@ import { useRouter } from "@/i18n/navigation";
 import { DatesRangeValue } from "@mantine/dates";
 import { useState } from "react";
 import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
+import useBlogSubCategories from "../../../../hooks/data-fetching/useBlogSubCategories";
 import { TDashboardBlogPage } from "../../types/blog.type";
 
 type TFilters = {
   categoryId?: string | null;
+  subCategoryId?: string | null;
   start_date?: string | null;
   end_date?: string | null;
 };
@@ -21,6 +23,8 @@ const useContainer = () => {
 
   const { blogCategoryDropdownData, isLoading: isCategoriesLoading } =
     useBlogCategories();
+  const { blogSubCategoryDropdownData, isLoading: isSubCategoriesLoading } =
+    useBlogSubCategories(filters.categoryId);
 
   // Empty values are dropped so they don't reach the API as `?categoryId=`.
   const activeFilters = Object.fromEntries(
@@ -47,15 +51,23 @@ const useContainer = () => {
     setPage(1);
   };
 
+  // A sub-category only exists within its category, so reset it too.
   const handleCategoryChange = (categoryId: string | null) =>
-    updateFilters({ categoryId });
+    updateFilters({ categoryId, subCategoryId: null });
 
-  // DateRangeInput yields "YYYY-MM-DD" strings; either end may be null mid-pick.
-  const handleDateRangeChange = ([start, end]: DatesRangeValue) =>
+  const handleSubCategoryChange = (subCategoryId: string | null) =>
+    updateFilters({ subCategoryId });
+
+  // DateRangeInput yields "YYYY-MM-DD" strings. The first click of a pick
+  // emits [start, null]; skip it so a half-picked range doesn't send its own
+  // request. Clearing ([null, null]) and full ranges still apply.
+  const handleDateRangeChange = ([start, end]: DatesRangeValue) => {
+    if (!!start !== !!end) return;
     updateFilters({
       start_date: start ? String(start) : null,
       end_date: end ? String(end) : null,
     });
+  };
 
   const handleLimitChange = (value: string | null) => {
     setLimit(value ?? DEFAULT_PAGE_SIZE);
@@ -73,6 +85,10 @@ const useContainer = () => {
     blogCategoryDropdownData,
     isCategoriesLoading,
     handleCategoryChange,
+    subCategoryId: filters.subCategoryId ?? null,
+    blogSubCategoryDropdownData,
+    isSubCategoriesLoading,
+    handleSubCategoryChange,
     handleDateRangeChange,
     page,
     setPage,

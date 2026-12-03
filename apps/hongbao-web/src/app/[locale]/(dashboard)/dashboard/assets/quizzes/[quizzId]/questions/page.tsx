@@ -5,12 +5,7 @@ import CustomTable from "@/components/CustomTable/CustomTable";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import DeleteDialog from "@/components/Modals/DeleteDialog/DeleteDialog";
 import { DASHBOARD, QUIZZES_LIST } from "@/constants/DashboardRoutes";
-import {
-  ActionIcon,
-  Box,
-  Button,
-  Group,
-} from "@mantine/core";
+import { ActionIcon, Box, Button, Group } from "@mantine/core";
 import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { TQuestion } from "../../types/question.type";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";

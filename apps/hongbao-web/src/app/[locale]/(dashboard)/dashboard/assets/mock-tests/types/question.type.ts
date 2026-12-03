@@ -35,7 +35,11 @@ export type TQuestion = {
     options: string[] | TMultipleChoiceOption[];
     question: string;
     answers?: string[];
-    questions?: string[] | TRearrangeWord[] | TMatchingQuestion[] | TMultipleChoiceItem[]
+    questions?:
+      | string[]
+      | TRearrangeWord[]
+      | TMatchingQuestion[]
+      | TMultipleChoiceItem[]
       | TMultipleChoiceItem[];
   };
   createdAt: string;

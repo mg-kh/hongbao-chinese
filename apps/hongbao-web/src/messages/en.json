@@ -234,7 +234,7 @@
       "primary_nav_aria": "Primary",
       "home": "Home",
       "shop": "Shop",
-      "reading_blogs": "Reading Blogs",
+      "reading_blogs": "Blogs",
       "privacy_policy": "Privacy Policy",
       "account": "Account",
       "profile": "Profile",
@@ -325,15 +325,16 @@
   },
   "Blogs": {
     "ListPage": {
-      "title": "Hong Bao Journal",
+      "title": "Hong Bao Blog",
       "subtitle": "Grammar breakdowns, exam strategy, and culture notes from our teaching team.",
       "search_placeholder": "Search articles...",
       "search_aria": "Search articles",
       "all": "All",
       "empty_title": "No articles found",
       "empty_body": "Try a different search term or category.",
-      "eyebrow": "From the classroom",
       "topics_aria": "Filter by topic",
+      "subtopics_aria": "Filter by sub-topic",
+      "all_subtopics": "All sub-topics",
       "latest": "Latest articles"
     },
     "FeaturedArticle": {

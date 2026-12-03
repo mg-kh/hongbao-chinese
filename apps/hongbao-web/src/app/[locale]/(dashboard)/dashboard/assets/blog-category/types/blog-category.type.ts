@@ -4,5 +4,5 @@ export type TBlogCategoryRes = {
   description: string | null;
   createdAt: string;
   updatedAt: string;
-  _count?: { blogs: number };
+  _count?: { blogs: number; subCategories: number };
 };

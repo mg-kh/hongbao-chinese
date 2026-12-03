@@ -5,6 +5,9 @@ export type TBlogCategory = {
   description?: string | null;
 };
 
+/** A blog sub-category; each belongs to exactly one `TBlogCategory`. */
+export type TBlogSubCategory = { id: string; name: string };
+
 /** Published post as returned by the public `blogs` list (no body). */
 export type TBlog = {
   id: string;
@@ -13,12 +16,15 @@ export type TBlog = {
   excerpt: string;
   categoryId: string;
   category: Pick<TBlogCategory, "id" | "name">;
+  subCategoryId: string | null;
+  subCategory: TBlogSubCategory | null;
   /** First image in the post body; null when it has none. */
   coverImage: string | null;
   /** Optional listening audio (R2 URL); null when the post has none. */
   audioUrl: string | null;
   readMinutes: number;
   publishedAt: string | null;
+  updatedAt: string;
 };
 
 /** Public `blogs/:slug` response. */

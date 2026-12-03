@@ -1,11 +1,4 @@
-import {
-  Box,
-  Group,
-  Loader,
-  Stack,
-  Text,
-  UnstyledButton,
-} from "@mantine/core";
+import { Box, Group, Loader, Stack, Text, UnstyledButton } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconMusic, IconUpload, IconX } from "@tabler/icons-react";
 import { UseFormReturn } from "react-hook-form";

@@ -9,7 +9,9 @@ import { withErrorHandling } from '../utils/withErrorHandling';
 import { CreateBlogCategoryDto } from './dto/create-blog-category.dto';
 import { UpdateBlogCategoryDto } from './dto/update-blog-category.dto';
 
-const blogCountInclude = { _count: { select: { blogs: true } } } as const;
+const blogCountInclude = {
+  _count: { select: { blogs: true, subCategories: true } },
+} as const;
 
 @Injectable()
 export class BlogCategoryService {
@@ -54,7 +56,8 @@ export class BlogCategoryService {
   }
 
   // Posts are never deleted along with their category (relation is Restrict),
-  // so give a clear message instead of a generic foreign-key error.
+  // so give a clear message instead of a generic foreign-key error. Its
+  // (then unused) sub-categories are removed with it (relation is Cascade).
   async remove(id: string) {
     return withErrorHandling(async () => {
       const blogCount = await this.prisma.blog.count({

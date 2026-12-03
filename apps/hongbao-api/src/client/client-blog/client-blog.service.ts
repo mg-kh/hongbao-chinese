@@ -14,11 +14,14 @@ const blogSummarySelect = {
   excerpt: true,
   categoryId: true,
   category: { select: { id: true, name: true } },
+  subCategoryId: true,
+  subCategory: { select: { id: true, name: true } },
   coverImage: true,
   // Cards show an "Audio" badge when a post has listening audio.
   audioUrl: true,
   readMinutes: true,
   publishedAt: true,
+  updatedAt: true,
 } satisfies Prisma.BlogSelect;
 
 const publishedOrder = { publishedAt: 'desc' } as const;
@@ -27,10 +30,14 @@ const publishedOrder = { publishedAt: 'desc' } as const;
 export class ClientBlogService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll({ categoryId }: FilterClientBlogDto) {
+  async findAll({ categoryId, subCategoryId }: FilterClientBlogDto) {
     return withErrorHandling(async () => {
       const res = await this.prisma.blog.findMany({
-        where: { published: true, ...(categoryId ? { categoryId } : {}) },
+        where: {
+          published: true,
+          ...(categoryId ? { categoryId } : {}),
+          ...(subCategoryId ? { subCategoryId } : {}),
+        },
         orderBy: publishedOrder,
         select: blogSummarySelect,
       });

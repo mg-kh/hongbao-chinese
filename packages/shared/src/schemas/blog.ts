@@ -18,6 +18,8 @@ const BlogBaseSchema = z.object({
   excerpt: z.string().trim().min(1).max(500),
   content: z.string().trim().min(1),
   categoryId: z.string().min(1),
+  // Optional; must be a sub-category of `categoryId`.
+  subCategoryId: z.string().min(1).nullish(),
   published: z.boolean(),
   // Optional listening audio uploaded to R2 via `dashboard/upload-audio`.
   audioUrl: z.string().trim().url().max(2048).nullish(),
@@ -35,6 +37,7 @@ export type UpdateBlogRequest = z.input<typeof UpdateBlogSchema>;
 
 export const FilterBlogSchema = z.object({
   categoryId: z.string().optional(),
+  subCategoryId: z.string().optional(),
 });
 export type FilterBlogQuery = z.input<typeof FilterBlogSchema>;
 
@@ -49,6 +52,28 @@ export type CreateBlogCategoryRequest = z.input<
 export const UpdateBlogCategorySchema = CreateBlogCategorySchema.partial();
 export type UpdateBlogCategoryRequest = z.input<
   typeof UpdateBlogCategorySchema
+>;
+
+export const CreateBlogSubCategorySchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  description: z.string().trim().max(500).nullish(),
+  categoryId: z.string().min(1),
+});
+export type CreateBlogSubCategoryRequest = z.input<
+  typeof CreateBlogSubCategorySchema
+>;
+
+export const UpdateBlogSubCategorySchema =
+  CreateBlogSubCategorySchema.partial();
+export type UpdateBlogSubCategoryRequest = z.input<
+  typeof UpdateBlogSubCategorySchema
+>;
+
+export const FilterBlogSubCategorySchema = z.object({
+  categoryId: z.string().optional(),
+});
+export type FilterBlogSubCategoryQuery = z.input<
+  typeof FilterBlogSubCategorySchema
 >;
 
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected YYYY-MM-DD");

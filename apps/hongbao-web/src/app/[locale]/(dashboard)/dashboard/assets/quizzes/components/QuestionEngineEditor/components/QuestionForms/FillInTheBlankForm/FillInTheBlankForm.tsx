@@ -25,8 +25,8 @@ const FillInTheBlankForm = () => {
         <div className="flex flex-col gap-0.5">
           <Text fw={600}>Correct answer</Text>
           <Text size="xs" c="dimmed">
-            Type exactly what the learner should enter. Extra spaces and
-            letter case are ignored when grading.
+            Type exactly what the learner should enter. Extra spaces and letter
+            case are ignored when grading.
           </Text>
         </div>
         <CustomTextInput

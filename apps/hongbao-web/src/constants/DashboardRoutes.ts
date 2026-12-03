@@ -18,6 +18,7 @@ export const ATTACH_QUIZ = "/dashboard/assets/attach-quizzes";
 export const MOCK_TEST_LIST = "/dashboard/assets/mock-tests";
 export const BLOG_LIST = "/dashboard/assets/blogs";
 export const BLOG_CATEGORY_LIST = "/dashboard/assets/blog-category";
+export const BLOG_SUB_CATEGORY_LIST = "/dashboard/assets/blog-sub-category";
 export const BLOG_EDITOR = (blogId?: string) =>
   blogId
     ? `/dashboard/assets/blogs/editor/${blogId}`

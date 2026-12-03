@@ -15,9 +15,11 @@ const schema = z.object({
 });
 type FormField = z.infer<typeof schema>;
 
-// Renaming a category changes how every post using it is displayed.
+// Renaming a category changes how every post using it is displayed;
+// deleting one also removes its sub-categories.
 const INVALIDATE_KEYS = [
   "blog_category",
+  "blog_sub_category",
   "blog",
   "public_blogs",
   "public_blog_detail",

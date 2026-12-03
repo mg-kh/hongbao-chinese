@@ -22,6 +22,7 @@ const ArticleAudioPlayer: React.FC<Props> = ({ src }) => {
     currentTime,
     duration,
     rate,
+    hasStarted,
     showMiniPlayer,
     dismissMini,
     togglePlay,
@@ -45,11 +46,15 @@ const ArticleAudioPlayer: React.FC<Props> = ({ src }) => {
     <>
       <audio ref={audioRef} src={src} preload="metadata" />
       <AudioPlayerCard ref={cardRef} {...controls} />
-      <MiniAudioPlayer
-        visible={showMiniPlayer}
-        onClose={dismissMini}
-        {...controls}
-      />
+      {/* Mounted only once playback has started: until then it can never
+          show, and it would re-render on every `timeupdate` for nothing. */}
+      {hasStarted && (
+        <MiniAudioPlayer
+          visible={showMiniPlayer}
+          onClose={dismissMini}
+          {...controls}
+        />
+      )}
     </>
   );
 };

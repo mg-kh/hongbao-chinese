@@ -48,6 +48,11 @@ const BlogCategoryPage = () => {
                 ),
               },
               {
+                id: "subCategories",
+                header: "Sub-categories",
+                element: (v) => <>{v._count?.subCategories ?? 0}</>,
+              },
+              {
                 id: "blogs",
                 header: "Posts",
                 element: (v) => <>{v._count?.blogs ?? 0}</>,

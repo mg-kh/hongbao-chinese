@@ -9,8 +9,10 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { useEditor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
+import AnnotationPopup from "@/components/AnnotationPopup/AnnotationPopup";
 import { useEffect, useState } from "react";
 import Advertisement from "../../extensions/Advertisement";
+import Annotation from "../../extensions/Annotation";
 import Audio from "../../extensions/Audio";
 import AudioPlaceholder from "../../extensions/AudioPlaceholder";
 import { Column, Columns } from "../../extensions/Columns";
@@ -30,6 +32,7 @@ import {
   RichTextEditorCommand,
 } from "../../types/richTextEditor.type";
 import AdvertisementControl from "./components/AdvertisementControl/AdvertisementControl";
+import AnnotationControl from "./components/AnnotationControl/AnnotationControl";
 import AudioControl from "./components/AudioControl/AudioControl";
 import ColumnsControl from "./components/ColumnsControl/ColumnsControl";
 import TextColorControl from "./components/TextColorControl/TextColorControl";
@@ -73,6 +76,7 @@ const editorExtensions = [
     },
   }),
   Ruby,
+  Annotation,
   TextHighlight,
   TextColor,
   ResizableImage.configure({
@@ -134,6 +138,8 @@ const RichTextEditorField: React.FC<Props> = ({
   // the sync effect below, so this must not track `value` on every render.
   const [initialValue] = useState(value);
   const [isPreview, setIsPreview] = useState(false);
+  // Callback-ref state so AnnotationPopup binds as soon as the content mounts.
+  const [contentElement, setContentElement] = useState<HTMLDivElement | null>(null);
   const { deleteMedia } = useMediaStorage();
 
   const isEnabled = (command: RichTextEditorCommand) =>
@@ -364,9 +370,10 @@ const RichTextEditorField: React.FC<Props> = ({
                 </RichTextEditor.ControlsGroup>
               )}
 
-              {isEnabled("ruby") && (
+              {anyEnabled("ruby", "annotation") && (
                 <RichTextEditor.ControlsGroup>
-                  <RubyControl />
+                  {isEnabled("ruby") && <RubyControl />}
+                  {isEnabled("annotation") && <AnnotationControl />}
                 </RichTextEditor.ControlsGroup>
               )}
 
@@ -376,8 +383,11 @@ const RichTextEditorField: React.FC<Props> = ({
           </BubbleMenu>
         )}
 
-        <RichTextEditor.Content mih={minHeight} />
+        <RichTextEditor.Content ref={setContentElement} mih={minHeight} />
       </RichTextEditor>
+
+      {/* Same hover popup readers get - in edit and preview mode. */}
+      <AnnotationPopup container={contentElement} />
     </Input.Wrapper>
   );
 };

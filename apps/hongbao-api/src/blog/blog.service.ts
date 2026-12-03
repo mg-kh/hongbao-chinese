@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { R2Service } from '../r2/r2.service';
@@ -15,6 +19,7 @@ const authorSelect = {
 } as const;
 
 const categorySelect = { select: { id: true, name: true } } as const;
+const subCategorySelect = { select: { id: true, name: true } } as const;
 
 // The list omits `content` - it can be large and the table never shows it.
 const blogListSelect = {
@@ -24,6 +29,8 @@ const blogListSelect = {
   excerpt: true,
   categoryId: true,
   category: categorySelect,
+  subCategoryId: true,
+  subCategory: subCategorySelect,
   coverImage: true,
   readMinutes: true,
   published: true,
@@ -40,8 +47,31 @@ export class BlogService {
     private readonly r2Service: R2Service,
   ) {}
 
+  // A post's sub-category must belong to its category.
+  private async assertSubCategoryInCategory(
+    subCategoryId: string,
+    categoryId: string,
+  ) {
+    const sub = await this.prisma.blogSubCategory.findUnique({
+      where: { id: subCategoryId },
+      select: { categoryId: true },
+    });
+    if (!sub) throw new BadRequestException('Sub-category not found');
+    if (sub.categoryId !== categoryId) {
+      throw new BadRequestException(
+        'Sub-category does not belong to the selected category',
+      );
+    }
+  }
+
   async create(authorId: string, { published, ...data }: CreateBlogDto) {
     return withErrorHandling(async () => {
+      if (data.subCategoryId) {
+        await this.assertSubCategoryInCategory(
+          data.subCategoryId,
+          data.categoryId,
+        );
+      }
       const res = await this.prisma.blog.create({
         data: {
           ...data,
@@ -51,7 +81,11 @@ export class BlogService {
           coverImage: firstImageUrl(data.content),
           authorId,
         },
-        include: { author: authorSelect, category: categorySelect },
+        include: {
+          author: authorSelect,
+          category: categorySelect,
+          subCategory: subCategorySelect,
+        },
       });
       return successResponse({ data: res });
     });
@@ -59,6 +93,7 @@ export class BlogService {
 
   async findAll({
     categoryId,
+    subCategoryId,
     start_date,
     end_date,
     page,
@@ -67,6 +102,7 @@ export class BlogService {
     return withErrorHandling(async () => {
       const where: Prisma.BlogWhereInput = {
         ...(categoryId && { categoryId }),
+        ...(subCategoryId && { subCategoryId }),
         ...((start_date || end_date) && {
           createdAt: {
             ...(start_date && {
@@ -104,7 +140,11 @@ export class BlogService {
     return withErrorHandling(async () => {
       const blog = await this.prisma.blog.findUnique({
         where: { id },
-        include: { author: authorSelect, category: categorySelect },
+        include: {
+          author: authorSelect,
+          category: categorySelect,
+          subCategory: subCategorySelect,
+        },
       });
       if (!blog) throw new NotFoundException('Blog not found');
       return successResponse({ data: blog });
@@ -115,14 +155,34 @@ export class BlogService {
     return withErrorHandling(async () => {
       const existing = await this.prisma.blog.findUnique({
         where: { id },
-        select: { publishedAt: true, audioUrl: true },
+        select: {
+          publishedAt: true,
+          audioUrl: true,
+          categoryId: true,
+          subCategoryId: true,
+        },
       });
       if (!existing) throw new NotFoundException('Blog not found');
+
+      const categoryId = data.categoryId ?? existing.categoryId;
+      const categoryChanged = categoryId !== existing.categoryId;
+      // Changing the category without picking a new sub-category drops the
+      // old one, which belongs to the previous category.
+      const subCategoryId =
+        data.subCategoryId !== undefined
+          ? data.subCategoryId
+          : categoryChanged
+            ? null
+            : existing.subCategoryId;
+      if (data.subCategoryId) {
+        await this.assertSubCategoryInCategory(data.subCategoryId, categoryId);
+      }
 
       const res = await this.prisma.blog.update({
         where: { id },
         data: {
           ...data,
+          subCategoryId,
           ...(data.content !== undefined && {
             readMinutes: estimateReadMinutes(data.content),
             coverImage: firstImageUrl(data.content),
@@ -131,7 +191,11 @@ export class BlogService {
           ...(data.published &&
             !existing.publishedAt && { publishedAt: new Date() }),
         },
-        include: { author: authorSelect, category: categorySelect },
+        include: {
+          author: authorSelect,
+          category: categorySelect,
+          subCategory: subCategorySelect,
+        },
       });
 
       // The audio was replaced or removed: drop the old file from R2.

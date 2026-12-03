@@ -93,4 +93,6 @@ const BlogCard: React.FC<Props> = ({ blog }) => {
   );
 };
 
-export default BlogCard;
+// Memoized: the list page re-renders on every filter change, but a card only
+// changes when its post does (query data keeps stable references).
+export default React.memo(BlogCard);

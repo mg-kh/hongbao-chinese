@@ -43,6 +43,7 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { TelegramModule } from './telegram/telegram.module';
 import { BlogModule } from './blog/blog.module';
 import { BlogCategoryModule } from './blog-category/blog-category.module';
+import { BlogSubCategoryModule } from './blog-sub-category/blog-sub-category.module';
 import { ClientBlogModule } from './client/client-blog/client-blog.module';
 
 @Module({
@@ -105,6 +106,7 @@ import { ClientBlogModule } from './client/client-blog/client-blog.module';
     ClientFeedbackModule,
     BlogModule,
     BlogCategoryModule,
+    BlogSubCategoryModule,
     ClientBlogModule,
   ],
   controllers: [AppController],

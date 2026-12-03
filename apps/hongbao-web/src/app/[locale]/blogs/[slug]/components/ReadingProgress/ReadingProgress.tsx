@@ -10,7 +10,7 @@ interface Props {
 
 /** Thin progress bar pinned to the top of the viewport while reading. */
 const ReadingProgress: React.FC<Props> = ({ targetRef }) => {
-  const { progress } = useContainer(targetRef);
+  const { barRef } = useContainer(targetRef);
 
   return (
     <div
@@ -18,8 +18,9 @@ const ReadingProgress: React.FC<Props> = ({ targetRef }) => {
       className="pointer-events-none! fixed! inset-x-0! top-0! z-[300]! h-[3px]!"
     >
       <div
+        ref={barRef}
         className="h-full! origin-left! bg-gradient-to-r! from-hongbao-red-500! to-hongbao-gold-500! dark:from-night-red! dark:to-night-gold!"
-        style={{ transform: `scaleX(${progress})` }}
+        style={{ transform: "scaleX(0)" }}
       />
     </div>
   );

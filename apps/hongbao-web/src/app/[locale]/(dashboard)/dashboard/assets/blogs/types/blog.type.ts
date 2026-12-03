@@ -5,6 +5,8 @@ export type TDashboardBlogRes = {
   excerpt: string;
   categoryId: string;
   category: { id: string; name: string };
+  subCategoryId: string | null;
+  subCategory: { id: string; name: string } | null;
   readMinutes: number;
   published: boolean;
   publishedAt: string | null;

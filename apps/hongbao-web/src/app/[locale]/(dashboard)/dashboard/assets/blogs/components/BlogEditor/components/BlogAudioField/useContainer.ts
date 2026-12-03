@@ -18,9 +18,7 @@ const useContainer = ({ form }: Props) => {
   const { uploadMedia, deleteMedia } = useMediaStorage();
   const audioUrl = useWatch({ control, name: "audioUrl" });
   // Set only for a file uploaded in this session (not yet saved on the post).
-  const [uploadedFile, setUploadedFile] = useState<TUploadedAudio | null>(
-    null,
-  );
+  const [uploadedFile, setUploadedFile] = useState<TUploadedAudio | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 

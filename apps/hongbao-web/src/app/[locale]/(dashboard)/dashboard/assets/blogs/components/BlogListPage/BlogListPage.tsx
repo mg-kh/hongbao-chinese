@@ -14,6 +14,7 @@ import {
   Pagination,
   Select,
   Stack,
+  Text,
 } from "@mantine/core";
 import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
@@ -31,6 +32,10 @@ const BlogListPage = () => {
     blogCategoryDropdownData,
     isCategoriesLoading,
     handleCategoryChange,
+    subCategoryId,
+    blogSubCategoryDropdownData,
+    isSubCategoriesLoading,
+    handleSubCategoryChange,
     handleDateRangeChange,
     page,
     setPage,
@@ -98,6 +103,19 @@ const BlogListPage = () => {
                   isCategoriesLoading ? <Loader size="xs" /> : undefined
                 }
               />
+              <Select
+                placeholder="All sub-categories"
+                data={blogSubCategoryDropdownData}
+                value={subCategoryId}
+                onChange={handleSubCategoryChange}
+                disabled={!categoryId}
+                clearable
+                searchable
+                w={{ base: "100%", sm: 220 }}
+                rightSection={
+                  isSubCategoriesLoading ? <Loader size="xs" /> : undefined
+                }
+              />
               <DateRangeInput
                 aria-label="Created date"
                 onChange={handleDateRangeChange}
@@ -115,9 +133,16 @@ const BlogListPage = () => {
               id: "category",
               header: "Category",
               element: (v) => (
-                <Badge color={categoryBadge(v.categoryId)} variant="light">
-                  {v.category.name}
-                </Badge>
+                <Stack gap={2} align="flex-start">
+                  <Badge color={categoryBadge(v.categoryId)} variant="light">
+                    {v.category.name}
+                  </Badge>
+                  {v.subCategory && (
+                    <Text size="xs" c="dimmed">
+                      {v.subCategory.name}
+                    </Text>
+                  )}
+                </Stack>
               ),
             },
             {

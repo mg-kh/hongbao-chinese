@@ -24,6 +24,8 @@ const useContainer = (rawHtml: string) => {
   const html = useMemo(() => restoreTrailingBreaks(rawHtml), [rawHtml]);
   const containerRef = useRef<HTMLDivElement>(null);
   const [advertisementSlots, setAdvertisementSlots] = useState<HTMLElement[]>([]);
+  // State (not just the ref) so AnnotationPopup re-binds once the div mounts.
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
 
   // The editor persists `advertisement` nodes as empty placeholder divs (no
   // AdSense script in the stored HTML) - after each (re)render of the raw
@@ -37,9 +39,10 @@ const useContainer = (rawHtml: string) => {
       slot.innerHTML = "";
     });
     setAdvertisementSlots(slots);
+    setContainer(container);
   }, [html]);
 
-  return { html, containerRef, advertisementSlots };
+  return { html, containerRef, container, advertisementSlots };
 };
 
 export default useContainer;
