@@ -26,6 +26,7 @@ export const BLOG_EDITOR = (blogId?: string) =>
 
 // Users
 export const USERS = "/dashboard/users";
+export const USER_DETAIL = (userId: string) => `/dashboard/users/${userId}`;
 export const PURCHASES_APPROVED = "/dashboard/users/purchases/approved";
 export const PURCHASES_PENDING = "/dashboard/users/purchases/pending-approved";
 export const PURCHASES_REJECTED = "/dashboard/users/purchases/rejected";

@@ -15,6 +15,7 @@ import {
   GearIcon,
   HouseSimpleIcon,
   ReceiptIcon,
+  TicketIcon,
 } from "@phosphor-icons/react";
 import useContainer from "./useContainer";
 
@@ -61,6 +62,12 @@ const SideBarNavigation = () => {
       href: `/profile/${userId}/purchase-history`,
       match: "purchase-history",
       icon: <ReceiptIcon size={17} weight="fill" />,
+    },
+    {
+      label: t("coupons"),
+      href: `/profile/${userId}/coupons`,
+      match: "coupons",
+      icon: <TicketIcon size={17} weight="fill" />,
     },
     {
       label: t("memo_space"),

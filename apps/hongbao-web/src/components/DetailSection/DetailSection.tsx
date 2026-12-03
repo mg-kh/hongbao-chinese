@@ -8,7 +8,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-/** Titled card used for each block of the purchase detail page. */
+/** Titled card used for each block of a dashboard detail page. */
 const DetailSection: React.FC<Props> = ({ title, icon, extra, children }) => (
   <Paper
     withBorder

@@ -15,10 +15,11 @@ const CustomNumberInput = <T extends FieldValues>({
     <Controller
       control={control}
       name={name}
-      render={({ field }) => {
+      render={({ field, fieldState }) => {
         return (
           <NumberInput
             {...field}
+            error={fieldState.error?.message}
             placeholder={`Please Enter ${props.label} here...`}
             {...props}
           />

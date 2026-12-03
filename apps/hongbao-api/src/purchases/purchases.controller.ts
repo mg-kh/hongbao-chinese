@@ -1,5 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 import { PurchaseApproveDto } from './dto/purchase-approve.dto';
 import { PurchasePaginationDto } from './dto/purchase-pagination.dto';
 import { PurchaseRejectDto } from './dto/purchase-reject.dto';
@@ -7,6 +9,7 @@ import { PurchasesService } from './purchases.service';
 
 @ApiTags('Dashboard - Purchases')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN)
 @Controller('dashboard/purchases')
 export class PurchasesController {
   constructor(private readonly purchasesService: PurchasesService) {}

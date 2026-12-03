@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { type EnrollmentStatus, type OrderStatus } from '@repo/shared';
@@ -45,6 +49,35 @@ const productLabel: Record<CheckoutProductType, string> = {
 type CheckoutProductType =
   CreateClientPurchaseDto['items'][number]['productType'];
 
+const toLineSnapshot = (product: ShopProduct, months: number) => {
+  const basePrice = product.price ?? 0;
+  const baseDays = perTimeToDurationDays(product.perTime);
+  // Lifetime products have no period to multiply.
+  if (baseDays === null) return { price: basePrice, durationDays: null };
+
+  const chosenMonths = Math.max(months, 1);
+  const perTime = product.perTime ?? 1;
+  const monthlyPrice =
+    perTime > 1 ? Math.round(basePrice / perTime) : basePrice;
+  return {
+    price: monthlyPrice * chosenMonths,
+    durationDays: perTimeToDurationDays(chosenMonths),
+  };
+};
+
+/** Amount `coupon` takes off a line costing `linePrice`, clamped to it. */
+const couponDiscountFor = (
+  coupon: { discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number },
+  linePrice: number,
+) => {
+  if (linePrice <= 0) return 0;
+  const raw =
+    coupon.discountType === 'PERCENTAGE'
+      ? (linePrice * coupon.discountValue) / 100
+      : coupon.discountValue;
+  return Math.min(Math.round(raw), linePrice);
+};
+
 @Injectable()
 export class ClientPurchaseService {
   constructor(private readonly prisma: PrismaService) {}
@@ -55,7 +88,7 @@ export class ClientPurchaseService {
 
       const purchaseItems: Prisma.PurchaseItemCreateManyPurchaseInput[] = [];
 
-      for (const { productType, productId } of items) {
+      for (const { productType, productId, months, promoCode } of items) {
         const product = await this.findPublishedProduct(productType, productId);
         if (!product) {
           throw new NotFoundException(
@@ -69,13 +102,23 @@ export class ClientPurchaseService {
           [ProductType.FLASHCARD]: { flashcardId: productId },
         }[productType];
 
-        // Name/price/duration are snapshotted.
-        const price = product.price ?? 0;
+        // Name/price/duration are snapshotted. The shop sells timed products
+        // by the month (price covers `perTime` months), so the line reflects
+        // the months the buyer chose, not the product's base period.
+        const { price, durationDays } = toLineSnapshot(product, months);
+        const coupon = promoCode
+          ? await this.findAppliedCoupon(userId, productWhere, promoCode, price)
+          : null;
         purchaseItems.push({
           ...productWhere,
           productName: product.title,
           price,
-          durationDays: perTimeToDurationDays(product.perTime),
+          durationDays,
+          ...(coupon && {
+            couponCode: coupon.code,
+            couponDiscount: coupon.discount,
+            couponRedemptionId: coupon.redemptionId,
+          }),
         });
       }
       // Access is only granted once an admin confirms the payment
@@ -107,6 +150,44 @@ export class ClientPurchaseService {
 
       return successResponse({ data: res });
     });
+  }
+
+  /**
+   * The redemption `coupon/apply` created when the buyer applied `code` to
+   * this product in the cart, not yet used by another order. Its discount is
+   * recomputed from the coupon so the order records what was actually taken
+   * off the line.
+   */
+  private async findAppliedCoupon(
+    userId: string,
+    productWhere: Prisma.CouponRedemptionWhereInput,
+    code: string,
+    linePrice: number,
+  ) {
+    const redemption = await this.prisma.couponRedemption.findFirst({
+      where: {
+        userId,
+        ...productWhere,
+        coupon: { code },
+        purchaseItem: null,
+      },
+      orderBy: { createdAt: 'desc' },
+      include: {
+        coupon: {
+          select: { code: true, discountType: true, discountValue: true },
+        },
+      },
+    });
+    if (!redemption) {
+      throw new BadRequestException(
+        `Coupon ${code} has not been applied to this item. Please apply it again.`,
+      );
+    }
+    return {
+      redemptionId: redemption.id,
+      code: redemption.coupon.code,
+      discount: couponDiscountFor(redemption.coupon, linePrice),
+    };
   }
 
   private addPurchaseItems(

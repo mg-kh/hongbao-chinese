@@ -5,54 +5,79 @@ import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { map } from "lodash";
+import dayjs from "dayjs";
+import { compact, map } from "lodash";
 import { useEffect } from "react";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import useCourse from "../../../../hooks/data-fetching/useCourses";
+import useFlashcards from "../../../../hooks/data-fetching/useFlashcards";
+import useMockTests from "../../../../hooks/data-fetching/useMockTests";
 import { TCouponRes } from "../../types/coupon.type";
 
-const schema = z.object({
-  code: z.string().min(1),
-  description: z.string().min(1),
-  discountType: z.enum(["PERCENTAGE", "FIXED"]),
-  discountValue: z.number().min(0),
-  usageLimit: z.number().min(1),
-  perUserLimit: z.number().min(1),
-  isActive: z.boolean(),
-  expiresAt: z.string().min(1),
-  courses: z
-    .array(
-      z.object({
-        courseId: z.string().min(1),
+const schema = z
+  .object({
+    code: z.string().min(1),
+    // Optional: the API stores it as nullable.
+    description: z.string(),
+    discountType: z.enum(["PERCENTAGE", "FIXED"]),
+    // NumberInput emits a string for partial input such as "010" or "1.",
+    // so coerce instead of rejecting it as "expected number".
+    discountValue: z.coerce
+      .number<string | number>()
+      .positive("Must be greater than 0"),
+    usageLimit: z.coerce.number<string | number>().int().min(1),
+    perUserLimit: z.coerce.number<string | number>().int().min(1),
+    isActive: z.boolean(),
+    // [start, end] as "YYYY-MM-DD"; both ends are required.
+    dateRange: z
+      .tuple([z.string().nullable(), z.string().nullable()])
+      .refine(([start, end]) => !!start && !!end, {
+        message: "Select a start and end date",
       }),
-    )
-    .min(1),
-});
-type FormField = z.infer<typeof schema>;
+    // Rows may be left blank; blanks are dropped on submit. At least one
+    // product (of any type) must be attached.
+    courses: z.array(z.object({ courseId: z.string().nullish() })),
+    mockTests: z.array(z.object({ mockTestId: z.string().nullish() })),
+    flashcards: z.array(z.object({ flashcardId: z.string().nullish() })),
+  })
+  .refine(
+    (v) =>
+      [
+        ...map(v.courses, "courseId"),
+        ...map(v.mockTests, "mockTestId"),
+        ...map(v.flashcards, "flashcardId"),
+      ].some(Boolean),
+    { message: "Attach at least one product", path: ["courses"] },
+  );
+type FormInput = z.input<typeof schema>;
+type FormField = z.output<typeof schema>;
+
+const toDateValue = (iso?: string | null) =>
+  iso ? dayjs(iso).format("YYYY-MM-DD") : null;
 
 const useContainer = () => {
   const { close, currentId } = useEditDrawer();
-  const form = useForm<FormField>({
+  const form = useForm<FormInput, unknown, FormField>({
     mode: "onChange",
     resolver: zodResolver(schema),
     defaultValues: {
       code: "",
       description: "",
       discountType: "PERCENTAGE",
-      discountValue: 0,
+      // Empty (not 0) so the placeholder shows it still needs a value; 0 would
+      // look filled in yet fail the "> 0" rule without showing an error.
+      discountValue: "",
       usageLimit: 1,
       perUserLimit: 1,
       isActive: true,
-      expiresAt: "",
-      courses: [
-        {
-          courseId: "",
-        },
-      ],
+      dateRange: [null, null],
+      courses: [{ courseId: "" }],
+      mockTests: [{ mockTestId: "" }],
+      flashcards: [{ flashcardId: "" }],
     },
   });
-  const { control, handleSubmit, reset, watch } = form;
+  const { control, handleSubmit, reset } = form;
   const {
     fields: courseFields,
     append: appendCourse,
@@ -61,7 +86,25 @@ const useContainer = () => {
     control,
     name: "courses" as never,
   });
+  const {
+    fields: mockTestFields,
+    append: appendMockTest,
+    remove: removeMockTest,
+  } = useFieldArray({
+    control,
+    name: "mockTests" as never,
+  });
+  const {
+    fields: flashcardFields,
+    append: appendFlashcard,
+    remove: removeFlashcard,
+  } = useFieldArray({
+    control,
+    name: "flashcards" as never,
+  });
   const { data: courseRes } = useCourse();
+  const { data: mockTestRes } = useMockTests();
+  const { data: flashcardRes } = useFlashcards();
   const { data: couponDetail, isFetching } = useApiQuery<
     { data: TCouponRes },
     TCouponRes
@@ -82,12 +125,17 @@ const useContainer = () => {
   });
 
   const handleFormSubmit = handleSubmit((data) => {
-    const { courses, expiresAt, ...rest } = data;
+    const { courses, mockTests, flashcards, dateRange, ...rest } = data;
+    const [startDate, endDate] = dateRange;
     save(
       {
         ...rest,
-        expiresAt: new Date(expiresAt).toISOString(),
-        courseIds: map(courses, (c) => c.courseId),
+        // Valid from the start of the first day through the end of the last.
+        startsAt: dayjs(startDate).startOf("day").toISOString(),
+        expiresAt: dayjs(endDate).endOf("day").toISOString(),
+        courseIds: compact(map(courses, (c) => c.courseId)),
+        mockTestIds: compact(map(mockTests, (m) => m.mockTestId)),
+        flashcardIds: compact(map(flashcards, (f) => f.flashcardId)),
       },
       {
         onSuccess: () => {
@@ -120,25 +168,52 @@ const useContainer = () => {
     if (currentId && couponDetail) {
       const courseIds =
         couponDetail.courseIds ?? map(couponDetail.courses, (c) => c.id);
+      const mockTestIds = map(couponDetail.mockTests, (m) => m.id);
+      const flashcardIds = map(couponDetail.flashcards, (f) => f.id);
       reset({
         code: couponDetail.code || "",
-        description: couponDetail.description || "",
+        description: couponDetail.description ?? "",
         discountType: couponDetail.discountType || "PERCENTAGE",
-        discountValue: couponDetail.discountValue || 0,
+        discountValue: couponDetail.discountValue ?? 0,
         usageLimit: couponDetail.usageLimit || 1,
         perUserLimit: couponDetail.perUserLimit || 1,
         isActive: couponDetail.isActive ?? true,
-        expiresAt: couponDetail.expiresAt
-          ? couponDetail.expiresAt.slice(0, 19).replace("T", " ")
-          : "",
+        dateRange: [
+          // Older coupons only have an expiry; start them from creation.
+          toDateValue(couponDetail.startsAt ?? couponDetail.createdAt),
+          toDateValue(couponDetail.expiresAt),
+        ],
         courses: courseIds.length
           ? map(courseIds, (id) => ({ courseId: id }))
           : [{ courseId: "" }],
+        mockTests: mockTestIds.length
+          ? map(mockTestIds, (id) => ({ mockTestId: id }))
+          : [{ mockTestId: "" }],
+        flashcards: flashcardIds.length
+          ? map(flashcardIds, (id) => ({ flashcardId: id }))
+          : [{ flashcardId: "" }],
       });
     }
   }, [couponDetail, reset, currentId]);
 
   const { isValid } = useCheckIsvalidSubmitButton({ form, isPending });
+
+  // The "attach at least one product" rule is a root-level refine, so RHF only
+  // surfaces its error after the course rows change. Derive it from the values
+  // instead, so it shows whenever it is what keeps the form invalid.
+  const [courses, mockTests, flashcards] = useWatch({
+    control,
+    name: ["courses", "mockTests", "flashcards"],
+  });
+  const hasProduct = [
+    ...map(courses, "courseId"),
+    ...map(mockTests, "mockTestId"),
+    ...map(flashcards, "flashcardId"),
+  ].some(Boolean);
+  const attachError =
+    form.formState.isDirty && !hasProduct
+      ? "Attach at least one product"
+      : undefined;
 
   return {
     handleFormSubmit,
@@ -147,11 +222,20 @@ const useContainer = () => {
     courseFields,
     appendCourse,
     removeCourse,
+    mockTestFields,
+    appendMockTest,
+    removeMockTest,
+    flashcardFields,
+    appendFlashcard,
+    removeFlashcard,
     isFetching,
     isPending,
     isDeletePending,
     isValid,
+    attachError,
     courseRes,
+    mockTestRes,
+    flashcardRes,
   };
 };
 

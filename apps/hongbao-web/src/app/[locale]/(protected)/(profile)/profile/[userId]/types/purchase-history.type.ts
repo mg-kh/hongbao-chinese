@@ -31,6 +31,10 @@ export type TMyPurchaseItem = {
   price: number;
   durationDays: number;
   quantity: number;
+  /** Coupon used on this line at checkout, if any. */
+  couponCode: string | null;
+  /** Amount the coupon took off `price`. */
+  couponDiscount: number;
   createdAt: string;
   course: { id: string; title: string } | null;
   mockTest: { id: string; title: string } | null;
