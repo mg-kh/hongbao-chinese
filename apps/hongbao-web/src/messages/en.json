@@ -554,7 +554,10 @@
       "wallet": "Wallet",
       "account_name": "Account name",
       "phone": "Phone",
-      "copy_aria": "Copy {label}"
+      "copy_aria": "Copy {label}",
+      "account_number": "Account / Phone No.",
+      "no_accounts": "No payment account is available right now. Please try again later or contact us.",
+      "load_error": "Couldn't load payment accounts. Please refresh the page."
     },
     "UploadProof": {
       "title": "Confirm payment",

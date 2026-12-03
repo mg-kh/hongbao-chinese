@@ -1,0 +1,18 @@
+import useApiQuery from "@/hooks/fetching/useApiQuery";
+import { TPublicBankAccount } from "../types/bank-account.type";
+
+/** Accounts users transfer to at checkout; managed in Dashboard > General. */
+const usePublicBankAccounts = () => {
+  const { data, isLoading, isError } = useApiQuery<
+    { data: TPublicBankAccount[] },
+    TPublicBankAccount[]
+  >({
+    url: "bank-accounts",
+    key: "public_bank_accounts",
+    select: (res) => res?.data,
+  });
+
+  return { accounts: data ?? [], isLoading, isError };
+};
+
+export default usePublicBankAccounts;

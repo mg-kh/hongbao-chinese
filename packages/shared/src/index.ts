@@ -18,5 +18,6 @@ export * from "./schemas/shop.js";
 export * from "./schemas/video.js";
 export * from "./schemas/revenue.js";
 export * from "./schemas/user.js";
+export * from "./schemas/general.js";
 export * from "./quiz-grading.js";
 export * from "./blog-content.js";

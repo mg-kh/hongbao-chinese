@@ -46,6 +46,8 @@ import { BlogCategoryModule } from './blog-category/blog-category.module';
 import { BlogSubCategoryModule } from './blog-sub-category/blog-sub-category.module';
 import { ClientBlogModule } from './client/client-blog/client-blog.module';
 import { UserModule } from './user/user.module';
+import { GeneralModule } from './general/general.module';
+import { ClientGeneralModule } from './client/client-general/client-general.module';
 
 @Module({
   imports: [
@@ -110,6 +112,8 @@ import { UserModule } from './user/user.module';
     BlogSubCategoryModule,
     ClientBlogModule,
     UserModule,
+    GeneralModule,
+    ClientGeneralModule,
   ],
   controllers: [AppController],
   providers: [

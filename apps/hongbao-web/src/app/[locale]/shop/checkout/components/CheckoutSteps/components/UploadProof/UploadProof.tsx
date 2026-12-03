@@ -1,6 +1,13 @@
 "use client";
 
-import { Box, Image, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
+import {
+  Box,
+  Image,
+  Stack,
+  Text,
+  TextInput,
+  UnstyledButton,
+} from "@mantine/core";
 import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
 import { CaretDownIcon, UploadSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
