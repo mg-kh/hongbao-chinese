@@ -53,6 +53,7 @@ const ProductCard: React.FC<Props> = ({
           <Image
             src={thumbnail}
             alt={title}
+            loading="lazy"
             fit="cover"
             radius="md"
             className={cn(

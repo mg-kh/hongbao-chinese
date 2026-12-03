@@ -20,8 +20,15 @@ const restoreTrailingBreaks = (html: string) =>
     // empty paragraph -> one empty line
     .replace(/<p(\s[^>]*)?><\/p>/g, "<p$1><br></p>");
 
+/**
+ * Lazy-loads images embedded in the stored HTML so long articles/lessons don't
+ * fetch every image up front. Skips <img> tags that already set `loading`.
+ */
+const lazyLoadImages = (html: string) =>
+  html.replace(/<img\b(?![^>]*\sloading=)/gi, '<img loading="lazy" decoding="async"');
+
 const useContainer = (rawHtml: string) => {
-  const html = useMemo(() => restoreTrailingBreaks(rawHtml), [rawHtml]);
+  const html = useMemo(() => lazyLoadImages(restoreTrailingBreaks(rawHtml)), [rawHtml]);
   const containerRef = useRef<HTMLDivElement>(null);
   const [advertisementSlots, setAdvertisementSlots] = useState<HTMLElement[]>([]);
   // State (not just the ref) so AnnotationPopup re-binds once the div mounts.

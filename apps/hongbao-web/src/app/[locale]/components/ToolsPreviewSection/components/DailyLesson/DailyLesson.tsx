@@ -58,6 +58,7 @@ const DailyLesson = () => {
                   <Stack gap={0}>
                     <Image
                       src="./assets/images/error.svg"
+                      loading="lazy"
                       w={100}
                       mx={"auto"}
                       alt=""
@@ -88,6 +89,7 @@ const DailyLesson = () => {
                   <Stack gap={0}>
                     <Image
                       src="./assets/images/correct.svg"
+                      loading="lazy"
                       w={100}
                       mx={"auto"}
                       alt=""

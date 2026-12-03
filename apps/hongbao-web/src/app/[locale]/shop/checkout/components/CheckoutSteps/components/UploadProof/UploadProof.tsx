@@ -63,6 +63,7 @@ const UploadProof = () => {
           <Image
             src="/assets/images/kpay_last_6_ditit.png"
             alt={t("where_find_alt")}
+            loading="lazy"
             radius={8}
             className="mt-2! max-w-[240px]!"
           />

@@ -113,6 +113,7 @@ const PaymentMethod = () => {
                       <Image
                         src={selected.qrImageUrl}
                         alt={t("qr_alt", { wallet: selected.bankName })}
+                        loading="lazy"
                         className="w-full! max-w-[172px]! shrink-0! rounded-lg! ring-1! ring-gray-200!"
                       />
                     )}

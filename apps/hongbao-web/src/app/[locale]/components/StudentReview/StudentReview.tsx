@@ -60,6 +60,7 @@ const StudentReview = () => {
                     <Avatar
                       key={item.id}
                       src="./assets/logo-head.svg"
+                      imageProps={{ loading: "lazy" }}
                       size={34}
                       radius="xl"
                       bg="var(--hb-tint-red)"
