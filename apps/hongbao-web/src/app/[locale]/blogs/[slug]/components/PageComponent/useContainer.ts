@@ -1,29 +1,34 @@
 "use client";
 
+import { PUBLIC_BLOG_STALE_TIME } from "@/app/[locale]/blogs/blogs.data";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
+import { TBlogDetail } from "@/types/blog.type";
 import { useParams } from "next/navigation";
-import { blogs, findBlogBySlug } from "../../../blogs.data";
+import { useRef } from "react";
 
 const useContainer = () => {
   const { slug } = useParams();
+  // Article body - the reading progress bar tracks scroll through it.
+  const articleRef = useRef<HTMLElement>(null);
 
-  const blog = findBlogBySlug(String(slug));
-
-  // Same category first, falling back to anything else, so the rail is never
-  // empty just because a category only has one post.
-  const related = blog
-    ? [
-        ...blogs.filter(
-          (b) => b.id !== blog.id && b.category === blog.category,
-        ),
-        ...blogs.filter(
-          (b) => b.id !== blog.id && b.category !== blog.category,
-        ),
-      ].slice(0, 3)
-    : [];
+  const { data: blog, isLoading } = useApiQuery<
+    { data: TBlogDetail },
+    TBlogDetail
+  >({
+    url: `blogs/${encodeURIComponent(String(slug))}`,
+    key: ["public_blog_detail", slug],
+    enabled: !!slug,
+    select: (data) => data?.data,
+    staleTime: PUBLIC_BLOG_STALE_TIME,
+    // A 404 means the post doesn't exist / isn't published - don't retry it.
+    retry: false,
+  });
 
   return {
     blog,
-    related,
+    articleRef,
+    related: blog?.related ?? [],
+    isLoading,
   };
 };
 

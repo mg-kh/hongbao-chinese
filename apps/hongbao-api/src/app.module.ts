@@ -41,6 +41,10 @@ import { ClientFeedbackModule } from './client/client-feedback/client-feedback.m
 import { LoggerModule } from './logger/logger.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { TelegramModule } from './telegram/telegram.module';
+import { BlogModule } from './blog/blog.module';
+import { BlogCategoryModule } from './blog-category/blog-category.module';
+import { BlogSubCategoryModule } from './blog-sub-category/blog-sub-category.module';
+import { ClientBlogModule } from './client/client-blog/client-blog.module';
 
 @Module({
   imports: [
@@ -100,6 +104,10 @@ import { TelegramModule } from './telegram/telegram.module';
     ShopModule,
     ClientPurchaseModule,
     ClientFeedbackModule,
+    BlogModule,
+    BlogCategoryModule,
+    BlogSubCategoryModule,
+    ClientBlogModule,
   ],
   controllers: [AppController],
   providers: [

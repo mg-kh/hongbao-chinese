@@ -2,6 +2,52 @@
 //// THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 //// ------------------------------------------------------
 
+Table Blog {
+  id String [pk]
+  title String [not null]
+  slug String [unique, not null]
+  excerpt String [not null]
+  content String [not null]
+  categoryId String [not null]
+  subCategoryId String
+  coverImage String
+  audioUrl String
+  readMinutes Int [not null, default: 1]
+  published Boolean [not null, default: false]
+  publishedAt DateTime
+  authorId String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  category BlogCategory [not null]
+  subCategory BlogSubCategory
+  author User
+}
+
+Table BlogCategory {
+  id String [pk]
+  name String [unique, not null]
+  description String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  blogs Blog [not null]
+  subCategories BlogSubCategory [not null]
+}
+
+Table BlogSubCategory {
+  id String [pk]
+  name String [not null]
+  description String
+  categoryId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  category BlogCategory [not null]
+  blogs Blog [not null]
+
+  indexes {
+    (categoryId, name) [unique]
+  }
+}
+
 Table Card {
   id String [pk]
   cnWord String [not null]
@@ -345,6 +391,7 @@ Table User {
   questions Question [not null]
   quizzes Quiz [not null]
   progresses UserProgress [not null]
+  blogs Blog [not null]
 }
 
 Table Video {
@@ -408,6 +455,14 @@ Enum Role {
   STUDENT
   STAFF
 }
+
+Ref: Blog.categoryId > BlogCategory.id [delete: Restrict]
+
+Ref: Blog.subCategoryId > BlogSubCategory.id [delete: Set Null]
+
+Ref: Blog.authorId > User.id [delete: Set Null]
+
+Ref: BlogSubCategory.categoryId > BlogCategory.id [delete: Cascade]
 
 Ref: Card.flashcardId > Flashcard.id [delete: Set Null]
 

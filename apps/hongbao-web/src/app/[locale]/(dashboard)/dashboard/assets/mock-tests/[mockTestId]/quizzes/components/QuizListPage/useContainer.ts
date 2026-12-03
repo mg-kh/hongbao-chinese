@@ -7,10 +7,7 @@ const useContainer = () => {
   const { open, opened } = useEditDrawer();
   const { mockTestId } = useParams();
 
-  const { data: quizzes, isLoading } = useApiQuery<
-    { data: TQuiz[] },
-    TQuiz[]
-  >({
+  const { data: quizzes, isLoading } = useApiQuery<{ data: TQuiz[] }, TQuiz[]>({
     url: `dashboard/mock-test/${mockTestId}/quiz`,
     enabled: !!mockTestId,
     select: (data) => data?.data,

@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import AdsenseBanner from "@/components/AdsenseBanner/AdsenseBanner";
+import AnnotationPopup from "@/components/AnnotationPopup/AnnotationPopup";
 import useContainer from "./useContainer";
 
 interface Props {
@@ -13,7 +14,8 @@ interface Props {
  * this replaces each one with the reusable `AdsenseBanner` component.
  */
 const RichTextContent: React.FC<Props> = ({ html, className }) => {
-  const { containerRef, advertisementSlots } = useContainer(html);
+  const { html: renderedHtml, containerRef, container, advertisementSlots } =
+    useContainer(html);
 
   return (
     <>
@@ -21,8 +23,10 @@ const RichTextContent: React.FC<Props> = ({ html, className }) => {
         ref={containerRef}
         // Keep author-typed spacing, matching the editor (.ProseMirror is pre-wrap).
         className={`flow-root whitespace-pre-wrap ${className ?? ""}`}
-        dangerouslySetInnerHTML={{ __html: html }} />
-      {advertisementSlots.map((slot, index) => createPortal(<AdsenseBanner key={index} />, slot))}
+        dangerouslySetInnerHTML={{ __html: renderedHtml }} />
+      {/* The key goes on the portal itself (3rd arg), not on its child. */}
+      {advertisementSlots.map((slot, index) => createPortal(<AdsenseBanner />, slot, String(index)))}
+      <AnnotationPopup container={container} />
     </>
   );
 };

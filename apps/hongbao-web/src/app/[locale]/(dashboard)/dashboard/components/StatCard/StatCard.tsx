@@ -41,12 +41,7 @@ const StatCard: React.FC<Props> = ({
       ) : (
         <Stack gap={6}>
           <Group justify="space-between" align="flex-start">
-            <ThemeIcon
-              variant="light"
-              color={color}
-              size={38}
-              radius="md"
-            >
+            <ThemeIcon variant="light" color={color} size={38} radius="md">
               <IconComp size={20} stroke={1.75} />
             </ThemeIcon>
 
@@ -54,7 +49,9 @@ const StatCard: React.FC<Props> = ({
               <Group
                 gap={2}
                 className={
-                  isUp ? "text-emerald-600 dark:text-night-green" : "text-hongbao-red-600 dark:text-night-red"
+                  isUp
+                    ? "text-emerald-600 dark:text-night-green"
+                    : "text-hongbao-red-600 dark:text-night-red"
                 }
               >
                 {isUp ? (

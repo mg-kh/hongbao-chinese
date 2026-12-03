@@ -9,8 +9,10 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { useEditor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
+import AnnotationPopup from "@/components/AnnotationPopup/AnnotationPopup";
 import { useEffect, useState } from "react";
 import Advertisement from "../../extensions/Advertisement";
+import Annotation from "../../extensions/Annotation";
 import Audio from "../../extensions/Audio";
 import AudioPlaceholder from "../../extensions/AudioPlaceholder";
 import { Column, Columns } from "../../extensions/Columns";
@@ -19,14 +21,22 @@ import PdfAttachment from "../../extensions/PdfAttachment";
 import PdfPlaceholder from "../../extensions/PdfPlaceholder";
 import ResizableImage from "../../extensions/ResizableImage";
 import Ruby from "../../extensions/Ruby";
+import TextColor from "../../extensions/TextColor";
+import TextHighlight from "../../extensions/TextHighlight";
+import SlashCommand, {
+  setSlashCommandEnabledCommands,
+} from "../../extensions/SlashCommand";
 import useMediaStorage from "../../services/mediaStorage";
 import {
   ALL_RICH_TEXT_EDITOR_COMMANDS,
   RichTextEditorCommand,
 } from "../../types/richTextEditor.type";
 import AdvertisementControl from "./components/AdvertisementControl/AdvertisementControl";
+import AnnotationControl from "./components/AnnotationControl/AnnotationControl";
 import AudioControl from "./components/AudioControl/AudioControl";
 import ColumnsControl from "./components/ColumnsControl/ColumnsControl";
+import TextColorControl from "./components/TextColorControl/TextColorControl";
+import HighlightControl from "./components/HighlightControl/HighlightControl";
 import FontSizeControl from "./components/FontSizeControl/FontSizeControl";
 import ImageControl from "./components/ImageControl/ImageControl";
 import ImageWrapControl from "./components/ImageWrapControl/ImageWrapControl";
@@ -61,12 +71,14 @@ const editorExtensions = [
     code: false,
     codeBlock: false,
     heading: false,
-    horizontalRule: false,
     link: {
       openOnClick: false,
     },
   }),
   Ruby,
+  Annotation,
+  TextHighlight,
+  TextColor,
   ResizableImage.configure({
     allowBase64: true,
     directions: ["top-left", "top-right", "bottom-left", "bottom-right"],
@@ -81,6 +93,7 @@ const editorExtensions = [
   Advertisement,
   Columns,
   Column,
+  SlashCommand,
   TextStyleKit.configure({
     color: false,
     backgroundColor: false,
@@ -125,6 +138,8 @@ const RichTextEditorField: React.FC<Props> = ({
   // the sync effect below, so this must not track `value` on every render.
   const [initialValue] = useState(value);
   const [isPreview, setIsPreview] = useState(false);
+  // Callback-ref state so AnnotationPopup binds as soon as the content mounts.
+  const [contentElement, setContentElement] = useState<HTMLDivElement | null>(null);
   const { deleteMedia } = useMediaStorage();
 
   const isEnabled = (command: RichTextEditorCommand) =>
@@ -186,6 +201,11 @@ const RichTextEditorField: React.FC<Props> = ({
     }
   }, [value, editor]);
 
+  // The "/" menu only offers blocks whose toolbar command is enabled here.
+  useEffect(() => {
+    if (editor) setSlashCommandEnabledCommands(editor, commands);
+  }, [commands, editor]);
+
   // Preview reuses the same editor/DOM (same ProseMirror content, same CSS)
   // instead of re-rendering the HTML separately, so it can never drift from
   // what editing shows - it just flips the editor read-only and hides the
@@ -232,12 +252,21 @@ const RichTextEditorField: React.FC<Props> = ({
           <>
             {showHeader && (
               <RichTextEditor.Toolbar sticky stickyOffset={0}>
-                {anyEnabled("bold", "italic", "underline", "strike") && (
+                {anyEnabled(
+                  "bold",
+                  "italic",
+                  "underline",
+                  "strike",
+                  "textColor",
+                  "highlight",
+                ) && (
                   <RichTextEditor.ControlsGroup>
                     {isEnabled("bold") && <RichTextEditor.Bold />}
                     {isEnabled("italic") && <RichTextEditor.Italic />}
                     {isEnabled("underline") && <RichTextEditor.Underline />}
                     {isEnabled("strike") && <RichTextEditor.Strikethrough />}
+                    {isEnabled("textColor") && <TextColorControl />}
+                    {isEnabled("highlight") && <HighlightControl />}
                   </RichTextEditor.ControlsGroup>
                 )}
 
@@ -247,11 +276,17 @@ const RichTextEditorField: React.FC<Props> = ({
                   </RichTextEditor.ControlsGroup>
                 )}
 
-                {anyEnabled("bulletList", "orderedList", "blockquote") && (
+                {anyEnabled(
+                  "bulletList",
+                  "orderedList",
+                  "blockquote",
+                  "horizontalRule",
+                ) && (
                   <RichTextEditor.ControlsGroup>
                     {isEnabled("bulletList") && <RichTextEditor.BulletList />}
                     {isEnabled("orderedList") && <RichTextEditor.OrderedList />}
                     {isEnabled("blockquote") && <RichTextEditor.Blockquote />}
+                    {isEnabled("horizontalRule") && <RichTextEditor.Hr />}
                   </RichTextEditor.ControlsGroup>
                 )}
 
@@ -294,12 +329,21 @@ const RichTextEditorField: React.FC<Props> = ({
         {editor && !isPreview && (
           <BubbleMenu editor={editor} className="z-1000! rte-bubble-menu">
             <RichTextEditor.Toolbar className="rounded-b-(--mantine-radius-default)!">
-              {anyEnabled("bold", "italic", "underline", "strike") && (
+              {anyEnabled(
+                "bold",
+                "italic",
+                "underline",
+                "strike",
+                "textColor",
+                "highlight",
+              ) && (
                 <RichTextEditor.ControlsGroup>
                   {isEnabled("bold") && <RichTextEditor.Bold />}
                   {isEnabled("italic") && <RichTextEditor.Italic />}
                   {isEnabled("underline") && <RichTextEditor.Underline />}
                   {isEnabled("strike") && <RichTextEditor.Strikethrough />}
+                  {isEnabled("textColor") && <TextColorControl />}
+                  {isEnabled("highlight") && <HighlightControl />}
                 </RichTextEditor.ControlsGroup>
               )}
 
@@ -326,9 +370,10 @@ const RichTextEditorField: React.FC<Props> = ({
                 </RichTextEditor.ControlsGroup>
               )}
 
-              {isEnabled("ruby") && (
+              {anyEnabled("ruby", "annotation") && (
                 <RichTextEditor.ControlsGroup>
-                  <RubyControl />
+                  {isEnabled("ruby") && <RubyControl />}
+                  {isEnabled("annotation") && <AnnotationControl />}
                 </RichTextEditor.ControlsGroup>
               )}
 
@@ -338,8 +383,11 @@ const RichTextEditorField: React.FC<Props> = ({
           </BubbleMenu>
         )}
 
-        <RichTextEditor.Content mih={minHeight} />
+        <RichTextEditor.Content ref={setContentElement} mih={minHeight} />
       </RichTextEditor>
+
+      {/* Same hover popup readers get - in edit and preview mode. */}
+      <AnnotationPopup container={contentElement} />
     </Input.Wrapper>
   );
 };

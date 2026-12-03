@@ -64,10 +64,7 @@ const GenerateCouponPage = () => {
                       <Code>{v?.code}</Code>
                       <CopyButton value={v?.code ?? ""}>
                         {({ copied, copy }) => (
-                          <Tooltip
-                            label={copied ? "Copied" : "Copy"}
-                            withArrow
-                          >
+                          <Tooltip label={copied ? "Copied" : "Copy"} withArrow>
                             <ActionIcon
                               variant="subtle"
                               color={copied ? "teal" : "gray"}

@@ -14,6 +14,7 @@ model User {
   questions         Question[]
   quizzes           Quiz[]
   progresses        UserProgress[]
+  blogs             Blog[]
 }
 
 enum Role {
