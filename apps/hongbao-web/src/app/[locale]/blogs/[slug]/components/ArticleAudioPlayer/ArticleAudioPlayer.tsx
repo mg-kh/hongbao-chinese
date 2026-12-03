@@ -1,7 +1,8 @@
 "use client";
 
-import AudioPlayerCard from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/components/AudioPlayerCard/AudioPlayerCard";
+import AudioPlayerCard from "@/components/AudioPlayerCard/AudioPlayerCard";
 import MiniAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/components/MiniAudioPlayer/MiniAudioPlayer";
+import { useTranslations } from "next-intl";
 import React from "react";
 import useContainer from "./useContainer";
 
@@ -15,6 +16,7 @@ interface Props {
  * and the card scrolls away, the same card docks to the bottom of the screen.
  */
 const ArticleAudioPlayer: React.FC<Props> = ({ src }) => {
+  const t = useTranslations("Blogs.DetailPage");
   const {
     audioRef,
     cardRef,
@@ -32,6 +34,7 @@ const ArticleAudioPlayer: React.FC<Props> = ({ src }) => {
   } = useContainer();
 
   const controls = {
+    label: t("listen"),
     isPlaying,
     currentTime,
     duration,

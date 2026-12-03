@@ -1,6 +1,6 @@
 "use client";
 
-import { formatAudioTime } from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/useContainer";
+import { formatAudioTime } from "@/utils/formatAudioTime";
 import { ActionIcon, Slider, Text, UnstyledButton } from "@mantine/core";
 import {
   ArrowClockwiseIcon,
@@ -15,14 +15,18 @@ import React from "react";
 
 interface Props {
   ref?: React.Ref<HTMLDivElement>;
+  /** Heading next to the headphones icon, e.g. "Listen to this article". */
+  label: string;
   isPlaying: boolean;
   currentTime: number;
   duration: number;
   rate: number;
   onTogglePlay: () => void;
   onSeek: (value: number) => void;
-  onSkip: (delta: number) => void;
-  onCycleRate: () => void;
+  /** Omit to hide the ±15s skip buttons (e.g. exams). */
+  onSkip?: (delta: number) => void;
+  /** Omit to hide the speed chip (e.g. exams with fixed playback speed). */
+  onCycleRate?: () => void;
   /** Shows a close button in the header row (docked mini player). */
   onClose?: () => void;
   /** Docked variant: solid surface + stronger shadow so it reads over text. */
@@ -32,12 +36,13 @@ interface Props {
 }
 
 /**
- * The "listen to this article" card: round play button, label + speed chip,
- * seek bar, elapsed / skip / remaining row. Used inline under the byline and,
- * with `floating`, as the docked mini player - one design for both.
+ * Shared audio player card: round play button, label + speed chip,
+ * seek bar, elapsed / skip / remaining row. Used by the blog article player
+ * (inline and, with `floating`, docked) and the mock test listening parts.
  */
 const AudioPlayerCard: React.FC<Props> = ({
   ref,
+  label,
   isPlaying,
   currentTime,
   duration,
@@ -50,7 +55,7 @@ const AudioPlayerCard: React.FC<Props> = ({
   floating = false,
   tabIndex,
 }) => {
-  const t = useTranslations("Blogs.DetailPage");
+  const t = useTranslations("Shared.AudioPlayer");
   const remaining = Math.max(duration - currentTime, 0);
 
   const surface = floating
@@ -65,7 +70,7 @@ const AudioPlayerCard: React.FC<Props> = ({
       <div className="flex! items-center! gap-3.5!">
         <ActionIcon
           onClick={onTogglePlay}
-          aria-label={isPlaying ? t("audio_pause") : t("audio_play")}
+          aria-label={isPlaying ? t("pause") : t("play")}
           size={52}
           radius="xl"
           color="hongbao-red"
@@ -87,18 +92,20 @@ const AudioPlayerCard: React.FC<Props> = ({
                 className="shrink-0! text-hongbao-red-600! dark:text-night-red!"
               />
               <Text size="sm" fw={600} truncate className="text-gray-900!">
-                {t("listen")}
+                {label}
               </Text>
             </div>
             <div className="flex! shrink-0! items-center! gap-1!">
-              <UnstyledButton
-                onClick={onCycleRate}
-                aria-label={t("audio_speed")}
-                tabIndex={tabIndex}
-                className="rounded-full! border! border-hongbao-gold-300! px-2.5! py-1! text-xs! font-semibold! tabular-nums! text-hongbao-gold-800! transition-colors! hover:bg-hongbao-gold-100/60! dark:border-white/15! dark:text-night-gold! dark:hover:bg-white/5!"
-              >
-                {rate}×
-              </UnstyledButton>
+              {onCycleRate && (
+                <UnstyledButton
+                  onClick={onCycleRate}
+                  aria-label={t("speed")}
+                  tabIndex={tabIndex}
+                  className="rounded-full! border! border-hongbao-gold-300! px-2.5! py-1! text-xs! font-semibold! tabular-nums! text-hongbao-gold-800! transition-colors! hover:bg-hongbao-gold-100/60! dark:border-white/15! dark:text-night-gold! dark:hover:bg-white/5!"
+                >
+                  {rate}×
+                </UnstyledButton>
+              )}
               {onClose && (
                 <ActionIcon
                   variant="subtle"
@@ -106,7 +113,7 @@ const AudioPlayerCard: React.FC<Props> = ({
                   size="sm"
                   radius="xl"
                   onClick={onClose}
-                  aria-label={t("audio_close")}
+                  aria-label={t("close")}
                   tabIndex={tabIndex}
                 >
                   <XIcon size={14} weight="bold" />
@@ -124,7 +131,7 @@ const AudioPlayerCard: React.FC<Props> = ({
             size="sm"
             color="hongbao-red"
             disabled={!duration}
-            aria-label={t("audio_seek")}
+            aria-label={t("seek")}
             thumbSize={12}
             thumbProps={{ tabIndex }}
           />
@@ -133,30 +140,32 @@ const AudioPlayerCard: React.FC<Props> = ({
             <Text className="text-[0.7rem]! tabular-nums! text-gray-500!">
               {formatAudioTime(currentTime)}
             </Text>
-            <div className="flex! items-center! gap-0.5!">
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                size="sm"
-                radius="xl"
-                onClick={() => onSkip(-15)}
-                aria-label={t("audio_back")}
-                tabIndex={tabIndex}
-              >
-                <ArrowCounterClockwiseIcon size={14} />
-              </ActionIcon>
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                size="sm"
-                radius="xl"
-                onClick={() => onSkip(15)}
-                aria-label={t("audio_forward")}
-                tabIndex={tabIndex}
-              >
-                <ArrowClockwiseIcon size={14} />
-              </ActionIcon>
-            </div>
+            {onSkip && (
+              <div className="flex! items-center! gap-0.5!">
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  size="sm"
+                  radius="xl"
+                  onClick={() => onSkip(-15)}
+                  aria-label={t("back")}
+                  tabIndex={tabIndex}
+                >
+                  <ArrowCounterClockwiseIcon size={14} />
+                </ActionIcon>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  size="sm"
+                  radius="xl"
+                  onClick={() => onSkip(15)}
+                  aria-label={t("forward")}
+                  tabIndex={tabIndex}
+                >
+                  <ArrowClockwiseIcon size={14} />
+                </ActionIcon>
+              </div>
+            )}
             <Text className="text-[0.7rem]! tabular-nums! text-gray-500!">
               -{formatAudioTime(remaining)}
             </Text>

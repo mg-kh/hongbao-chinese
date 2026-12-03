@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import useAudioPlayer from "@/hooks/useAudioPlayer";
+import { useEffect, useState } from "react";
 
 /**
  * Starts the part's listening audio as soon as the part opens - "Start test"
@@ -7,11 +8,13 @@ import { useEffect, useRef, useState } from "react";
  * lets the UI ask for a tap instead of failing silently.
  *
  * The parent remounts this per part (`key={part.id}`), so each part's audio
- * starts fresh.
+ * starts fresh. Playback is driven by the shared `AudioPlayerCard`; there is
+ * no speed control, so every candidate hears the audio at normal speed.
  */
 const useContainer = (audioUrl: string | null) => {
-  const audioRef = useRef<HTMLAudioElement>(null);
   const [isAutoplayBlocked, setIsAutoplayBlocked] = useState(false);
+  const { audioRef, ...player } =
+    useAudioPlayer({ onPlay: () => setIsAutoplayBlocked(false) });
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -33,7 +36,7 @@ const useContainer = (audioUrl: string | null) => {
       // Don't let the previous part's audio keep playing over the next one.
       audio.pause();
     };
-  }, [audioUrl]);
+  }, [audioUrl, audioRef]);
 
   const playAudio = () => {
     audioRef.current
@@ -44,9 +47,9 @@ const useContainer = (audioUrl: string | null) => {
 
   return {
     audioRef,
+    player,
     isAutoplayBlocked,
     playAudio,
-    onAudioPlay: () => setIsAutoplayBlocked(false),
   };
 };
 

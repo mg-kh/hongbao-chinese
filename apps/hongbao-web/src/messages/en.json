@@ -321,6 +321,15 @@
       "replay": "Replay",
       "misses": "{count, plural, one {# miss} other {# misses}}",
       "restart": "Restart"
+    },
+    "AudioPlayer": {
+      "play": "Play audio",
+      "pause": "Pause audio",
+      "speed": "Change playback speed",
+      "seek": "Seek audio",
+      "back": "Back 15 seconds",
+      "forward": "Forward 15 seconds",
+      "close": "Close player"
     }
   },
   "Blogs": {
@@ -360,14 +369,7 @@
       "cta_button": "Explore courses",
       "home": "Home",
       "blogs": "Blogs",
-      "audio_available": "Audio available",
-      "audio_play": "Play audio",
-      "audio_pause": "Pause audio",
-      "audio_speed": "Change playback speed",
-      "audio_seek": "Seek audio",
-      "audio_back": "Back 15 seconds",
-      "audio_forward": "Forward 15 seconds",
-      "audio_close": "Close player"
+      "audio_available": "Audio available"
     }
   },
   "LanguageSwitch": {

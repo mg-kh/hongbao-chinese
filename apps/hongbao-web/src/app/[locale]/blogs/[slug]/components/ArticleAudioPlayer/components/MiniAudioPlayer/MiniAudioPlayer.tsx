@@ -1,11 +1,11 @@
 "use client";
 
-import AudioPlayerCard from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/components/AudioPlayerCard/AudioPlayerCard";
-import { useTranslations } from "next-intl";
+import AudioPlayerCard from "@/components/AudioPlayerCard/AudioPlayerCard";
 import React from "react";
 
 interface Props {
   visible: boolean;
+  label: string;
   isPlaying: boolean;
   currentTime: number;
   duration: number;
@@ -22,12 +22,10 @@ interface Props {
  * screen. Sits above the mobile bottom nav, bottom-center on desktop.
  */
 const MiniAudioPlayer: React.FC<Props> = ({ visible, ...cardProps }) => {
-  const t = useTranslations("Blogs.DetailPage");
-
   return (
     <div
       role="region"
-      aria-label={t("listen")}
+      aria-label={cardProps.label}
       aria-hidden={!visible}
       className={`fixed! inset-x-3! z-40! mx-auto! max-w-[560px]! bottom-[calc(76px+env(safe-area-inset-bottom))]! lg:bottom-6! transition-all! duration-300! ease-out! ${
         visible

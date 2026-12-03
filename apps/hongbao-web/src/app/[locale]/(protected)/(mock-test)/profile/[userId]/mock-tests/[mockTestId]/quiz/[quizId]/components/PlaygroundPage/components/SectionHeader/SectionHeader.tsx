@@ -1,16 +1,10 @@
 import { TExamPart } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import useContainer from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/components/SectionHeader/useContainer";
+import AudioPlayerCard from "@/components/AudioPlayerCard/AudioPlayerCard";
 import { Badge, Button, Paper, Text } from "@mantine/core";
-import { ClockIcon, HeadphonesIcon, PlayIcon } from "@phosphor-icons/react";
+import { ClockIcon, PlayIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
-
-/** Hides the player's ⋮ menu items (download, playback speed, cast); the
- * right-click "Save audio as…" is blocked separately. Spread because React's
- * types don't list these attributes yet. */
-const AUDIO_LOCKDOWN = {
-  controlsList: "nodownload noplaybackrate noremoteplayback",
-};
 
 interface Props {
   part: TExamPart;
@@ -21,7 +15,7 @@ interface Props {
 const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
   const t = useTranslations("MockTestPlay");
   const lastNumber = part.startNumber + part.questions.length - 1;
-  const { audioRef, isAutoplayBlocked, playAudio, onAudioPlay } = useContainer(
+  const { audioRef, player, isAutoplayBlocked, playAudio } = useContainer(
     part.audioUrl,
   );
 
@@ -69,27 +63,21 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
       </div>
 
       {part.audioUrl && (
-        <div className="flex! flex-col! gap-2! rounded-xl! border! border-hongbao-gold-200! bg-hongbao-gold-50/60! p-2.5!">
-          <Text
-            size="xs"
-            fw={700}
-            className="flex! items-center! gap-1.5! text-hongbao-gold-800! dark:text-night-gold!"
-          >
-            <HeadphonesIcon size={15} weight="fill" />
-            {t("Exam.listen")}
-          </Text>
-          <audio
-            ref={audioRef}
-            controls
-            preload="auto"
-            src={part.audioUrl}
-            {...AUDIO_LOCKDOWN}
-            onContextMenu={(e) => e.preventDefault()}
-            onPlay={onAudioPlay}
-            className="h-9! w-full!"
-          >
+        <div className="flex! flex-col! gap-2!">
+          {/* No `controls`: the card below is the only UI, so there's no
+              native download / speed / cast menu to lock down. */}
+          <audio ref={audioRef} preload="auto" src={part.audioUrl}>
             {t("Exam.audio_unsupported")}
           </audio>
+          <AudioPlayerCard
+            label={t("Exam.listen")}
+            rate={1}
+            onTogglePlay={player.togglePlay}
+            onSeek={player.seek}
+            isPlaying={player.isPlaying}
+            currentTime={player.currentTime}
+            duration={player.duration}
+          />
           {isAutoplayBlocked && (
             <div className="flex! flex-col! items-start! gap-2! sm:flex-row! sm:items-center! sm:justify-between!">
               <Text size="xs" c="gray.7">
