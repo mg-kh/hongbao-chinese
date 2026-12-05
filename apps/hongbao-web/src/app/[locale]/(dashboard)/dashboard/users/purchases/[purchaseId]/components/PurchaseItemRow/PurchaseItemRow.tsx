@@ -57,7 +57,7 @@ const PurchaseItemRow: React.FC<Props> = ({
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-1">
-          <Text size="sm" fw={600} c="gray.9" lh={1.3}>
+          <Text size="sm" fw={600} c="gray.9" lh="var(--hb-lh-tight)">
             {item.title}
           </Text>
           {checkoutName && (

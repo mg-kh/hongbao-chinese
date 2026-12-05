@@ -24,7 +24,11 @@
       "headline_1": "Master Chinese.",
       "headline_2": "From HSK 1 to 5.",
       "description": "The world's most complete Mandarin platform — structured HSK curriculum, AI-powered tone coaching, and adaptive lessons that take you from your very first character to full native fluency.",
-      "lessons_button": "Lessons"
+      "lessons_button": "Lessons",
+      "how_it_works_button": "See how it works",
+      "feature_curriculum": "Structured HSK 1–5 curriculum",
+      "feature_strokes": "Interactive stroke-order practice",
+      "feature_srs": "Spaced-repetition flashcards"
     },
     "ToolsPreviewSection": {
       "stroke_styles_tab": "Stroke styles",

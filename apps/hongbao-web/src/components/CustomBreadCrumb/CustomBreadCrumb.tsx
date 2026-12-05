@@ -96,7 +96,7 @@ const CustomBreadCrumb = ({
         )}
 
         {title && (
-          <Title order={3} lh={1.25} lineClamp={1}>
+          <Title order={3} lh="var(--hb-lh-tight)" lineClamp={1}>
             {title}
           </Title>
         )}

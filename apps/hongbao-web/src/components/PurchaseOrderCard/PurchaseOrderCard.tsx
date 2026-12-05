@@ -112,7 +112,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
             <Text
               size="sm"
               fw={700}
-              lh={1.3}
+              lh="var(--hb-lh-tight)"
               className="font-mono! tracking-tight! text-gray-900! select-all!"
               lineClamp={1}
             >
@@ -141,7 +141,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
                   <Text
                     size="sm"
                     fw={600}
-                    lh={1.3}
+                    lh="var(--hb-lh-tight)"
                     lineClamp={1}
                     className="text-gray-900!"
                   >

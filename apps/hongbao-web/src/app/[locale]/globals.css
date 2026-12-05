@@ -763,3 +763,67 @@ mark[data-color="green"] { background-color: var(--rte-highlight-green); }
   --tooltip-color: #1d191a;
   --hb-text: #1d191a;
 }
+
+/* ------------------------------------------------------------------
+   Burmese (Myanmar script) line-height
+   Burmese stacks vowel signs and medials above and below the base
+   consonant, so its glyphs are much taller than Latin at the same font
+   size. The Latin-tuned line-heights used across the app (Mantine 1.3-1.55,
+   Tailwind leading-tight / text-* defaults, display headings at ~1.1)
+   clip those marks or make lines collide. Stacked-mark scripts need about
+   1.6 or more; body copy reads best at ~1.8.
+   Scoped to :lang(my) (<html lang="my"> in the mm locale), so the
+   English layout is untouched.
+   ------------------------------------------------------------------ */
+html:lang(my) {
+  /* Mantine: body text, <Text size=...>, and headings */
+  --mantine-line-height: 1.8;
+  --mantine-line-height-xs: 1.75;
+  --mantine-line-height-sm: 1.75;
+  --mantine-line-height-md: 1.8;
+  --mantine-line-height-lg: 1.85;
+  --mantine-line-height-xl: 1.85;
+  --mantine-h1-line-height: 1.55;
+  --mantine-h2-line-height: 1.6;
+  --mantine-h3-line-height: 1.6;
+  --mantine-h4-line-height: 1.65;
+  --mantine-h5-line-height: 1.7;
+  --mantine-h6-line-height: 1.7;
+
+  /* Tailwind: leading-* and the line-height bundled with text-* sizes */
+  --leading-tight: 1.5;
+  --leading-snug: 1.6;
+  --leading-normal: 1.75;
+  --leading-relaxed: 1.85;
+  --text-xs--line-height: 1.75;
+  --text-sm--line-height: 1.75;
+  --text-base--line-height: 1.8;
+  --text-lg--line-height: 1.8;
+  --text-xl--line-height: 1.7;
+  --text-2xl--line-height: 1.6;
+  --text-3xl--line-height: 1.55;
+  --text-4xl--line-height: 1.5;
+  --text-5xl--line-height: 1.45;
+  --text-6xl--line-height: 1.45;
+  --text-7xl--line-height: 1.4;
+  --text-8xl--line-height: 1.4;
+  --text-9xl--line-height: 1.4;
+
+  /* For inline Mantine `lh` props on text that may be Burmese
+     (lh="var(--hb-lh-tight)"); 1.3 everywhere else. */
+  --hb-lh-tight: 1.6;
+}
+
+:root {
+  --hb-lh-tight: 1.3;
+}
+
+/* Hardcoded tight values (leading-none, leading-[1.05]...) can't be
+   retuned with a variable. Tailwind marks most of them `!important`, and
+   important declarations in a cascade layer beat unlayered ones, so this
+   has to sit in the utilities layer too, with higher specificity. */
+@layer utilities {
+  html:lang(my) :is(.leading-none, [class*="leading-[1."]) {
+    line-height: 1.45 !important;
+  }
+}

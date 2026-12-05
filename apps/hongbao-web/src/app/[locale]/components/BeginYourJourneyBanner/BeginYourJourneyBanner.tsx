@@ -40,7 +40,7 @@ const BeginYourJourneyBanner = () => {
                 whiteSpace: "normal",
                 overflow: "visible",
                 textOverflow: "unset",
-                lineHeight: 1.3,
+                lineHeight: "var(--hb-lh-tight)",
               },
             }}
           >

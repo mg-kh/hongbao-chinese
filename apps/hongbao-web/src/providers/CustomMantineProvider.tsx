@@ -84,7 +84,18 @@ const cssVariablesResolver: CSSVariablesResolver = () => ({
   },
 });
 
+/**
+ * Latin text keeps the system UI font. None of these system fonts carries
+ * Burmese glyphs, so the browser falls through to Noto Sans Myanmar for
+ * them (loaded in [locale]/layout.tsx). Without this, Burmese rendered in
+ * whatever OS fallback happened to exist, with clipped stacked marks.
+ */
+const FONT_STACK =
+  "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, var(--font-myanmar), sans-serif, Apple Color Emoji, Segoe UI Emoji";
+
 const theme = createTheme({
+  fontFamily: FONT_STACK,
+  headings: { fontFamily: FONT_STACK },
   // defaultRadius: 15,
   // dark: shade 7 (#B71C1C) for filled brand buttons - still vivid, but
   // without the glare of #F5222D on a near-black page
