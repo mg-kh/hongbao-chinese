@@ -41,16 +41,15 @@
       "update": "Update"
     },
     "DailyLesson": {
-      "title": "TODAY'S LESSON - Giving Directions",
-      "instruction": "Choose the correct answer",
+      "title": "TODAY'S LESSON",
+      "instruction": "Answer one quick question to keep your Chinese sharp.",
+      "check": "Check answer",
       "error_message": "Almost there! Give it another try.",
+      "correct_answer": "Correct answer:",
       "try_again": "Try again",
-      "success_message": "Correct! Great job.",
-      "close": "Close",
-      "option_what_time": "What time is it?",
-      "option_what_eat": "What did you eat?",
-      "option_what_name": "What is your name?",
-      "option_what_this": "What is this?"
+      "success_message": "Correct! Great job. 太棒了!",
+      "next_question": "Next question",
+      "empty": "No lesson today yet - check back soon!"
     },
     "UserGuideVideo": {
       "eyebrow": "See It In Action",

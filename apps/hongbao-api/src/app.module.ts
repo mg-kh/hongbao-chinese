@@ -48,6 +48,7 @@ import { ClientBlogModule } from './client/client-blog/client-blog.module';
 import { UserModule } from './user/user.module';
 import { GeneralModule } from './general/general.module';
 import { ClientGeneralModule } from './client/client-general/client-general.module';
+import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
 
 @Module({
   imports: [
@@ -114,6 +115,7 @@ import { ClientGeneralModule } from './client/client-general/client-general.modu
     UserModule,
     GeneralModule,
     ClientGeneralModule,
+    DailyLessonModule,
   ],
   controllers: [AppController],
   providers: [

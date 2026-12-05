@@ -1,28 +1,57 @@
+import QuestionCard from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/QuestionCard";
+import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import {
   Box,
   Button,
   Center,
-  Flex,
+  Group,
   Image,
+  Loader,
   Overlay,
-  Radio,
-  SimpleGrid,
   Stack,
   Text,
 } from "@mantine/core";
+import { IconArrowsShuffle } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { FormProvider } from "react-hook-form";
 import useContainer from "./useContainer";
 
+/**
+ * Hero "Today's lesson" tab: one random active question at a time, from
+ * Dashboard > Assets > Mock Tests > Daily Lessons.
+ */
 const DailyLesson = () => {
   const t = useTranslations("Home.DailyLesson");
   const {
-    handleCelebrate,
+    question,
+    isLoading,
+    form,
+    canCheck,
+    handleCheck,
+    result,
+    handleRetry,
+    handleNext,
     canvasRef,
-    showErrorOverlay,
-    setShowErrorOverlay,
-    showSuccessOverlay,
-    setShowSuccessOverlay,
   } = useContainer();
+
+  if (isLoading) {
+    return (
+      <Center mih={260}>
+        <Loader color="hongbao-red" />
+      </Center>
+    );
+  }
+
+  if (!question) {
+    return (
+      <Center mih={260} p={10}>
+        <Text c="gray.6" ta="center">
+          {t("empty")}
+        </Text>
+      </Center>
+    );
+  }
+
   return (
     <Box p={10}>
       <Stack className="relative">
@@ -45,126 +74,77 @@ const DailyLesson = () => {
             {t("instruction")}
           </Text>
         </Stack>
+
         <Stack className="relative">
-          {showErrorOverlay && (
+          {result && (
             <Overlay
-              zIndex={0}
+              zIndex={5}
               bg="var(--hb-tint-cream)"
               backgroundOpacity={1}
               bdrs={15}
             >
-              <Center w={"100R"} h={"100%"}>
-                <Stack align="center">
-                  <Stack gap={0}>
+              <Center w="100%" h="100%" p={16}>
+                <Stack align="center" gap={12}>
+                  <Stack gap={4} align="center">
                     <Image
-                      src="./assets/images/error.svg"
+                      src={
+                        result.isCorrect
+                          ? "./assets/images/correct.svg"
+                          : "./assets/images/error.svg"
+                      }
                       loading="lazy"
                       w={100}
                       mx={"auto"}
                       alt=""
                     />
-                    <Text>{t("error_message")}</Text>
+                    <Text fw={600} ta="center">
+                      {t(result.isCorrect ? "success_message" : "error_message")}
+                    </Text>
+                    {!result.isCorrect && result.correct && (
+                      <Text size="sm" ta="center" component="div">
+                        {t("correct_answer")}{" "}
+                        <span
+                          className="font-semibold! [&_p]:inline! [&_p]:m-0!"
+                          dangerouslySetInnerHTML={{
+                            __html: decodeEscapedHtml(result.correct),
+                          }}
+                        />
+                      </Text>
+                    )}
                   </Stack>
-                  <Button
-                    onClick={() => {
-                      setShowErrorOverlay(false);
-                    }}
-                    color="hongbao-red"
-                  >
-                    {t("try_again")}
-                  </Button>
+                  <Group gap={10} justify="center">
+                    {!result.isCorrect && (
+                      <Button variant="default" radius="xl" onClick={handleRetry}>
+                        {t("try_again")}
+                      </Button>
+                    )}
+                    <Button
+                      radius="xl"
+                      color={result.isCorrect ? "green" : "hongbao-red"}
+                      leftSection={<IconArrowsShuffle size={16} />}
+                      onClick={handleNext}
+                    >
+                      {t("next_question")}
+                    </Button>
+                  </Group>
                 </Stack>
               </Center>
             </Overlay>
           )}
-          {showSuccessOverlay && (
-            <Overlay
-              zIndex={0}
-              bg="var(--hb-tint-cream)"
-              backgroundOpacity={1}
-              bdrs={15}
-            >
-              <Center w={"100R"} h={"100%"}>
-                <Stack align="center">
-                  <Stack gap={0}>
-                    <Image
-                      src="./assets/images/correct.svg"
-                      loading="lazy"
-                      w={100}
-                      mx={"auto"}
-                      alt=""
-                    />
-                    <Text>{t("success_message")}</Text>
-                  </Stack>
-                  <Button
-                    onClick={() => {
-                      setShowSuccessOverlay(false);
-                    }}
-                    color="green"
-                  >
-                    {t("close")}
-                  </Button>
-                </Stack>
-              </Center>
-            </Overlay>
-          )}
-          <Flex
-            bg="var(--hb-tint-cream)"
-            mih={150}
-            bdrs={15}
-            align={"center"}
-            justify={"center"}
+
+          <FormProvider {...form}>
+            <QuestionCard key={question.id} question={question} compact />
+          </FormProvider>
+
+          <Button
+            color="hongbao-red"
+            radius="xl"
+            size="md"
+            disabled={!canCheck}
+            onClick={handleCheck}
           >
-            <Stack gap={10}>
-              <Text size="35px" ta={"center"}>
-                现在几点？
-              </Text>
-              <Text size="lg" ta={"center"} c={"gray"}>
-                Xiànzài jǐ diǎn?
-              </Text>
-            </Stack>
-          </Flex>
-          {/* options */}
-          <Radio.Group>
-            <SimpleGrid cols={{ base: 1, xs: 2 }} spacing={10}>
-              <Radio.Card
-                checked={true}
-                bdrs={15}
-                p={10}
-                bg="hongbao-red"
-                c={"white"}
-                ta={"center"}
-              >
-                {t("option_what_time")}
-              </Radio.Card>
-              <Radio.Card checked={true} bdrs={15} p={10} ta={"center"}>
-                {t("option_what_eat")}
-              </Radio.Card>
-              <Radio.Card
-                onClick={() => {
-                  setShowErrorOverlay(true);
-                }}
-                checked={true}
-                bdrs={15}
-                p={10}
-                ta={"center"}
-              >
-                {t("option_what_name")}
-              </Radio.Card>
-              <Radio.Card
-                onClick={() => {
-                  setShowSuccessOverlay(true);
-                  handleCelebrate();
-                }}
-                checked={true}
-                bdrs={15}
-                p={10}
-                ta={"center"}
-              >
-                {t("option_what_this")}
-              </Radio.Card>
-            </SimpleGrid>
-          </Radio.Group>
+            {t("check")}
+          </Button>
         </Stack>
       </Stack>
     </Box>

@@ -6,6 +6,7 @@ export * from "./schemas/card.js";
 export * from "./schemas/category.js";
 export * from "./schemas/coupon.js";
 export * from "./schemas/course.js";
+export * from "./schemas/daily-lesson.js";
 export * from "./schemas/feedback.js";
 export * from "./schemas/flashcard.js";
 export * from "./schemas/lesson.js";

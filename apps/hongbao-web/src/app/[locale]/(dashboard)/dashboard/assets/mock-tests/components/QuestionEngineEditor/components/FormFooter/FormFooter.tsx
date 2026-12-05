@@ -1,9 +1,12 @@
 import { useRouter } from "@/i18n/navigation";
 import { Button, Flex } from "@mantine/core";
-import { useParams } from "next/navigation";
 
-const FormFooter = () => {
-  const { mockTestId, quizzId, sectionId } = useParams();
+interface Props {
+  /** Where Cancel goes. */
+  backHref: string;
+}
+
+const FormFooter: React.FC<Props> = ({ backHref }) => {
   const router = useRouter();
   return (
     <Flex
@@ -17,11 +20,7 @@ const FormFooter = () => {
     >
       <Button
         onClick={() => {
-          router.push(
-            sectionId
-              ? `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/${sectionId}`
-              : `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/questions`,
-          );
+          router.push(backHref);
         }}
         size="lg"
         variant="outline"

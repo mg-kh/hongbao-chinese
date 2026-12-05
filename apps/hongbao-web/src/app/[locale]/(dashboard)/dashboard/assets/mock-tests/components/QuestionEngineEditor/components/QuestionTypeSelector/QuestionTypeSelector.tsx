@@ -34,9 +34,17 @@ const questionTypes = [
   },
 ];
 
-const QuestionTypeSelector = () => {
+interface Props {
+  /** Types to offer (default: all), shown in the usual order. */
+  types?: QuestionType[];
+}
+
+const QuestionTypeSelector: React.FC<Props> = ({ types }) => {
+  const offered = types
+    ? questionTypes.filter((q) => types.includes(q.value))
+    : questionTypes;
   const { control, reset, setEmbla } = useContainer({
-    types: questionTypes.map((q) => q.value),
+    types: offered.map((q) => q.value),
   });
   return (
     <FormSectionWrapper sectionTitle="Choose Question type">
@@ -72,7 +80,7 @@ const QuestionTypeSelector = () => {
                     "shadow-sm! data-[inactive]:pointer-events-none! data-[inactive]:opacity-40!",
                 }}
               >
-                {questionTypes?.map((q) => {
+                {offered.map((q) => {
                   const selected = value === q.value;
                   const { illustration: Illustration, tile } =
                     QUESTION_TYPE_ILLUSTRATIONS[q.value];

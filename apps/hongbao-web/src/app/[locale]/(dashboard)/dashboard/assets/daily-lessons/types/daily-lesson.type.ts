@@ -1,0 +1,9 @@
+import { TQuestion } from "../../mock-tests/types/question.type";
+
+/** A daily lesson is a standalone question (no quiz) with an on/off switch. */
+export type TDailyLesson = Pick<
+  TQuestion,
+  "id" | "type" | "title" | "data" | "createdAt" | "updatedAt"
+> & {
+  isActive: boolean;
+};
