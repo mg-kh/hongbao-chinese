@@ -44,3 +44,4 @@ export const PRICING_MOCK_TEST = "/dashboard/pricing/mock_test";
 export const BANK_ACCOUNTS = "/dashboard/general/bank-accounts";
 export const REVIEW_FORM_LINKS = "/dashboard/general/review-form-links";
 export const HOW_IT_WORKS_VIDEOS = "/dashboard/general/how-it-works-videos";
+export const FESTIVE_GREETINGS = "/dashboard/general/festive-greetings";

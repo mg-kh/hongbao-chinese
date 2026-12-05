@@ -86,3 +86,54 @@ export const FilterPublicHowItWorksVideoSchema = z.object({
 export type FilterPublicHowItWorksVideoQuery = z.input<
   typeof FilterPublicHowItWorksVideoSchema
 >;
+
+// Banner gradient stop, e.g. "#d91e26".
+const FestiveHexColor = z
+  .string()
+  .trim()
+  .regex(/^#[0-9a-fA-F]{6}$/, "Expected a #rrggbb colour");
+
+const FestiveIsoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected YYYY-MM-DD");
+
+const FestiveGreetingBaseSchema = z.object({
+  title: z.string().trim().min(1).max(150),
+  colorFrom: FestiveHexColor,
+  colorTo: FestiveHexColor,
+  greeting: z.string().trim().min(1).max(60),
+  pinyin: z.string().trim().max(120).nullish(),
+  message: z.string().trim().max(500).nullish(),
+  // Uploaded to R2 via `dashboard/upload-image`.
+  imageUrl: z.string().trim().url().max(2048).nullish(),
+  // Inclusive, in Myanmar time.
+  startDate: FestiveIsoDate,
+  endDate: FestiveIsoDate,
+  isActive: z.boolean(),
+});
+
+const endNotBeforeStart = (v: { startDate?: string; endDate?: string }) =>
+  !v.startDate || !v.endDate || v.endDate >= v.startDate;
+const endNotBeforeStartError = {
+  message: "End date must be on or after the start date",
+  path: ["endDate"],
+};
+
+export const CreateFestiveGreetingSchema = FestiveGreetingBaseSchema.extend({
+  colorFrom: FestiveGreetingBaseSchema.shape.colorFrom.default("#8c1515"),
+  colorTo: FestiveGreetingBaseSchema.shape.colorTo.default("#d91e26"),
+  isActive: FestiveGreetingBaseSchema.shape.isActive.default(true),
+}).refine(endNotBeforeStart, endNotBeforeStartError);
+export type CreateFestiveGreetingRequest = z.input<
+  typeof CreateFestiveGreetingSchema
+>;
+
+// A PATCH carrying only one date is checked against the stored one in the API.
+export const UpdateFestiveGreetingSchema =
+  FestiveGreetingBaseSchema.partial().refine(
+    endNotBeforeStart,
+    endNotBeforeStartError,
+  );
+export type UpdateFestiveGreetingRequest = z.input<
+  typeof UpdateFestiveGreetingSchema
+>;

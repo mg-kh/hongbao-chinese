@@ -246,6 +246,22 @@ Table HowItWorksVideo {
   updatedAt DateTime [not null]
 }
 
+Table FestiveGreeting {
+  id String [pk]
+  title String [not null]
+  colorFrom String [not null, default: '#8c1515']
+  colorTo String [not null, default: '#d91e26']
+  greeting String [not null]
+  pinyin String
+  message String
+  imageUrl String
+  startDate DateTime [not null]
+  endDate DateTime [not null]
+  isActive Boolean [not null, default: true]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
 Table Lesson {
   id String [pk]
   courseId String [not null]

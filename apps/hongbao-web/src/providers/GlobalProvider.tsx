@@ -1,5 +1,6 @@
 import PwaInstallPrompt from "@/components/PwaInstallPrompt/PwaInstallPrompt";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister/ServiceWorkerRegister";
+import VidstackRejectionGuard from "@/components/VidstackRejectionGuard/VidstackRejectionGuard";
 import React from "react";
 import CustomClerkProvider from "./CustomClerkProvider";
 import CustomMantineProvider from "./CustomMantineProvider";
@@ -16,6 +17,7 @@ const GlobalProvider: React.FC<Props> = ({ children }) => {
       <ReactQueryProvider>
         <CustomClerkProvider>
           <ServiceWorkerRegister />
+          <VidstackRejectionGuard />
           <CustomMantineProvider>
             <PwaInstallProvider>
               <PwaInstallPrompt />

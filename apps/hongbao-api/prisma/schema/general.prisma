@@ -50,3 +50,30 @@ model HowItWorksVideo {
   @@index([isActive, sortOrder])
   @@index([isActive, showOnHomePage, sortOrder])
 }
+
+// Seasonal greetings (e.g. Chinese New Year blessings) shown as a banner on
+// the home page between `startDate` and `endDate` (inclusive, Myanmar time).
+// Festival dates move every year, so admins set the range per occasion.
+// Managed by ADMIN only.
+model FestiveGreeting {
+  id        String   @id @default(uuid())
+  // Occasion name, e.g. "Chinese New Year 2027".
+  title     String
+  // Banner background gradient, as #rrggbb.
+  colorFrom String   @default("#8c1515")
+  colorTo   String   @default("#d91e26")
+  // Big Chinese blessing, e.g. 新年快乐.
+  greeting  String
+  pinyin    String?
+  // Translation / wishes text under the greeting.
+  message   String?
+  // Optional graphic (R2 public URL) shown beside the greeting.
+  imageUrl  String?
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, startDate, endDate])
+}

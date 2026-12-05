@@ -2,6 +2,7 @@ import { Controller, Get, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Public } from '../../auth/auth-public.decorator';
 import { BankAccountService } from '../../general/bank-account/bank-account.service';
+import { FestiveGreetingService } from '../../general/festive-greeting/festive-greeting.service';
 import { FilterPublicHowItWorksVideoDto } from '../../general/how-it-works-video/dto/how-it-works-video.dto';
 import { HowItWorksVideoService } from '../../general/how-it-works-video/how-it-works-video.service';
 import { ReviewFormLinkService } from '../../general/review-form-link/review-form-link.service';
@@ -13,6 +14,7 @@ export class ClientGeneralController {
     private readonly bankAccountService: BankAccountService,
     private readonly reviewFormLinkService: ReviewFormLinkService,
     private readonly howItWorksVideoService: HowItWorksVideoService,
+    private readonly festiveGreetingService: FestiveGreetingService,
   ) {}
 
   /** Active accounts shown at checkout for the transfer. */
@@ -36,5 +38,12 @@ export class ClientGeneralController {
   @Get('how-it-works-videos')
   findHowItWorksVideos(@Query() query: FilterPublicHowItWorksVideoDto) {
     return this.howItWorksVideoService.findActive(query);
+  }
+
+  /** Greeting running today (Myanmar time) for the home page banner, or null. */
+  @Public()
+  @Get('festive-greeting')
+  findCurrentFestiveGreeting() {
+    return this.festiveGreetingService.findCurrent();
   }
 }

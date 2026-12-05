@@ -3,6 +3,7 @@ import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/public
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Stack } from "@mantine/core";
 import BeginYourJourneyBanner from "./components/BeginYourJourneyBanner/BeginYourJourneyBanner";
+import FestiveGreetingSection from "./components/FestiveGreetingSection/FestiveGreetingSection";
 import HeroSection from "./components/HeroSection/HeroSection";
 import InstallAppSection from "./components/InstallAppSection/InstallAppSection";
 import PlanAndPricing from "./components/PlanAndPricing/PlanAndPricing";
@@ -15,6 +16,8 @@ export default function Home() {
     // The bottom bar reserves its own space, so this only needs the footer
     // hidden on mobile.
     <ClientLayout size={"100%"} p={0} hideFooterOnMobile>
+      {/* Only during a festival set in Dashboard > General > Festive Greetings */}
+      <FestiveGreetingSection />
       <Stack gap={50}>
         <HeroSection />
         <UserGuideVideo />

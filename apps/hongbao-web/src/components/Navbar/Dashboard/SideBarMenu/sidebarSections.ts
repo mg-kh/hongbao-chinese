@@ -10,6 +10,7 @@ import {
   CREATE_HANZI_GRID,
   DASHBOARD,
   FEED_BACKS,
+  FESTIVE_GREETINGS,
   FLASHCARD_LIST,
   GENERATE_COUPONS,
   HOW_IT_WORKS_VIDEOS,
@@ -133,6 +134,7 @@ export const getSidebarSections = (
       { label: "Bank Accounts", href: BANK_ACCOUNTS },
       { label: "Review Form Links", href: REVIEW_FORM_LINKS },
       { label: "How It Works Videos", href: HOW_IT_WORKS_VIDEOS },
+      { label: "Festive Greetings", href: FESTIVE_GREETINGS },
     ],
   },
   {

@@ -33,3 +33,20 @@ export type THowItWorksVideoRes = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type TFestiveGreetingRes = {
+  id: string;
+  title: string;
+  colorFrom: string;
+  colorTo: string;
+  greeting: string;
+  pinyin: string | null;
+  message: string | null;
+  imageUrl: string | null;
+  /** YYYY-MM-DD, inclusive, Myanmar time */
+  startDate: string;
+  endDate: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
