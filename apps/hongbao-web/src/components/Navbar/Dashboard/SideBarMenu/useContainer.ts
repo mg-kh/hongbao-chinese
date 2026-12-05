@@ -1,3 +1,5 @@
+import { canAccessSection } from "@/constants/dashboardAccess";
+import { useAuth } from "@clerk/nextjs";
 import { compact, includes, isEqual, split } from "lodash";
 import { useTranslations } from "next-intl";
 import { useParams, usePathname } from "next/navigation";
@@ -40,14 +42,20 @@ const useContainer = () => {
     return pathname === `/${locale}${link.href}`;
   };
 
-  const sections = getSidebarSections(t);
+  const { sessionClaims } = useAuth();
+  const role = sessionClaims?.metadata?.role;
+
+  // only show sections the role may open; proxy.ts blocks the routes too
+  const sections = getSidebarSections(t).filter((section) =>
+    canAccessSection(role, section.id),
+  );
 
   const routeSectionId =
     sections.find(
       (section) =>
         flattenLinks(section.links).some(isLinkActive) ||
         (section.segment && includes(segments, section.segment)),
-    )?.id ?? sections[0].id;
+    )?.id ?? sections[0]?.id;
 
   const [activeId, setActiveId] = useState(routeSectionId);
 
@@ -60,7 +68,7 @@ const useContainer = () => {
 
   // cluster consecutive ungrouped links into one unlabeled block so they
   // render as a plain list instead of one wrapper per link
-  const linkGroups = activeSection.links.reduce<NavLinkGroup[]>(
+  const linkGroups = (activeSection?.links ?? []).reduce<NavLinkGroup[]>(
     (groups, item) => {
       if (isLinkGroup(item)) {
         groups.push(item);

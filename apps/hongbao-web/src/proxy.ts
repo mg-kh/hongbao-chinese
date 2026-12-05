@@ -2,6 +2,10 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { isUndefined } from "lodash";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
+import {
+  getDashboardHome,
+  getDashboardPaths,
+} from "./constants/dashboardAccess";
 import { routing } from "./i18n/routing";
 import { TRole } from "./types/roles";
 
@@ -29,25 +33,20 @@ const isPublicRoute = createRouteMatcher([
 ]);
 
 // 🔐 role routes
-const roleRoutes: Record<TRole, RegExp[]> = {
+const LOCALE_PREFIX = /^\/(en|mm)(?=\/|$)/;
+const PROFILE_ROUTE = /^\/((en|mm)\/)?profile/;
+
+// Dashboard access per role comes from constants/dashboardAccess.ts (shared
+// with the sidebar). Keep in step with the API's @Roles.
+const isRouteAllowed = (role: TRole, pathname: string) => {
   // ADMIN can access every route
-  ADMIN: [/.*/],
-  // TEACHER is limited to the dashboard root, assets routes, create-hanzi-grid, and profile
-  TEACHER: [
-    /^\/(en|mm)\/dashboard\/?$/,
-    /^\/(en|mm)\/dashboard\/assets/,
-    /^\/(en|mm)\/dashboard\/create-hanzi-grid/,
-    /^\/((en|mm)\/)?profile/,
-  ],
-  // STAFF rules not finalized yet, keep existing access for now,
-  // except admin-only pages (users, purchases, feedbacks, coupons, general)
-  STAFF: [
-    /^\/(en|mm)\/dashboard(?!\/users|\/promotion\/generate-coupons|\/general)/,
-    /^\/((en|mm)\/)?profile/,
-  ],
-  // STUDENT is limited to (protected) routes
-  STUDENT: [/^\/((en|mm)\/)?profile/],
+  if (role === "ADMIN") return true;
+  if (PROFILE_ROUTE.test(pathname)) return true;
+  const path = pathname.replace(LOCALE_PREFIX, "") || "/";
+  return getDashboardPaths(role).some((route) => route.test(path));
 };
+
+const DASHBOARD_ROOT = /^\/(en|mm)\/dashboard\/?$/;
 
 const handleI18nRouting = createIntlMiddleware({
   locales: routing.locales,
@@ -74,10 +73,14 @@ export default clerkMiddleware(
       }
 
       // 🔐 3. Protected route
-      const allowedRoutes = roleRoutes[role] || [];
-      const isAllowed = allowedRoutes.some((route) => route.test(pathname));
+      if (!isRouteAllowed(role, pathname)) {
+        // roles without the overview (e.g. TEACHER) land on their own home
+        const home = getDashboardHome(role);
+        if (DASHBOARD_ROOT.test(pathname) && home) {
+          const locale = pathname.split("/")[1];
+          return NextResponse.redirect(new URL(`/${locale}${home}`, req.url));
+        }
 
-      if (!isAllowed) {
         return NextResponse.redirect(
           new URL(`/${defaultLocale}/unauthorized`, req.url),
         );

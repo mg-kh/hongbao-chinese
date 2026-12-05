@@ -1,5 +1,6 @@
 "use client";
 
+import { hasDashboardAccess } from "@/constants/dashboardAccess";
 import useProfile from "@/hooks/global-data-fetching/useProfile";
 import { useActiveRoute } from "@/hooks/useActiveRoute";
 import { Link } from "@/i18n/navigation";
@@ -302,7 +303,7 @@ const ClientNavbar = () => {
                       {t("my_courses")}
                     </Text>
                   </Menu.Item>
-                  {user?.role !== "STUDENT" && (
+                  {hasDashboardAccess(user?.role) && (
                     <Menu.Item
                       component={Link}
                       href="/dashboard"
@@ -473,7 +474,7 @@ const ClientNavbar = () => {
                 href={`/profile/${user?.id}/my-courses`}
                 onClick={closeMenu}
               />
-              {user?.role !== "STUDENT" && (
+              {hasDashboardAccess(user?.role) && (
                 <DrawerRow
                   icon={<IconDashboard size={18} />}
                   label={t("dashboard")}

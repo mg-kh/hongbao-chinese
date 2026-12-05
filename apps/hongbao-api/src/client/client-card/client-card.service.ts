@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { FilterClientCardQuery } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
+import { activeEnrollmentWhere } from '../../utils/enrollment';
 import { successResponse } from '../../utils/response';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
@@ -8,12 +9,19 @@ import { withErrorHandling } from '../../utils/withErrorHandling';
 export class ClientCardService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll({ categoryId, flashcardId }: FilterClientCardQuery = {}) {
+  // Only cards from decks the user has an active enrollment in.
+  async findAll(
+    userId: string,
+    { categoryId, flashcardId }: FilterClientCardQuery = {},
+  ) {
     return withErrorHandling(async () => {
       const res = await this.prisma.card.findMany({
         where: {
-          ...(categoryId && { flashcard: { categoryId } }),
           ...(flashcardId && { flashcardId }),
+          flashcard: {
+            ...(categoryId && { categoryId }),
+            enrollments: { some: { userId, ...activeEnrollmentWhere() } },
+          },
         },
         orderBy: { createdAt: 'desc' },
         select: {

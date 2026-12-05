@@ -41,7 +41,7 @@ const SideBarMenu: React.FC<Props> = ({ onNavigate }) => {
       </div>
 
       <LinkPanel
-        title={activeSection.label}
+        title={activeSection?.label ?? ""}
         linkGroups={linkGroups}
         isLinkActive={isLinkActive}
         onNavigate={onNavigate}

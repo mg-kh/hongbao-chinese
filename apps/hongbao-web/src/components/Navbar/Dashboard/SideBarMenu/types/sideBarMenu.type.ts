@@ -1,3 +1,4 @@
+import type { DashboardSectionId } from "@/constants/dashboardAccess";
 import type { IconProps } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 
@@ -20,7 +21,8 @@ export const isLinkGroup = (item: NavItem): item is NavLinkGroup =>
   "links" in item;
 
 export type NavSection = {
-  id: string;
+  /** also the key into DASHBOARD_ACCESS, which decides who sees it */
+  id: DashboardSectionId;
   label: string;
   icon: ComponentType<IconProps>;
   /** path segment that maps a route to this section */

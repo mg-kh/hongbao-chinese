@@ -8,6 +8,8 @@ import {
   Post,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 import { CategoryService } from './category.service';
 import { CategoryToCourseDto } from './dto/category-to-course.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
@@ -15,6 +17,7 @@ import { UpdateCategoryDto } from './dto/update-category.dto';
 
 @ApiTags('Dashboard - Category')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN, Role.TEACHER)
 @Controller('dashboard/category')
 export class CategoryController {
   constructor(private readonly categoryService: CategoryService) {}

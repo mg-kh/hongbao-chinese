@@ -36,8 +36,8 @@ export class ClientLearningProgressController {
   }
 
   @Get('video/:id')
-  findVideo(@Param('id') id: string) {
-    return this.clientLearningProgressService.findVideo(id);
+  findVideo(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.clientLearningProgressService.findVideo(id, user.id);
   }
 
   @Post('video/:id/complete')
@@ -53,8 +53,8 @@ export class ClientLearningProgressController {
   }
 
   @Get('quiz/:id')
-  findQuiz(@Param('id') id: string) {
-    return this.clientLearningProgressService.findQuiz(id);
+  findQuiz(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.clientLearningProgressService.findQuiz(id, user.id);
   }
 
   @Post('quiz/:id/complete')

@@ -43,14 +43,13 @@ export class ClientFlashcardService {
     });
   }
 
+  // Public pre-purchase preview: deck info and card count, no cards - those
+  // come from my-flashcards once the user is enrolled.
   async findOne(id: string) {
     return withErrorHandling(async () => {
       const res = await this.prisma.flashcard.findFirst({
         where: { id, published: true },
-        select: {
-          ...flashcardSelect,
-          cards: { orderBy: { createdAt: 'desc' }, select: cardSelect },
-        },
+        select: flashcardSelect,
       });
       if (!res) throw new NotFoundException('Flashcard not found');
       const { _count, ...flashcard } = res;

@@ -1,27 +1,12 @@
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { map, sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  enrollmentUniqueWhere,
-  isEnrollmentActive,
-} from '../../utils/enrollment';
+import { assertCourseAccess } from '../../utils/course-access';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
-/** Sent in `errors.code` of the 403 from learn/course-detail. */
-export type CourseAccessErrorCode =
-  'ENROLLMENT_EXPIRED' | 'ENROLLMENT_PENDING' | 'NOT_ENROLLED';
-
-const accessDenied = (
-  code: CourseAccessErrorCode,
-  message: string,
-  expiredAt: Date | null = null,
-) => new ForbiddenException({ message, errors: { code, expiredAt } });
+export type { CourseAccessErrorCode } from '../../utils/course-access';
 
 @Injectable()
 export class ClientCourseService {
@@ -54,9 +39,15 @@ export class ClientCourseService {
     });
   }
 
+  /**
+   * Public pre-purchase preview. Lesson videos come without their `url`
+   * (only the intro video is playable) - the learn endpoints serve content.
+   */
   async getCourseDetail(id: string) {
     return withErrorHandling(async () =>
-      successResponse({ data: await this.findCourseDetail(id) }),
+      successResponse({
+        data: await this.findCourseDetail(id, { withLessonVideoUrls: false }),
+      }),
     );
   }
 
@@ -67,45 +58,18 @@ export class ClientCourseService {
    */
   async getLearnCourseDetail(id: string, userId: string) {
     return withErrorHandling(async () => {
-      const course = await this.prisma.course.findUnique({
-        where: { id },
-        select: { isFree: true },
+      await assertCourseAccess(this.prisma, userId, id);
+
+      return successResponse({
+        data: await this.findCourseDetail(id, { withLessonVideoUrls: true }),
       });
-      if (!course) throw new NotFoundException('Course not found');
-
-      if (!course.isFree) {
-        const enrollment = await this.prisma.enrollment.findUnique({
-          where: enrollmentUniqueWhere(userId, { courseId: id }),
-          select: { status: true, expiredAt: true },
-        });
-        if (!enrollment) {
-          throw accessDenied(
-            'NOT_ENROLLED',
-            'You are not enrolled in this course',
-          );
-        }
-        if (enrollment.status === 'PENDING') {
-          throw accessDenied(
-            'ENROLLMENT_PENDING',
-            'Your enrollment is waiting for approval',
-          );
-        }
-        // isEnrollmentActive is a type guard, so read expiredAt before it narrows.
-        const { expiredAt } = enrollment;
-        if (!isEnrollmentActive(enrollment)) {
-          throw accessDenied(
-            'ENROLLMENT_EXPIRED',
-            'Your access to this course has expired',
-            expiredAt,
-          );
-        }
-      }
-
-      return successResponse({ data: await this.findCourseDetail(id) });
     });
   }
 
-  private async findCourseDetail(id: string) {
+  private async findCourseDetail(
+    id: string,
+    { withLessonVideoUrls }: { withLessonVideoUrls: boolean },
+  ) {
     const quizSelect = {
       select: {
         quiz: {
@@ -141,12 +105,10 @@ export class ClientCourseService {
                   where: {
                     isIntroVideo: false,
                   },
-                  select: selectFromResponse([
-                    'id',
-                    'title',
-                    'description',
-                    'url',
-                  ]),
+                  select: {
+                    ...selectFromResponse(['id', 'title', 'description']),
+                    url: withLessonVideoUrls,
+                  },
                 },
               },
             },

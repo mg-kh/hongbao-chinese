@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ProgressEntityType, ProgressStatus } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { assertCourseAccess } from '../../utils/course-access';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
@@ -77,8 +78,9 @@ export class ClientLearningProgressService {
 
   // ---------- video ----------
 
-  async findVideo(id: string) {
+  async findVideo(id: string, userId: string) {
     return withErrorHandling(async () => {
+      await this.assertVideoAccess(id, userId);
       const video = await this.prisma.video.findUniqueOrThrow({
         where: { id },
         select: selectFromResponse([
@@ -99,15 +101,16 @@ export class ClientLearningProgressService {
 
   async markVideoComplete(userId: string, videoId: string) {
     return withErrorHandling(async () => {
-      await this.prisma.video.findUniqueOrThrow({ where: { id: videoId } });
+      await this.assertVideoAccess(videoId, userId);
       return this.markComplete(userId, ProgressEntityType.VIDEO, videoId);
     });
   }
 
   // ---------- quiz ----------
 
-  async findQuiz(id: string) {
+  async findQuiz(id: string, userId: string) {
     return withErrorHandling(async () => {
+      await this.assertQuizAccess(id, userId);
       const quiz = await this.prisma.quiz.findUniqueOrThrow({
         where: { id },
         select: {
@@ -136,9 +139,62 @@ export class ClientLearningProgressService {
 
   async markQuizComplete(userId: string, quizId: string) {
     return withErrorHandling(async () => {
-      await this.prisma.quiz.findUniqueOrThrow({ where: { id: quizId } });
+      await this.assertQuizAccess(quizId, userId);
       return this.markComplete(userId, ProgressEntityType.QUIZ, quizId);
     });
+  }
+
+  // ---------- access ----------
+
+  /**
+   * Throws unless the user may open the video: it must belong to a course
+   * (as its intro video or through a sub lesson) that the user can access.
+   * 404 for unknown or course-less videos.
+   */
+  private async assertVideoAccess(videoId: string, userId: string) {
+    const video = await this.prisma.video.findUnique({
+      where: { id: videoId },
+      select: {
+        courseId: true,
+        subLesson: { select: { lesson: { select: { courseId: true } } } },
+      },
+    });
+    const courseId = video?.courseId ?? video?.subLesson?.lesson.courseId;
+    if (!courseId) throw new NotFoundException('Video not found');
+    await assertCourseAccess(this.prisma, userId, courseId);
+  }
+
+  /**
+   * Throws unless the user may open the quiz: it must be attached to a course,
+   * lesson or sub lesson of a course the user can access. Mock-test question
+   * sets are not served here (404) - they have their own enrollment-checked
+   * endpoint that strips the answers.
+   */
+  private async assertQuizAccess(quizId: string, userId: string) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        isMockTest: true,
+        mockTestQuiz: { select: { mockTestId: true } },
+        courseQuiz: { select: { courseId: true } },
+        lessonQuiz: { select: { lesson: { select: { courseId: true } } } },
+        subLessonQuiz: {
+          select: {
+            subLesson: {
+              select: { lesson: { select: { courseId: true } } },
+            },
+          },
+        },
+      },
+    });
+    const courseId =
+      quiz?.courseQuiz?.courseId ??
+      quiz?.lessonQuiz?.lesson.courseId ??
+      quiz?.subLessonQuiz?.subLesson.lesson.courseId;
+    if (!quiz || quiz.isMockTest || quiz.mockTestQuiz || !courseId) {
+      throw new NotFoundException('Quiz not found');
+    }
+    await assertCourseAccess(this.prisma, userId, courseId);
   }
 
   // ---------- shared ----------
