@@ -90,8 +90,9 @@ const cssVariablesResolver: CSSVariablesResolver = () => ({
  * them (loaded in [locale]/layout.tsx). Without this, Burmese rendered in
  * whatever OS fallback happened to exist, with clipped stacked marks.
  */
-const FONT_STACK =
-  "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, var(--font-myanmar), sans-serif, Apple Color Emoji, Segoe UI Emoji";
+// MiSans covers English, Chinese and Burmese under one family name
+// (see src/fonts/misans.css); system fonts only show while slices load.
+const FONT_STACK = "MiSans, sans-serif, Apple Color Emoji, Segoe UI Emoji";
 
 const theme = createTheme({
   fontFamily: FONT_STACK,

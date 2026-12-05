@@ -1,7 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { TBlog } from "@/types/blog.type";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
 import AudioBadge from "@/app/[locale]/blogs/components/AudioBadge/AudioBadge";
 import CoverFallback from "@/app/[locale]/blogs/components/CoverFallback/CoverFallback";
@@ -61,7 +60,6 @@ const FeaturedArticle: React.FC<Props> = ({ blog }) => {
           component="h2"
           fw={700}
           lineClamp={3}
-          style={{ fontFamily: editorialSerifFamily }}
           className="m-0! text-[1.75rem]! leading-[1.15]! tracking-[-0.01em]! text-balance! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! sm:text-[2.25rem]! dark:text-[#f3ece9]! dark:group-hover:text-night-red!"
         >
           {blog.title}

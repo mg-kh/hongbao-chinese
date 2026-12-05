@@ -3,7 +3,6 @@
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
-import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
 import FeaturedArticle from "@/app/[locale]/blogs/components/PageComponent/components/FeaturedArticle/FeaturedArticle";
@@ -47,7 +46,6 @@ const PageComponent = () => {
               <Text
                 component="h1"
                 fw={700}
-                style={{ fontFamily: editorialSerifFamily }}
                 className="m-0! text-[2.25rem]! leading-[1.08]! tracking-[-0.015em]! text-balance! text-[#2a1416]! sm:text-5xl! md:text-[3.75rem]! dark:text-[#f3ece9]!"
               >
                 {t("title")}
@@ -140,7 +138,6 @@ const PageComponent = () => {
               </div>
               <Text
                 fw={700}
-                style={{ fontFamily: editorialSerifFamily }}
                 className="text-xl! text-gray-900!"
               >
                 {t("empty_title")}
@@ -164,7 +161,6 @@ const PageComponent = () => {
                       <Text
                         component="h2"
                         fw={700}
-                        style={{ fontFamily: editorialSerifFamily }}
                         className="m-0! shrink-0! text-2xl! text-gray-900!"
                       >
                         {t("latest")}

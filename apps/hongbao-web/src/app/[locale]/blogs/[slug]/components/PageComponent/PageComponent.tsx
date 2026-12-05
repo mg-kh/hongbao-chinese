@@ -23,7 +23,6 @@ import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/B
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import ArticleAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/ArticleAudioPlayer";
 import ReadingProgress from "@/app/[locale]/blogs/[slug]/components/ReadingProgress/ReadingProgress";
-import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import useContainer from "./useContainer";
 
 const PageComponent = () => {
@@ -104,7 +103,6 @@ const PageComponent = () => {
             <Text
               component="h1"
               fw={700}
-              style={{ fontFamily: editorialSerifFamily }}
               className="m-0! text-[2rem]! sm:text-[2.6rem]! md:text-[3rem]! leading-[1.15]! tracking-[-0.015em]! text-balance! text-[#2a1416]! dark:text-[#f3ece9]!"
             >
               {blog.title}
@@ -184,7 +182,6 @@ const PageComponent = () => {
               <Text
                 component="h2"
                 fw={700}
-                style={{ fontFamily: editorialSerifFamily }}
                 className="m-0! text-[1.5rem]! sm:text-[1.75rem]! text-[#2a1416]! dark:text-[#f3ece9]!"
               >
                 {t("keep_reading")}
@@ -210,7 +207,6 @@ const PageComponent = () => {
           <Stack align="center" gap={10}>
             <Text
               fw={700}
-              style={{ fontFamily: editorialSerifFamily }}
               className="text-xl! sm:text-2xl!"
               ta="center"
             >

@@ -7,21 +7,9 @@ import "@vidstack/react/player/styles/default/theme.css";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
-import { Noto_Sans_Myanmar } from "next/font/google";
+import "@/fonts/misans.css";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/constants/site";
-
-const myanmarFont = Noto_Sans_Myanmar({
-  subsets: ["myanmar"],
-  weight: ["400", "700"],
-  display: "swap",
-  // Exposed as a CSS variable and slotted into Mantine's font stack (see
-  // CustomMantineProvider). Mantine sets font-family on <body>, so a plain
-  // className on <html> never reached any text. No metric-adjusted fallback:
-  // it is an Arial alias without a unicode-range and would hijack Latin text.
-  adjustFontFallback: false,
-  variable: "--font-myanmar",
-});
 
 export const metadata: Metadata = {
   // Lets pages use relative URLs for canonical / Open Graph / Twitter tags.
@@ -62,7 +50,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale === "mm" ? "my" : "en"}
-      className={`${myanmarFont.variable} h-full antialiased scroll-smooth`}
+      className="h-full antialiased scroll-smooth"
       {...mantineHtmlProps}
     >
       <head>
