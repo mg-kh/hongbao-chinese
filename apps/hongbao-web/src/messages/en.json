@@ -36,7 +36,8 @@
     },
     "StrokeStyle": {
       "input_placeholder": "Type a Chinese character",
-      "replay_aria": "Replay stroke animation",
+      "show_guide": "Show guide",
+      "hide_guide": "Hide guide",
       "update": "Update"
     },
     "DailyLesson": {

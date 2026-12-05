@@ -36,7 +36,8 @@
     },
     "StrokeStyle": {
       "input_placeholder": "တရုတ်စာလုံးတစ်လုံး ရိုက်ထည့်ပါ",
-      "replay_aria": "ရေးဆွဲပုံ animation ကို ပြန်ကြည့်မည်",
+      "show_guide": "လမ်းညွှန် ပြမည်",
+      "hide_guide": "လမ်းညွှန် ဖျောက်မည်",
       "update": "ပြောင်းမည်"
     },
     "DailyLesson": {
