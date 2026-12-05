@@ -28,6 +28,7 @@ const isPublicRoute = createRouteMatcher([
   "/(en|mm)/shop(.*)",
   "/(en|mm)/blogs(.*)",
   "/(en|mm)/privacy-policy(.*)",
+  "/(en|mm)/how-it-works(.*)",
   "/(en|mm)/sign-in(.*)",
   "/(en|mm)/sign-up(.*)",
 ]);

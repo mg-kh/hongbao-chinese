@@ -135,6 +135,15 @@ const Footer = () => {
                       {t("privacy_policy")}
                     </Text>
                   </Link>
+                  <Link href="/how-it-works">
+                    <Text
+                      c={"gray"}
+                      size="sm"
+                      className="transition-colors! duration-200! hover:text-hongbao-red-300!"
+                    >
+                      {t("how_it_works")}
+                    </Text>
+                  </Link>
                   {/* Managed in Dashboard > General > Review Form Links. */}
                   {reviewFormLinks.map((link) => (
                     <a

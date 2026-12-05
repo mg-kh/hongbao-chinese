@@ -12,6 +12,7 @@ import {
   FEED_BACKS,
   FLASHCARD_LIST,
   GENERATE_COUPONS,
+  HOW_IT_WORKS_VIDEOS,
   LESSON_LIST,
   MOCK_TEST_LIST,
   PURCHASES_APPROVED,
@@ -131,6 +132,7 @@ export const getSidebarSections = (
     links: [
       { label: "Bank Accounts", href: BANK_ACCOUNTS },
       { label: "Review Form Links", href: REVIEW_FORM_LINKS },
+      { label: "How It Works Videos", href: HOW_IT_WORKS_VIDEOS },
     ],
   },
   {

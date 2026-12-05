@@ -31,3 +31,22 @@ model ReviewFormLink {
 
   @@index([isActive, sortOrder])
 }
+
+// "How it works" tutorial videos shown to users on the public /how-it-works
+// page. `url` is anything the Vidstack player accepts (YouTube, Vimeo, mp4,
+// HLS). Managed by ADMIN only.
+model HowItWorksVideo {
+  id          String   @id @default(uuid())
+  title       String
+  url         String
+  description String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  // Also shown in the home page "Watch how Hong Bao works" section.
+  showOnHomePage Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([isActive, showOnHomePage, sortOrder])
+}

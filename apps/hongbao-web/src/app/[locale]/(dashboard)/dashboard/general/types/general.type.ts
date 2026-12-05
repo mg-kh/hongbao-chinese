@@ -21,3 +21,15 @@ export type TReviewFormLinkRes = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type THowItWorksVideoRes = {
+  id: string;
+  title: string;
+  url: string;
+  description: string | null;
+  isActive: boolean;
+  sortOrder: number;
+  showOnHomePage: boolean;
+  createdAt: string;
+  updatedAt: string;
+};

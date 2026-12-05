@@ -29,6 +29,7 @@ import {
   IconDashboard,
   IconLogin2,
   IconLogout,
+  IconPlayerPlay,
   IconShieldCheck,
   IconSparkles,
   IconUser,
@@ -561,6 +562,12 @@ const ClientNavbar = () => {
               icon={<IconArticle size={18} />}
               label={t("reading_blogs")}
               href="/blogs"
+              onClick={closeMenu}
+            />
+            <DrawerRow
+              icon={<IconPlayerPlay size={18} />}
+              label={t("how_it_works")}
+              href="/how-it-works"
               onClick={closeMenu}
             />
             <DrawerRow

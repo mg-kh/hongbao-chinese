@@ -52,7 +52,8 @@
       "title": "Watch How Hong Bao Works",
       "subtitle": "A quick walkthrough of lessons, quizzes, and the tools that help you master Chinese faster.",
       "video_title": "Product Walkthrough",
-      "video_coming_soon": "Video coming soon"
+      "video_coming_soon": "Video coming soon",
+      "see_all_videos": "See all how-to videos"
     },
     "InstallAppSection": {
       "pwa_badge": "Progressive Web App",
@@ -128,6 +129,7 @@
     "courses": "Courses",
     "support": "Support",
     "privacy_policy": "Privacy Policy",
+    "how_it_works": "How it works",
     "copyright": "© {year} Hong Bao. All rights reserved."
   },
   "Unauthorized": {
@@ -138,6 +140,11 @@
     "AuthLayout": {
       "back_to_home_aria": "Back to home"
     }
+  },
+  "HowItWorks": {
+    "title": "How it works",
+    "intro": "Short videos that walk you through using Hong Bao — from signing up and buying a course to learning on the website.",
+    "empty": "Videos are coming soon."
   },
   "PrivacyPolicy": {
     "title": "Privacy Policy",
@@ -236,6 +243,7 @@
       "shop": "Shop",
       "reading_blogs": "Blogs",
       "privacy_policy": "Privacy Policy",
+      "how_it_works": "How it works",
       "account": "Account",
       "profile": "Profile",
       "my_courses": "My courses",

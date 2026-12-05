@@ -1,7 +1,9 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Public } from '../../auth/auth-public.decorator';
 import { BankAccountService } from '../../general/bank-account/bank-account.service';
+import { FilterPublicHowItWorksVideoDto } from '../../general/how-it-works-video/dto/how-it-works-video.dto';
+import { HowItWorksVideoService } from '../../general/how-it-works-video/how-it-works-video.service';
 import { ReviewFormLinkService } from '../../general/review-form-link/review-form-link.service';
 
 @ApiTags('# Client - General')
@@ -10,6 +12,7 @@ export class ClientGeneralController {
   constructor(
     private readonly bankAccountService: BankAccountService,
     private readonly reviewFormLinkService: ReviewFormLinkService,
+    private readonly howItWorksVideoService: HowItWorksVideoService,
   ) {}
 
   /** Active accounts shown at checkout for the transfer. */
@@ -23,5 +26,15 @@ export class ClientGeneralController {
   @Get('review-form-links')
   findReviewFormLinks() {
     return this.reviewFormLinkService.findActive();
+  }
+
+  /**
+   * Active tutorial videos for the public /how-it-works page.
+   * `?homePage=true` returns only those flagged for the home page section.
+   */
+  @Public()
+  @Get('how-it-works-videos')
+  findHowItWorksVideos(@Query() query: FilterPublicHowItWorksVideoDto) {
+    return this.howItWorksVideoService.findActive(query);
   }
 }
