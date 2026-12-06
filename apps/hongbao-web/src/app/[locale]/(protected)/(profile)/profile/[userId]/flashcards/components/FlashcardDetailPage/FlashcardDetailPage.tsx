@@ -107,7 +107,8 @@ const FlashcardDetailPage = () => {
                 key={c.id}
                 card={c}
                 due={dueIds.has(c.id)}
-                onClick={() => setActiveIndex(i)}
+                index={i}
+                onClick={setActiveIndex}
               />
             ))}
           </div>

@@ -1,4 +1,5 @@
 import type { TCardReviewRating } from "@repo/shared";
+import { useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import useApiQuery from "../fetching/useApiQuery";
 
@@ -50,6 +51,45 @@ export type TMyFlashcard = {
   cards: Omit<TCard, "flashcard">[];
 };
 
+/** Cards with their deck attached, keyed by the cached card they came from. */
+const withDeckCache = new WeakMap<object, TCard>();
+
+/**
+ * `card` with its deck attached. Reuses the object made last time while the
+ * cached card and its deck are unchanged - React Query keeps unchanged parts
+ * of the cache identical after a rating, so only the rated card gets a new
+ * object and memoised tiles / map nodes for the rest skip re-rendering.
+ */
+const withDeck = (
+  card: Omit<TCard, "flashcard">,
+  deck: Pick<TMyFlashcard, "id" | "name" | "category">,
+): TCard => {
+  const prev = withDeckCache.get(card);
+  if (
+    prev?.flashcard?.id === deck.id &&
+    prev.flashcard.name === deck.name &&
+    prev.flashcard.category === deck.category
+  )
+    return prev;
+  const next: TCard = {
+    ...card,
+    flashcard: { id: deck.id, name: deck.name, category: deck.category },
+  };
+  withDeckCache.set(card, next);
+  return next;
+};
+
+/** Cache key of the deck list; one deck lives under `[...KEY, id]`. */
+export const MY_FLASHCARDS_KEY = ["my-flashcards"];
+
+/**
+ * Reviews are written straight into the cache (see `useReviewCard`), so the
+ * data only goes out of date when enrollments or decks change. Without this,
+ * every page that mounts these hooks (navbar, Flash Map, Memo Space, decks)
+ * refetched every deck with all its cards.
+ */
+const STALE_TIME = 5 * 60_000;
+
 /**
  * Flashcard decks the current user is actively enrolled in
  * (`my-flashcards`), plus their cards flattened into one list. Shared by the
@@ -61,19 +101,17 @@ const useMyFlashcards = () => {
     TMyFlashcard[]
   >({
     url: `my-flashcards`,
-    key: "my-flashcards",
+    key: MY_FLASHCARDS_KEY,
     select: (res) => res?.data,
+    staleTime: STALE_TIME,
   });
 
   const flashcards = useMemo(() => data ?? [], [data]);
 
   const cards = useMemo<TCard[]>(
     () =>
-      flashcards.flatMap(({ cards, ...deck }) =>
-        cards.map((card) => ({
-          ...card,
-          flashcard: { id: deck.id, name: deck.name, category: deck.category },
-        })),
+      flashcards.flatMap((deck) =>
+        deck.cards.map((card) => withDeck(card, deck)),
       ),
     [flashcards],
   );
@@ -83,31 +121,36 @@ const useMyFlashcards = () => {
 
 export default useMyFlashcards;
 
-/** One enrolled deck with its cards (`my-flashcards/:id`). 404s if not enrolled. */
+/**
+ * One enrolled deck with its cards (`my-flashcards/:id`). 404s if not
+ * enrolled. Starts from the deck list when it is cached (the navbar loads it
+ * for every signed-in user), so opening a deck usually needs no request.
+ */
 export const useMyFlashcardDetail = (flashcardId: string) => {
+  const queryClient = useQueryClient();
   const { data, isLoading, isError } = useApiQuery<
     { data: TMyFlashcard },
     TMyFlashcard
   >({
     url: `my-flashcards/${flashcardId}`,
-    key: ["my-flashcards", flashcardId],
+    key: [...MY_FLASHCARDS_KEY, flashcardId],
     select: (res) => res?.data,
     enabled: !!flashcardId,
     retry: false,
+    staleTime: STALE_TIME,
+    initialData: () => {
+      const deck = queryClient
+        .getQueryData<{ data: TMyFlashcard[] }>(MY_FLASHCARDS_KEY)
+        ?.data?.find((d) => d.id === flashcardId);
+      return deck ? { data: deck } : undefined;
+    },
+    // as fresh as the list it came from, so staleTime still applies
+    initialDataUpdatedAt: () =>
+      queryClient.getQueryState(MY_FLASHCARDS_KEY)?.dataUpdatedAt,
   });
 
   const cards = useMemo<TCard[]>(
-    () =>
-      data
-        ? data.cards.map((card) => ({
-            ...card,
-            flashcard: {
-              id: data.id,
-              name: data.name,
-              category: data.category,
-            },
-          }))
-        : [],
+    () => (data ? data.cards.map((card) => withDeck(card, data)) : []),
     [data],
   );
 

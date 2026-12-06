@@ -148,7 +148,8 @@ const MemoSpacePage: React.FC = () => {
                 key={c.id}
                 card={c}
                 done={doneIds.has(c.id)}
-                onClick={() => setActiveIndex(i)}
+                index={i}
+                onClick={setActiveIndex}
               />
             ))}
           </div>

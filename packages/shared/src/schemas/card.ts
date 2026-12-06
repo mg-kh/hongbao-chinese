@@ -52,6 +52,8 @@ export type FilterClientCardQuery = z.input<typeof FilterClientCardSchema>;
 
 /** Dashboard card list: the client filters plus pagination. */
 export const FilterCardSchema = FilterClientCardSchema.extend({
+  /** Matches the Chinese word, or the pinyin with tones and spaces ignored. */
+  search: z.string().trim().max(100).optional(),
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().positive().max(100).default(10),
 });

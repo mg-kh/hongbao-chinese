@@ -3,11 +3,18 @@ import { TCardListRes } from "../../assets/card/types/card.type";
 
 type TCardFilter = {
   flashcardId?: string | null;
+  /** Chinese word or pinyin (tones and spaces ignored). */
+  search?: string;
   page?: number;
   limit?: number | string;
 };
 
-const useCards = ({ flashcardId, page = 1, limit = 10 }: TCardFilter = {}) => {
+const useCards = ({
+  flashcardId,
+  search,
+  page = 1,
+  limit = 10,
+}: TCardFilter = {}) => {
   const { data, isLoading, isFetching } = useApiQuery<
     { data: TCardListRes },
     TCardListRes
@@ -18,8 +25,11 @@ const useCards = ({ flashcardId, page = 1, limit = 10 }: TCardFilter = {}) => {
       page,
       limit,
       ...(flashcardId && { flashcardId }),
+      ...(search && { search }),
     },
     select: (res) => res?.data,
+    // keep the current rows on screen while a new search / page loads
+    placeholderData: (prev) => prev,
   });
 
   return {

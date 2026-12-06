@@ -1,7 +1,8 @@
 import useBaseRequest from "@/hooks/fetching/useBaseRequest";
-import type {
-  TCardReview,
-  TMyFlashcard,
+import {
+  MY_FLASHCARDS_KEY,
+  type TCardReview,
+  type TMyFlashcard,
 } from "@/hooks/global-data-fetching/useMyFlashcards";
 import type { TReviewCard } from "@repo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -37,7 +38,7 @@ const useReviewCard = () => {
       request<TReviewResponse>({ url: "card-review", method: "POST", data }),
     onSuccess: ({ data: { cardId, review } }) => {
       queryClient.setQueriesData<TCachedFlashcards>(
-        { queryKey: ["my-flashcards"] },
+        { queryKey: MY_FLASHCARDS_KEY },
         (old) => {
           if (!old?.data) return old;
           return {

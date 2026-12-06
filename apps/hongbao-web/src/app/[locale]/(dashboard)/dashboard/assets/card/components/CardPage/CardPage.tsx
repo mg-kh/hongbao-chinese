@@ -13,8 +13,14 @@ import {
   Select,
   Stack,
   Text,
+  TextInput,
 } from "@mantine/core";
-import { IconFileImport, IconPencil, IconPlus } from "@tabler/icons-react";
+import {
+  IconFileImport,
+  IconPencil,
+  IconPlus,
+  IconSearch,
+} from "@tabler/icons-react";
 import { TCardRes } from "../../types/card.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
 import ImportCsvModal from "../ImportCsvModal/ImportCsvModal";
@@ -23,6 +29,9 @@ import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 
 const CardPage = () => {
   const {
+    search,
+    setSearch,
+    hasFilters,
     open,
     opened,
     cardRes,
@@ -77,8 +86,17 @@ const CardPage = () => {
                   justify="end"
                   gap={10}
                   align="center"
+                  wrap="wrap"
                   bg="var(--hb-surface)"
                 >
+                  <TextInput
+                    placeholder="Search word or pinyin"
+                    aria-label="Search cards"
+                    leftSection={<IconSearch size={16} />}
+                    value={search}
+                    onChange={(e) => setSearch(e.currentTarget.value)}
+                    className="w-full sm:w-[260px]"
+                  />
                   <DropDownInput
                     control={filterForm.control}
                     name="flashcardId"
@@ -114,6 +132,9 @@ const CardPage = () => {
                   boundaries={1}
                 />
               </Flex>
+            }
+            emptyLabel={
+              hasFilters ? "No cards match these filters" : "No cards yet"
             }
             onTableRowClick={(d) => {
               open(d.id);

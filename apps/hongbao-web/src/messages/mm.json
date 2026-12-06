@@ -644,7 +644,8 @@
       "settings": "ဆက်တင်များ",
       "menu": "မီနူး",
       "aria_profile": "ပရိုဖိုင်",
-      "coupons": "ကျွန်ုပ်၏ ကူပွန်များ"
+      "coupons": "ကျွန်ုပ်၏ ကူပွန်များ",
+      "flash_map": "Flash Map"
     },
     "Overview": {
       "my_purchases": "ကျွန်ုပ်၏ ဝယ်ယူမှုများ",
@@ -948,6 +949,36 @@
         "EXPIRED": "သက်တမ်းကုန်",
         "INACTIVE": "ပိတ်ထားသည်",
         "SOLD_OUT": "ကုန်သွားပြီ"
+      }
+    },
+    "FlashMap": {
+      "title": "Flash Map",
+      "breadcrumb_profile": "ပရိုဖိုင်",
+      "deck_label": "ကတ်အစုံ",
+      "all_decks": "ကတ်အစုံ အားလုံး",
+      "card_count": "ကတ် {count} ခု",
+      "empty": "ကတ်အစုံ မဝယ်ယူရသေးပါ။",
+      "no_cards": "ဤကတ်အစုံတွင် ကတ်မရှိသေးပါ။",
+      "browse": "ကတ်အစုံများ ကြည့်ရန်",
+      "Detail": {
+        "breadcrumb_card": "ကတ်",
+        "unavailable": "ဤကတ်သည် သင့်ကတ်အစုံများတွင် မပါဝင်ပါ။",
+        "back": "Flash Map သို့ ပြန်သွားရန်",
+        "connections": "ဆက်စပ်ကတ် {count} ခု",
+        "no_connections": "ဤစကားလုံးနှင့် စာလုံး သို့မဟုတ် pinyin တူညီသော ကတ် မရှိသေးပါ။",
+        "hint": "ကတ်တစ်ခုကို နှိပ်၍ ၎င်း၏ ဆက်စပ်မှုများကို ကြည့်ပါ။",
+        "map_label": "{word} ၏ ဆက်စပ်မှုများ",
+        "shares_char": "{char} တူသည်",
+        "more": "+{count} ခု",
+        "shares_pinyin": "{syllable} အသံတူသည်",
+        "zoom_in": "ချဲ့ရန်",
+        "zoom_out": "ချုံ့ရန်",
+        "zoom_reset": "မူလအရွယ်သို့",
+        "show_meaning": "{word} ၏ အဓိပ္ပါယ်ကို ကြည့်ရန်",
+        "open_map_of": "{word} ၏ ဆက်စပ်မှုများကို ကြည့်ရန်",
+        "open_map": "ဆက်စပ်မှုများကို ကြည့်ရန်",
+        "rated": "{word} ကို Memo Space တွင် သိမ်းပြီး - {when} အကြာတွင် ပြန်လာမည်",
+        "rated_now": "{word} ကို Memo Space တွင် သိမ်းပြီး - ယခု ပြန်လေ့ကျင့်ရန်"
       }
     }
   },

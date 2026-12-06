@@ -10,6 +10,7 @@ import {
   CaretRightIcon,
   GearIcon,
   HouseSimpleIcon,
+  GraphIcon,
   ReceiptIcon,
   TicketIcon,
 } from "@phosphor-icons/react";
@@ -58,6 +59,12 @@ const SideBarNavigation = () => {
       href: `/profile/${userId}/memo-space`,
       match: "memo-space",
       icon: <BrainIcon size={17} weight="fill" />,
+    },
+    {
+      label: t("flash_map"),
+      href: `/profile/${userId}/flash-map`,
+      match: "flash-map",
+      icon: <GraphIcon size={17} weight="fill" />,
     },
     {
       label: t("settings"),

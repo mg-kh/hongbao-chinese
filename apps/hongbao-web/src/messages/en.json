@@ -644,7 +644,8 @@
       "settings": "Settings",
       "menu": "Menu",
       "aria_profile": "Profile",
-      "coupons": "My coupons"
+      "coupons": "My coupons",
+      "flash_map": "Flash Map"
     },
     "Overview": {
       "my_purchases": "My purchases",
@@ -948,6 +949,36 @@
         "EXPIRED": "Expired",
         "INACTIVE": "Inactive",
         "SOLD_OUT": "Sold out"
+      }
+    },
+    "FlashMap": {
+      "title": "Flash Map",
+      "breadcrumb_profile": "Profile",
+      "deck_label": "Flashcard",
+      "all_decks": "All flashcards",
+      "card_count": "{count, plural, one {# card} other {# cards}}",
+      "empty": "You haven't purchased any flashcards yet.",
+      "no_cards": "This flashcard has no cards yet.",
+      "browse": "Browse flashcards",
+      "Detail": {
+        "breadcrumb_card": "Card",
+        "unavailable": "This card isn't in your flashcards.",
+        "back": "Back to Flash Map",
+        "connections": "{count, plural, =0 {No connected cards} one {# connected card} other {# connected cards}}",
+        "no_connections": "None of your other cards share a character or pinyin with this word yet.",
+        "hint": "Tap a card to see its own connections.",
+        "map_label": "Connections of {word}",
+        "shares_char": "Shares {char}",
+        "more": "+{count} more",
+        "shares_pinyin": "Sounds like {syllable}",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out",
+        "zoom_reset": "Reset zoom",
+        "show_meaning": "Show the meaning of {word}",
+        "open_map_of": "See the connections of {word}",
+        "open_map": "See its connections",
+        "rated": "{word} saved to Memo Space - back in {when}",
+        "rated_now": "{word} saved to Memo Space - due again now"
       }
     }
   },
