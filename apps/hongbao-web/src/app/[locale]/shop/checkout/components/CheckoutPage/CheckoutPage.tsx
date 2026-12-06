@@ -1,11 +1,12 @@
 "use client";
 
+import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
 import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Box, Button, Container, Stack, Text } from "@mantine/core";
-import { ArrowLeftIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import { CheckCircleIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import CheckoutStepsContainer from "../CheckoutSteps/CheckoutStepsContainer/CheckoutStepsContainer";
 import useContainer from "./useContainer";
@@ -56,24 +57,14 @@ const CheckoutPage = () => {
             </Box>
           ) : !isReady || isEmpty ? null : (
             <>
-              <Link
-                href="/shop/cart"
-                className="flex! items-center! gap-1.5! w-fit! no-underline! text-gray-500! hover:text-hongbao-red-600! dark:hover:text-night-red! transition-colors! duration-200!"
-              >
-                <ArrowLeftIcon size={14} weight="bold" />
-                <Text size="xs" fw={600}>
-                  {t("back_to_cart")}
-                </Text>
-              </Link>
-
-              <Stack gap={4}>
-                <Text fw={800} className="text-[1.4rem]! sm:text-[1.7rem]!">
-                  {t("title")}
-                </Text>
-                <Text size="sm" c="gray.6">
-                  {t("subtitle")}
-                </Text>
-              </Stack>
+              <CustomBreadCrumb
+                title={t("title")}
+                links={[
+                  { label: t("shop"), href: "/shop", isActive: true },
+                  { label: t("cart"), href: "/shop/cart", isActive: true },
+                  { label: t("title"), href: "", isActive: false },
+                ]}
+              />
 
               <CheckoutStepsContainer onSubmitted={onSubmitted} />
             </>

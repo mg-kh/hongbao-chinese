@@ -36,6 +36,9 @@ const isPublicRoute = createRouteMatcher([
 // 🔐 role routes
 const LOCALE_PREFIX = /^\/(en|mm)(?=\/|$)/;
 const PROFILE_ROUTE = /^\/((en|mm)\/)?profile/;
+// Checkout sits under the public /shop, but placing an order needs an
+// account: signed-out visitors are sent to sign in and brought back.
+const CHECKOUT_ROUTE = /^\/((en|mm)\/)?shop\/checkout(\/|$)/;
 
 // Dashboard access per role comes from constants/dashboardAccess.ts (shared
 // with the sidebar). Keep in step with the API's @Roles.
@@ -43,6 +46,7 @@ const isRouteAllowed = (role: TRole, pathname: string) => {
   // ADMIN can access every route
   if (role === "ADMIN") return true;
   if (PROFILE_ROUTE.test(pathname)) return true;
+  if (CHECKOUT_ROUTE.test(pathname)) return true;
   const path = pathname.replace(LOCALE_PREFIX, "") || "/";
   return getDashboardPaths(role).some((route) => route.test(path));
 };
@@ -60,7 +64,9 @@ export default clerkMiddleware(
     const pathname = req.nextUrl.pathname;
     const intlResponse = handleI18nRouting(req);
 
-    if (isPublicRoute(req)) {
+    const isCheckout = CHECKOUT_ROUTE.test(pathname);
+
+    if (isPublicRoute(req) && !isCheckout) {
       return intlResponse;
     }
 
@@ -89,8 +95,15 @@ export default clerkMiddleware(
 
       return intlResponse;
     } catch (error) {
-      if (isPublicRoute(req)) {
+      if (isPublicRoute(req) && !isCheckout) {
         return intlResponse;
+      }
+      if (isCheckout) {
+        // sign in in the same language, then come back to checkout
+        const locale = pathname.match(LOCALE_PREFIX)?.[1] ?? defaultLocale;
+        const signIn = new URL(`/${locale}/sign-in`, req.url);
+        signIn.searchParams.set("redirect_url", req.nextUrl.href);
+        return NextResponse.redirect(signIn);
       }
       return NextResponse.redirect(
         new URL(`/${defaultLocale}/sign-in`, req.url),

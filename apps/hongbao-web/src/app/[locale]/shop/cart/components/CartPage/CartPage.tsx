@@ -16,7 +16,7 @@ import {
   Text,
 } from "@mantine/core";
 import { ShoppingBagIcon, StorefrontIcon } from "@phosphor-icons/react";
-import { IconArrowRight, IconTrash } from "@tabler/icons-react";
+import { IconArrowRight, IconLogin2, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import CartLine from "../CartLine/CartLine";
 import CartSummary from "../CartSummary/CartSummary";
@@ -36,6 +36,7 @@ const CartPage = () => {
     setItemMonths,
     isReady,
     goToCheckout,
+    signInHref,
     agreedToTerms,
     setAgreedToTerms,
   } = useContainer();
@@ -141,6 +142,7 @@ const CartPage = () => {
                   agreedToTerms={agreedToTerms}
                   onAgreedToTermsChange={setAgreedToTerms}
                   onCheckout={goToCheckout}
+                  signInHref={signInHref}
                 />
               </Box>
             </div>
@@ -177,17 +179,36 @@ const CartPage = () => {
                   {currencyFormatter({ value: total, currencySample: "MMK" })}
                 </Text>
               </Stack>
-              <Button
-                onClick={goToCheckout}
-                disabled={!agreedToTerms}
-                size="md"
-                radius="xl"
-                color="hongbao-red"
-                rightSection={<IconArrowRight size={16} />}
-                className="flex-1! max-w-[220px]!"
-              >
-                {t("checkout")}
-              </Button>
+              {signInHref ? (
+                <Button
+                  component={Link}
+                  href={signInHref}
+                  disabled={!agreedToTerms}
+                  // a link ignores `disabled`; block it until terms are agreed
+                  onClick={(e: React.MouseEvent) => {
+                    if (!agreedToTerms) e.preventDefault();
+                  }}
+                  size="md"
+                  radius="xl"
+                  color="hongbao-red"
+                  leftSection={<IconLogin2 size={16} />}
+                  className="flex-1! max-w-[220px]!"
+                >
+                  {t("sign_in_to_checkout")}
+                </Button>
+              ) : (
+                <Button
+                  onClick={goToCheckout}
+                  disabled={!agreedToTerms}
+                  size="md"
+                  radius="xl"
+                  color="hongbao-red"
+                  rightSection={<IconArrowRight size={16} />}
+                  className="flex-1! max-w-[220px]!"
+                >
+                  {t("checkout")}
+                </Button>
+              )}
             </Group>
           </Stack>
         </Box>

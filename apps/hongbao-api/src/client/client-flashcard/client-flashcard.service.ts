@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { FilterFlashcardQuery } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
+import { cardReviewSelect } from '../client-card-review/client-card-review.service';
 import { activeEnrollmentWhere } from '../../utils/enrollment';
 import { successResponse } from '../../utils/response';
 import { withErrorHandling } from '../../utils/withErrorHandling';
@@ -24,6 +25,20 @@ const cardSelect = {
   meaningMm: true,
   exampleUsage: true,
 } as const;
+
+// Cards plus the user's own spaced-repetition state (Memo Space).
+const cardWithReviewSelect = (userId: string) =>
+  ({
+    ...cardSelect,
+    reviews: { where: { userId }, select: cardReviewSelect },
+  }) as const;
+
+// `reviews` holds at most one row per user (unique userId + cardId);
+// expose it as `review`, null when the card is new to the user.
+const withReview = <T extends { reviews: R[] }, R>({
+  reviews,
+  ...card
+}: T) => ({ ...card, review: reviews[0] ?? null });
 
 @Injectable()
 export class ClientFlashcardService {
@@ -71,11 +86,15 @@ export class ClientFlashcardService {
         orderBy: { createdAt: 'desc' },
         select: {
           ...flashcardSelect,
-          cards: { orderBy: { createdAt: 'desc' }, select: cardSelect },
+          cards: {
+            orderBy: { createdAt: 'desc' },
+            select: cardWithReviewSelect(userId),
+          },
         },
       });
-      const data = res.map(({ _count, ...flashcard }) => ({
+      const data = res.map(({ _count, cards, ...flashcard }) => ({
         ...flashcard,
+        cards: cards.map(withReview),
         cardCount: _count.cards,
       }));
       return successResponse({ data });
@@ -93,13 +112,20 @@ export class ClientFlashcardService {
         },
         select: {
           ...flashcardSelect,
-          cards: { orderBy: { createdAt: 'desc' }, select: cardSelect },
+          cards: {
+            orderBy: { createdAt: 'desc' },
+            select: cardWithReviewSelect(userId),
+          },
         },
       });
       if (!res) throw new NotFoundException('Flashcard not found');
-      const { _count, ...flashcard } = res;
+      const { _count, cards, ...flashcard } = res;
       return successResponse({
-        data: { ...flashcard, cardCount: _count.cards },
+        data: {
+          ...flashcard,
+          cards: cards.map(withReview),
+          cardCount: _count.cards,
+        },
       });
     });
   }

@@ -1,3 +1,4 @@
+import type { TCardReviewRating } from "@repo/shared";
 import { useMemo } from "react";
 import useApiQuery from "../fetching/useApiQuery";
 
@@ -13,6 +14,17 @@ export type TCardCategory = {
   name: string;
 };
 
+/** The user's spaced-repetition state for a card; `null` = never reviewed. */
+export type TCardReview = {
+  interval: number;
+  ease: number;
+  reps: number;
+  lapses: number;
+  lastRating: TCardReviewRating | null;
+  dueAt: string; // ISO date - the card appears again from this moment
+  lastReviewedAt: string | null;
+};
+
 export type TCard = {
   id: string;
   cnWord: string;
@@ -21,6 +33,7 @@ export type TCard = {
   meaningEn: string;
   meaningMm: string;
   exampleUsage: TCardExampleUsage[];
+  review: TCardReview | null;
   flashcard: {
     id: string;
     name: string;

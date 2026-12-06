@@ -11,7 +11,12 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { IconArrowRight, IconShieldCheck } from "@tabler/icons-react";
+import { Link } from "@/i18n/navigation";
+import {
+  IconArrowRight,
+  IconLogin2,
+  IconShieldCheck,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { TCartItem } from "../../../types/shop.type";
 
@@ -25,6 +30,8 @@ interface Props {
   agreedToTerms: boolean;
   onAgreedToTermsChange: (agreed: boolean) => void;
   onCheckout: () => void;
+  /** Set when signed out: the button goes to sign-in instead of checkout. */
+  signInHref?: string | null;
 }
 
 const money = (value: number) =>
@@ -40,6 +47,7 @@ const CartSummary: React.FC<Props> = ({
   agreedToTerms,
   onAgreedToTermsChange,
   onCheckout,
+  signInHref,
 }) => {
   const t = useTranslations("Cart.CartSummary");
 
@@ -157,17 +165,36 @@ const CartSummary: React.FC<Props> = ({
         }
       />
 
-      <Button
-        onClick={onCheckout}
-        disabled={!agreedToTerms}
-        size="md"
-        radius="xl"
-        color="hongbao-red"
-        fullWidth
-        rightSection={<IconArrowRight size={16} />}
-      >
-        {t("proceed")}
-      </Button>
+      {signInHref ? (
+        <Button
+          component={Link}
+          href={signInHref}
+          disabled={!agreedToTerms}
+          // a link ignores `disabled`; block it until the terms are agreed
+          onClick={(e: React.MouseEvent) => {
+            if (!agreedToTerms) e.preventDefault();
+          }}
+          size="md"
+          radius="xl"
+          color="hongbao-red"
+          fullWidth
+          leftSection={<IconLogin2 size={16} />}
+        >
+          {t("sign_in_to_checkout")}
+        </Button>
+      ) : (
+        <Button
+          onClick={onCheckout}
+          disabled={!agreedToTerms}
+          size="md"
+          radius="xl"
+          color="hongbao-red"
+          fullWidth
+          rightSection={<IconArrowRight size={16} />}
+        >
+          {t("proceed")}
+        </Button>
+      )}
 
       <Group gap={8} wrap="nowrap" align="start">
         <IconShieldCheck

@@ -2,6 +2,7 @@
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { Button, Center, Loader, Paper, Stack, Text } from "@mantine/core";
+import { BrainIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import CardDialog from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/components/CardDialog/CardDialog";
@@ -14,6 +15,9 @@ const emptyClass =
 const FlashcardDetailPage = () => {
   const {
     userId,
+    dueCount,
+    dueIds,
+    reviewHref,
     flashcard,
     cards,
     isLoading,
@@ -79,11 +83,35 @@ const FlashcardDetailPage = () => {
           <Text c="gray.6">{t("Detail.no_cards")}</Text>
         </Paper>
       ) : (
-        <div className="grid! grid-cols-[repeat(auto-fill,minmax(104px,1fr))]! gap-2! sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))]! sm:gap-3!">
-          {cards.map((c, i) => (
-            <CardTile key={c.id} card={c} onClick={() => setActiveIndex(i)} />
-          ))}
-        </div>
+        <Stack gap={12}>
+          <div className="flex! flex-col! gap-3! rounded-xl! border! border-gray-100! bg-surface! p-4! sm:flex-row! sm:items-center! sm:justify-between!">
+            <Text size="sm" c="gray.6">
+              {dueCount > 0
+                ? t("Detail.review_due", { count: dueCount })
+                : t("Detail.review_none")}
+            </Text>
+            <Button
+              component={Link}
+              href={reviewHref}
+              color="hongbao-red"
+              radius="md"
+              leftSection={<BrainIcon size={16} weight="fill" />}
+              className="shrink-0!"
+            >
+              {t("Detail.review_button")}
+            </Button>
+          </div>
+          <div className="grid! grid-cols-[repeat(auto-fill,minmax(104px,1fr))]! gap-2! sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))]! sm:gap-3!">
+            {cards.map((c, i) => (
+              <CardTile
+                key={c.id}
+                card={c}
+                due={dueIds.has(c.id)}
+                onClick={() => setActiveIndex(i)}
+              />
+            ))}
+          </div>
+        </Stack>
       )}
 
       <CardDialog

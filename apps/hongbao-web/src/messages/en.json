@@ -162,7 +162,7 @@
         "b1": "Account information — your name, email address, and optional profile photo, managed through our authentication provider, Clerk. We never see or store your password.",
         "b2": "Purchase verification — the course you select, the KBZ Pay transaction reference number, and the payment screenshot you upload for manual confirmation.",
         "b3": "Learning activity — course progress, lesson completion, and quiz results tied to your account.",
-        "b4": "Device-local data — your Flashcards \"learned\" status and Memo Space review schedule are stored only in your browser's local storage. This never leaves your device or reaches our servers.",
+        "b4": "Flashcard review progress — your Again / Hard / Good / Easy ratings and the date each card is next due, saved to your account so your reviews stay the same on every device.",
         "b5": "Technical data — your language preference (English/Myanmar) and general usage logs used for troubleshooting."
       },
       "how_we_use_it": {
@@ -192,7 +192,7 @@
         "title": "Cookies & Local Storage",
         "b1": "We use minimal, essential cookies for keeping you signed in (via Clerk) and remembering your language preference.",
         "b2": "We do not use third-party advertising or analytics trackers.",
-        "b3": "Flashcards and Memo Space progress live in your browser's local storage, not on our servers, and clear automatically if you clear your browser data."
+        "b3": "Flashcards and Memo Space progress is saved to your account on our servers, not in your browser."
       },
       "sharing": {
         "title": "Sharing Your Information",
@@ -265,6 +265,10 @@
     "CartButton": {
       "cart": "Cart",
       "aria_with_count": "Cart, {count, plural, one {# item} other {# items}}"
+    },
+    "MemoSpaceButton": {
+      "memo_space": "Memo Space",
+      "aria_with_due": "Memo Space - {count, plural, one {# card} other {# cards}} due"
     }
   },
   "MobileNav": {
@@ -476,7 +480,8 @@
       "browse_shop": "Browse the shop",
       "agree_terms": "I agree to the Terms and Conditions and Privacy Policy",
       "total_count": "Total ({count})",
-      "checkout": "Checkout"
+      "checkout": "Checkout",
+      "sign_in_to_checkout": "Sign in to checkout"
     },
     "CartLine": {
       "remove_aria": "Remove {title}",
@@ -503,7 +508,8 @@
       "saving": "You're saving {amount}",
       "agree_terms": "I agree to the Terms and Conditions and Privacy Policy",
       "proceed": "Proceed to checkout",
-      "payment_note": "Payment is by bank transfer and reviewed by our team before your purchase is activated."
+      "payment_note": "Payment is by bank transfer and reviewed by our team before your purchase is activated.",
+      "sign_in_to_checkout": "Sign in to checkout"
     }
   },
   "Checkout": {
@@ -512,9 +518,9 @@
       "order_received_body": "Our team will verify your transfer and activate your purchase. You'll get an email once it's ready - this usually takes a few hours.",
       "keep_shopping": "Keep shopping",
       "back_home": "Back to home",
-      "back_to_cart": "Back to cart",
       "title": "Checkout",
-      "subtitle": "Three quick steps: your details, payment, and proof of transfer."
+      "shop": "Shop",
+      "cart": "Cart"
     },
     "CheckoutSummary": {
       "order": "Order",
@@ -748,7 +754,10 @@
       },
       "Detail": {
         "unavailable": "This flashcard isn't available. You may not be enrolled, or your access has expired.",
-        "no_cards": "No cards in this flashcard yet."
+        "no_cards": "No cards in this flashcard yet.",
+        "review_due": "{count, plural, one {# card is} other {# cards are}} ready to review.",
+        "review_none": "No cards due right now.",
+        "review_button": "Review in Memo Space"
       },
       "Tile": {
         "type": "Flashcard",
@@ -769,14 +778,6 @@
         "tap_to_reveal": "Tap to reveal"
       },
       "CardDialog": {
-        "rating": {
-          "learning": "Still learning",
-          "known": "Got it"
-        },
-        "rating_badge": {
-          "learning": "Still learning",
-          "known": "Known"
-        },
         "card_position": "Card {position} / {total}",
         "default_deck_name": "Flashcards",
         "close_card": "Close card",
@@ -788,7 +789,12 @@
         "show_answer": "Show answer",
         "next_word": "Next: {word}",
         "last_card": "Last card",
-        "next_card": "Next card"
+        "next_card": "Next card",
+        "status": {
+          "new": "New",
+          "due": "Due",
+          "next": "Review {date}"
+        }
       },
       "WordType": {
         "noun": "noun",
@@ -802,16 +808,14 @@
         "conjunction": "conjunction",
         "particle": "particle",
         "interjection": "interjection"
+      },
+      "CardTile": {
+        "due": "Due for review"
       }
     },
     "MemoSpace": {
-      "back_to_profile": "Back to profile",
       "title": "Memo Space",
-      "description": "Flip each card, then rate how well you knew it. Practicing the HSK 1 starter deck.",
       "reviewed_progress": "{completed} of {total} reviewed",
-      "session_summary": "{again} again · {good} good+",
-      "tap_to_reveal": "Tap to reveal",
-      "press_space": "Press space to flip",
       "ratings": {
         "again": "Again",
         "hard": "Hard",
@@ -820,14 +824,21 @@
       },
       "interval": {
         "now": "now",
-        "under_day": "<1d",
         "days": "{count}d",
         "months": "{count}mo"
       },
       "all_caught_up": "All caught up!",
-      "reviewed_session": "You reviewed {count, plural, one {# card} other {# cards}} this session.",
       "nothing_due": "Nothing is due right now - come back later.",
-      "practice_again": "Practice again"
+      "practice_again": "Practice again",
+      "deck_label": "Deck",
+      "all_decks": "All decks",
+      "next_review": "Next review: {when}",
+      "save_error": "Couldn't save your rating. Check your connection and try again.",
+      "empty": "Memo Space is empty. Study cards in Flashcards and rate them Again, Hard, Good or Easy - they will appear here when they are due.",
+      "go_to_flashcards": "Go to Flashcards",
+      "breadcrumb_profile": "Profile",
+      "start_review": "Start review",
+      "continue_review": "Continue review"
     },
     "MyCourses": {
       "title": "My courses",

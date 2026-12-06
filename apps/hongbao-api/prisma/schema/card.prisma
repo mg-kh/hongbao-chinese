@@ -12,6 +12,7 @@ model Card {
   updatedAt    DateTime   @updatedAt
   exampleUsage Json       @default("[]")
   flashcard    Flashcard? @relation(fields: [flashcardId], references: [id], onDelete: SetNull)
+  reviews      CardReview[]
 
   @@index([flashcardId])
 }

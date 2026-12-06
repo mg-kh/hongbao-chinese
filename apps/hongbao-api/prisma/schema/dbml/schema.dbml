@@ -60,6 +60,28 @@ Table Card {
   updatedAt DateTime [not null]
   exampleUsage Json [not null, default: '[]']
   flashcard Flashcard
+  reviews CardReview [not null]
+}
+
+Table CardReview {
+  id String [pk]
+  userId String [not null]
+  cardId String [not null]
+  interval Int [not null, default: 0]
+  ease Float [not null, default: 2.5]
+  reps Int [not null, default: 0]
+  lapses Int [not null, default: 0]
+  lastRating String
+  dueAt DateTime [default: `now()`, not null]
+  lastReviewedAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  user User [not null]
+  card Card [not null]
+
+  indexes {
+    (userId, cardId) [unique]
+  }
 }
 
 Table Category {
@@ -503,6 +525,7 @@ Table User {
   questions Question [not null]
   quizzes Quiz [not null]
   progresses UserProgress [not null]
+  cardReviews CardReview [not null]
   blogs Blog [not null]
 }
 
@@ -577,6 +600,10 @@ Ref: Blog.authorId > User.id [delete: Set Null]
 Ref: BlogSubCategory.categoryId > BlogCategory.id [delete: Cascade]
 
 Ref: Card.flashcardId > Flashcard.id [delete: Set Null]
+
+Ref: CardReview.userId > User.id [delete: Cascade]
+
+Ref: CardReview.cardId > Card.id [delete: Cascade]
 
 Ref: CouponCourse.couponId > Coupon.id [delete: Cascade]
 

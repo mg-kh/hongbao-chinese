@@ -15,6 +15,7 @@ model User {
   questions         Question[]
   quizzes           Quiz[]
   progresses        UserProgress[]
+  cardReviews       CardReview[]
   blogs             Blog[]
 }
 

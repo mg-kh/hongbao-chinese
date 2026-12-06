@@ -1,0 +1,23 @@
+// Spaced-repetition state of one card for one user (Flashcards + Memo Space).
+// No row = the card is new to the user. The schedule itself is computed by
+// `scheduleCardReview` in @repo/shared.
+model CardReview {
+  id             String    @id @default(uuid())
+  userId         String
+  cardId         String
+  interval       Int       @default(0) // days until due again
+  ease           Float     @default(2.5)
+  reps           Int       @default(0) // successful reviews in a row
+  lapses         Int       @default(0) // "again" after the card was learned
+  lastRating     String? // again | hard | good | easy
+  dueAt          DateTime  @default(now())
+  lastReviewedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card           Card      @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cardId])
+  @@index([userId, dueAt])
+  @@index([cardId])
+}

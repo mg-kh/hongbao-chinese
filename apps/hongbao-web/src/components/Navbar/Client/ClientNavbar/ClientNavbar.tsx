@@ -40,6 +40,7 @@ import LanguageSwitch from "@/components/LanguageSwitch/LanguageSwitch";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import CartButton from "./components/CartButton/CartButton";
+import MemoSpaceButton from "./components/MemoSpaceButton/MemoSpaceButton";
 
 /** A single row in the mobile drawer menu. */
 const DrawerRow: React.FC<{
@@ -192,6 +193,9 @@ const ClientNavbar = () => {
             <LanguageSwitch />
             <ColorSchemeToggle />
             <CartButton />
+            <Show when="signed-in">
+              <MemoSpaceButton />
+            </Show>
             <Show when="signed-in">
               <Menu
                 shadow="lg"
@@ -360,6 +364,9 @@ const ClientNavbar = () => {
           <Group gap={6} wrap="nowrap" className="md:hidden! shrink-0!">
             <LanguageSwitch />
             <ColorSchemeToggle />
+            <Show when="signed-in">
+              <MemoSpaceButton />
+            </Show>
             <Burger
               opened={menuOpened}
               onClick={openMenu}

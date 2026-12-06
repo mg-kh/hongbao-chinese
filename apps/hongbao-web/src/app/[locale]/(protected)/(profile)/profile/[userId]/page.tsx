@@ -23,9 +23,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import StatTile from "./components/StatTile/StatTile";
 import UserInfo from "./components/UserInfo/UserInfo";
-import { loadLearnedIds } from "./flashcards/learned";
-import { starterDeck as memoDeck } from "./memo-space/deck";
-import { loadProgress as loadMemoProgress } from "./memo-space/srs";
+import { buildReviewQueue } from "./memo-space/review";
 
 /** Small heading that groups a row of related tiles. */
 const StatGroupLabel: React.FC<{ children: React.ReactNode }> = ({
@@ -44,35 +42,24 @@ const StatGroupLabel: React.FC<{ children: React.ReactNode }> = ({
 const Profile = () => {
   const t = useTranslations("Profile.Overview");
   const { userId } = useParams();
-  const uid = String(userId);
   const { completedCount } = useCompletedVideos();
   const { completedCount: answeredQuizCount } = useCompletedQuizzes();
   const { stats } = useMyCourses();
   const { cards } = useMyFlashcards();
 
-  // Flashcards/Memo Space progress is tracked client-side (no backend
-  // endpoint yet), so it's read from localStorage after mount - starts at 0
-  // to stay hydration-safe, then fills in once the browser can read it.
-  const [learnedIds, setLearnedIds] = useState<string[]>([]);
-  const [dueCount, setDueCount] = useState(0);
-
+  // Flashcards/Memo Space review state comes with the cards (saved on the
+  // server). "Due" needs the current time, read after mount so the server
+  // render and first client paint match.
+  const [now, setNow] = useState(0);
   useEffect(() => {
-    if (!userId) return;
-    setLearnedIds(loadLearnedIds(uid));
-
-    const progress = loadMemoProgress(uid);
-    const now = Date.now();
-    const due = memoDeck.filter(
-      (c) => !progress[c.id] || progress[c.id].dueAt <= now,
-    ).length;
-    setDueCount(due);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNow(Date.now());
+  }, [cards]);
 
   const totalCards = cards.length;
-  // only count cards from decks the user is still enrolled in.
-  const learnedSet = new Set(learnedIds);
-  const learnedCount = cards.filter((c) => learnedSet.has(c.id)).length;
+  // a card counts as learned once it has been rated at least once
+  const learnedCount = cards.filter((c) => c.review).length;
+  const dueCount = now ? buildReviewQueue(cards, now).length : 0;
   const learnedPct = totalCards
     ? Math.round((learnedCount / totalCards) * 100)
     : 0;

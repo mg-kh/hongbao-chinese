@@ -1,15 +1,12 @@
 "use client";
 
-import { markLearned } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/learned";
-import {
-  getRating,
-  saveRating,
-  subscribeRatings,
-  type TRating,
-} from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/ratings";
 import type { TCard } from "@/hooks/global-data-fetching/useMyFlashcards";
+import useReviewCard from "@/hooks/global-data-fetching/useReviewCard";
+import { showErrorNoti } from "@/utils/notifications-helper";
 import { useMediaQuery } from "@mantine/hooks";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CARD_REVIEW_RATINGS, type TCardReviewRating } from "@repo/shared";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 
 interface Params {
   cards: TCard[];
@@ -18,7 +15,10 @@ interface Params {
   onIndexChange: (index: number | null) => void;
 }
 
-const useContainer = ({ cards, userId, index, onIndexChange }: Params) => {
+const useContainer = ({ cards, index, onIndexChange }: Params) => {
+  const t = useTranslations("Profile.MemoSpace");
+  const { mutate: saveReview } = useReviewCard();
+
   // Tailwind `sm` breakpoint - fullscreen sheet on phones, centered modal above.
   const isMobile = useMediaQuery("(max-width: 40em)");
 
@@ -47,28 +47,37 @@ const useContainer = ({ cards, userId, index, onIndexChange }: Params) => {
     if (card) setRevealedId(card.id);
   };
 
-  // opening a card counts towards the profile's "learned" stat
-  useEffect(() => {
-    if (card) markLearned(userId, card.id);
-  }, [card, userId]);
-
-  // self-rating for the open card, persisted per user in localStorage
-  const cardId = card?.id;
-  const rating = useSyncExternalStore(
-    subscribeRatings,
-    () => (cardId ? getRating(userId, cardId) : undefined),
-    () => undefined,
-  );
-
-  /** Save the rating, then move on to the next card (Quizlet-style). */
-  const rate = (value: TRating) => {
-    if (!cardId || !revealed) return;
-    saveRating(userId, cardId, value);
-    goNext();
+  /**
+   * Save Again / Hard / Good / Easy on the server (the same schedule Memo
+   * Space uses), then move on to the next card (closes after the last one).
+   */
+  const rate = (rating: TCardReviewRating) => {
+    if (!card || !revealed) return;
+    saveReview(
+      { cardId: card.id, rating },
+      { onError: () => showErrorNoti(t("save_error")) },
+    );
+    if (nextCard) goNext();
+    else close();
   };
 
+  // review status chip: new, due now, or the date it comes back. "Now" is
+  // read when the card changes (not during render).
+  const review = card?.review ?? null;
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNow(Date.now());
+  }, [card?.id, review]);
+  const dueAt = review ? new Date(review.dueAt) : null;
+  const reviewStatus: "new" | "due" | "next" = !dueAt
+    ? "new"
+    : dueAt.getTime() <= now
+      ? "due"
+      : "next";
+
   // keyboard: ← / → step through the deck, Space / Enter reveal the answer,
-  // then 1 = still learning, 2 = got it.
+  // then 1-4 = Again / Hard / Good / Easy.
   // Handlers are read through a ref so the listener isn't re-bound every render.
   const handlers = useRef({ goPrev, goNext, rate, reveal });
   useEffect(() => {
@@ -93,8 +102,10 @@ const useContainer = ({ cards, userId, index, onIndexChange }: Params) => {
       ) {
         e.preventDefault();
         h.reveal();
-      } else if (e.key === "1") h.rate("learning");
-      else if (e.key === "2") h.rate("known");
+      } else {
+        const idx = ["1", "2", "3", "4"].indexOf(e.key);
+        if (idx !== -1) h.rate(CARD_REVIEW_RATINGS[idx]);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -109,7 +120,9 @@ const useContainer = ({ cards, userId, index, onIndexChange }: Params) => {
     progress,
     prevCard,
     nextCard,
-    rating,
+    review,
+    reviewStatus,
+    dueAt,
     revealed,
     reveal,
     close,

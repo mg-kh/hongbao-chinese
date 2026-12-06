@@ -32,6 +32,7 @@ import { CardModule } from './card/card.module';
 import { FlashcardModule } from './flashcard/flashcard.module';
 import { ClientCardModule } from './client/client-card/client-card.module';
 import { ClientFlashcardModule } from './client/client-flashcard/client-flashcard.module';
+import { ClientCardReviewModule } from './client/client-card-review/client-card-review.module';
 import { ClientCategoryModule } from './client/client-category/client-category.module';
 import { MockTestsModule } from './mock-tests/mock-tests.module';
 import { ClientMockTestModule } from './client/client-mock-test/client-mock-test.module';
@@ -102,6 +103,7 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
     ClientCardModule,
     FlashcardModule,
     ClientFlashcardModule,
+    ClientCardReviewModule,
     ClientCategoryModule,
     MockTestsModule,
     ClientMockTestModule,
