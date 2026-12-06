@@ -32,6 +32,7 @@ export class ClientCardService {
           meaningEn: true,
           meaningMm: true,
           exampleUsage: true,
+          phrases: true,
           flashcard: {
             select: {
               id: true,

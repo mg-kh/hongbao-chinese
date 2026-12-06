@@ -5,7 +5,7 @@ import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
-import { ActionIcon, Flex, Stack } from "@mantine/core";
+import { ActionIcon, Button, Flex, Stack, Text } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import useContainer from "./useContianer";
 
@@ -17,6 +17,9 @@ const EditDrawer = () => {
     fields,
     append,
     remove,
+    phraseFields,
+    appendPhrase,
+    removePhrase,
     flashcardDropdownData,
     flashcardDropdownDataLoading,
     isFetching,
@@ -132,6 +135,70 @@ const EditDrawer = () => {
                 </Stack>
               );
             })}
+          </FormSectionWrapper>
+          {/* Phrases - optional, any number */}
+          <FormSectionWrapper sectionTitle="Phrases">
+            {phraseFields.length === 0 && (
+              <Text size="sm" c="dimmed">
+                No phrases yet (optional).
+              </Text>
+            )}
+            {phraseFields.map((f, i) => (
+              <Stack
+                key={f.id}
+                gap={8}
+                className="rounded-md border border-gray-200 p-3"
+              >
+                <Flex justify="space-between" align="center">
+                  <Text size="sm" fw={600}>
+                    Phrase {i + 1}
+                  </Text>
+                  <ActionIcon
+                    onClick={() => removePhrase(i)}
+                    variant="transparent"
+                    color="red"
+                    aria-label={`Remove phrase ${i + 1}`}
+                  >
+                    <IconTrash />
+                  </ActionIcon>
+                </Flex>
+                <CustomTextInput
+                  control={form.control}
+                  name={`phrases.${i}.chinese`}
+                  label="Chinese"
+                />
+                <CustomTextInput
+                  control={form.control}
+                  name={`phrases.${i}.pinyin`}
+                  label="Pinyin"
+                />
+                <CustomTextArea
+                  control={form.control}
+                  name={`phrases.${i}.meaningEn`}
+                  label="Meaning (English)"
+                />
+                <CustomTextArea
+                  control={form.control}
+                  name={`phrases.${i}.meaningMm`}
+                  label="Meaning (Myanmar)"
+                />
+              </Stack>
+            ))}
+            <Button
+              variant="light"
+              leftSection={<IconPlus size={16} />}
+              onClick={() =>
+                appendPhrase({
+                  pinyin: "",
+                  chinese: "",
+                  meaningEn: "",
+                  meaningMm: "",
+                })
+              }
+              className="self-start"
+            >
+              Add phrase
+            </Button>
           </FormSectionWrapper>
         </Stack>
       </form>

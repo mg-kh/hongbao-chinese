@@ -760,7 +760,9 @@
         "examples": "Examples",
         "strokes": "Strokes",
         "write": "Write",
-        "no_examples": "No example sentences for this word yet."
+        "no_examples": "No example sentences for this word yet.",
+        "phrases": "Phrases",
+        "no_phrases": "No phrases for this word yet."
       },
       "CardFront": {
         "reveal_answer": "Reveal the answer",
@@ -966,6 +968,10 @@
         "back": "Back to Flash Map",
         "connections": "{count, plural, =0 {No connected cards} one {# connected card} other {# connected cards}}",
         "no_connections": "None of your other cards share a character or pinyin with this word yet.",
+        "filter_all": "All",
+        "filter_chinese": "Chinese",
+        "filter_pinyin": "Pinyin",
+        "no_filtered_connections": "No cards connect this way.",
         "hint": "Tap a card to see its own connections.",
         "map_label": "Connections of {word}",
         "shares_char": "Shares {char}",

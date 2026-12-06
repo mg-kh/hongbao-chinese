@@ -84,7 +84,9 @@ const ImportCsvModal: React.FC<Props> = ({ opened, onClose }) => {
               <Text size="sm" c="dimmed">
                 Columns: cnWord, pinyin, type, meaningEn, meaningMm, plus
                 example1_chinese, example1_pinyin, example1_meaningEn,
-                example1_meaningMm (example2_…, example3_… for more)
+                example1_meaningMm (example2_…, example3_… for more), and
+                optional phrase1_chinese, phrase1_pinyin, phrase1_meaningEn,
+                phrase1_meaningMm (phrase2_…, phrase3_… for more)
               </Text>
             </div>
           </Dropzone>
@@ -159,6 +161,11 @@ const ImportCsvModal: React.FC<Props> = ({ opened, onClose }) => {
                     id: "examples",
                     header: "Examples",
                     element: (r) => <>{r.payload.exampleUsage?.length ?? 0}</>,
+                  },
+                  {
+                    id: "phrases",
+                    header: "Phrases",
+                    element: (r) => <>{r.payload.phrases?.length ?? 0}</>,
                   },
                   {
                     id: "status",

@@ -5,6 +5,9 @@ export type TCardExampleUsage = {
   meaningMm: string;
 };
 
+/** Same shape as an example: Chinese, pinyin and both meanings. */
+export type TCardPhrase = TCardExampleUsage;
+
 export type TCardRes = {
   id: string;
   cnWord: string;
@@ -13,6 +16,7 @@ export type TCardRes = {
   meaningEn: string;
   meaningMm: string;
   exampleUsage: TCardExampleUsage[];
+  phrases?: TCardPhrase[];
   flashcardId?: string | null;
   flashcard?: {
     id: string;

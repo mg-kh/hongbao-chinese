@@ -34,6 +34,8 @@ export type TCard = {
   meaningEn: string;
   meaningMm: string;
   exampleUsage: TCardExampleUsage[];
+  /** Optional phrases built on the word; same shape as an example. */
+  phrases?: TCardExampleUsage[];
   review: TCardReview | null;
   flashcard: {
     id: string;

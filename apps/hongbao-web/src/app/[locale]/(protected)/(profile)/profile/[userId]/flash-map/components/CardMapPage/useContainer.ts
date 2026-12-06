@@ -6,6 +6,8 @@ import { useRouter } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
+export type TConnectionFilter = "all" | "char" | "pinyin";
+
 /**
  * One card of the Flash Map: the card itself and how it connects to every
  * other card the user is enrolled in.
@@ -23,7 +25,20 @@ const useContainer = () => {
     () => (card ? buildRelations(card, cards) : []),
     [card, cards],
   );
-  const relatedCount = branches.reduce((n, b) => n + b.cards.length, 0);
+  const totalCount = branches.reduce((n, b) => n + b.cards.length, 0);
+
+  // which kind of connection the map shows: shared characters, shared pinyin
+  // or both
+  const [filter, setFilter] = useState<TConnectionFilter>("all");
+  const filteredBranches = useMemo(
+    () =>
+      filter === "all" ? branches : branches.filter((b) => b.kind === filter),
+    [branches, filter],
+  );
+  const relatedCount = filteredBranches.reduce(
+    (n, b) => n + b.cards.length,
+    0,
+  );
 
   const flashMapHref = `/profile/${userId}/flash-map`;
   // card whose meaning is open in the dialog - kept by id and read from the
@@ -47,8 +62,11 @@ const useContainer = () => {
     userId: String(userId),
     isLoading,
     card,
-    branches,
+    branches: filteredBranches,
+    totalCount,
     relatedCount,
+    filter,
+    setFilter,
     flashMapHref,
     openCard,
     previewCard,

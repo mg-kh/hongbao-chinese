@@ -11,6 +11,8 @@ model Card {
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
   exampleUsage Json       @default("[]")
+  // Optional related phrases: array of { chinese, pinyin, meaningEn, meaningMm }.
+  phrases      Json       @default("[]")
   flashcard    Flashcard? @relation(fields: [flashcardId], references: [id], onDelete: SetNull)
   reviews      CardReview[]
 

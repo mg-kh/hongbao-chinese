@@ -2,7 +2,9 @@
 
 import MeaningDialog from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flash-map/components/MeaningDialog/MeaningDialog";
 import ConnectionMap from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flash-map/components/ConnectionMap/ConnectionMap";
-import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flash-map/components/CardMapPage/useContainer";
+import useContainer, {
+  type TConnectionFilter,
+} from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flash-map/components/CardMapPage/useContainer";
 import SpeakButton from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/components/SpeakButton/SpeakButton";
 import { wordTypeLabel } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/wordType";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
@@ -13,6 +15,7 @@ import {
   Center,
   Loader,
   Paper,
+  SegmentedControl,
   Stack,
   Text,
 } from "@mantine/core";
@@ -29,7 +32,10 @@ const CardMapPage: React.FC = () => {
     isLoading,
     card,
     branches,
+    totalCount,
     relatedCount,
+    filter,
+    setFilter,
     flashMapHref,
     openCard,
     previewCard,
@@ -145,7 +151,7 @@ const CardMapPage: React.FC = () => {
             p={{ base: 12, sm: 16 }}
             className="border-gray-100! bg-surface!"
           >
-            <div className="mb-2! flex! items-center! gap-2! px-1!">
+            <div className="mb-2! flex! flex-wrap! items-center! gap-2! px-1!">
               <GraphIcon
                 size={18}
                 weight="fill"
@@ -154,15 +160,33 @@ const CardMapPage: React.FC = () => {
               <Text size="sm" fw={700} c="gray.8">
                 {t("Detail.connections", { count: relatedCount })}
               </Text>
+              {totalCount > 0 && (
+                <SegmentedControl
+                  size="xs"
+                  radius="md"
+                  className="ml-auto!"
+                  value={filter}
+                  onChange={(v) => setFilter(v as TConnectionFilter)}
+                  data={[
+                    { value: "all", label: t("Detail.filter_all") },
+                    { value: "char", label: t("Detail.filter_chinese") },
+                    { value: "pinyin", label: t("Detail.filter_pinyin") },
+                  ]}
+                />
+              )}
             </div>
-            {relatedCount === 0 ? (
+            {totalCount === 0 ? (
               <Text size="sm" c="gray.6" ta="center" py={40}>
                 {t("Detail.no_connections")}
+              </Text>
+            ) : relatedCount === 0 ? (
+              <Text size="sm" c="gray.6" ta="center" py={40}>
+                {t("Detail.no_filtered_connections")}
               </Text>
             ) : (
               <>
                 <ConnectionMap
-                  key={card.id}
+                  key={`${card.id}-${filter}`}
                   card={card}
                   branches={branches}
                   onSelect={openCard}

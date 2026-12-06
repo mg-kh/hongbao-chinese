@@ -27,6 +27,15 @@ const schema = z.object({
       }),
     )
     .min(1),
+  // optional: zero or more, but every added phrase must be complete
+  phrases: z.array(
+    z.object({
+      pinyin: z.string().min(1),
+      chinese: z.string().min(1),
+      meaningEn: z.string().min(1),
+      meaningMm: z.string().min(1),
+    }),
+  ),
   flashcardId: z.string().nullable(),
 });
 type FormField = z.infer<typeof schema>;
@@ -50,6 +59,7 @@ const useContainer = () => {
           meaningMm: "",
         },
       ],
+      phrases: [],
       flashcardId: null,
     },
   });
@@ -57,6 +67,14 @@ const useContainer = () => {
   const { fields, append, remove } = useFieldArray({
     control,
     name: "exampleUsage",
+  });
+  const {
+    fields: phraseFields,
+    append: appendPhrase,
+    remove: removePhrase,
+  } = useFieldArray({
+    control,
+    name: "phrases",
   });
 
   const { flashcardDropdownData, isLoading: flashcardDropdownDataLoading } =
@@ -125,6 +143,12 @@ const useContainer = () => {
               meaningMm: e?.meaningMm || "",
             }))
           : [{ pinyin: "", chinese: "", meaningEn: "", meaningMm: "" }],
+        phrases: (cardDetail?.phrases ?? []).map((p) => ({
+          pinyin: p?.pinyin || "",
+          chinese: p?.chinese || "",
+          meaningEn: p?.meaningEn || "",
+          meaningMm: p?.meaningMm || "",
+        })),
         flashcardId: cardDetail?.flashcardId || null,
       });
     }
@@ -139,6 +163,9 @@ const useContainer = () => {
     fields,
     append,
     remove,
+    phraseFields,
+    appendPhrase,
+    removePhrase,
     flashcardDropdownData,
     flashcardDropdownDataLoading,
     isFetching,

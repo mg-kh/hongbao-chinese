@@ -24,6 +24,7 @@ const cardSelect = {
   meaningEn: true,
   meaningMm: true,
   exampleUsage: true,
+  phrases: true,
 } as const;
 
 // Cards plus the user's own spaced-repetition state (Memo Space).
