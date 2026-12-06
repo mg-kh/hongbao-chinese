@@ -127,7 +127,7 @@ const useContainer = () => {
     isLoading,
     courseTitle: courseDetail?.title,
     courseHref: `/profile/${userId}/learn/${courseId}`,
-    myCoursesHref: `/profile/${userId}/my-courses`,
+    myCoursesHref: `/profile/${userId}/my-purchases?type=course`,
     prevHref: itemHref(prevItem),
     nextHref: itemHref(nextItem),
     nextItem,

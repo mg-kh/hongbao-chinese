@@ -399,7 +399,7 @@ const useContainer = () => {
     elapsed,
     // links
     backHref,
-    mockTestsHref: `/profile/${userId}/mock-tests`,
+    mockTestsHref: `/profile/${userId}/my-purchases?type=mock-test`,
   };
 };
 

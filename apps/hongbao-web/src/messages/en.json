@@ -250,7 +250,7 @@
       "how_it_works": "How it works",
       "account": "Account",
       "profile": "Profile",
-      "my_courses": "My courses",
+      "my_purchases": "My purchases",
       "dashboard": "Dashboard",
       "danger_zone": "Danger zone",
       "sign_out": "Sign out",
@@ -637,11 +637,9 @@
     "Nav": {
       "home": "Home",
       "home_page": "Home",
-      "my_courses": "My courses",
-      "my_courses_short": "My courses",
-      "mock_tests": "Mock tests",
+      "my_purchases": "My purchases",
+      "my_purchases_short": "Purchases",
       "purchase_history": "Purchase history",
-      "flashcards": "Flashcards",
       "memo_space": "Memo Space",
       "settings": "Settings",
       "menu": "Menu",
@@ -649,7 +647,7 @@
       "coupons": "My coupons"
     },
     "Overview": {
-      "my_courses": "My courses",
+      "my_purchases": "My purchases",
       "view_all": "View all",
       "enrolled": "Enrolled",
       "in_progress": "In progress",
@@ -741,27 +739,18 @@
       "settings": "Settings"
     },
     "Flashcards": {
-      "title": "Flashcards",
       "breadcrumb_profile": "Profile",
       "breadcrumb_flashcards": "Flashcards",
       "breadcrumb_cards": "Cards",
       "browse": "Browse flashcards",
-      "buy": "Buy flashcards",
       "play_pronunciation": "Play pronunciation",
       "show_pinyin": "Show pinyin",
-      "List": {
-        "empty": "You haven't enrolled in any flashcards yet."
-      },
       "Detail": {
         "unavailable": "This flashcard isn't available. You may not be enrolled, or your access has expired.",
         "no_cards": "No cards in this flashcard yet.",
         "review_due": "{count, plural, one {# card is} other {# cards are}} ready to review.",
         "review_none": "No cards due right now.",
         "review_button": "Review in Memo Space"
-      },
-      "Tile": {
-        "type": "Flashcard",
-        "card_count": "{count, plural, one {# card} other {# cards}}"
       },
       "CardBack": {
         "word": "Word",
@@ -840,31 +829,26 @@
       "start_review": "Start review",
       "continue_review": "Continue review"
     },
-    "MyCourses": {
-      "title": "My courses",
+    "MyPurchases": {
+      "title": "My purchases",
       "breadcrumb_profile": "Profile",
-      "breadcrumb_my_courses": "My courses",
-      "buy": "Buy courses",
-      "showing_count": "Showing <b>{count}</b> {count, plural, one {course} other {courses}}",
+      "breadcrumb_my_purchases": "My purchases",
+      "buy": "Browse shop",
+      "showing_count": "Showing <b>{count}</b> {count, plural, one {item} other {items}}",
       "empty": {
-        "all": "You haven't purchased any courses yet.",
-        "approved": "No courses in progress right now.",
-        "pending": "No courses waiting for approval.",
-        "expired": "No expired courses — nothing to renew."
+        "all": "You haven't purchased anything yet.",
+        "course": "You haven't purchased any courses yet.",
+        "flashcard": "You haven't purchased any flashcards yet.",
+        "mock_test": "You haven't purchased any mock tests yet."
       },
-      "show_all": "Show all courses",
-      "filters": {
+      "show_all": "Show all purchases",
+      "types": {
         "all": "All",
-        "approved": "In progress",
-        "pending": "Pending",
-        "expired": "Expired"
-      }
-    },
-    "MockTests": {
-      "title": "My mock tests",
-      "breadcrumb_profile": "Profile",
-      "buy": "Buy mock tests",
-      "empty": "You haven't purchased any mock tests yet."
+        "course": "Courses",
+        "flashcard": "Flashcards",
+        "mock_test": "Mock tests"
+      },
+      "type_filter_label": "Filter by type"
     },
     "MockTestDetail": {
       "breadcrumb_profile": "Profile",

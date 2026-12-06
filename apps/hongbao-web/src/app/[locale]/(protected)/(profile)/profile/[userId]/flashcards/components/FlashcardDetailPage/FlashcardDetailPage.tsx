@@ -39,7 +39,7 @@ const FlashcardDetailPage = () => {
           },
           {
             label: t("breadcrumb_flashcards"),
-            href: `/profile/${userId}/flashcards`,
+            href: `/profile/${userId}/my-purchases?type=flashcard`,
             isActive: true,
           },
           {

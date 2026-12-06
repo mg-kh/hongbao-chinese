@@ -44,7 +44,8 @@ const Profile = () => {
   const { userId } = useParams();
   const { completedCount } = useCompletedVideos();
   const { completedCount: answeredQuizCount } = useCompletedQuizzes();
-  const { stats } = useMyCourses();
+  // counts only - no need to pull a page of enrollment rows
+  const { stats } = useMyCourses("all", 1);
   const { cards } = useMyFlashcards();
 
   // Flashcards/Memo Space review state comes with the cards (saved on the
@@ -73,10 +74,10 @@ const Profile = () => {
           page; these are the headline numbers for it. */}
       <Stack gap={10}>
         <Group justify="space-between" align="center" gap={8}>
-          <StatGroupLabel>{t("my_courses")}</StatGroupLabel>
+          <StatGroupLabel>{t("my_purchases")}</StatGroupLabel>
           <Text
             component={Link}
-            href={`/profile/${userId}/my-courses`}
+            href={`/profile/${userId}/my-purchases`}
             size="xs"
             fw={600}
             c="var(--hb-accent-text)"

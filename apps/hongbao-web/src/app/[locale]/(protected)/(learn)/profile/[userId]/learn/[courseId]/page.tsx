@@ -22,7 +22,7 @@ const Page = () => {
             { label: tc("profile"), href: `/profile/${userId}`, isActive: true },
             {
               label: tc("my_courses"),
-              href: `/profile/${userId}/my-courses`,
+              href: `/profile/${userId}/my-purchases?type=course`,
               isActive: true,
             },
             {

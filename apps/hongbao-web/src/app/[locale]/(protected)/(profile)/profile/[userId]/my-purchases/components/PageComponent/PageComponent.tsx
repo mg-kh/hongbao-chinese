@@ -8,6 +8,7 @@ import {
   Group,
   Pagination,
   Paper,
+  Select,
   SimpleGrid,
   Stack,
   Text,
@@ -17,15 +18,15 @@ import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import CourseCard from "../../../components/CourseCard/CourseCard";
+import CourseCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/CourseCard/CourseCard";
 import useContainer from "./useContainer";
 
-/** Message keys for the copy shown when a status filter turns up nothing. */
-const emptyByFilter = {
-  ALL: "empty.all",
-  APPROVED: "empty.approved",
-  PENDING: "empty.pending",
-  EXPIRED: "empty.expired",
+/** Message keys for the copy shown when a type filter turns up nothing. */
+const emptyByType = {
+  all: "empty.all",
+  course: "empty.course",
+  flashcard: "empty.flashcard",
+  "mock-test": "empty.mock_test",
 } as const;
 
 const PageComponent = () => {
@@ -36,14 +37,14 @@ const PageComponent = () => {
     page,
     setPage,
     totalPages,
-    filter,
-    setFilter,
-    filters,
     filteredCourses,
-    activeCount,
+    type,
+    setType,
+    typeFilters,
+    shopHref,
   } = useContainer();
   const { userId } = useParams();
-  const t = useTranslations("Profile.MyCourses");
+  const t = useTranslations("Profile.MyPurchases");
 
   return (
     <Stack gap={24} className="flex-1!">
@@ -57,55 +58,41 @@ const PageComponent = () => {
               href: `/profile/${userId}`,
               isActive: true,
             },
-            { label: t("breadcrumb_my_courses"), href: "", isActive: false },
+            { label: t("breadcrumb_my_purchases"), href: "", isActive: false },
           ]}
         />
-        <Button
-          component={Link}
-          href="/shop?type=course"
-          color="hongbao-red"
-          radius="md"
-          size="sm"
-          rightSection={<ArrowRightIcon size={14} />}
-          className="w-full! sm:w-auto! shrink-0!"
-        >
-          {t("buy")}
-        </Button>
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          {/* product type filter - server-side, also resets paging */}
+          <Select
+            aria-label={t("type_filter_label")}
+            value={type}
+            onChange={(value) => value && setType(value as typeof type)}
+            data={typeFilters}
+            allowDeselect={false}
+            radius="md"
+            size="sm"
+            className="flex-1 sm:w-44 sm:flex-none"
+          />
+          <Button
+            component={Link}
+            href={shopHref}
+            color="hongbao-red"
+            radius="md"
+            size="sm"
+            rightSection={<ArrowRightIcon size={14} />}
+            className="shrink-0!"
+          >
+            {t("buy")}
+          </Button>
+        </div>
       </Group>
 
-      {/* status filter - scrolls sideways on narrow screens rather than
-          wrapping into a ragged second row */}
-      {stats.total > 0 && (
-        <Box className="-mx-1! overflow-x-auto! [&::-webkit-scrollbar]:hidden!">
-          <Group gap={8} wrap="nowrap" className="px-1! w-max!">
-            {filters.map((f) => {
-              const active = filter === f.value;
-              return (
-                <button
-                  key={f.value}
-                  type="button"
-                  onClick={() => setFilter(f.value)}
-                  aria-pressed={active}
-                  className={`flex! items-center! gap-2! shrink-0! rounded-full! border! px-3.5! py-1.5! text-xs! font-semibold! cursor-pointer! transition-colors! duration-200! ease-out! ${
-                    active
-                      ? "border-hongbao-red-500! bg-hongbao-red-500! text-white!"
-                      : "border-gray-200! bg-surface! text-gray-600! hover:border-hongbao-red-200! hover:text-hongbao-red-600! dark:hover:text-night-red!"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-          </Group>
-        </Box>
-      )}
-
-      {/* item count for the active filter */}
+      {/* item count for the selected type */}
       {stats.total > 0 && !isLoading && (
         <Group gap={8} align="center" wrap="wrap">
           <Text size="sm" c="gray.6">
             {t.rich("showing_count", {
-              count: activeCount,
+              count: stats.total,
               b: (chunks) => (
                 <Text span fw={700} c="gray.9">
                   {chunks}
@@ -131,12 +118,12 @@ const PageComponent = () => {
               <ShoppingCartIcon size={26} />
             </Box>
             <Text ta={"center"} c="gray.7">
-              {t(emptyByFilter[filter])}
+              {t(emptyByType[type])}
             </Text>
-            {filter === "ALL" ? (
+            {type === "all" ? (
               <Button
                 component={Link}
-                href="/shop?type=course"
+                href={shopHref}
                 color="hongbao-red"
                 rightSection={<ArrowRightIcon size={15} />}
                 className="w-full! sm:w-auto!"
@@ -148,7 +135,7 @@ const PageComponent = () => {
                 variant="light"
                 color="hongbao-red"
                 size="sm"
-                onClick={() => setFilter("ALL")}
+                onClick={() => setType("all")}
               >
                 {t("show_all")}
               </Button>

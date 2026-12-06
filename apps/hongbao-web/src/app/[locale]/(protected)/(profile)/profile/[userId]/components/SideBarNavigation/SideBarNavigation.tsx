@@ -4,11 +4,7 @@ import { useActiveRoute } from "@/hooks/useActiveRoute";
 import { Link } from "@/i18n/navigation";
 import { Box, Paper, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import {
-  CourseTypeIcon,
-  FlashcardTypeIcon,
-  MockTestTypeIcon,
-} from "@/components/icons/productTypeIcons";
+import { CourseTypeIcon } from "@/components/icons/productTypeIcons";
 import {
   BrainIcon,
   CaretRightIcon,
@@ -40,22 +36,10 @@ const SideBarNavigation = () => {
       icon: <HouseSimpleIcon size={17} weight="fill" />,
     },
     {
-      label: t("my_courses"),
-      href: `/profile/${userId}/my-courses`,
-      match: "my-courses",
+      label: t("my_purchases"),
+      href: `/profile/${userId}/my-purchases`,
+      match: "my-purchases",
       icon: <CourseTypeIcon size={17} weight="fill" />,
-    },
-    {
-      label: t("mock_tests"),
-      href: `/profile/${userId}/mock-tests`,
-      match: "mock-tests",
-      icon: <MockTestTypeIcon size={17} weight="fill" />,
-    },
-    {
-      label: t("flashcards"),
-      href: `/profile/${userId}/flashcards`,
-      match: "flashcards",
-      icon: <FlashcardTypeIcon size={17} weight="fill" />,
     },
     {
       label: t("purchase_history"),

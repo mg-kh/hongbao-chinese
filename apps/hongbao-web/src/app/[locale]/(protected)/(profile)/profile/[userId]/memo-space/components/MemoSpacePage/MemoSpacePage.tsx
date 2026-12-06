@@ -100,7 +100,7 @@ const MemoSpacePage: React.FC = () => {
             </Text>
             <Button
               component={Link}
-              href={`/profile/${userId}/flashcards`}
+              href={`/profile/${userId}/my-purchases?type=flashcard`}
               color="hongbao-red"
               radius="md"
             >

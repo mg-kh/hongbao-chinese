@@ -19,7 +19,7 @@ const useContainer = () => {
     expiredOn: accessError?.expiredAt
       ? format(new Date(accessError.expiredAt), "dd MMM yyyy")
       : null,
-    myCoursesHref: `/profile/${userId}/my-courses`,
+    myCoursesHref: `/profile/${userId}/my-purchases?type=course`,
     renewHref: "/shop?type=course",
   };
 };

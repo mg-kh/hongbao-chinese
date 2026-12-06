@@ -2,7 +2,6 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import {
-  CourseFilter,
   TMyCourse,
   TMyEnrollment,
   TMyEnrollmentRes,
@@ -50,19 +49,23 @@ const toCourse = (e: TMyEnrollment, now = Date.now()): TMyCourse => {
 };
 
 /**
- * The user's enrolments (courses + mock tests) from
- * `purchase/my-enrollments`, one page at a time. The status filter is applied
- * server-side; `stats` are server-side totals that ignore the status filter.
- * Shared by the profile overview (stat tiles), the My courses page and the
- * Mock tests page (`type: "mock-test"`).
+ * The user's enrolments (courses, mock tests, flashcards) from
+ * `purchase/my-enrollments`, one page at a time, narrowed by product type.
+ * `stats` are per-status totals for the selected type.
+ * Shared by the profile overview (stat tiles, `limit: 1`) and the My
+ * purchases page (which can switch `type`).
  */
-const useMyCourses = (type: TEnrollmentTypeFilter = "all") => {
+const useMyCourses = (
+  initialType: TEnrollmentTypeFilter = "all",
+  /** Callers that only need `stats` can pass 1 - `counts` come back regardless. */
+  limit: number = PAGE_LIMIT,
+) => {
   const [page, setPage] = useState(1);
-  const [filter, setFilterState] = useState<CourseFilter>("ALL");
+  const [type, setTypeState] = useState<TEnrollmentTypeFilter>(initialType);
 
-  /** Switching tabs starts over from the first page. */
-  const setFilter = (value: CourseFilter) => {
-    setFilterState(value);
+  /** Switching product type starts over from the first page. */
+  const setType = (value: TEnrollmentTypeFilter) => {
+    setTypeState(value);
     setPage(1);
   };
 
@@ -74,9 +77,8 @@ const useMyCourses = (type: TEnrollmentTypeFilter = "all") => {
     key: "my-enrollments",
     params: {
       page,
-      limit: PAGE_LIMIT,
+      limit,
       type,
-      ...(filter !== "ALL" && { status: filter }),
     },
     select: (res) => res?.data,
     placeholderData: keepPreviousData,
@@ -102,8 +104,8 @@ const useMyCourses = (type: TEnrollmentTypeFilter = "all") => {
     page,
     setPage,
     totalPages: data?.totalPage || 1,
-    filter,
-    setFilter,
+    type,
+    setType,
   };
 };
 

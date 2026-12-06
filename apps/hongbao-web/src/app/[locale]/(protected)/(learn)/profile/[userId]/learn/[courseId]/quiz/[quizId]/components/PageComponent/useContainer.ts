@@ -256,7 +256,7 @@ const useContainer = () => {
     isMarkingComplete,
     handleMarkComplete,
     courseHref: `/profile/${userId}/learn/${courseId}`,
-    myCoursesHref: `/profile/${userId}/my-courses`,
+    myCoursesHref: `/profile/${userId}/my-purchases?type=course`,
     courseTitle: courseDetail?.title,
     quizTitle,
     nextHref,

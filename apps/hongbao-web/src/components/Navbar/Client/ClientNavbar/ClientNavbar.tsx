@@ -296,7 +296,7 @@ const ClientNavbar = () => {
                     </Text>
                   </Menu.Item>
                   <Menu.Item
-                    href={`/profile/${user?.id}/my-courses`}
+                    href={`/profile/${user?.id}/my-purchases`}
                     component={Link}
                     leftSection={
                       <Box className="flex! items-center! justify-center! w-8! h-8! rounded-lg! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!">
@@ -305,7 +305,7 @@ const ClientNavbar = () => {
                     }
                   >
                     <Text size="sm" fw={600} c="gray.8">
-                      {t("my_courses")}
+                      {t("my_purchases")}
                     </Text>
                   </Menu.Item>
                   {hasDashboardAccess(user?.role) && (
@@ -478,8 +478,8 @@ const ClientNavbar = () => {
               />
               <DrawerRow
                 icon={<CourseTypeIcon size={18} />}
-                label={t("my_courses")}
-                href={`/profile/${user?.id}/my-courses`}
+                label={t("my_purchases")}
+                href={`/profile/${user?.id}/my-purchases`}
                 onClick={closeMenu}
               />
               {hasDashboardAccess(user?.role) && (

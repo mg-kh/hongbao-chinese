@@ -3,10 +3,7 @@
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Flex, Stack } from "@mantine/core";
-import {
-  CourseTypeIcon,
-  FlashcardTypeIcon,
-} from "@/components/icons/productTypeIcons";
+import { CourseTypeIcon } from "@/components/icons/productTypeIcons";
 import { BrainIcon, GearIcon, HouseSimpleIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
@@ -45,16 +42,10 @@ const ProfileLayout: React.FC<Props> = ({ children }) => {
             icon: <HouseSimpleIcon size={20} weight="fill" />,
           },
           {
-            label: t("my_courses_short"),
-            href: `/profile/${userId}/my-courses`,
-            match: "my-courses",
+            label: t("my_purchases_short"),
+            href: `/profile/${userId}/my-purchases`,
+            match: "my-purchases",
             icon: <CourseTypeIcon size={20} weight="fill" />,
-          },
-          {
-            label: t("flashcards"),
-            href: `/profile/${userId}/flashcards`,
-            match: "flashcards",
-            icon: <FlashcardTypeIcon size={20} weight="fill" />,
           },
           {
             label: t("memo_space"),

@@ -250,7 +250,7 @@
       "how_it_works": "အသုံးပြုပုံ",
       "account": "အကောင့်",
       "profile": "ပရိုဖိုင်",
-      "my_courses": "ကျွန်ုပ်၏ သင်တန်းများ",
+      "my_purchases": "ကျွန်ုပ်၏ ဝယ်ယူမှုများ",
       "dashboard": "ဒက်ရှ်ဘုတ်",
       "danger_zone": "သတိပြုရန် ကဏ္ဍ",
       "sign_out": "ထွက်မည်",
@@ -637,11 +637,9 @@
     "Nav": {
       "home": "ပင်မ",
       "home_page": "ပင်မစာမျက်နှာ",
-      "my_courses": "ကျွန်ုပ်၏ သင်တန်းများ",
-      "my_courses_short": "သင်တန်းများ",
-      "mock_tests": "စမ်းသပ်စာမေးပွဲများ",
+      "my_purchases": "ကျွန်ုပ်၏ ဝယ်ယူမှုများ",
+      "my_purchases_short": "ဝယ်ယူမှုများ",
       "purchase_history": "ဝယ်ယူမှု မှတ်တမ်း",
-      "flashcards": "Flashcard များ",
       "memo_space": "Memo Space",
       "settings": "ဆက်တင်များ",
       "menu": "မီနူး",
@@ -649,7 +647,7 @@
       "coupons": "ကျွန်ုပ်၏ ကူပွန်များ"
     },
     "Overview": {
-      "my_courses": "ကျွန်ုပ်၏ သင်တန်းများ",
+      "my_purchases": "ကျွန်ုပ်၏ ဝယ်ယူမှုများ",
       "view_all": "အားလုံး ကြည့်မည်",
       "enrolled": "စာရင်းသွင်းပြီး",
       "in_progress": "လေ့လာဆဲ",
@@ -741,27 +739,18 @@
       "settings": "ဆက်တင်များ"
     },
     "Flashcards": {
-      "title": "Flashcard များ",
       "breadcrumb_profile": "ပရိုဖိုင်",
       "breadcrumb_flashcards": "Flashcard များ",
       "breadcrumb_cards": "ကတ်များ",
       "browse": "Flashcard များ ကြည့်မည်",
-      "buy": "Flashcard ဝယ်ယူမည်",
       "play_pronunciation": "အသံထွက် နားထောင်မည်",
       "show_pinyin": "Pinyin ပြမည်",
-      "List": {
-        "empty": "Flashcard တစ်ခုမျှ စာရင်းမသွင်းရသေးပါ။"
-      },
       "Detail": {
         "unavailable": "ဤ Flashcard ကို ဖွင့်ကြည့်၍ မရနိုင်ပါ။ စာရင်းမသွင်းရသေးခြင်း သို့မဟုတ် အသုံးပြုခွင့် သက်တမ်းကုန်သွားခြင်း ဖြစ်နိုင်ပါသည်။",
         "no_cards": "ဤ Flashcard တွင် ကတ်များ မထည့်ရသေးပါ။",
         "review_due": "ကတ် {count} ခု ပြန်လှန်လေ့ကျင့်ရန် အသင့်ဖြစ်ပါပြီ။",
         "review_none": "ယခု ပြန်လှန်လေ့ကျင့်ရန် ကတ် မရှိပါ။",
         "review_button": "Memo Space တွင် ပြန်လှန်မည်"
-      },
-      "Tile": {
-        "type": "Flashcard",
-        "card_count": "{count, plural, one {ကတ် # ခု} other {ကတ် # ခု}}"
       },
       "CardBack": {
         "word": "စကားလုံး",
@@ -840,31 +829,26 @@
       "start_review": "ပြန်လှန်လေ့ကျင့်မည်",
       "continue_review": "ဆက်လက် ပြန်လှန်မည်"
     },
-    "MyCourses": {
-      "title": "ကျွန်ုပ်၏ သင်တန်းများ",
+    "MyPurchases": {
+      "title": "ကျွန်ုပ်၏ ဝယ်ယူမှုများ",
       "breadcrumb_profile": "ပရိုဖိုင်",
-      "breadcrumb_my_courses": "ကျွန်ုပ်၏ သင်တန်းများ",
-      "buy": "သင်တန်း ဝယ်ယူမည်",
-      "showing_count": "<b>{count}</b> {count, plural, one {သင်တန်း} other {သင်တန်း}} ပြသထားသည်",
+      "breadcrumb_my_purchases": "ကျွန်ုပ်၏ ဝယ်ယူမှုများ",
+      "buy": "ဆိုင်သို့ သွားမည်",
+      "showing_count": "<b>{count}</b> {count, plural, one {ခု} other {ခု}} ပြသထားသည်",
       "empty": {
-        "all": "ဝယ်ယူထားသော သင်တန်းများ မရှိသေးပါ။",
-        "approved": "လက်ရှိ လေ့လာနေသော သင်တန်း မရှိပါ။",
-        "pending": "အတည်ပြုချက် စောင့်ဆိုင်းနေသော သင်တန်း မရှိပါ။",
-        "expired": "သက်တမ်းကုန်သော သင်တန်း မရှိပါ — သက်တမ်းတိုးရန် မလိုပါ။"
+        "all": "ဝယ်ယူထားသည်များ မရှိသေးပါ။",
+        "course": "ဝယ်ယူထားသော သင်တန်းများ မရှိသေးပါ။",
+        "flashcard": "ဝယ်ယူထားသော ဖလက်ရှ်ကတ်များ မရှိသေးပါ။",
+        "mock_test": "ဝယ်ယူထားသော စမ်းသပ်စာမေးပွဲ မရှိသေးပါ။"
       },
-      "show_all": "သင်တန်းအားလုံး ပြမည်",
-      "filters": {
+      "show_all": "ဝယ်ယူမှုအားလုံး ပြမည်",
+      "types": {
         "all": "အားလုံး",
-        "approved": "လေ့လာဆဲ",
-        "pending": "စောင့်ဆိုင်းဆဲ",
-        "expired": "သက်တမ်းကုန်"
-      }
-    },
-    "MockTests": {
-      "title": "ကျွန်ုပ်၏ စမ်းသပ်စာမေးပွဲများ",
-      "breadcrumb_profile": "ပရိုဖိုင်",
-      "buy": "စမ်းသပ်စာမေးပွဲ ဝယ်ယူမည်",
-      "empty": "ဝယ်ယူထားသော စမ်းသပ်စာမေးပွဲ မရှိသေးပါ။"
+        "course": "သင်တန်းများ",
+        "flashcard": "ဖလက်ရှ်ကတ်များ",
+        "mock_test": "စမ်းသပ်စာမေးပွဲများ"
+      },
+      "type_filter_label": "အမျိုးအစားအလိုက် စစ်ထုတ်မည်"
     },
     "MockTestDetail": {
       "breadcrumb_profile": "ပရိုဖိုင်",

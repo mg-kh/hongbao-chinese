@@ -15,7 +15,7 @@ const useContainer = () => {
       ? format(new Date(mockTestDetail.expiredAt), "dd MMM yyyy")
       : null,
     profileHref: `/profile/${userId}`,
-    mockTestsHref: `/profile/${userId}/mock-tests`,
+    mockTestsHref: `/profile/${userId}/my-purchases?type=mock-test`,
     playHref: (quizId: string) =>
       `/profile/${userId}/mock-tests/${mockTestId}/quiz/${quizId}`,
   };
