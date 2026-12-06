@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
 import useCart from "@/hooks/useCart";
-import { Text } from "@mantine/core";
+import { Image, Text } from "@mantine/core";
 import { useMounted } from "@mantine/hooks";
 import {
   CourseTypeIcon,
@@ -67,10 +67,22 @@ const ProductCard: React.FC<Props> = ({ product }) => {
     <div
       className={`relative! aspect-[4/3]! w-full! bg-gradient-to-br! ${accent.gradient}`}
     >
-      <div className="absolute! inset-0! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.28)_1px,transparent_0)]! bg-[length:16px_16px]!" />
-      <div className="absolute! inset-0! flex! items-center! justify-center!">
-        <ImageIcon size={34} weight="light" className="text-white/50!" />
-      </div>
+      {product.imageUrl ? (
+        <Image
+          src={product.imageUrl}
+          alt={product.title}
+          loading="lazy"
+          fit="cover"
+          className="absolute! inset-0! h-full! w-full!"
+        />
+      ) : (
+        <>
+          <div className="absolute! inset-0! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.28)_1px,transparent_0)]! bg-[length:16px_16px]!" />
+          <div className="absolute! inset-0! flex! items-center! justify-center!">
+            <ImageIcon size={34} weight="light" className="text-white/50!" />
+          </div>
+        </>
+      )}
 
       <span className="absolute! left-2! top-2! inline-flex! items-center! gap-1! rounded-md! bg-surface/95! px-1.5! py-0.5! text-[10px]! font-bold! text-gray-700!">
         {accent.icon}

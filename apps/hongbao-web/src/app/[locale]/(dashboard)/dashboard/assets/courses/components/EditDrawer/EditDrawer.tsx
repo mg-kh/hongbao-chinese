@@ -1,6 +1,7 @@
 "use client";
 
 import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
+import CustomImageUpload from "@/components/Inputs/CustomImageUpload/CustomImageUpload";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
 import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
@@ -40,6 +41,12 @@ const EditDrawer = () => {
         <Stack>
           {/* Basic info */}
           <FormSectionWrapper sectionTitle="Basic info">
+            <CustomImageUpload
+              control={form.control}
+              name="imageUrl"
+              label="Cover image (optional)"
+              description="Shown on the course card. A 16:9 image works best."
+            />
             <CustomTextInput
               control={form.control}
               name="title"

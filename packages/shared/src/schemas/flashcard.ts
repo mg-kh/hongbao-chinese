@@ -8,6 +8,7 @@ const FlashcardBaseSchema = z.object({
     .max(200)
     .transform((v) => v.trim()),
   categoryId: z.string().min(1),
+  imageUrl: z.string().trim().url().max(2048).nullish(),
   price: z.number().int().nonnegative(),
   published: z.boolean(),
 });

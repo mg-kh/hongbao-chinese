@@ -3,7 +3,7 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
-import { Anchor, Text } from "@mantine/core";
+import { Anchor, Image, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import PurchaseBar from "./components/PurchaseBar/PurchaseBar";
 import QuizCard from "./components/QuizCard/QuizCard";
@@ -52,6 +52,15 @@ const PageComponent = () => {
         <div className="flex! flex-col! gap-9!">
           {/* header */}
           <div className="flex! flex-col! gap-3.5! w-full! lg:mx-auto! lg:w-2/3!">
+            {mockTestDetail.imageUrl && (
+              <Image
+                src={mockTestDetail.imageUrl}
+                alt={mockTestDetail.title}
+                fit="cover"
+                radius="lg"
+                className="mb-2! aspect-video! w-full! ring-1! ring-gray-200!"
+              />
+            )}
             <Text
               fw={800}
               className="text-[1.75rem]! leading-tight! tracking-tight! sm:text-[2.25rem]!"

@@ -29,9 +29,11 @@ const purchaseInclude = {
 } satisfies Prisma.PurchaseInclude;
 
 const enrollmentInclude = {
-  course: { select: { id: true, title: true, perTime: true } },
-  mockTest: { select: { id: true, title: true, perTime: true } },
-  flashcard: { select: { id: true, name: true } },
+  course: { select: { id: true, title: true, perTime: true, imageUrl: true } },
+  mockTest: {
+    select: { id: true, title: true, perTime: true, imageUrl: true },
+  },
+  flashcard: { select: { id: true, name: true, imageUrl: true } },
 } satisfies Prisma.EnrollmentInclude;
 
 type ShopProduct = {

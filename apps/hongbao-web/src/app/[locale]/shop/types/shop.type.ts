@@ -7,6 +7,7 @@ type TShopProductResBase = {
   id: string;
   title: string;
   description: string;
+  imageUrl: string | null;
   /** Price for `perTime` months of access. */
   price: number;
   perTime: number;
@@ -52,6 +53,8 @@ export type TShopProduct = {
   price: number;
   /** Percent off, 0 when there's no discount. */
   discount: number;
+  /** Cover image; cards fall back to a gradient tile without one. */
+  imageUrl?: string | null;
   isFree?: boolean;
   includedAssets?: string[];
   /** Number of tests bundled in a mock-test product. */

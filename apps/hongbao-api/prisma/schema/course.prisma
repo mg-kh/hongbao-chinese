@@ -2,6 +2,7 @@ model Course {
   id             String         @id @default(uuid())
   title          String
   description    String
+  imageUrl       String?
   includedAssets String[]
   isFree         Boolean        @default(false)
   price          Int?           @default(0)

@@ -8,6 +8,7 @@ import { withErrorHandling } from '../../utils/withErrorHandling';
 const flashcardSelect = {
   id: true,
   name: true,
+  imageUrl: true,
   price: true,
   createdAt: true,
   category: { select: { id: true, name: true } },

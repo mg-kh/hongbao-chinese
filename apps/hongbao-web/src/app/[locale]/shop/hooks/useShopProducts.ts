@@ -38,6 +38,7 @@ const useShopProducts = ({ type, categoryId }: Filters) => {
         type: p.type,
         title: p.title,
         description: p.description ?? "",
+        imageUrl: p.imageUrl ?? null,
         level: p.category?.name ?? "",
         // The API price covers `perTime` months; the store sells by the month.
         price:

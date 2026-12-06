@@ -6,8 +6,7 @@ type TEnrollmentProduct = {
   id: string;
   title: string;
   perTime: number;
-  /** Not returned by the API yet - reserved for course / mock test cover images. */
-  thumbnail?: string | null;
+  imageUrl: string | null;
 };
 
 export type TMyEnrollment = {
@@ -24,7 +23,7 @@ export type TMyEnrollment = {
   course: TEnrollmentProduct | null;
   mockTest: TEnrollmentProduct | null;
   /** Decks have a `name` and no access period (lifetime). */
-  flashcard: { id: string; name: string } | null;
+  flashcard: { id: string; name: string; imageUrl: string | null } | null;
   hasAccess: boolean;
 };
 

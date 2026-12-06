@@ -10,6 +10,7 @@ import {
   Button,
   Divider,
   Group,
+  Image,
   Paper,
   Stack,
   Text,
@@ -82,6 +83,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
       type: "course",
       title: data?.title,
       description: data?.description,
+      imageUrl: data?.imageUrl,
       level: data?.category?.name ?? "",
       // The API price covers `perTime` months; the cart sells by the month.
       price:
@@ -104,15 +106,30 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
       className="h-full! overflow-hidden! border-gray-100! transition-all! duration-200! ease-out! hover:-translate-y-1! hover:shadow-xl!"
     >
       <Stack h={"100%"} gap={0}>
-        {/* image placeholder */}
+        {/* cover image, or a gradient placeholder without one */}
         <Box
-          className={`relative! h-40! w-full! bg-gradient-to-br! ${styles.gradient}`}
+          className={`relative! aspect-video! w-full! bg-gradient-to-br! ${styles.gradient}`}
         >
-          <Box className="absolute! inset-0! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.3)_1px,transparent_0)]! bg-[length:18px_18px]!" />
-
-          <Box className="absolute! inset-0! flex! items-center! justify-center!">
-            <ImageIcon size={44} weight="light" className="text-white/50!" />
-          </Box>
+          {data?.imageUrl ? (
+            <Image
+              src={data.imageUrl}
+              alt={data.title}
+              loading="lazy"
+              fit="cover"
+              className="absolute! inset-0! h-full! w-full!"
+            />
+          ) : (
+            <>
+              <Box className="absolute! inset-0! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.3)_1px,transparent_0)]! bg-[length:18px_18px]!" />
+              <Box className="absolute! inset-0! flex! items-center! justify-center!">
+                <ImageIcon
+                  size={44}
+                  weight="light"
+                  className="text-white/50!"
+                />
+              </Box>
+            </>
+          )}
 
           {data?.category?.name && (
             <Badge

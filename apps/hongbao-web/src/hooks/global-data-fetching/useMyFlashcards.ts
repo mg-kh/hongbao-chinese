@@ -31,6 +31,7 @@ export type TCard = {
 export type TMyFlashcard = {
   id: string;
   name: string;
+  imageUrl: string | null;
   cardCount: number;
   category: TCardCategory | null;
   cards: Omit<TCard, "flashcard">[];

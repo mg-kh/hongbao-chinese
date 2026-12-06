@@ -7,6 +7,7 @@ export const CreateMockTestSchema = z.object({
     .max(200)
     .transform((v) => v.trim()),
   description: z.string().nullish(),
+  imageUrl: z.string().trim().url().max(2048).nullish(),
   price: z.number().nonnegative().default(0).nullable().optional(),
   perTime: z.number().nonnegative().default(0).nullable().optional(),
   published: z.boolean().default(false).optional(),

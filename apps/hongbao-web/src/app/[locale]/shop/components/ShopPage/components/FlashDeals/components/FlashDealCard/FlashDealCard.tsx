@@ -4,7 +4,7 @@ import useCart from "@/hooks/useCart";
 import { Link } from "@/i18n/navigation";
 import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
 import { currencyFormatter } from "@/utils/currencyFormatter";
-import { Progress, Text } from "@mantine/core";
+import { Image, Progress, Text } from "@mantine/core";
 import { useMounted } from "@mantine/hooks";
 import { ImageIcon } from "@phosphor-icons/react";
 import { IconCheck, IconShoppingBagPlus } from "@tabler/icons-react";
@@ -40,9 +40,19 @@ const FlashDealCard: React.FC<Props> = ({ product }) => {
     <div
       className={`relative! h-[112px]! w-full! bg-gradient-to-br! ${gradientByType[product.type]}`}
     >
-      <div className="absolute! inset-0! flex! items-center! justify-center!">
-        <ImageIcon size={30} weight="light" className="text-white/50!" />
-      </div>
+      {product.imageUrl ? (
+        <Image
+          src={product.imageUrl}
+          alt={product.title}
+          loading="lazy"
+          fit="cover"
+          className="absolute! inset-0! h-full! w-full!"
+        />
+      ) : (
+        <div className="absolute! inset-0! flex! items-center! justify-center!">
+          <ImageIcon size={30} weight="light" className="text-white/50!" />
+        </div>
+      )}
       <span className="absolute! top-0! left-0! rounded-br-lg! bg-hongbao-gold-500! px-2! py-1! text-[11px]! font-extrabold! text-white!">
         -{product.discount}%
       </span>

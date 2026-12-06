@@ -6,6 +6,7 @@ import {
   Box,
   Button,
   Group,
+  Image,
   Stack,
   Text,
   TextInput,
@@ -71,9 +72,19 @@ const CartLine: React.FC<Props> = ({
       <Box
         className={`relative! h-20! w-20! shrink-0! overflow-hidden! rounded-xl! bg-gradient-to-br! sm:h-24! sm:w-24! ${gradientByType[product.type]}`}
       >
-        <Box className="absolute! inset-0! flex! items-center! justify-center!">
-          <ImageIcon size={24} weight="light" className="text-white/60!" />
-        </Box>
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.title}
+            loading="lazy"
+            fit="cover"
+            className="absolute! inset-0! h-full! w-full!"
+          />
+        ) : (
+          <Box className="absolute! inset-0! flex! items-center! justify-center!">
+            <ImageIcon size={24} weight="light" className="text-white/60!" />
+          </Box>
+        )}
       </Box>
 
       <div className="flex! min-w-0! flex-1! flex-col!">

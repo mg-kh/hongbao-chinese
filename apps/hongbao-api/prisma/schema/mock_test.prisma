@@ -2,6 +2,7 @@ model MockTest {
   id            String           @id @default(uuid())
   title         String
   description   String?
+  imageUrl      String?
   price         Int?             @default(0)
   perTime       Int?             @default(0)
   published     Boolean          @default(false)

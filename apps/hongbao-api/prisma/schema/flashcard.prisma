@@ -2,6 +2,7 @@
 model Flashcard {
   id            String            @id @default(uuid())
   name          String
+  imageUrl      String?
   price         Int               @default(0)
   published     Boolean           @default(false)
   categoryId    String

@@ -157,6 +157,7 @@ Table Course {
   id String [pk]
   title String [not null]
   description String [not null]
+  imageUrl String
   includedAssets String[] [not null]
   isFree Boolean [not null, default: false]
   price Int [default: 0]
@@ -208,6 +209,7 @@ Table Feedback {
 Table Flashcard {
   id String [pk]
   name String [not null]
+  imageUrl String
   price Int [not null, default: 0]
   published Boolean [not null, default: false]
   categoryId String [not null]
@@ -288,6 +290,7 @@ Table MockTest {
   id String [pk]
   title String [not null]
   description String
+  imageUrl String
   price Int [default: 0]
   perTime Int [default: 0]
   published Boolean [not null, default: false]

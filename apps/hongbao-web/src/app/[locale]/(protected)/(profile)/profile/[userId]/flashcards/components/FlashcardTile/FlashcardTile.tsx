@@ -1,6 +1,6 @@
 import { FlashcardTypeIcon } from "@/components/icons/productTypeIcons";
 import type { TMyFlashcard } from "@/hooks/global-data-fetching/useMyFlashcards";
-import { Badge, Box, Paper, Text } from "@mantine/core";
+import { Badge, Box, Image, Paper, Text } from "@mantine/core";
 import { CardsIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -26,10 +26,21 @@ const FlashcardTile: React.FC<Props> = ({ flashcard, href }) => {
       className="group! block! h-full! no-underline! border! border-gray-100! transition-all! duration-200! hover:border-hongbao-red-200! hover:shadow-sm!"
     >
       <div className="flex flex-col h-full gap-3">
-        {/* media - type icon tile, same 16:9 shape as course covers */}
-        <Box className="flex! items-center! justify-center! w-full! aspect-video! shrink-0! rounded-xl! bg-hongbao-orange-50! text-hongbao-orange-600! dark:text-night-orange!">
-          <FlashcardTypeIcon size={40} weight="duotone" />
-        </Box>
+        {/* media - cover image, or a type icon tile in the same 16:9 shape */}
+        {flashcard.imageUrl ? (
+          <Image
+            src={flashcard.imageUrl}
+            alt={flashcard.name}
+            loading="lazy"
+            fit="cover"
+            radius="md"
+            className="w-full! aspect-video! shrink-0!"
+          />
+        ) : (
+          <Box className="flex! items-center! justify-center! w-full! aspect-video! shrink-0! rounded-xl! bg-hongbao-orange-50! text-hongbao-orange-600! dark:text-night-orange!">
+            <FlashcardTypeIcon size={40} weight="duotone" />
+          </Box>
+        )}
 
         <div className="min-w-0 flex-1 space-y-1.5">
           {/* type + category chips */}

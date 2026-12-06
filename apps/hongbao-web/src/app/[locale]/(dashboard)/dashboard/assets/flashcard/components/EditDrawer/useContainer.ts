@@ -18,6 +18,7 @@ const schema = z.object({
     .max(200)
     .transform((v) => v.trim()),
   categoryId: z.string().min(1),
+  imageUrl: z.string().nullable(),
   price: z.number().int().nonnegative(),
   published: z.boolean(),
 });
@@ -31,6 +32,7 @@ const useContainer = () => {
     defaultValues: {
       name: "",
       categoryId: "",
+      imageUrl: null,
       price: 0,
       published: false,
     },
@@ -89,10 +91,11 @@ const useContainer = () => {
   };
 
   useEffect(() => {
-    if (currentId) {
+    if (currentId && flashcardDetail) {
       reset({
         name: flashcardDetail?.name || "",
         categoryId: flashcardDetail?.categoryId || "",
+        imageUrl: flashcardDetail?.imageUrl ?? null,
         price: flashcardDetail?.price || 0,
         published: flashcardDetail?.published || false,
       });

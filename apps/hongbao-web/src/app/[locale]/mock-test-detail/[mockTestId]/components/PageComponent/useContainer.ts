@@ -22,6 +22,7 @@ const useContainer = () => {
       type: "mock-test",
       title: mockTestDetail.title,
       description: mockTestDetail.description ?? "",
+      imageUrl: mockTestDetail.imageUrl ?? null,
       level: mockTestDetail.category?.name ?? "",
       // The API price covers `perTime` months; the store sells by the month.
       price: perTime > 1 ? Math.round(price / perTime) : price,

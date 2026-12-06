@@ -12,6 +12,7 @@ const courseSelect = {
   id: true,
   title: true,
   description: true,
+  imageUrl: true,
   includedAssets: true,
   isFree: true,
   price: true,
@@ -24,6 +25,7 @@ const mockTestSelect = {
   id: true,
   title: true,
   description: true,
+  imageUrl: true,
   price: true,
   perTime: true,
   createdAt: true,
@@ -38,6 +40,7 @@ const mockTestSelect = {
 const flashcardSelect = {
   id: true,
   name: true,
+  imageUrl: true,
   price: true,
   createdAt: true,
   category: categorySelect,

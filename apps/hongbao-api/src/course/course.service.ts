@@ -1,7 +1,8 @@
 import selectFromResponse from '@/utils/selectFromResponse';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { map, omit } from 'lodash';
 import { PrismaService } from '../prisma/prisma.service';
+import { R2Service } from '../r2/r2.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
 import { CreateCourseDto } from './dto/create-course.dto';
@@ -9,7 +10,10 @@ import { UpdateCourseDto } from './dto/update-course.dto';
 
 @Injectable()
 export class CourseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly r2Service: R2Service,
+  ) {}
 
   async create(data: CreateCourseDto, userId: string) {
     return withErrorHandling(async () => {
@@ -82,6 +86,12 @@ export class CourseService {
 
   async update(id: string, data: UpdateCourseDto, userId: string) {
     return withErrorHandling(async () => {
+      const existing = await this.prisma.course.findUnique({
+        where: { id },
+        select: { imageUrl: true },
+      });
+      if (!existing) throw new NotFoundException('Course not found');
+
       const res = await this.prisma.course.update({
         where: { id },
         data: {
@@ -89,6 +99,15 @@ export class CourseService {
           userId,
         },
       });
+
+      // The image was replaced or removed: drop the old file from R2.
+      if (
+        data.imageUrl !== undefined &&
+        existing.imageUrl &&
+        existing.imageUrl !== res.imageUrl
+      ) {
+        await this.r2Service.deleteByPublicUrl(existing.imageUrl);
+      }
       return successResponse({
         data: res,
       });
@@ -100,6 +119,7 @@ export class CourseService {
       const res = await this.prisma.course.delete({
         where: { id },
       });
+      await this.r2Service.deleteByPublicUrl(res.imageUrl);
       return successResponse({
         data: res,
       });

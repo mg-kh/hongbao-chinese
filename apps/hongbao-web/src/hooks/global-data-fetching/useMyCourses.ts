@@ -39,7 +39,7 @@ const toCourse = (e: TMyEnrollment, now = Date.now()): TMyCourse => {
     productId: e.courseId ?? e.mockTestId ?? e.flashcardId ?? product?.id ?? "",
     type: e.courseId ? "course" : e.mockTestId ? "mock-test" : "flashcard",
     title: product?.title ?? e.flashcard?.name ?? "",
-    thumbnail: product?.thumbnail ?? null,
+    thumbnail: product?.imageUrl ?? e.flashcard?.imageUrl ?? null,
     perTime: product?.perTime ?? 1,
     status,
     startedAt: e.startedAt,

@@ -18,6 +18,7 @@ const schema = z.object({
     .max(200)
     .transform((v) => v.trim()),
   description: z.string().nullish(),
+  imageUrl: z.string().nullable(),
   price: z.number().nonnegative().default(0).nullable().optional(),
   perTime: z.number().nonnegative().default(1).nullable().optional(),
   published: z.boolean().default(false).optional(),
@@ -33,6 +34,7 @@ const useContainer = () => {
     defaultValues: {
       title: "",
       description: "",
+      imageUrl: null,
       price: 0,
       perTime: 1,
       published: false,
@@ -92,10 +94,11 @@ const useContainer = () => {
   };
 
   useEffect(() => {
-    if (currentId) {
+    if (currentId && mockTestDetail) {
       reset({
         title: mockTestDetail?.title || "",
         description: mockTestDetail?.description || "",
+        imageUrl: mockTestDetail?.imageUrl ?? null,
         price: mockTestDetail?.price || 0,
         perTime: mockTestDetail?.perTime || 0,
         published: mockTestDetail?.published || false,

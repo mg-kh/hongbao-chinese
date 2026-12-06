@@ -15,6 +15,8 @@ export type TMockTestDetail = {
   id: string;
   title: string;
   description: string | null;
+  /** Cover image; the page skips the cover when missing. */
+  imageUrl: string | null;
   /** Price for `perTime` months of access. */
   price: number | null;
   perTime: number | null;
