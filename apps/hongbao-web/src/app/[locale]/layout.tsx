@@ -5,11 +5,13 @@ import "@vidstack/react/player/styles/base.css";
 import "@vidstack/react/player/styles/default/layouts/video.css";
 import "@vidstack/react/player/styles/default/theme.css";
 import type { Metadata, Viewport } from "next";
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "@/fonts/misans.css";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/constants/site";
+import { routing } from "@/i18n/routing";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   // Lets pages use relative URLs for canonical / Open Graph / Twitter tags.
@@ -43,9 +45,14 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
+  // Unknown first segments (e.g. /unknown.txt) would otherwise render the
+  // home page with a 200; send them to app/not-found.tsx instead.
+  if (!hasLocale(routing.locales, (await params).locale)) notFound();
   const locale = await getLocale();
   return (
     <html
