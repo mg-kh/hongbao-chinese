@@ -40,6 +40,7 @@ const mockTestSelect = {
 const flashcardSelect = {
   id: true,
   name: true,
+  description: true,
   imageUrl: true,
   price: true,
   createdAt: true,
@@ -90,11 +91,10 @@ export class ShopService {
           type: ProductType.MOCK_TEST,
           testCount: sumBy(quizzes, (q) => q.quiz._count.questions),
         })),
-        // Decks have no description or access period: sold for lifetime access.
+        // Decks have no access period: sold for lifetime access.
         ...flashcards.map(({ name, _count, ...flashcard }) => ({
           ...flashcard,
           title: name,
-          description: null,
           perTime: 0,
           type: ProductType.FLASHCARD,
           cardCount: _count.cards,

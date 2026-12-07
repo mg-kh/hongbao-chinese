@@ -1,7 +1,10 @@
-import { TShopProduct } from "@/app/[locale]/shop/types/shop.type";
+import {
+  SHOP_TYPE_META,
+  ShopProductType,
+  TShopProduct,
+} from "@/app/[locale]/shop/types/shop.type";
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
-import { TCourseRes } from "@/hooks/global-data-fetching/useAllCourseList";
 import useCart from "@/hooks/useCart";
 import { Link } from "@/i18n/navigation";
 import {
@@ -17,7 +20,11 @@ import { useMounted } from "@mantine/hooks";
 import { ImageIcon } from "@phosphor-icons/react";
 import { IconCheck, IconShoppingBagPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import {
+  CourseTypeIcon,
+  FlashcardTypeIcon,
+  MockTestTypeIcon,
+} from "@/components/icons/productTypeIcons";
 import { htmlToPlainText } from "@/utils/questionPreview";
 
 export type PricingAccent = "red" | "gold" | "orange" | "maroon" | "brown";
@@ -56,8 +63,14 @@ const accentStyles: Record<
 const CHECK_STYLE =
   "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!";
 
+const TYPE_ICON: Record<ShopProductType, React.ReactNode> = {
+  course: <CourseTypeIcon size={14} weight="fill" />,
+  "mock-test": <MockTestTypeIcon size={14} weight="fill" />,
+  flashcard: <FlashcardTypeIcon size={14} weight="fill" />,
+};
+
 interface Props {
-  data: TCourseRes;
+  data: TShopProduct;
   accent?: PricingAccent;
 }
 
@@ -69,26 +82,15 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
   const mounted = useMounted();
   const inCart = mounted && isInCart(data?.id);
 
-  const shopProduct: TShopProduct = useMemo(
-    () => ({
-      id: data?.id,
-      type: "course",
-      title: data?.title,
-      description: data?.description,
-      imageUrl: data?.imageUrl,
-      level: data?.category?.name ?? "",
-      // The API price covers `perTime` months; the cart sells by the month.
-      price:
-        data?.perTime && data.perTime > 1
-          ? Math.round(data.price / data.perTime)
-          : data?.price,
-      discount: data?.discount ?? 0,
-      isFree: data?.isFree,
-      includedAssets: data?.includedAssets ?? [],
-      detailHref: `/course-detail/${data?.id}`,
-    }),
-    [data],
-  );
+  const tTypes = useTranslations("Shop.Types");
+
+  // What the product bundles: course assets, test count, or card count.
+  const provided: string[] =
+    data.type === "course"
+      ? (data.includedAssets ?? [])
+      : data.type === "mock-test"
+        ? [t("tests_count", { count: data.testCount ?? 0 })]
+        : [t("cards_count", { count: data.cardCount ?? 0 }), t("lifetime_access")];
 
   return (
     <Paper
@@ -100,7 +102,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
       {/* Whole-card link to the detail page. An overlay rather than wrapping
           the card, so the cart button below isn't nested inside the <a>. */}
       <Link
-        href={`/course-detail/${data?.id}`}
+        href={data.detailHref ?? "/shop"}
         aria-label={data?.title}
         className="absolute! inset-0! z-10!"
       />
@@ -130,13 +132,13 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
             </>
           )}
 
-          {data?.category?.name && (
+          {data.level && (
             <Badge
               size="lg"
               radius="md"
               className={`absolute! top-3! left-3! bg-surface/95! ${styles.levelBadge}`}
             >
-              {data.category.name}
+              {data.level}
             </Badge>
           )}
 
@@ -150,7 +152,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
               {t("free")}
             </Badge>
           ) : (
-            data?.discount > 0 && (
+            data.discount > 0 && (
               <Badge
                 size="lg"
                 radius="md"
@@ -166,6 +168,10 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
         <Stack p={{ base: 28, md: 34 }} gap={22} className="flex-1!">
           <Stack gap={30} className="flex-1!">
             <Stack gap={8}>
+              <span className="inline-flex! w-fit! items-center! gap-1.5! text-xs! font-bold! uppercase! tracking-wider! text-gray-600!">
+                {TYPE_ICON[data.type]}
+                {tTypes(SHOP_TYPE_META[data.type].labelKey)}
+              </span>
               <Text size="24px" fw={800}>
                 {data?.title}
               </Text>
@@ -174,7 +180,15 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
               </Text>
             </Stack>
 
-            <PriceText data={data} />
+            {/* `price` is already per month (or the one-off lifetime price). */}
+            <PriceText
+              data={{
+                price: data.price,
+                perTime: 1,
+                isFree: !!data.isFree,
+                lifetime: data.lifetime,
+              }}
+            />
 
             <Divider color="gray.2" />
 
@@ -183,7 +197,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
                 {t("we_provided")}
               </Text>
               <Stack gap={8}>
-                {data?.includedAssets?.map((asset) => (
+                {provided.map((asset) => (
                   <div key={asset} className="flex! items-center! gap-2.5!">
                     <div
                       className={`flex! items-center! justify-center! w-5! h-5! rounded-full! shrink-0! ${CHECK_STYLE}`}
@@ -205,7 +219,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
             radius="md"
             fullWidth
             className="relative! z-20!"
-            onClick={() => toggleItem(shopProduct)}
+            onClick={() => toggleItem(data)}
             aria-pressed={inCart}
             leftSection={
               inCart ? (

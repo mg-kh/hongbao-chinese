@@ -106,15 +106,18 @@
     },
     "PlanAndPricing": {
       "title": "Plan & Pricing",
-      "subtitle": "Choose the course that fits your level and goals, and start learning today.",
-      "see_all_courses": "See all courses"
+      "subtitle": "Pick a course, mock test or flashcard deck that fits your level and goals, and start learning today.",
+      "see_all_products": "See all products"
     },
     "PricingCard": {
       "free": "Free",
       "discount_off": "{discount}% off",
       "we_provided": "We provided:",
       "add_to_cart": "Add to cart",
-      "in_cart": "In cart"
+      "in_cart": "In cart",
+      "tests_count": "{count, plural, one {# mock test} other {# mock tests}}",
+      "cards_count": "{count, plural, one {# card} other {# cards}}",
+      "lifetime_access": "Lifetime access"
     },
     "BeginYourJourneyBanner": {
       "badge": "Start today — basic lessons are free",

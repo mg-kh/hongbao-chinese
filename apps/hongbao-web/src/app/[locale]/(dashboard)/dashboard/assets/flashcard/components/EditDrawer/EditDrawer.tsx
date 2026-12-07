@@ -4,6 +4,7 @@ import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
 import CustomImageUpload from "@/components/Inputs/CustomImageUpload/CustomImageUpload";
 import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
+import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
@@ -41,6 +42,11 @@ const EditDrawer = () => {
               label="Cover image (optional)"
             />
             <CustomTextInput name="name" control={form.control} label="Name" />
+            <CustomTextArea
+              name="description"
+              control={form.control}
+              label="Description"
+            />
             <DropDownInput
               control={form.control}
               name="categoryId"

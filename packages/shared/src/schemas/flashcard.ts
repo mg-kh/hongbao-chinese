@@ -7,6 +7,7 @@ const FlashcardBaseSchema = z.object({
     .min(1)
     .max(200)
     .transform((v) => v.trim()),
+  description: z.string().nullish(),
   categoryId: z.string().min(1),
   imageUrl: z.string().trim().url().max(2048).nullish(),
   price: z.number().int().nonnegative(),

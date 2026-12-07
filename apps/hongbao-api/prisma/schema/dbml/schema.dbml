@@ -233,6 +233,7 @@ Table Feedback {
 Table Flashcard {
   id String [pk]
   name String [not null]
+  description String
   imageUrl String
   price Int [not null, default: 0]
   published Boolean [not null, default: false]

@@ -20,7 +20,7 @@ const accentOrder: PricingAccent[] = [
 
 const PlanAndPricing = () => {
   const t = useTranslations("Home.PlanAndPricing");
-  const { courses } = useContainer();
+  const { items } = useContainer();
   return (
     <Container size={"xl"} px={{ base: 16, sm: 24 }}>
       <Box py={20} id="pricing" className="scroll-mt-24!">
@@ -31,7 +31,7 @@ const PlanAndPricing = () => {
 
         <Space h={30} />
         <div className="grid grid-cols-1! sm:grid-cols-2! lg:grid-cols-3! gap-6! lg:gap-8!">
-          {courses?.map((c, index) => {
+          {items.map((c, index) => {
             return (
               <React.Fragment key={c?.id}>
                 <PricingCard
@@ -46,12 +46,12 @@ const PlanAndPricing = () => {
         <Group justify="center" mt={40}>
           <RubyButtonComponent
             component={Link}
-            href="/shop?type=course"
+            href="/shop"
             size="lg"
             radius="xl"
             rightSection={<IconArrowRight size={18} />}
           >
-            {t("see_all_courses")}
+            {t("see_all_products")}
           </RubyButtonComponent>
         </Group>
       </Box>

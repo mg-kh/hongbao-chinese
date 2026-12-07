@@ -17,6 +17,7 @@ const schema = z.object({
     .min(1)
     .max(200)
     .transform((v) => v.trim()),
+  description: z.string().nullish(),
   categoryId: z.string().min(1),
   imageUrl: z.string().nullable(),
   price: z.number().int().nonnegative(),
@@ -31,6 +32,7 @@ const useContainer = () => {
     resolver: zodResolver(schema),
     defaultValues: {
       name: "",
+      description: "",
       categoryId: "",
       imageUrl: null,
       price: 0,
@@ -94,6 +96,7 @@ const useContainer = () => {
     if (currentId && flashcardDetail) {
       reset({
         name: flashcardDetail?.name || "",
+        description: flashcardDetail?.description || "",
         categoryId: flashcardDetail?.categoryId || "",
         imageUrl: flashcardDetail?.imageUrl ?? null,
         price: flashcardDetail?.price || 0,
