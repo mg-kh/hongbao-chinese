@@ -93,6 +93,8 @@ export class ClientCourseService {
           'price',
           'perTime',
         ]),
+        // Enrolled-only content: never sent with the public preview.
+        descriptionDetail: withLessonVideoUrls,
         category: {
           select: { id: true, name: true },
         },

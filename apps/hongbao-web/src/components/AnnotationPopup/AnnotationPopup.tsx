@@ -28,7 +28,7 @@ const AnnotationPopup: React.FC<Props> = ({ container }) => {
       withBorder
       onMouseEnter={cancelHide}
       onMouseLeave={scheduleHide}
-      className="fixed z-1000 max-h-80 w-max max-w-[min(22rem,calc(100vw-1rem))] overflow-y-auto px-4 py-3"
+      className="fixed z-1000 max-h-80 w-max max-w-[min(22rem,calc(100vw-1rem))] overflow-y-auto overscroll-contain px-4 py-3"
       style={{
         top: position?.top ?? 0,
         left: position?.left ?? 0,

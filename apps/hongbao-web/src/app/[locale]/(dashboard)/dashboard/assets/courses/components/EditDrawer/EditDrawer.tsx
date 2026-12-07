@@ -3,7 +3,7 @@
 import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
 import CustomImageUpload from "@/components/Inputs/CustomImageUpload/CustomImageUpload";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
-import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
+import CustomRichTextEditor from "@/components/Inputs/CustomRichTextEditor/CustomRichTextEditor";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
@@ -30,6 +30,7 @@ const EditDrawer = () => {
   return (
     <EditDrawerFrame
       title="Course Builder"
+      size="lg"
       handleUpdate={handleFormSubmit}
       handleDelete={handleDelete}
       isLoading={isFetching}
@@ -52,10 +53,17 @@ const EditDrawer = () => {
               name="title"
               label="Title"
             />
-            <CustomTextArea
+            <CustomRichTextEditor
               control={form.control}
               name="description"
               label="Description"
+              commands={["bold", "link", "bulletList", "orderedList"]}
+            />
+            <CustomRichTextEditor
+              control={form.control}
+              name="descriptionDetail"
+              label="Description detail (enrolled students only)"
+              commands={["bold", "link", "bulletList", "orderedList"]}
             />
             <DropDownInput
               control={form.control}

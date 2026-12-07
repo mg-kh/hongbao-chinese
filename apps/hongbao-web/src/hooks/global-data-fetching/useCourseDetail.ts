@@ -5,6 +5,9 @@ export type TCourseDetail = {
   id: string;
   title: string;
   description: string;
+  /** Only returned by the learn endpoint (enrolled users). */
+  descriptionDetail?: string | null;
+  imageUrl: string | null;
   includedAssets: string[];
   level: string;
   isFree: boolean;

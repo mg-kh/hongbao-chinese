@@ -113,9 +113,8 @@
       "free": "အခမဲ့",
       "discount_off": "{discount}% လျှော့စျေး",
       "we_provided": "ပါဝင်သည်များ —",
-      "view_detail": "အသေးစိတ် ကြည့်မည်",
-      "add_to_cart_aria": "ခြင်းထဲ ထည့်မည်",
-      "remove_from_cart_aria": "ခြင်းထဲမှ ထုတ်မည်"
+      "add_to_cart": "ခြင်းထဲ ထည့်မည်",
+      "in_cart": "ခြင်းထဲတွင် ရှိသည်"
     },
     "BeginYourJourneyBanner": {
       "badge": "ယနေ့ပင် စတင်ပါ — အခြေခံ သင်ခန်းစာများ အခမဲ့",

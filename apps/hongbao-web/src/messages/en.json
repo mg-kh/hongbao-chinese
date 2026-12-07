@@ -113,9 +113,8 @@
       "free": "Free",
       "discount_off": "{discount}% off",
       "we_provided": "We provided:",
-      "view_detail": "View Detail",
-      "add_to_cart_aria": "Add to cart",
-      "remove_from_cart_aria": "Remove from cart"
+      "add_to_cart": "Add to cart",
+      "in_cart": "In cart"
     },
     "BeginYourJourneyBanner": {
       "badge": "Start today — basic lessons are free",

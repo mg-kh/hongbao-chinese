@@ -3,6 +3,7 @@ import { z } from "zod";
 export const CreateCourseSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
+  descriptionDetail: z.string().nullish(),
   imageUrl: z.string().trim().url().max(2048).nullish(),
   includedAssets: z.array(z.string()),
   isFree: z.boolean().default(false),

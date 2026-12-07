@@ -15,6 +15,7 @@ import { TCourseRes } from "../../types/courses.type";
 const schema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
+  descriptionDetail: z.string(),
   imageUrl: z.string().nullable(),
   includedAssets: z
     .array(
@@ -40,6 +41,7 @@ const useContainer = () => {
     defaultValues: {
       title: "",
       description: "",
+      descriptionDetail: "",
       imageUrl: null,
       categoryId: "",
 
@@ -124,6 +126,7 @@ const useContainer = () => {
       reset({
         title: courseResDetail?.title || "",
         description: courseResDetail?.description || "",
+        descriptionDetail: courseResDetail?.descriptionDetail || "",
         imageUrl: courseResDetail?.imageUrl ?? null,
         includedAssets: courseResDetail?.includedAssets?.length
           ? map(courseResDetail.includedAssets, (ass) => ({ text: ass || "" }))

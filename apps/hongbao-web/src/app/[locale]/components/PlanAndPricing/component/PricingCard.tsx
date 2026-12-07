@@ -7,9 +7,7 @@ import { Link } from "@/i18n/navigation";
 import {
   Badge,
   Box,
-  Button,
   Divider,
-  Group,
   Image,
   Paper,
   Stack,
@@ -20,6 +18,7 @@ import { ImageIcon } from "@phosphor-icons/react";
 import { IconCheck, IconShoppingBagPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { htmlToPlainText } from "@/utils/questionPreview";
 
 export type PricingAccent = "red" | "gold" | "orange" | "maroon" | "brown";
 
@@ -27,42 +26,35 @@ const accentStyles: Record<
   PricingAccent,
   {
     gradient: string;
-    checkBg: string;
-    checkColor: string;
     levelBadge: string;
   }
 > = {
   red: {
     gradient: "from-hongbao-red-500! to-hongbao-maroon-600!",
-    checkBg: "bg-hongbao-red-50!",
-    checkColor: "text-hongbao-red-600! dark:text-night-red!",
     levelBadge: "text-hongbao-red-700! dark:text-night-red!",
   },
   gold: {
     gradient: "from-hongbao-gold-500! to-hongbao-orange-600!",
-    checkBg: "bg-hongbao-gold-50!",
-    checkColor: "text-hongbao-gold-700! dark:text-night-gold!",
     levelBadge: "text-hongbao-gold-800! dark:text-night-gold!",
   },
   orange: {
     gradient: "from-hongbao-orange-500! to-hongbao-red-600!",
-    checkBg: "bg-hongbao-orange-50!",
-    checkColor: "text-hongbao-orange-600! dark:text-night-orange!",
     levelBadge: "text-hongbao-orange-700! dark:text-night-orange!",
   },
   maroon: {
     gradient: "from-hongbao-maroon-500! to-hongbao-brown-700!",
-    checkBg: "bg-hongbao-maroon-50!",
-    checkColor: "text-hongbao-maroon-600! dark:text-night-maroon!",
     levelBadge: "text-hongbao-maroon-700! dark:text-night-maroon!",
   },
   brown: {
     gradient: "from-hongbao-brown-500! to-hongbao-maroon-700!",
-    checkBg: "bg-hongbao-brown-50!",
-    checkColor: "text-hongbao-brown-600! dark:text-night-brown!",
     levelBadge: "text-hongbao-brown-700! dark:text-night-brown!",
   },
 };
+
+// "We provided" checks use one brand color on every card (matching the cart
+// button) rather than the card's accent.
+const CHECK_STYLE =
+  "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!";
 
 interface Props {
   data: TCourseRes;
@@ -103,8 +95,15 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
       shadow="sm"
       bdrs={28}
       withBorder
-      className="h-full! overflow-hidden! border-gray-100! transition-all! duration-200! ease-out! hover:-translate-y-1! hover:shadow-xl!"
+      className="relative! h-full! overflow-hidden! border-gray-100! transition-all! duration-200! ease-out! hover:-translate-y-1! hover:shadow-xl!"
     >
+      {/* Whole-card link to the detail page. An overlay rather than wrapping
+          the card, so the cart button below isn't nested inside the <a>. */}
+      <Link
+        href={`/course-detail/${data?.id}`}
+        aria-label={data?.title}
+        className="absolute! inset-0! z-10!"
+      />
       <Stack h={"100%"} gap={0}>
         {/* cover image, or a gradient placeholder without one */}
         <Box
@@ -171,7 +170,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
                 {data?.title}
               </Text>
               <Text c={"gray.7"} size="sm" className="line-clamp-2!">
-                {data?.description}
+                {htmlToPlainText(data?.description)}
               </Text>
             </Stack>
 
@@ -187,7 +186,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
                 {data?.includedAssets?.map((asset) => (
                   <div key={asset} className="flex! items-center! gap-2.5!">
                     <div
-                      className={`flex! items-center! justify-center! w-5! h-5! rounded-full! shrink-0! ${styles.checkBg} ${styles.checkColor}`}
+                      className={`flex! items-center! justify-center! w-5! h-5! rounded-full! shrink-0! ${CHECK_STYLE}`}
                     >
                       <IconCheck size={12} stroke={3} />
                     </div>
@@ -200,32 +199,24 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
             </Stack>
           </Stack>
 
-          <Group gap={10} wrap="nowrap">
-            <Button
-              variant="outline"
-              color="hongbao-red"
-              component={Link}
-              href={`/course-detail/${data?.id}`}
-              size="xl"
-              className="flex-1!"
-            >
-              {t("view_detail")}
-            </Button>
-            <RubyButtonComponent
-              size="xl"
-              radius="md"
-              onClick={() => toggleItem(shopProduct)}
-              aria-label={
-                inCart ? t("remove_from_cart_aria") : t("add_to_cart_aria")
-              }
-            >
-              {inCart ? (
+          {/* Sits above the card link overlay so it stays clickable. */}
+          <RubyButtonComponent
+            size="xl"
+            radius="md"
+            fullWidth
+            className="relative! z-20!"
+            onClick={() => toggleItem(shopProduct)}
+            aria-pressed={inCart}
+            leftSection={
+              inCart ? (
                 <IconCheck size={18} stroke={3} />
               ) : (
                 <IconShoppingBagPlus size={18} />
-              )}
-            </RubyButtonComponent>
-          </Group>
+              )
+            }
+          >
+            {inCart ? t("in_cart") : t("add_to_cart")}
+          </RubyButtonComponent>
         </Stack>
       </Stack>
     </Paper>

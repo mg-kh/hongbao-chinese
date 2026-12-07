@@ -145,7 +145,7 @@ const PageComponent = () => {
                 {courseDetail?.description && (
                   <RichTextContent
                     html={courseDetail.description}
-                    className="text-gray-600! leading-relaxed! [&_p]:mb-3! [&_strong]:font-semibold! [&_strong]:text-gray-900! [&_ul]:list-disc! [&_ul]:pl-5! [&_ol]:list-decimal! [&_ol]:pl-5! [&_a]:text-hongbao-red-600! [&_a]:underline!"
+                    className="rte-content"
                   />
                 )}
               </Stack>

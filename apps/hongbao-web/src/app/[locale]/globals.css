@@ -541,6 +541,14 @@ span[data-annotation] {
   font-style: italic;
 }
 
+/* CustomRichTextEditor - links. Tailwind's preflight strips link color and
+   underline, so saved HTML would otherwise show links as plain text. */
+.rte-content a {
+  color: var(--mantine-color-anchor);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* CustomRichTextEditor - horizontal rule (StarterKit's horizontalRule).
    Unscoped to .rte-content as well so saved HTML renders the same divider. */
 .ProseMirror hr,

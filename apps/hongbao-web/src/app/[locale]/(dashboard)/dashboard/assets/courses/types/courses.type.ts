@@ -2,6 +2,7 @@ export type TCourseRes = {
   id: string;
   title: string;
   description: string;
+  descriptionDetail: string | null;
   imageUrl: string | null;
   includedAssets: string[];
   level: string;

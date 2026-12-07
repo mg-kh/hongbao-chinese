@@ -180,6 +180,7 @@ Table Course {
   id String [pk]
   title String [not null]
   description String [not null]
+  descriptionDetail String [note: 'Shown only to enrolled users on the learn page.']
   imageUrl String
   includedAssets String[] [not null]
   isFree Boolean [not null, default: false]
