@@ -1,5 +1,3 @@
-import { TShopProduct } from "../types/shop.type";
-
 /**
  * Deterministic pseudo-stats for the storefront. There's no ratings/orders
  * endpoint yet, so "sold" counts and star ratings are derived from the product
@@ -23,16 +21,6 @@ export const productRating = (id: string): number =>
 export const productSold = (id: string): number =>
   40 + (hash(`${id}:sold`) % 4560);
 
-/** 8 - 92 - how much of the flash-sale batch is gone. */
-export const productClaimedPct = (id: string): number =>
-  8 + (hash(`${id}:claimed`) % 85);
-
 export const formatCompact = (n: number): string =>
   n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
 
-/** Products with a live discount, deepest markdown first - powers Flash Deals. */
-export const pickFlashDeals = (products: TShopProduct[]): TShopProduct[] =>
-  products
-    .filter((p) => !p.isFree && p.discount > 0)
-    .sort((a, b) => b.discount - a.discount)
-    .slice(0, 10);

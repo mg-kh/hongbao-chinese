@@ -39,7 +39,6 @@ const EditDrawer = () => {
               control={form.control}
               name="imageUrl"
               label="Cover image (optional)"
-              description="Shown on the flashcard card. A 16:9 image works best."
             />
             <CustomTextInput name="name" control={form.control} label="Name" />
             <DropDownInput

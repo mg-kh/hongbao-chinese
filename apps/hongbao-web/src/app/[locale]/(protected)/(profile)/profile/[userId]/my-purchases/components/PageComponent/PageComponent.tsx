@@ -8,9 +8,9 @@ import {
   Group,
   Pagination,
   Paper,
-  Select,
   SimpleGrid,
   Stack,
+  Tabs,
   Text,
 } from "@mantine/core";
 import { ArrowRightIcon, ShoppingCartIcon } from "@phosphor-icons/react";
@@ -47,7 +47,7 @@ const PageComponent = () => {
   const t = useTranslations("Profile.MyPurchases");
 
   return (
-    <Stack gap={24} className="flex-1!">
+    <Stack gap={24} pb={{ base: 32, md: 48 }} className="flex-1!">
       {/* page header */}
       <Group justify="space-between" align="center" wrap="wrap" gap={12}>
         <CustomBreadCrumb
@@ -61,31 +61,34 @@ const PageComponent = () => {
             { label: t("breadcrumb_my_purchases"), href: "", isActive: false },
           ]}
         />
-        <div className="flex w-full items-center gap-2 sm:w-auto">
-          {/* product type filter - server-side, also resets paging */}
-          <Select
-            aria-label={t("type_filter_label")}
-            value={type}
-            onChange={(value) => value && setType(value as typeof type)}
-            data={typeFilters}
-            allowDeselect={false}
-            radius="md"
-            size="sm"
-            className="flex-1 sm:w-44 sm:flex-none"
-          />
-          <Button
-            component={Link}
-            href={shopHref}
-            color="hongbao-red"
-            radius="md"
-            size="sm"
-            rightSection={<ArrowRightIcon size={14} />}
-            className="shrink-0!"
-          >
-            {t("buy")}
-          </Button>
-        </div>
+        <Button
+          component={Link}
+          href={shopHref}
+          color="hongbao-red"
+          radius="md"
+          size="sm"
+          rightSection={<ArrowRightIcon size={14} />}
+          className="shrink-0!"
+        >
+          {t("buy")}
+        </Button>
       </Group>
+
+      {/* product type filter - server-side, also resets paging */}
+      <Tabs
+        value={type}
+        onChange={(value) => value && setType(value as typeof type)}
+        color="hongbao-red"
+        aria-label={t("type_filter_label")}
+      >
+        <Tabs.List className="flex-nowrap! overflow-x-auto!">
+          {typeFilters.map((f) => (
+            <Tabs.Tab key={f.value} value={f.value} className="shrink-0!">
+              {f.label}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+      </Tabs>
 
       {/* item count for the selected type */}
       {stats.total > 0 && !isLoading && (

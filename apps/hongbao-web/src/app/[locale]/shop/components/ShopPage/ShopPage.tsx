@@ -7,7 +7,6 @@ import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Box, Button, Container, Drawer, Stack, Text } from "@mantine/core";
 import { StorefrontIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import FlashDeals from "@/app/[locale]/shop/components/ShopPage/components/FlashDeals/FlashDeals";
 import ProductCard from "@/app/[locale]/shop/components/ShopPage/components/ProductCard/ProductCard";
 import ResultsToolbar from "@/app/[locale]/shop/components/ShopPage/components/ResultsToolbar/ResultsToolbar";
 import ShopFilters from "@/app/[locale]/shop/components/ShopPage/components/ShopFilters/ShopFilters";
@@ -29,14 +28,11 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     setType,
     categoryId,
     toggleCategory,
-    onSaleOnly,
-    setOnSaleOnly,
     sort,
     setSort,
     clearFilters,
     categoryOptions,
     appliedFilters,
-    flashDeals,
     results,
     total,
     activeFilterCount,
@@ -52,8 +48,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     setType,
     categoryId,
     toggleCategory,
-    onSaleOnly,
-    setOnSaleOnly,
     activeFilterCount,
     clearFilters,
     categoryOptions,
@@ -63,8 +57,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     <ClientLayout size={"100%"} p={0} hideFooterOnMobile>
       <Container size={"xl"} px={{ base: 12, sm: 24 }}>
         <Stack gap={16} pt={{ base: 14, md: 20 }} pb={{ base: 32, md: 44 }}>
-          <FlashDeals deals={flashDeals} />
-
           <div className="grid! grid-cols-1! items-start! gap-6! lg:grid-cols-[260px_1fr]! lg:gap-8!">
             {/* desktop filter sidebar */}
             <Box className="hidden! self-start! rounded-2xl! bg-surface! px-4! pt-4! pb-1! ring-1! ring-gray-200! lg:sticky! lg:top-36! lg:block! lg:max-h-[calc(100vh-10rem)]! lg:overflow-y-auto!">

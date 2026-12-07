@@ -431,10 +431,6 @@
       "filters": "Filters",
       "show_results": "Show {count, plural, one {# result} other {# results}}"
     },
-    "FlashDeals": {
-      "title": "Flash Deals",
-      "ends_in": "Ends in"
-    },
     "ProductCard": {
       "free": "FREE",
       "sold": "{count} sold",
@@ -471,9 +467,7 @@
       "product_type": "Product type",
       "hsk_level": "HSK level",
       "all_levels": "All levels",
-      "level": "Level",
-      "deals": "Deals",
-      "on_sale": "On sale"
+      "level": "Level"
     }
   },
   "Cart": {
@@ -654,6 +648,40 @@
       "about_test": "About this test",
       "papers_count": "{count, plural, one {# old question set} other {# old question sets}}",
       "questions_count": "{count, plural, one {# question} other {# questions}}"
+    }
+  },
+  "FlashcardDetail": {
+    "PageComponent": {
+      "home": "Home",
+      "shop": "Shop",
+      "not_found": "This flashcard deck isn't available.",
+      "back_to_shop": "Back to flashcards",
+      "cards_count": "{count, plural, one {# card} other {# cards}}",
+      "lifetime_access": "Lifetime access",
+      "included_lifetime": "Lifetime access - buy once, keep forever",
+      "included_memo_space": "Memo Space - spaced repetition reviews",
+      "whats_inside": "What's inside",
+      "feature_pinyin_title": "Pinyin & meanings",
+      "feature_pinyin_body": "Every word comes with pinyin and meanings in English and Myanmar.",
+      "feature_examples_title": "Example usage",
+      "feature_examples_body": "See each word in real sentences and common phrases.",
+      "feature_memo_title": "Memo Space",
+      "feature_memo_body": "Rate each card and Memo Space schedules your next review with spaced repetition, so words stick for the long term.",
+      "included_flash_map": "Flash Map - see how words connect",
+      "feature_map_title": "Flash Map",
+      "feature_map_body": "Explore a map of your cards linked by shared characters, and learn new words through the ones you already know.",
+      "included_strokes": "Stroke order guide & writing practice",
+      "feature_strokes_title": "Stroke order guide",
+      "feature_strokes_body": "Watch every character drawn stroke by stroke, with arrows showing the direction and order of each stroke.",
+      "feature_write_title": "Writing practice",
+      "feature_write_body": "Trace each character yourself on the practice grid - wrong strokes are caught and hints appear when you get stuck.",
+      "supported_by_hongbao": "Supported by Hong Bao",
+      "samples": {
+        "rating_again": "Again",
+        "rating_hard": "Hard",
+        "rating_good": "Good",
+        "rating_easy": "Easy"
+      }
     }
   },
   "Profile": {

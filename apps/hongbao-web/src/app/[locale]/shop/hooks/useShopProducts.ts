@@ -62,6 +62,7 @@ const useShopProducts = ({ type, categoryId }: Filters) => {
                 isFree: p.price === 0,
                 cardCount: p.cardCount,
                 lifetime: true,
+                detailHref: `/flashcard-detail/${p.id}`,
               }),
       })),
     [productRes],

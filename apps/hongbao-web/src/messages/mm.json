@@ -431,10 +431,6 @@
       "filters": "စစ်ထုတ်ရန်",
       "show_results": "ရလဒ် {count, plural, one {# ခု} other {# ခု}} ပြမည်"
     },
-    "FlashDeals": {
-      "title": "Flash Deals",
-      "ends_in": "ပြီးဆုံးရန်"
-    },
     "ProductCard": {
       "free": "အခမဲ့",
       "sold": "{count} ခု ရောင်းပြီး",
@@ -471,9 +467,7 @@
       "product_type": "ပစ္စည်းအမျိုးအစား",
       "hsk_level": "HSK အဆင့်",
       "all_levels": "အဆင့်အားလုံး",
-      "level": "အဆင့်",
-      "deals": "အထူးလျှော့စျေး",
-      "on_sale": "လျှော့စျေးရှိသည်"
+      "level": "အဆင့်"
     }
   },
   "Cart": {
@@ -654,6 +648,40 @@
       "about_test": "ဤစာမေးပွဲအကြောင်း",
       "papers_count": "{count, plural, one {မေးခွန်းဟောင်း # စုံ} other {မေးခွန်းဟောင်း # စုံ}}",
       "questions_count": "{count, plural, one {မေးခွန်း # ခု} other {မေးခွန်း # ခု}}"
+    }
+  },
+  "FlashcardDetail": {
+    "PageComponent": {
+      "home": "ပင်မစာမျက်နှာ",
+      "shop": "ဈေးဆိုင်",
+      "not_found": "ဤကတ်အစုံကို မရရှိနိုင်ပါ။",
+      "back_to_shop": "ကတ်များသို့ ပြန်သွားမည်",
+      "cards_count": "{count, plural, one {ကတ် # ခု} other {ကတ် # ခု}}",
+      "lifetime_access": "တစ်သက်တာ အသုံးပြုခွင့်",
+      "included_lifetime": "တစ်ကြိမ်ဝယ်ယူပြီး တစ်သက်တာ အသုံးပြုနိုင်သည်",
+      "included_memo_space": "Memo Space - spaced repetition ဖြင့် ပြန်လည်လေ့ကျင့်ခြင်း",
+      "whats_inside": "ပါဝင်သည့်အရာများ",
+      "feature_pinyin_title": "Pinyin နှင့် အဓိပ္ပာယ်",
+      "feature_pinyin_body": "စကားလုံးတိုင်းတွင် pinyin နှင့် အင်္ဂလိပ်၊ မြန်မာ အဓိပ္ပာယ်များ ပါဝင်သည်။",
+      "feature_examples_title": "အသုံးပြုပုံ ဥပမာ",
+      "feature_examples_body": "စကားလုံးတစ်ခုချင်းစီကို ဝါကျနှင့် အသုံးများသော စကားစုများဖြင့် လေ့လာနိုင်သည်။",
+      "feature_memo_title": "Memo Space",
+      "feature_memo_body": "ကတ်တစ်ခုချင်းစီကို အဆင့်သတ်မှတ်ပါက Memo Space က spaced repetition ဖြင့် နောက်တစ်ကြိမ် ပြန်လေ့ကျင့်ရမည့်အချိန်ကို စီစဉ်ပေးပြီး စကားလုံးများကို ကြာရှည်မှတ်မိစေသည်။",
+      "included_flash_map": "Flash Map - စကားလုံးများ ဆက်စပ်ပုံကို ကြည့်ရှုခြင်း",
+      "feature_map_title": "Flash Map",
+      "feature_map_body": "တူညီသော စာလုံးများဖြင့် ချိတ်ဆက်ထားသည့် ကတ်မြေပုံကို လေ့လာပြီး သိပြီးသားစကားလုံးများမှတစ်ဆင့် စကားလုံးအသစ်များကို လေ့လာနိုင်သည်။",
+      "included_strokes": "စာလုံးရေးနည်း လမ်းညွှန်နှင့် ရေးသားလေ့ကျင့်ခြင်း",
+      "feature_strokes_title": "စာလုံးရေးနည်း လမ်းညွှန်",
+      "feature_strokes_body": "စာလုံးတိုင်းကို တစ်ချက်ချင်း ရေးဆွဲပြပြီး ရေးရမည့် ဦးတည်ရာနှင့် အစီအစဉ်ကို မြားများဖြင့် ပြသပေးသည်။",
+      "feature_write_title": "ရေးသားလေ့ကျင့်ခြင်း",
+      "feature_write_body": "လေ့ကျင့်ရေးကွက်ပေါ်တွင် စာလုံးတစ်လုံးချင်းကို ကိုယ်တိုင်ရေးနိုင်ပြီး မှားယွင်းသောအချက်များကို စစ်ဆေးကာ အခက်ကြုံပါက အကြံပြုချက်များ ပြသပေးသည်။",
+      "supported_by_hongbao": "Hong Bao မှ ပံ့ပိုးထားသည်",
+      "samples": {
+        "rating_again": "ထပ်မံ",
+        "rating_hard": "ခက်",
+        "rating_good": "ကောင်း",
+        "rating_easy": "လွယ်"
+      }
     }
   },
   "Profile": {

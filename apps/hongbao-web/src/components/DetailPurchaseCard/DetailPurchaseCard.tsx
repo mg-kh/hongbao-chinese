@@ -15,6 +15,8 @@ interface Props {
   price: number;
   perTime: number;
   isFree: boolean;
+  /** One-off price with lifetime access (flashcard decks). */
+  lifetime?: boolean;
   /** Percentage off. */
   discount?: number;
   includedItems?: string[];
@@ -29,6 +31,7 @@ const DetailPurchaseCard: React.FC<Props> = ({
   price,
   perTime,
   isFree,
+  lifetime,
   discount = 0,
   includedItems = [],
   inCart,
@@ -56,7 +59,7 @@ const DetailPurchaseCard: React.FC<Props> = ({
               {t("percent_off", { pct: discount })}
             </Badge>
           )}
-          <PriceText data={{ price, perTime, isFree }} />
+          <PriceText data={{ price, perTime, isFree, lifetime }} />
         </div>
 
         <div className="flex! flex-col! gap-2.5!">

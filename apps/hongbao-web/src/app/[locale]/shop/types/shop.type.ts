@@ -66,7 +66,7 @@ export type TShopProduct = {
    * full price and the cart keeps it at a single unit instead of months.
    */
   lifetime?: boolean;
-  /** Detail page link - `/course-detail/:id` or `/mock-test-detail/:id`. */
+  /** Detail page link - `/course-detail/:id`, `/mock-test-detail/:id` or `/flashcard-detail/:id`. */
   detailHref?: string;
 };
 

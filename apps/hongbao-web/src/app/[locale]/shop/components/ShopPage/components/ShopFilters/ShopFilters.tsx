@@ -9,7 +9,6 @@ import {
 import {
   MagnifyingGlassIcon,
   SquaresFourIcon,
-  TagIcon,
   XIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
@@ -36,8 +35,6 @@ interface Props {
   setType: (t: ShopTypeFilter) => void;
   categoryId: string | null;
   toggleCategory: (id: string) => void;
-  onSaleOnly: boolean;
-  setOnSaleOnly: (v: boolean) => void;
   activeFilterCount: number;
   clearFilters: () => void;
   /** HSK levels (categories) to filter by. */
@@ -51,8 +48,6 @@ const ShopFilters: React.FC<Props> = ({
   setType,
   categoryId,
   toggleCategory,
-  onSaleOnly,
-  setOnSaleOnly,
   activeFilterCount,
   clearFilters,
   categoryOptions,
@@ -153,20 +148,6 @@ const ShopFilters: React.FC<Props> = ({
           </div>
         </FilterSection>
       )}
-
-      <FilterSection
-        title={t("deals")}
-        summary={onSaleOnly ? t("on_sale") : undefined}
-      >
-        <FilterOption
-          shape="checkbox"
-          icon={TagIcon}
-          active={onSaleOnly}
-          onClick={() => setOnSaleOnly(!onSaleOnly)}
-        >
-          {t("on_sale")}
-        </FilterOption>
-      </FilterSection>
     </div>
   );
 };

@@ -11,10 +11,7 @@ import {
   ShopProductType,
   TShopProduct,
 } from "@/app/[locale]/shop/types/shop.type";
-import {
-  pickFlashDeals,
-  productSold,
-} from "@/app/[locale]/shop/utils/productSignals";
+import { productSold } from "@/app/[locale]/shop/utils/productSignals";
 
 export type ShopTypeFilter = "all" | ShopProductType;
 export type ShopSort = "relevance" | "top-sales" | "price-low" | "price-high";
@@ -33,8 +30,6 @@ export const SHOP_SORT_OPTIONS: {
 /** A removable chip shown above the results for each active filter. */
 export type TAppliedFilter = { key: string; label: string; remove: () => void };
 
-const isOnSale = (p: TShopProduct) => !p.isFree && p.discount > 0;
-
 const priceOf = (p: TShopProduct) =>
   p.isFree ? 0 : calculateDiscountPrice(p.price, p.discount);
 
@@ -45,11 +40,10 @@ const useContainer = (initialType: ShopTypeFilter) => {
   // `initialType` comes from `?type=` (the homepage "See all courses" link).
   const [type, setType] = useState<ShopTypeFilter>(initialType);
   const [categoryId, setCategoryId] = useState<string | null>(null);
-  const [onSaleOnly, setOnSaleOnly] = useState(false);
   const [sort, setSort] = useState<ShopSort>("relevance");
   const [drawerOpened, drawer] = useDisclosure(false);
 
-  // Type and category are filtered by the API; search, sale and sort stay client-side.
+  // Type and category are filtered by the API; search and sort stay client-side.
   const { products, isFetching } = useShopProducts({ type, categoryId });
   const { categoryOptions } = useAllCategoryList();
 
@@ -59,11 +53,8 @@ const useContainer = (initialType: ShopTypeFilter) => {
   const clearFilters = () => {
     setType("all");
     setCategoryId(null);
-    setOnSaleOnly(false);
     setSearch("");
   };
-
-  const flashDeals = useMemo(() => pickFlashDeals(products), [products]);
 
   const searched = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
@@ -76,9 +67,7 @@ const useContainer = (initialType: ShopTypeFilter) => {
   }, [products, deferredSearch]);
 
   const results = useMemo(() => {
-    const filtered = searched.filter((p) => !onSaleOnly || isOnSale(p));
-
-    const sorted = [...filtered];
+    const sorted = [...searched];
     if (sort === "price-low") sorted.sort((a, b) => priceOf(a) - priceOf(b));
     else if (sort === "price-high")
       sorted.sort((a, b) => priceOf(b) - priceOf(a));
@@ -90,7 +79,7 @@ const useContainer = (initialType: ShopTypeFilter) => {
       );
 
     return sorted;
-  }, [searched, onSaleOnly, sort]);
+  }, [searched, sort]);
 
   const appliedFilters: TAppliedFilter[] = [];
   if (search.trim())
@@ -112,12 +101,6 @@ const useContainer = (initialType: ShopTypeFilter) => {
         categoryOptions.find((o) => o.value === categoryId)?.label ?? t("Filters.level"),
       remove: () => setCategoryId(null),
     });
-  if (onSaleOnly)
-    appliedFilters.push({
-      key: "sale",
-      label: t("Filters.on_sale"),
-      remove: () => setOnSaleOnly(false),
-    });
 
   // Sort is not a filter, so it isn't counted or cleared with the chips.
   const activeFilterCount = appliedFilters.length;
@@ -130,14 +113,11 @@ const useContainer = (initialType: ShopTypeFilter) => {
     setType,
     categoryId,
     toggleCategory,
-    onSaleOnly,
-    setOnSaleOnly,
     sort,
     setSort,
     clearFilters,
     categoryOptions,
     appliedFilters,
-    flashDeals,
     results,
     total: results.length,
     activeFilterCount,
