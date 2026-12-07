@@ -6,10 +6,12 @@ import {
   Patch,
   Param,
   Delete,
+  Query,
 } from '@nestjs/common';
 import { FeedbackService } from './feedback.service';
 import { BulkCreateFeedbackDto } from './dto/bulk-create-feedback.dto';
 import { CreateFeedbackDto } from './dto/create-feedback.dto';
+import { FilterFeedbackDto } from './dto/filter-feedback.dto';
 import { UpdateFeedbackDto } from './dto/update-feedback.dto';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
@@ -34,8 +36,8 @@ export class FeedbackController {
   }
 
   @Get()
-  findAll() {
-    return this.feedbackService.findAll();
+  findAll(@Query() query: FilterFeedbackDto) {
+    return this.feedbackService.findAll(query);
   }
 
   @Get(':id')

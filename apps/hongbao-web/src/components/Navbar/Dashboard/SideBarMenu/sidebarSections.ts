@@ -10,6 +10,7 @@ import {
   CREATE_HANZI_GRID,
   DAILY_LESSON_LIST,
   DASHBOARD,
+  ENROLLMENTS,
   FEED_BACKS,
   FESTIVE_GREETINGS,
   FLASHCARD_LIST,
@@ -55,6 +56,7 @@ export const getSidebarSections = (
     segment: "users",
     links: [
       { label: "All Users", href: USERS },
+      { label: "Enrollments", href: ENROLLMENTS, segment: "enrollments" },
       { label: "Purchases", href: PURCHASES_APPROVED, segment: "purchases" },
       { label: "Feedbacks", href: FEED_BACKS, segment: "feedbacks" },
     ],

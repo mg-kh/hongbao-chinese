@@ -7,7 +7,9 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
+import { activeEnrollmentWhere } from '../utils/enrollment';
 import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
 
 const userListSelect = {
@@ -83,6 +85,27 @@ const userDetailSelect = {
   },
 } satisfies Prisma.UserSelect;
 
+const productIdField = {
+  course: 'courseId',
+  'mock-test': 'mockTestId',
+  flashcard: 'flashcardId',
+} as const;
+
+const enrollmentStatusWhere = (
+  status: NonNullable<FilterEnrollmentDto['status']>,
+  now: Date,
+): Prisma.EnrollmentWhereInput => {
+  if (status === 'ACTIVE') return activeEnrollmentWhere(now);
+  if (status === 'PENDING') return { status: 'PENDING' };
+  // EXPIRED is not written by a job, so also catch lapsed APPROVED rows.
+  return {
+    OR: [
+      { status: 'EXPIRED' },
+      { status: 'APPROVED', expiredAt: { lte: now } },
+    ],
+  };
+};
+
 @Injectable()
 export class UserService {
   constructor(private readonly prisma: PrismaService) {}
@@ -125,6 +148,75 @@ export class UserService {
           take: limit,
         }),
         this.prisma.user.count({ where }),
+      ]);
+      return successResponse({
+        data: {
+          items,
+          page,
+          limit,
+          total,
+          totalPage: Math.ceil(total / limit),
+        },
+      });
+    });
+  }
+
+  async findEnrollments({
+    search,
+    type,
+    productId,
+    status,
+    page,
+    limit,
+  }: FilterEnrollmentDto) {
+    return withErrorHandling(async () => {
+      const now = new Date();
+      // Separate AND entries so the status and search ORs don't collide.
+      const and: Prisma.EnrollmentWhereInput[] = [];
+      if (status) and.push(enrollmentStatusWhere(status, now));
+      if (type) {
+        const field = productIdField[type];
+        and.push({ [field]: productId ? productId : { not: null } });
+      } else if (productId) {
+        and.push({
+          OR: [
+            { courseId: productId },
+            { mockTestId: productId },
+            { flashcardId: productId },
+          ],
+        });
+      }
+      if (search) {
+        and.push({
+          OR: [
+            { userId: search },
+            { user: { name: { contains: search, mode: 'insensitive' } } },
+            { user: { email: { contains: search, mode: 'insensitive' } } },
+          ],
+        });
+      }
+      const where: Prisma.EnrollmentWhereInput = { AND: and };
+
+      const [items, total] = await this.prisma.$transaction([
+        this.prisma.enrollment.findMany({
+          where,
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            status: true,
+            orderNo: true,
+            startedAt: true,
+            expiredAt: true,
+            createdAt: true,
+            user: {
+              select: { id: true, name: true, email: true, imageUrl: true },
+            },
+            ...productSelect,
+          },
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        this.prisma.enrollment.count({ where }),
       ]);
       return successResponse({
         data: {

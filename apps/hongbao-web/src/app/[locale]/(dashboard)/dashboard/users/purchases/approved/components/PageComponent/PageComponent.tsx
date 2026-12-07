@@ -42,7 +42,7 @@ const PageComponent = () => {
             <div className="flex items-center justify-between gap-2.5">
               <div className="min-w-0 flex-1 sm:max-w-100">
                 <CustomSearchInput
-                  placeholder="Search by Username or User Id or Course Id"
+                  placeholder="Search by username, user ID, order no, txn no or product ID"
                   searchFn={(value) => {
                     handleSearch(value);
                   }}

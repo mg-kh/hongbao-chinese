@@ -4,6 +4,7 @@ import { withErrorHandling } from '@/utils/withErrorHandling';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { BulkCreateFeedbackDto } from './dto/bulk-create-feedback.dto';
 import { CreateFeedbackDto } from './dto/create-feedback.dto';
+import { FilterFeedbackDto } from './dto/filter-feedback.dto';
 import { UpdateFeedbackDto } from './dto/update-feedback.dto';
 
 @Injectable()
@@ -25,12 +26,25 @@ export class FeedbackService {
     });
   }
 
-  async findAll() {
+  async findAll({ page, limit }: FilterFeedbackDto) {
     return withErrorHandling(async () => {
-      const res = await this.prisma.feedback.findMany({
-        orderBy: { createdAt: 'desc' },
+      const [items, total] = await this.prisma.$transaction([
+        this.prisma.feedback.findMany({
+          orderBy: { createdAt: 'desc' },
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        this.prisma.feedback.count(),
+      ]);
+      return successResponse({
+        data: {
+          items,
+          page,
+          limit,
+          total,
+          totalPage: Math.ceil(total / limit),
+        },
       });
-      return successResponse({ data: res });
     });
   }
 

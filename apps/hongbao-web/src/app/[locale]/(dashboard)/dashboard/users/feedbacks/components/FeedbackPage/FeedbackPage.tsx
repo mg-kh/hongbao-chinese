@@ -2,17 +2,26 @@
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
-import { DASHBOARD } from "@/constants/DashboardRoutes";
+import { DASHBOARD, REVIEW_FORM_LINKS } from "@/constants/DashboardRoutes";
+import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
+import { Link } from "@/i18n/navigation";
 import {
   ActionIcon,
   Box,
   Button,
   Group,
+  Pagination,
   Rating,
+  Select,
   Stack,
   Text,
 } from "@mantine/core";
-import { IconFileImport, IconPencil, IconPlus } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconFileImport,
+  IconPencil,
+  IconPlus,
+} from "@tabler/icons-react";
 import dayjs from "dayjs";
 import { TFeedbackRes } from "../../types/feedback.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
@@ -28,6 +37,11 @@ const FeedbackPage = () => {
     importOpened,
     openImport,
     closeImport,
+    page,
+    setPage,
+    limit,
+    handleLimitChange,
+    totalPages,
   } = useContainer();
 
   return (
@@ -42,6 +56,14 @@ const FeedbackPage = () => {
             ]}
           />
           <Group>
+            <Button
+              variant="light"
+              leftSection={<IconArrowUpRight />}
+              component={Link}
+              href={REVIEW_FORM_LINKS}
+            >
+              Review Form Links
+            </Button>
             <Button
               variant="light"
               leftSection={<IconFileImport />}
@@ -59,12 +81,34 @@ const FeedbackPage = () => {
           <CustomTable<TFeedbackRes>
             isLoading={isLoading}
             onTableRowClick={(d) => open(d.id)}
-            rows={feedbacks || []}
+            rows={feedbacks}
+            noOffset={(page - 1) * Number(limit)}
+            footer={
+              <div className="flex items-center justify-end gap-2.5">
+                <Select
+                  placeholder="Per page"
+                  aria-label="Rows per page"
+                  data={PAGE_SIZE_OPTIONS}
+                  w={120}
+                  value={limit}
+                  onChange={handleLimitChange}
+                  allowDeselect={false}
+                />
+                <Pagination
+                  size="lg"
+                  value={page}
+                  total={totalPages}
+                  onChange={setPage}
+                  siblings={1}
+                  boundaries={1}
+                />
+              </div>
+            }
             columns={[
               {
                 id: "name",
                 header: "Name",
-                element: (v) => <Text fw={600}>{v?.name}</Text>,
+                element: (v) => <Text>{v?.name}</Text>,
                 columnClass: "min-w-[140px]!",
               },
               {

@@ -7,3 +7,11 @@ export type TFeedbackRes = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type TFeedbackPage = {
+  items: TFeedbackRes[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPage: number;
+};

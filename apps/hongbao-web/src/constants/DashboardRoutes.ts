@@ -34,6 +34,7 @@ export const PURCHASES_REJECTED = "/dashboard/users/purchases/rejected";
 export const PURCHASE_DETAIL = (purchaseId: string) =>
   `/dashboard/users/purchases/${purchaseId}`;
 export const FEED_BACKS = "/dashboard/users/feedbacks";
+export const ENROLLMENTS = "/dashboard/users/enrollments";
 
 // Pricing
 export const GENERATE_COUPONS = "/dashboard/promotion/generate-coupons";

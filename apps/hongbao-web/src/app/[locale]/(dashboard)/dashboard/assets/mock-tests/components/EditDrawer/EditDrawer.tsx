@@ -40,7 +40,6 @@ const EditDrawer = () => {
               control={form.control}
               name="imageUrl"
               label="Cover image (optional)"
-              description="Shown on the mock test card. A 16:9 image works best."
             />
             <CustomTextInput
               name="title"

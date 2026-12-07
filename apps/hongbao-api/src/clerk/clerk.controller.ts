@@ -1,4 +1,8 @@
-import { type ClerkClient, type WebhookEvent } from '@clerk/backend';
+import {
+  type ClerkClient,
+  type UserJSON,
+  type WebhookEvent,
+} from '@clerk/backend';
 import {
   BadRequestException,
   Controller,
@@ -13,6 +17,30 @@ import { type Request } from 'express';
 import { Webhook } from 'svix';
 import { Public } from '../auth/auth-public.decorator';
 import { AuthService } from '../auth/auth.service';
+
+/**
+ * Maps a Clerk user payload to our profile fields. `image_url` is Clerk's
+ * proxied avatar: for Google/other OAuth sign-ins it is the provider's
+ * profile picture. When the user has no real picture (`has_image: false`)
+ * Clerk returns a generated placeholder, so we store null and let the UI
+ * show its own fallback.
+ */
+const toProfile = (data: UserJSON) => {
+  const email =
+    data.email_addresses?.find((e) => e.id === data.primary_email_address_id)
+      ?.email_address ?? data.email_addresses?.[0]?.email_address;
+  const name =
+    [data.first_name, data.last_name].filter(Boolean).join(' ').trim() ||
+    data.username ||
+    email?.split('@')[0] ||
+    'User';
+  return {
+    clerkId: data.id,
+    email,
+    name,
+    imageUrl: data.has_image ? data.image_url : null,
+  };
+};
 
 @Controller('api/clerk-webhook')
 export class ClerkController {
@@ -60,10 +88,7 @@ export class ClerkController {
     const { data, type } = event;
     switch (type) {
       case 'user.created': {
-        const name = `${data?.first_name} ${data?.last_name}`;
-        const email = data?.email_addresses?.[0]?.email_address;
-        const clerkId = data?.id;
-        const imageUrl = data?.image_url;
+        const { clerkId, email, name, imageUrl } = toProfile(data);
         const user = await this.authService.validateUser({
           clerkId,
           email,
@@ -75,6 +100,14 @@ export class ClerkController {
             role: user.role,
           },
         });
+        break;
+      }
+      case 'user.updated': {
+        // Fires when the user links Google/another provider or changes
+        // their picture/name in Clerk — keep our copy in sync.
+        const { clerkId, name, imageUrl } = toProfile(data);
+        const user = await this.authService.getUserByClerkId(clerkId);
+        if (user) await this.authService.syncProfile(user, { name, imageUrl });
         break;
       }
     }

@@ -21,11 +21,12 @@ export class AuthService {
 
   async validateUser(params: ValidateUserDto) {
     const { clerkId, email, name, imageUrl } = params;
-    const userByClerkId = await this.getUserByClerkId(clerkId);
-    if (userByClerkId) return userByClerkId;
-    const userByEmail = await this.getUserByEmail(email);
-    if (userByEmail) return userByEmail;
-    const user = await this.prisma.user.create({
+    const existing =
+      (await this.getUserByClerkId(clerkId)) ??
+      (await this.getUserByEmail(email));
+    if (existing) return this.syncProfile(existing, { name, imageUrl });
+
+    return this.prisma.user.create({
       data: {
         clerkId,
         email,
@@ -34,6 +35,22 @@ export class AuthService {
         role: Role.STUDENT,
       },
     });
-    return user;
+  }
+
+  /**
+   * Keeps the stored name / avatar in step with Clerk (e.g. the Google or
+   * other OAuth profile picture). Only writes when something changed.
+   */
+  async syncProfile(
+    user: User,
+    profile: { name?: string; imageUrl?: string | null },
+  ): Promise<User> {
+    const data: { name?: string; imageUrl?: string | null } = {};
+    if (profile.name && profile.name !== user.name) data.name = profile.name;
+    if (profile.imageUrl !== undefined && profile.imageUrl !== user.imageUrl) {
+      data.imageUrl = profile.imageUrl;
+    }
+    if (Object.keys(data).length === 0) return user;
+    return this.prisma.user.update({ where: { id: user.id }, data });
   }
 }

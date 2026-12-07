@@ -11,6 +11,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 import { Roles } from '../role/role.decorator';
 import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
 import { UserService } from './user.service';
 
@@ -24,6 +25,12 @@ export class UserController {
   @Get()
   findAll(@Query() query: FilterUserDto) {
     return this.userService.findAll(query);
+  }
+
+  // Keep above `:id` so "enrollments" isn't read as a user id.
+  @Get('enrollments')
+  findEnrollments(@Query() query: FilterEnrollmentDto) {
+    return this.userService.findEnrollments(query);
   }
 
   @Get(':id')
