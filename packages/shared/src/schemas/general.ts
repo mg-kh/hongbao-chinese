@@ -137,3 +137,21 @@ export const UpdateFestiveGreetingSchema =
 export type UpdateFestiveGreetingRequest = z.input<
   typeof UpdateFestiveGreetingSchema
 >;
+
+// Privacy policy: one rich-text (editor HTML) document per site locale.
+export const PRIVACY_POLICY_LOCALES = ["en", "mm"] as const;
+export const PrivacyPolicyLocaleSchema = z.enum(PRIVACY_POLICY_LOCALES);
+export type PrivacyPolicyLocale = z.infer<typeof PrivacyPolicyLocaleSchema>;
+
+export const PrivacyPolicyLocaleParamSchema = z.object({
+  locale: PrivacyPolicyLocaleSchema,
+});
+
+// Empty content is allowed: it clears the policy so the public page falls
+// back to its built-in text.
+export const UpsertPrivacyPolicySchema = z.object({
+  content: z.string().max(500_000),
+});
+export type UpsertPrivacyPolicyRequest = z.input<
+  typeof UpsertPrivacyPolicySchema
+>;

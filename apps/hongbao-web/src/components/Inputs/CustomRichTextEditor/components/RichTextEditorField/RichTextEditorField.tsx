@@ -234,7 +234,7 @@ const RichTextEditorField: React.FC<Props> = ({
   return (
     <Input.Wrapper
       label={
-        <Group justify="space-between" wrap="nowrap">
+        <Group justify="space-between" wrap="nowrap" mb={8}>
           <Input.Label>{label}</Input.Label>
           <Switch
             size="xs"

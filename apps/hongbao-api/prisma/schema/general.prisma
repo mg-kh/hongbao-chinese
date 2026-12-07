@@ -77,3 +77,12 @@ model FestiveGreeting {
 
   @@index([isActive, startDate, endDate])
 }
+
+// Privacy policy shown on the public /privacy-policy page: one rich-text
+// (editor HTML) document per site locale ("en", "mm"). Managed by ADMIN only.
+model PrivacyPolicy {
+  locale    String   @id
+  content   String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

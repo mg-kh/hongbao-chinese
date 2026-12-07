@@ -18,6 +18,7 @@ import {
   HOW_IT_WORKS_VIDEOS,
   LESSON_LIST,
   MOCK_TEST_LIST,
+  PRIVACY_POLICY_EDITOR,
   PURCHASES_APPROVED,
   QUIZZES_LIST,
   REVENUE,
@@ -143,6 +144,7 @@ export const getSidebarSections = (
       { label: "Review Form Links", href: REVIEW_FORM_LINKS },
       { label: "How It Works Videos", href: HOW_IT_WORKS_VIDEOS },
       { label: "Festive Greetings", href: FESTIVE_GREETINGS },
+      { label: "Privacy Policy", href: PRIVACY_POLICY_EDITOR },
     ],
   },
   {

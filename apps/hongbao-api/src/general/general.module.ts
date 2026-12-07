@@ -6,6 +6,8 @@ import { FestiveGreetingController } from './festive-greeting/festive-greeting.c
 import { FestiveGreetingService } from './festive-greeting/festive-greeting.service';
 import { HowItWorksVideoController } from './how-it-works-video/how-it-works-video.controller';
 import { HowItWorksVideoService } from './how-it-works-video/how-it-works-video.service';
+import { PrivacyPolicyController } from './privacy-policy/privacy-policy.controller';
+import { PrivacyPolicyService } from './privacy-policy/privacy-policy.service';
 import { ReviewFormLinkController } from './review-form-link/review-form-link.controller';
 import { ReviewFormLinkService } from './review-form-link/review-form-link.service';
 
@@ -16,18 +18,21 @@ import { ReviewFormLinkService } from './review-form-link/review-form-link.servi
     ReviewFormLinkController,
     HowItWorksVideoController,
     FestiveGreetingController,
+    PrivacyPolicyController,
   ],
   providers: [
     BankAccountService,
     ReviewFormLinkService,
     HowItWorksVideoService,
     FestiveGreetingService,
+    PrivacyPolicyService,
   ],
   exports: [
     BankAccountService,
     ReviewFormLinkService,
     HowItWorksVideoService,
     FestiveGreetingService,
+    PrivacyPolicyService,
   ],
 })
 export class GeneralModule {}

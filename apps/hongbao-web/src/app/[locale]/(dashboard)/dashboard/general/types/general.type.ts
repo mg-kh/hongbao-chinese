@@ -50,3 +50,11 @@ export type TFestiveGreetingRes = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type TPrivacyPolicyRes = {
+  locale: "en" | "mm";
+  /** Editor HTML; "" when nothing has been written for the locale. */
+  content: string;
+  createdAt: string | null;
+  updatedAt: string | null;
+};
