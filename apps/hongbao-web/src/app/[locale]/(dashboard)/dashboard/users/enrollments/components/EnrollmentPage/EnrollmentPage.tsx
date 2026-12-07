@@ -11,6 +11,7 @@ import {
   ENROLLMENT_TYPE_OPTIONS,
 } from "@/app/[locale]/(dashboard)/dashboard/users/enrollments/constants/enrollment.constants";
 import { TDashboardEnrollment } from "@/app/[locale]/(dashboard)/dashboard/users/enrollments/types/enrollment.type";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const EnrollmentPage = () => {
@@ -18,10 +19,11 @@ const EnrollmentPage = () => {
     enrollments,
     total,
     isLoading,
+    isFetching,
     openUser,
     hasFilters,
-    search,
-    handleSearchChange,
+    searchInputProps,
+    clearFilters,
     status,
     handleStatusChange,
     type,
@@ -46,9 +48,6 @@ const EnrollmentPage = () => {
             { label: "Enrollments", href: "", isActive: false },
           ]}
         />
-        <Text c="dimmed" size="sm">
-          {total} {total === 1 ? "enrollment" : "enrollments"}
-        </Text>
       </div>
 
       <CustomTable<TDashboardEnrollment>
@@ -71,45 +70,48 @@ const EnrollmentPage = () => {
             : "No enrollments yet"
         }
         header={
-          <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <FilterBar
+            total={total}
+            noun={["enrollment", "enrollments"]}
+            isLoading={isLoading}
+            isFetching={isFetching}
+            hasFilters={hasFilters}
+            onClear={clearFilters}
+          >
             <TextInput
-              placeholder="Search user ID, name or email"
-              aria-label="Search enrollments"
+              label="Search"
+              placeholder="User ID, name or email, then Enter"
               leftSection={<IconSearch size={16} />}
-              value={search}
-              onChange={(e) => handleSearchChange(e.currentTarget.value)}
-              className="w-full sm:w-[260px]"
+              {...searchInputProps}
             />
             <Select
+              label="Status"
               placeholder="All statuses"
-              aria-label="Status"
               data={ENROLLMENT_STATUS_OPTIONS}
               value={status}
               onChange={handleStatusChange}
               clearable
-              className="w-full sm:w-[150px]"
             />
             <Select
+              label="Product type"
               placeholder="All types"
-              aria-label="Product type"
               data={ENROLLMENT_TYPE_OPTIONS}
               value={type}
               onChange={handleTypeChange}
               clearable
-              className="w-full sm:w-[150px]"
             />
             <Select
+              label="Product"
               placeholder={type ? "All products" : "Pick a type first"}
-              aria-label="Product"
               data={productOptions}
               value={productId}
               onChange={handleProductChange}
               disabled={!type}
               searchable
               clearable
-              className="w-full sm:w-[240px]"
+              nothingFoundMessage="No matching product"
             />
-          </div>
+          </FilterBar>
         }
         columns={[
           {

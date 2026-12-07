@@ -8,12 +8,40 @@ import useLessons from "../../../../hooks/data-fetching/useLessons";
 import useSubLessons from "../../../../hooks/data-fetching/useSubLessons";
 import { TVideoListRes } from "../../types/videos.type";
 
+type TVideoFilter = {
+  courseId: string | null;
+  lessonId: string | null;
+  subLessonId: string | null;
+};
+
+const EMPTY_FILTER: TVideoFilter = {
+  courseId: null,
+  lessonId: null,
+  subLessonId: null,
+};
+
 const useContainer = () => {
-  const filterForm = useForm({});
+  const filterForm = useForm<TVideoFilter>({ defaultValues: EMPTY_FILTER });
   const courseId = filterForm.watch("courseId");
   const lessonId = filterForm.watch("lessonId");
   const subLessonId = filterForm.watch("subLessonId");
   const [params, setParams] = useState({ limit: DEFAULT_PAGE_SIZE, page: 1 });
+
+  // The filters are a hierarchy: a lesson belongs to one course and a sub
+  // lesson to one lesson. Changing a parent clears its children so the
+  // combination can never point at nothing.
+  useEffect(() => {
+    const sub = filterForm.watch((_, { name }) => {
+      if (name === "courseId") {
+        filterForm.setValue("lessonId", null);
+        filterForm.setValue("subLessonId", null);
+      }
+      if (name === "lessonId") {
+        filterForm.setValue("subLessonId", null);
+      }
+    });
+    return () => sub.unsubscribe();
+  }, [filterForm]);
 
   // A new filter changes the result set, so start again from page 1.
   useEffect(() => {
@@ -23,16 +51,17 @@ const useContainer = () => {
   const { open, opened } = useEditDrawer();
   const { courseDropdownData, isLoading: courseDropdownDataLoading } =
     useCourse();
-  const { lessonDropdownData, isLoading: lessonDropdownDataLoading } =
-    useLessons({
-      courseId,
-    });
-  const { subLessonDropdownData, isLoading: subLessonDropdownDataLoading } =
+  // Only load children once their parent is picked.
+  const { lessonDropdownData, isFetching: lessonDropdownDataLoading } =
+    useLessons({ courseId: courseId ?? "", enabled: !!courseId });
+  const { subLessonDropdownData, isFetching: subLessonDropdownDataLoading } =
     useSubLessons({
-      courseId,
-      lessonId,
+      courseId: courseId ?? "",
+      lessonId: lessonId ?? "",
+      enabled: !!lessonId,
     });
-  const { data, isLoading } = useApiQuery<
+
+  const { data, isLoading, isFetching } = useApiQuery<
     { data: TVideoListRes },
     TVideoListRes
   >({
@@ -51,22 +80,29 @@ const useContainer = () => {
     placeholderData: (prev) => prev,
   });
 
+  const hasFilters = !!courseId || !!lessonId || !!subLessonId;
+
   return {
     open,
     opened,
     videos: data?.items || [],
     totalPages: data?.totalPage || 1,
+    total: data?.total ?? 0,
     isLoading,
+    isFetching,
     filterForm,
+    courseId,
+    lessonId,
     courseDropdownData,
     courseDropdownDataLoading,
-    lessonDropdownData,
+    lessonDropdownData: courseId ? lessonDropdownData : [],
     lessonDropdownDataLoading,
-    subLessonDropdownData,
+    subLessonDropdownData: lessonId ? subLessonDropdownData : [],
     subLessonDropdownDataLoading,
     params,
     setParams,
-    hasFilters: !!courseId || !!lessonId || !!subLessonId,
+    hasFilters,
+    clearFilters: () => filterForm.reset(EMPTY_FILTER),
   };
 };
 

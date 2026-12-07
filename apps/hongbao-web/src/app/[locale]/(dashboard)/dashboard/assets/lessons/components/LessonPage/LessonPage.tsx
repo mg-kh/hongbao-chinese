@@ -3,20 +3,12 @@ import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import {
-  ActionIcon,
-  Box,
-  Button,
-  Flex,
-  Group,
-  Paper,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { FunnelIcon } from "@phosphor-icons/react";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { TLessonRes } from "../../types/lessons.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const LessonPage = () => {
@@ -31,7 +23,10 @@ const LessonPage = () => {
     params,
     setParams,
     totalPages,
+    total,
+    isFetching,
     hasFilters,
+    clearFilters,
   } = useContainer();
   return (
     <>
@@ -59,24 +54,26 @@ const LessonPage = () => {
             isLoading={isLoading}
             noOffset={(Number(params.page) - 1) * Number(params.limit)}
             header={
-              <Paper className="overflow-hidden!">
-                <Flex
-                  justify="end"
-                  gap={10}
-                  align="center"
-                  bg="var(--hb-surface)"
-                >
-                  <DropDownInput
-                    control={filterForm.control}
-                    name="courseId"
-                    data={courseDropdownData || []}
-                    className="w-75"
-                    placeholder="Choose Course"
-                    isLoading={courseDropdownDataLoading}
-                    clearable={true}
-                  />
-                </Flex>
-              </Paper>
+              <FilterBar
+                total={total}
+                noun={["lesson", "lessons"]}
+                isLoading={isLoading}
+                isFetching={isFetching}
+                hasFilters={hasFilters}
+                onClear={clearFilters}
+              >
+                <DropDownInput
+                  control={filterForm.control}
+                  name="courseId"
+                  label="Course"
+                  data={courseDropdownData || []}
+                  placeholder="All courses"
+                  isLoading={courseDropdownDataLoading}
+                  searchable
+                  clearable
+                  nothingFoundMessage="No matching course"
+                />
+              </FilterBar>
             }
             footer={
               <TablePagination

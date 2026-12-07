@@ -19,9 +19,11 @@ const useContainer = () => {
     open,
     opened,
     rows,
+    total: rows?.length ?? 0,
     isLoading,
     categoryId,
     setCategoryId,
+    clearFilters: () => setCategoryId(null),
     blogCategoryDropdownData,
     isCategoriesLoading,
   };

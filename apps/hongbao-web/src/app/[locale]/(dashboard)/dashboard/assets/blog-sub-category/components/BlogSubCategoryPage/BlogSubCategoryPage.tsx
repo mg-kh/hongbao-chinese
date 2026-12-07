@@ -16,6 +16,7 @@ import {
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { TBlogSubCategoryRes } from "../../types/blog-sub-category.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const BlogSubCategoryPage = () => {
@@ -23,9 +24,11 @@ const BlogSubCategoryPage = () => {
     open,
     opened,
     rows,
+    total,
     isLoading,
     categoryId,
     setCategoryId,
+    clearFilters,
     blogCategoryDropdownData,
     isCategoriesLoading,
   } = useContainer();
@@ -57,20 +60,27 @@ const BlogSubCategoryPage = () => {
                 : "No sub-categories yet"
             }
             header={
-              <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <FilterBar
+                total={total}
+                noun={["sub-category", "sub-categories"]}
+                isLoading={isLoading}
+                hasFilters={!!categoryId}
+                onClear={clearFilters}
+              >
                 <Select
+                  label="Category"
                   placeholder="All categories"
                   data={blogCategoryDropdownData}
                   value={categoryId}
                   onChange={setCategoryId}
                   clearable
                   searchable
-                  w={{ base: "100%", sm: 220 }}
+                  nothingFoundMessage="No matching category"
                   rightSection={
                     isCategoriesLoading ? <Loader size="xs" /> : undefined
                   }
                 />
-              </div>
+              </FilterBar>
             }
             columns={[
               {

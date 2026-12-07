@@ -6,9 +6,14 @@ import { useForm } from "react-hook-form";
 import useCourse from "../../../../hooks/data-fetching/useCourses";
 import { TLessonListRes } from "../../types/lessons.type";
 
+type TLessonFilter = { courseId: string | null };
+
+const EMPTY_FILTER: TLessonFilter = { courseId: null };
+
 const useContainer = () => {
-  const filterForm = useForm({
+  const filterForm = useForm<TLessonFilter>({
     mode: "onChange",
+    defaultValues: EMPTY_FILTER,
   });
   const courseId = filterForm.watch("courseId");
   const [params, setParams] = useState({ limit: DEFAULT_PAGE_SIZE, page: 1 });
@@ -19,7 +24,7 @@ const useContainer = () => {
   }, [courseId]);
 
   const { open, opened } = useEditDrawer();
-  const { data, isLoading } = useApiQuery<
+  const { data, isLoading, isFetching } = useApiQuery<
     { data: TLessonListRes },
     TLessonListRes
   >({
@@ -42,13 +47,16 @@ const useContainer = () => {
     opened,
     lessonRes: data?.items || [],
     totalPages: data?.totalPage || 1,
+    total: data?.total ?? 0,
     isLoading,
+    isFetching,
     filterForm,
     courseDropdownData,
     courseDropdownDataLoading,
     params,
     setParams,
     hasFilters: !!courseId,
+    clearFilters: () => filterForm.reset(EMPTY_FILTER),
   };
 };
 

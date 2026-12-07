@@ -12,6 +12,7 @@ import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { formatBlogDate } from "@/utils/formatBlogDate";
 import { Avatar, Badge, Select, Text, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const UserPage = () => {
@@ -19,12 +20,14 @@ const UserPage = () => {
     users,
     total,
     isLoading,
+    isFetching,
     openDetail,
     hasFilters,
-    search,
-    handleSearchChange,
+    clearFilters,
+    searchInputProps,
     role,
     handleRoleChange,
+    pickerRange,
     handleDateRangeChange,
     page,
     setPage,
@@ -43,9 +46,6 @@ const UserPage = () => {
             { label: "Users", href: "", isActive: false },
           ]}
         />
-        <Text c="dimmed" size="sm">
-          {total} {total === 1 ? "user" : "users"}
-        </Text>
       </div>
 
       <CustomTable<TDashboardUserRes>
@@ -66,29 +66,35 @@ const UserPage = () => {
           hasFilters ? "No users match these filters" : "No users yet"
         }
         header={
-          <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <FilterBar
+            total={total}
+            noun={["user", "users"]}
+            isLoading={isLoading}
+            isFetching={isFetching}
+            hasFilters={hasFilters}
+            onClear={clearFilters}
+          >
             <TextInput
-              placeholder="Search ID, name or email"
-              aria-label="Search users"
+              label="Search"
+              placeholder="ID, name or email, then Enter"
               leftSection={<IconSearch size={16} />}
-              value={search}
-              onChange={(e) => handleSearchChange(e.currentTarget.value)}
-              className="w-full sm:w-[260px]"
+              {...searchInputProps}
             />
             <Select
+              label="Role"
               placeholder="All roles"
-              aria-label="Role"
               data={ROLE_OPTIONS}
               value={role}
               onChange={handleRoleChange}
               clearable
-              className="w-full sm:w-[180px]"
             />
             <DateRangeInput
-              aria-label="Join date"
+              label="Join date"
+              w="100%"
+              value={pickerRange}
               onChange={handleDateRangeChange}
             />
-          </div>
+          </FilterBar>
         }
         columns={[
           {

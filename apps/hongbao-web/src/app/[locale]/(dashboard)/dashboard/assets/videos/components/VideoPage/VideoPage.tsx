@@ -5,18 +5,11 @@ import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import {
-  ActionIcon,
-  Button,
-  Flex,
-  Group,
-  Paper,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { ActionIcon, Button, Group, Stack, Text } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { TVideo } from "../../types/videos.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const VideoPage = () => {
@@ -35,7 +28,12 @@ const VideoPage = () => {
     params,
     setParams,
     totalPages,
+    total,
+    isFetching,
+    courseId,
+    lessonId,
     hasFilters,
+    clearFilters,
   } = useContainer();
   return (
     <>
@@ -62,44 +60,60 @@ const VideoPage = () => {
           isLoading={isLoading}
           noOffset={(Number(params.page) - 1) * Number(params.limit)}
           header={
-            <Paper className="overflow-hidden!">
-              <Flex
-                justify="end"
-                gap={10}
-                align="center"
-                bg="var(--hb-surface)"
-              >
-                <Group gap={10}>
-                  <DropDownInput
-                    control={filterForm.control}
-                    name="courseId"
-                    data={courseDropdownData || []}
-                    className="w-75"
-                    placeholder="Choose Course"
-                    isLoading={courseDropdownDataLoading}
-                    clearable={true}
-                  />
-                  <DropDownInput
-                    control={filterForm.control}
-                    name="lessonId"
-                    data={lessonDropdownData || []}
-                    className="w-75"
-                    placeholder="Choose Lesson"
-                    isLoading={lessonDropdownDataLoading}
-                    clearable={true}
-                  />
-                  <DropDownInput
-                    control={filterForm.control}
-                    name="subLessonId"
-                    data={subLessonDropdownData || []}
-                    className="w-75"
-                    placeholder="Choose Sub Lesson"
-                    isLoading={subLessonDropdownDataLoading}
-                    clearable={true}
-                  />
-                </Group>
-              </Flex>
-            </Paper>
+            <FilterBar
+              total={total}
+              noun={["video", "videos"]}
+              isLoading={isLoading}
+              isFetching={isFetching}
+              hasFilters={hasFilters}
+              onClear={clearFilters}
+            >
+              <DropDownInput
+                control={filterForm.control}
+                name="courseId"
+                label="Course"
+                data={courseDropdownData || []}
+                placeholder="All courses"
+                isLoading={courseDropdownDataLoading}
+                searchable
+                clearable
+                nothingFoundMessage="No matching course"
+              />
+              <DropDownInput
+                control={filterForm.control}
+                name="lessonId"
+                label="Lesson"
+                data={lessonDropdownData}
+                placeholder={courseId ? "All lessons" : "Pick a course first"}
+                disabled={!courseId}
+                isLoading={lessonDropdownDataLoading}
+                searchable
+                clearable
+                nothingFoundMessage={
+                  lessonDropdownDataLoading
+                    ? "Loading…"
+                    : "No lessons in this course"
+                }
+              />
+              <DropDownInput
+                control={filterForm.control}
+                name="subLessonId"
+                label="Sub lesson"
+                data={subLessonDropdownData}
+                placeholder={
+                  lessonId ? "All sub lessons" : "Pick a lesson first"
+                }
+                disabled={!lessonId}
+                isLoading={subLessonDropdownDataLoading}
+                searchable
+                clearable
+                nothingFoundMessage={
+                  subLessonDropdownDataLoading
+                    ? "Loading…"
+                    : "No sub lessons in this lesson"
+                }
+              />
+            </FilterBar>
           }
           footer={
             <TablePagination

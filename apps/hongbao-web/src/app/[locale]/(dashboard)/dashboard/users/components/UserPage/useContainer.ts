@@ -3,25 +3,31 @@ import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useRouter } from "@/i18n/navigation";
 import { DatesRangeValue } from "@mantine/dates";
-import { useDebouncedValue } from "@mantine/hooks";
 import { useState } from "react";
+import useEnterSearch from "@/hooks/useEnterSearch";
 import { TDashboardUserPage } from "@/app/[locale]/(dashboard)/dashboard/users/types/user.type";
 
 const useContainer = () => {
   const router = useRouter();
-  const [search, setSearch] = useState("");
-  const [debouncedSearch] = useDebouncedValue(search.trim(), 400);
+  const [page, setPage] = useState(1);
+  // Searches on Enter only; a new search goes back to page 1.
+  const {
+    search,
+    inputProps: searchInputProps,
+    reset: resetSearch,
+  } = useEnterSearch(() => setPage(1));
   const [role, setRole] = useState<string | null>(null);
   const [dateRange, setDateRange] = useState<{
     start_date: string | null;
     end_date: string | null;
   }>({ start_date: null, end_date: null });
-  const [page, setPage] = useState(1);
+  // What the date picker shows, including a half-picked range.
+  const [pickerRange, setPickerRange] = useState<DatesRangeValue>([null, null]);
   const [limit, setLimit] = useState(DEFAULT_PAGE_SIZE);
 
   // Empty values are dropped so they don't reach the API as `?search=`.
   const params = {
-    ...(debouncedSearch && { search: debouncedSearch }),
+    ...(search && { search: search }),
     ...(role && { role }),
     ...(dateRange.start_date && { start_date: dateRange.start_date }),
     ...(dateRange.end_date && { end_date: dateRange.end_date }),
@@ -29,7 +35,7 @@ const useContainer = () => {
     limit,
   };
 
-  const { data, isLoading } = useApiQuery<
+  const { data, isLoading, isFetching } = useApiQuery<
     { data: TDashboardUserPage },
     TDashboardUserPage
   >({
@@ -42,11 +48,6 @@ const useContainer = () => {
   });
 
   // Any filter change can shrink the result set, so go back to page 1.
-  const handleSearchChange = (value: string) => {
-    setSearch(value);
-    setPage(1);
-  };
-
   const handleRoleChange = (value: string | null) => {
     setRole(value);
     setPage(1);
@@ -55,7 +56,9 @@ const useContainer = () => {
   // DateRangeInput yields "YYYY-MM-DD" strings. The first click of a pick
   // emits [start, null]; skip it so a half-picked range doesn't send its own
   // request. Clearing ([null, null]) and full ranges still apply.
-  const handleDateRangeChange = ([start, end]: DatesRangeValue) => {
+  const handleDateRangeChange = (range: DatesRangeValue) => {
+    setPickerRange(range);
+    const [start, end] = range;
     if (!!start !== !!end) return;
     setDateRange({
       start_date: start ? String(start) : null,
@@ -69,18 +72,28 @@ const useContainer = () => {
     setPage(1);
   };
 
+  const clearFilters = () => {
+    resetSearch();
+    setRole(null);
+    setDateRange({ start_date: null, end_date: null });
+    setPickerRange([null, null]);
+    setPage(1);
+  };
+
   const openDetail = (userId: string) => router.push(USER_DETAIL(userId));
 
   return {
     users: data?.items ?? [],
     total: data?.total ?? 0,
     isLoading,
+    isFetching,
     openDetail,
-    hasFilters: !!debouncedSearch || !!role || !!dateRange.start_date,
-    search,
-    handleSearchChange,
+    hasFilters: !!search || !!role || !!dateRange.start_date,
+    clearFilters,
+    searchInputProps,
     role,
     handleRoleChange,
+    pickerRange,
     handleDateRangeChange,
     page,
     setPage,

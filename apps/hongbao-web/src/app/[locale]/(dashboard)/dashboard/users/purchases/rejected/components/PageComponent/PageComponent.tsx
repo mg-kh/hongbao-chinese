@@ -2,27 +2,25 @@
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import TablePagination from "@/components/TablePagination/TablePagination";
+import PurchaseFilters from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseFilters/PurchaseFilters";
 import PurchaseOrderList from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseOrderList/PurchaseOrderList";
 import PurchaseTabs from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseTabs/PurchaseTabs";
-import CustomSearchInput from "@/components/Inputs/CustomSearchInput/CustomSearchInput";
-import DateRangeInput from "@/components/Inputs/DateRangeInput/DateRangeInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
-import { first, last } from "lodash";
 import useContainer from "./useContainer";
 
 const PageComponent = () => {
+  const purchases = useContainer();
   const {
-    rejectedList,
+    orders,
     isLoading,
-    params,
-    totalPages,
-    handleSearch,
-    handleSearchClear,
-    handleDateChange,
+    page,
+    setPage,
+    limit,
     handleLimitChange,
-    handlePageChange,
-  } = useContainer();
+    totalPages,
+    hasFilters,
+  } = purchases;
 
   return (
     <Stack p={10}>
@@ -40,35 +38,18 @@ const PageComponent = () => {
 
       <PurchaseOrderList
         isLoading={isLoading}
-        rows={rejectedList}
-        noOffset={(Number(params.page) - 1) * Number(params.limit)}
-        header={
-          <div className="flex items-center justify-between gap-2.5">
-            <div className="min-w-0 flex-1 sm:max-w-100">
-              <CustomSearchInput
-                placeholder="Search by username, user ID, order no, txn no or product ID"
-                searchFn={handleSearch}
-                clearFn={handleSearchClear}
-              />
-            </div>
-            <div className="w-40 shrink-0 sm:w-62.5">
-              <DateRangeInput
-                onChange={(v) => {
-                  handleDateChange(
-                    (first(v) as string) || "",
-                    (last(v) as string) || "",
-                  );
-                }}
-              />
-            </div>
-          </div>
+        rows={orders}
+        noOffset={(page - 1) * Number(limit)}
+        emptyLabel={
+          hasFilters ? "No orders match these filters" : "No orders found"
         }
+        header={<PurchaseFilters {...purchases} />}
         footer={
           <TablePagination
-            page={params.page}
+            page={page}
             totalPages={totalPages}
-            limit={params.limit}
-            onPageChange={handlePageChange}
+            limit={limit}
+            onPageChange={setPage}
             onLimitChange={handleLimitChange}
           />
         }

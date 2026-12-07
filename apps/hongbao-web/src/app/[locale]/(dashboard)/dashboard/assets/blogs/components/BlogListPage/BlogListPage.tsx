@@ -19,14 +19,18 @@ import {
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { categoryBadge } from "@/app/[locale]/blogs/blogs.data";
 import { TDashboardBlogRes } from "../../types/blog.type";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const BlogListPage = () => {
   const {
     blogs,
+    total,
     isLoading,
+    isFetching,
     openEditor,
     hasFilters,
+    clearFilters,
     categoryId,
     blogCategoryDropdownData,
     isCategoriesLoading,
@@ -35,6 +39,7 @@ const BlogListPage = () => {
     blogSubCategoryDropdownData,
     isSubCategoriesLoading,
     handleSubCategoryChange,
+    dateRange,
     handleDateRangeChange,
     page,
     setPage,
@@ -77,37 +82,50 @@ const BlogListPage = () => {
             hasFilters ? "No blogs match these filters" : "No blogs yet"
           }
           header={
-            <div className="flex flex-wrap items-center justify-end gap-2.5">
+            <FilterBar
+              total={total}
+              noun={["blog", "blogs"]}
+              isLoading={isLoading}
+              isFetching={isFetching}
+              hasFilters={hasFilters}
+              onClear={clearFilters}
+            >
               <Select
+                label="Category"
                 placeholder="All categories"
                 data={blogCategoryDropdownData}
                 value={categoryId}
                 onChange={handleCategoryChange}
                 clearable
                 searchable
-                w={{ base: "100%", sm: 220 }}
+                nothingFoundMessage="No matching category"
                 rightSection={
                   isCategoriesLoading ? <Loader size="xs" /> : undefined
                 }
               />
               <Select
-                placeholder="All sub-categories"
+                label="Sub category"
+                placeholder={
+                  categoryId ? "All sub categories" : "Pick a category first"
+                }
                 data={blogSubCategoryDropdownData}
                 value={subCategoryId}
                 onChange={handleSubCategoryChange}
                 disabled={!categoryId}
                 clearable
                 searchable
-                w={{ base: "100%", sm: 220 }}
+                nothingFoundMessage="No sub categories in this category"
                 rightSection={
                   isSubCategoriesLoading ? <Loader size="xs" /> : undefined
                 }
               />
               <DateRangeInput
-                aria-label="Created date"
+                label="Created date"
+                w="100%"
+                value={dateRange}
                 onChange={handleDateRangeChange}
               />
-            </div>
+            </FilterBar>
           }
           columns={[
             {

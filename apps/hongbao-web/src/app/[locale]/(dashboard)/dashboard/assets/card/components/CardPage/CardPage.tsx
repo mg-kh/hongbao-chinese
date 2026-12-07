@@ -7,9 +7,7 @@ import {
   ActionIcon,
   Box,
   Button,
-  Flex,
   Group,
-  Paper,
   Stack,
   Text,
   TextInput,
@@ -23,17 +21,20 @@ import {
 import { TCardRes } from "../../types/card.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
 import ImportCsvModal from "../ImportCsvModal/ImportCsvModal";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import useContainer from "./useContainer";
 
 const CardPage = () => {
   const {
-    search,
-    setSearch,
+    searchInputProps,
     hasFilters,
+    clearFilters,
     open,
     opened,
     cardRes,
     isLoading,
+    isFetching,
+    total,
     filterForm,
     flashcardDropdownData,
     flashcardDropdownDataLoading,
@@ -79,33 +80,32 @@ const CardPage = () => {
             isLoading={isLoading}
             noOffset={(Number(params.page) - 1) * Number(params.limit)}
             header={
-              <Paper className="overflow-hidden!">
-                <Flex
-                  justify="end"
-                  gap={10}
-                  align="center"
-                  wrap="wrap"
-                  bg="var(--hb-surface)"
-                >
-                  <TextInput
-                    placeholder="Search word or pinyin"
-                    aria-label="Search cards"
-                    leftSection={<IconSearch size={16} />}
-                    value={search}
-                    onChange={(e) => setSearch(e.currentTarget.value)}
-                    className="w-full sm:w-[260px]"
-                  />
-                  <DropDownInput
-                    control={filterForm.control}
-                    name="flashcardId"
-                    data={flashcardDropdownData || []}
-                    className="w-75"
-                    placeholder="Choose Flashcard"
-                    isLoading={flashcardDropdownDataLoading}
-                    clearable={true}
-                  />
-                </Flex>
-              </Paper>
+              <FilterBar
+                total={total}
+                noun={["card", "cards"]}
+                isLoading={isLoading}
+                isFetching={isFetching}
+                hasFilters={hasFilters}
+                onClear={clearFilters}
+              >
+                <TextInput
+                  label="Search"
+                  placeholder="Word or pinyin, then press Enter"
+                  leftSection={<IconSearch size={16} />}
+                  {...searchInputProps}
+                />
+                <DropDownInput
+                  control={filterForm.control}
+                  name="flashcardId"
+                  label="Flashcard"
+                  data={flashcardDropdownData || []}
+                  placeholder="All flashcards"
+                  isLoading={flashcardDropdownDataLoading}
+                  searchable
+                  clearable
+                  nothingFoundMessage="No matching flashcard"
+                />
+              </FilterBar>
             }
             footer={
               <TablePagination
