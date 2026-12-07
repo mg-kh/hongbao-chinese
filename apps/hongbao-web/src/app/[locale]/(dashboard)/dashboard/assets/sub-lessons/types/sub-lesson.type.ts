@@ -14,3 +14,11 @@ export type TSubLessonRes = {
   }[];
   quizzesCount: number;
 };
+
+export type TSubLessonListRes = {
+  items: TSubLessonRes[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPage: number;
+};

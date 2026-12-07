@@ -1,5 +1,6 @@
 import {
   CreateDailyLessonSchema,
+  FilterDailyLessonSchema,
   RandomDailyLessonQuerySchema,
   UpdateDailyLessonSchema,
 } from '@repo/shared';
@@ -15,4 +16,8 @@ export class UpdateDailyLessonDto extends createZodDto(
 
 export class RandomDailyLessonQueryDto extends createZodDto(
   RandomDailyLessonQuerySchema,
+) {}
+
+export class FilterDailyLessonDto extends createZodDto(
+  FilterDailyLessonSchema,
 ) {}

@@ -7,3 +7,11 @@ export type TDailyLesson = Pick<
 > & {
   isActive: boolean;
 };
+
+export type TDailyLessonListRes = {
+  items: TDailyLesson[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPage: number;
+};

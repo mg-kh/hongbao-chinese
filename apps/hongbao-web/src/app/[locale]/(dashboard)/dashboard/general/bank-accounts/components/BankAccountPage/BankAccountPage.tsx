@@ -66,7 +66,7 @@ const BankAccountPage = () => {
               {
                 id: "bankName",
                 header: "Bank / Wallet",
-                element: (v) => <Text fw={600}>{v.bankName}</Text>,
+                element: (v) => <Text>{v.bankName}</Text>,
               },
               {
                 id: "accountName",

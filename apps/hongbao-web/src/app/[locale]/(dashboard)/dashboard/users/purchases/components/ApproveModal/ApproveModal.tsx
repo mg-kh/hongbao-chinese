@@ -79,7 +79,13 @@ const ApproveModal: React.FC<Props> = ({ purchase, onConfirm, onCancel }) => {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <Text size="sm" fw={600} c="gray.9" lh="var(--hb-lh-tight)" lineClamp={1}>
+                  <Text
+                    size="sm"
+                    fw={600}
+                    c="gray.9"
+                    lh="var(--hb-lh-tight)"
+                    lineClamp={1}
+                  >
                     {item.title}
                   </Text>
                   <Text size="11px" c="gray.5" lineClamp={1}>

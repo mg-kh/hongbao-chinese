@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { OptionalPaginationQuerySchema } from "../common.js";
 
 export const CreateVideoSchema = z.object({
   subLessonId: z.string().optional(),
@@ -12,7 +13,7 @@ export const CreateVideoSchema = z.object({
 export type CreateVideoRequest = z.input<typeof CreateVideoSchema>;
 export type UpdateVideoRequest = Partial<CreateVideoRequest>;
 
-export const FilterVideoSchema = z.object({
+export const FilterVideoSchema = OptionalPaginationQuerySchema.extend({
   courseId: z.string().optional(),
   lessonId: z.string().optional(),
   subLessonId: z.string().optional(),

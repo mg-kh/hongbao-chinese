@@ -16,3 +16,12 @@ export const PaginationQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().positive().default(10),
 });
+
+/**
+ * Opt-in pagination for list endpoints that also serve "fetch everything"
+ * callers (e.g. dropdowns): without `page` the endpoint returns the full list.
+ */
+export const OptionalPaginationQuerySchema = z.object({
+  page: z.coerce.number().int().positive().optional(),
+  limit: z.coerce.number().int().positive().max(100).optional(),
+});

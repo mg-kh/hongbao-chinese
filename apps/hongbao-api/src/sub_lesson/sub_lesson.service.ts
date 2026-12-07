@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { map, omit } from 'lodash';
 import { PrismaService } from '../prisma/prisma.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
 import selectFromResponse from '../utils/selectFromResponse';
+import { DEFAULT_PAGE_LIMIT, paginated } from '../utils/paginated';
 import { CreateSubLessonDto } from './dto/create-sub_lesson.dto';
 import { FilterSubLessonDto } from './dto/filter-sub_lesson.dto';
 import { UpdateSubLessonDto } from './dto/update-sub_lesson.dto';
@@ -25,13 +27,20 @@ export class SubLessonService {
     });
   }
 
-  async findAll(query: FilterSubLessonDto) {
+  async findAll({
+    courseId,
+    lessonId,
+    page,
+    limit = DEFAULT_PAGE_LIMIT,
+  }: FilterSubLessonDto) {
     return withErrorHandling(async () => {
-      const res = await this.prisma.subLesson.findMany({
-        where: {
-          ...(query.courseId && { lesson: { courseId: query?.courseId } }),
-          ...(query.lessonId && { lessonId: query?.lessonId }),
-        },
+      const where: Prisma.SubLessonWhereInput = {
+        ...(courseId && { lesson: { courseId } }),
+        ...(lessonId && { lessonId }),
+      };
+      const findArgs = {
+        where,
+        orderBy: { createdAt: 'asc' },
         include: {
           lesson: {
             select: {
@@ -53,14 +62,34 @@ export class SubLessonService {
             },
           },
         },
+      } satisfies Prisma.SubLessonFindManyArgs;
+
+      const toSubLesson = (
+        subLesson: Prisma.SubLessonGetPayload<{
+          include: typeof findArgs.include;
+        }>,
+      ) => ({
+        ...omit(subLesson, ['_count']),
+        quizzes: map(subLesson?.quizzes, (q) => q.quiz),
+        quizzesCount: subLesson?._count?.quizzes,
       });
-      const data = map(res, (course) => ({
-        ...omit(course, ['_count']),
-        quizzes: map(course?.quizzes, (q) => q.quiz),
-        quizzesCount: course?._count?.quizzes,
-      }));
+
+      // Without `page` the full list is returned (dropdowns rely on it).
+      if (!page) {
+        const res = await this.prisma.subLesson.findMany(findArgs);
+        return successResponse({ data: map(res, toSubLesson) });
+      }
+
+      const [res, total] = await this.prisma.$transaction([
+        this.prisma.subLesson.findMany({
+          ...findArgs,
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        this.prisma.subLesson.count({ where }),
+      ]);
       return successResponse({
-        data,
+        data: paginated(map(res, toSubLesson), total, page, limit),
       });
     });
   }

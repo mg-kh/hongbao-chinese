@@ -1,4 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -30,6 +31,10 @@ const VideoPage = () => {
     lessonDropdownDataLoading,
     subLessonDropdownData,
     subLessonDropdownDataLoading,
+    params,
+    setParams,
+    totalPages,
+    hasFilters,
   } = useContainer();
   return (
     <>
@@ -54,6 +59,7 @@ const VideoPage = () => {
 
         <CustomTable<TVideo>
           isLoading={isLoading}
+          noOffset={(Number(params.page) - 1) * Number(params.limit)}
           header={
             <Paper className="overflow-hidden!">
               <Flex
@@ -94,6 +100,20 @@ const VideoPage = () => {
               </Flex>
             </Paper>
           }
+          footer={
+            <TablePagination
+              page={params.page}
+              totalPages={totalPages}
+              limit={params.limit}
+              onPageChange={(page) => setParams((prev) => ({ ...prev, page }))}
+              onLimitChange={(limit) =>
+                setParams((prev) => ({ ...prev, limit, page: 1 }))
+              }
+            />
+          }
+          emptyLabel={
+            hasFilters ? "No videos match these filters" : "No videos yet"
+          }
           onTableRowClick={(d) => {
             open(d.id);
           }}
@@ -102,21 +122,14 @@ const VideoPage = () => {
             {
               id: "title",
               header: "Title",
-              element: (v) => {
-                return (
-                  <>
-                    {v?.isIntroVideo ? (
-                      <Group>
-                        <Text>{v?.title}</Text>
-                        <Badge color="blue">Intro</Badge>
-                      </Group>
-                    ) : (
-                      <Text>{v?.title}</Text>
-                    )}
-                  </>
-                );
-              },
+              element: (v) => <Text>{v?.title}</Text>,
               columnClass: "min-w-[80px]! max-w-[120px]!",
+            },
+            {
+              id: "intro",
+              header: "Intro",
+              element: (v) =>
+                v?.isIntroVideo ? <Badge color="blue">Intro</Badge> : <>-</>,
             },
             {
               id: "description",

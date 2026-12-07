@@ -1,5 +1,6 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { formatBlogDate } from "@/utils/formatBlogDate";
 import DateRangeInput from "@/components/Inputs/DateRangeInput/DateRangeInput";
@@ -8,15 +9,12 @@ import {
   Badge,
   Box,
   Button,
-  Flex,
   Group,
   Loader,
-  Pagination,
   Select,
   Stack,
   Text,
 } from "@mantine/core";
-import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { categoryBadge } from "@/app/[locale]/blogs/blogs.data";
 import { TDashboardBlogRes } from "../../types/blog.type";
@@ -66,25 +64,13 @@ const BlogListPage = () => {
           rows={blogs}
           noOffset={(page - 1) * Number(limit)}
           footer={
-            <Flex justify="end" align="center" gap={10}>
-              <Select
-                placeholder="Per page"
-                aria-label="Rows per page"
-                data={PAGE_SIZE_OPTIONS}
-                w={120}
-                value={limit}
-                onChange={handleLimitChange}
-                allowDeselect={false}
-              />
-              <Pagination
-                size="lg"
-                value={page}
-                total={totalPages}
-                onChange={setPage}
-                siblings={1}
-                boundaries={1}
-              />
-            </Flex>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              limit={limit}
+              onPageChange={setPage}
+              onLimitChange={handleLimitChange}
+            />
           }
           emptyLabel={
             hasFilters ? "No blogs match these filters" : "No blogs yet"

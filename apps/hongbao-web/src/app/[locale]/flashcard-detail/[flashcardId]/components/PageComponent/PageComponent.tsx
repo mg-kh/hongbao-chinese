@@ -174,13 +174,20 @@ const PageComponent = () => {
                   key={f.key}
                   className={`flex! min-w-0! flex-col! gap-3! rounded-2xl! bg-surface! p-3! ring-1! ring-gray-200! ${f.wide ? "md:col-span-2!" : ""}`}
                 >
-                  {/* display-only sample on demo words: no clicks, taps or focus */}
-                  <div
-                    inert
-                    aria-hidden
-                    className={`pointer-events-none! min-w-0! select-none! rounded-xl! bg-gray-50/70! p-3! ${f.wide ? "" : "h-[300px]!"}`}
-                  >
-                    {f.sample}
+                  <div className="relative! min-w-0!">
+                    {/* tells the learner this is demo content, not their deck */}
+                    <span className="absolute! left-2! top-2! z-10! rounded-md! bg-surface! px-1.5! py-0.5! text-[10px]! font-bold! uppercase! tracking-wide! text-gray-500! ring-1! ring-gray-200!">
+                      {t("sample_label")}
+                    </span>
+
+                    {/* display-only sample on demo words: no clicks, taps or focus */}
+                    <div
+                      inert
+                      aria-hidden
+                      className={`pointer-events-none! min-w-0! select-none! rounded-xl! bg-gray-50/70! p-3! pt-9! ${f.wide ? "" : "h-[300px]!"}`}
+                    >
+                      {f.sample}
+                    </div>
                   </div>
 
                   <div className="flex! flex-col! gap-1.5! px-1! pb-1!">

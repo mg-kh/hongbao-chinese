@@ -117,7 +117,9 @@
       "in_cart": "ခြင်းထဲတွင် ရှိသည်",
       "tests_count": "စမ်းသပ်စာမေးပွဲ {count} ခု",
       "cards_count": "ကတ် {count} ခု",
-      "lifetime_access": "တစ်သက်တာ အသုံးပြုခွင့်"
+      "lifetime_access": "တစ်သက်တာ အသုံးပြုခွင့်",
+      "flash_map": "Flash Map - စကားလုံးများ ဆက်စပ်ပုံကို ကြည့်ရှုခြင်း",
+      "memo_space": "Memo Space - spaced repetition ဖြင့် ပြန်လည်လေ့ကျင့်ခြင်း"
     },
     "BeginYourJourneyBanner": {
       "badge": "ယနေ့ပင် စတင်ပါ — အခြေခံ သင်ခန်းစာများ အခမဲ့",
@@ -679,6 +681,7 @@
       "feature_write_title": "ရေးသားလေ့ကျင့်ခြင်း",
       "feature_write_body": "လေ့ကျင့်ရေးကွက်ပေါ်တွင် စာလုံးတစ်လုံးချင်းကို ကိုယ်တိုင်ရေးနိုင်ပြီး မှားယွင်းသောအချက်များကို စစ်ဆေးကာ အခက်ကြုံပါက အကြံပြုချက်များ ပြသပေးသည်။",
       "supported_by_hongbao": "Hong Bao မှ ပံ့ပိုးထားသည်",
+      "sample_label": "ဥပမာ",
       "samples": {
         "rating_again": "ထပ်မံ",
         "rating_hard": "ခက်",

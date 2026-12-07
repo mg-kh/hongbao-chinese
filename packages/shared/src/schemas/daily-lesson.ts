@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { JsonSchema } from "../common.js";
+import { JsonSchema, PaginationQuerySchema } from "../common.js";
 import { QuestionType } from "../enums.js";
 
 /** Daily lessons are kept light: only these question types. */
@@ -32,3 +32,7 @@ export const RandomDailyLessonQuerySchema = z.object({
 export type RandomDailyLessonQuery = z.input<
   typeof RandomDailyLessonQuerySchema
 >;
+
+/** `GET dashboard/daily-lesson?page=&limit=` - the dashboard list. */
+export const FilterDailyLessonSchema = PaginationQuerySchema;
+export type FilterDailyLessonQuery = z.input<typeof FilterDailyLessonSchema>;

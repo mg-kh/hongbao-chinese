@@ -7,6 +7,8 @@ import { FilterLessonDto } from './dto/filter-lesson.dto';
 import { UpdateLessonDto } from './dto/update-lesson.dto';
 import selectFromResponse from '@/utils/selectFromResponse';
 import { map, omit } from 'lodash';
+import { Prisma } from '@prisma/client';
+import { DEFAULT_PAGE_LIMIT, paginated } from '../utils/paginated';
 
 @Injectable()
 export class LessonService {
@@ -25,15 +27,18 @@ export class LessonService {
     });
   }
 
-  async findAll(query: FilterLessonDto) {
+  async findAll({
+    courseId,
+    page,
+    limit = DEFAULT_PAGE_LIMIT,
+  }: FilterLessonDto) {
     return withErrorHandling(async () => {
-      const res = await this.prisma.lesson.findMany({
-        where: {
-          ...(query.courseId && { courseId: query?.courseId }),
-        },
-        orderBy: {
-          createdAt: 'asc',
-        },
+      const where: Prisma.LessonWhereInput = {
+        ...(courseId && { courseId }),
+      };
+      const findArgs = {
+        where,
+        orderBy: { createdAt: 'asc' },
         include: {
           course: {
             select: {
@@ -55,14 +60,32 @@ export class LessonService {
             },
           },
         },
+      } satisfies Prisma.LessonFindManyArgs;
+
+      const toLesson = (
+        lesson: Prisma.LessonGetPayload<{ include: typeof findArgs.include }>,
+      ) => ({
+        ...omit(lesson, ['_count']),
+        quizzes: map(lesson?.quizzes, (q) => q.quiz),
+        quizzesCount: lesson?._count?.quizzes,
       });
-      const data = map(res, (course) => ({
-        ...omit(course, ['_count']),
-        quizzes: map(course?.quizzes, (q) => q.quiz),
-        quizzesCount: course?._count?.quizzes,
-      }));
+
+      // Without `page` the full list is returned (dropdowns rely on it).
+      if (!page) {
+        const res = await this.prisma.lesson.findMany(findArgs);
+        return successResponse({ data: map(res, toLesson) });
+      }
+
+      const [res, total] = await this.prisma.$transaction([
+        this.prisma.lesson.findMany({
+          ...findArgs,
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        this.prisma.lesson.count({ where }),
+      ]);
       return successResponse({
-        data,
+        data: paginated(map(res, toLesson), total, page, limit),
       });
     });
   }

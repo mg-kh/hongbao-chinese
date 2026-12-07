@@ -44,7 +44,7 @@ const ReviewFormLinkPage = () => {
               {
                 id: "title",
                 header: "Title",
-                element: (v) => <Text fw={600}>{v.title}</Text>,
+                element: (v) => <Text>{v.title}</Text>,
                 columnClass: "min-w-[120px]! max-w-[220px]!",
               },
               {

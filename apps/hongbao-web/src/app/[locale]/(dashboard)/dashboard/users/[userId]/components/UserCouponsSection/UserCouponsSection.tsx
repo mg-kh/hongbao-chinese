@@ -75,12 +75,7 @@ const UserCouponsSection: React.FC<Props> = ({ userId, coupons }) => {
         )}
       </DetailSection>
 
-      <Modal
-        opened={opened}
-        onClose={closeModal}
-        title="Give coupons"
-        centered
-      >
+      <Modal opened={opened} onClose={closeModal} title="Give coupons" centered>
         <Stack gap={12}>
           <MultiSelect
             label="Coupons"

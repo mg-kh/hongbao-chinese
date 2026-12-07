@@ -90,7 +90,12 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
       ? (data.includedAssets ?? [])
       : data.type === "mock-test"
         ? [t("tests_count", { count: data.testCount ?? 0 })]
-        : [t("cards_count", { count: data.cardCount ?? 0 }), t("lifetime_access")];
+        : [
+            t("cards_count", { count: data.cardCount ?? 0 }),
+            t("lifetime_access"),
+            t("flash_map"),
+            t("memo_space"),
+          ];
 
   return (
     <Paper

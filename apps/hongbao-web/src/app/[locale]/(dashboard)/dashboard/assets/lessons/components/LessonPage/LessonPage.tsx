@@ -1,4 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -27,6 +28,10 @@ const LessonPage = () => {
     filterForm,
     courseDropdownData,
     courseDropdownDataLoading,
+    params,
+    setParams,
+    totalPages,
+    hasFilters,
   } = useContainer();
   return (
     <>
@@ -52,6 +57,7 @@ const LessonPage = () => {
         <Box>
           <CustomTable<TLessonRes>
             isLoading={isLoading}
+            noOffset={(Number(params.page) - 1) * Number(params.limit)}
             header={
               <Paper className="overflow-hidden!">
                 <Flex
@@ -71,6 +77,22 @@ const LessonPage = () => {
                   />
                 </Flex>
               </Paper>
+            }
+            footer={
+              <TablePagination
+                page={params.page}
+                totalPages={totalPages}
+                limit={params.limit}
+                onPageChange={(page) =>
+                  setParams((prev) => ({ ...prev, page }))
+                }
+                onLimitChange={(limit) =>
+                  setParams((prev) => ({ ...prev, limit, page: 1 }))
+                }
+              />
+            }
+            emptyLabel={
+              hasFilters ? "No lessons match these filters" : "No lessons yet"
             }
             onTableRowClick={(d) => {
               open(d.id);

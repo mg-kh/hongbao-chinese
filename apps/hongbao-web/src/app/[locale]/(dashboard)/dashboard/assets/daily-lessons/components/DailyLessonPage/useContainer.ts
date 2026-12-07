@@ -7,7 +7,9 @@ import { DeleteDialogAtom } from "@/store/general.store";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { TDailyLesson } from "../../types/daily-lesson.type";
+import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
+import { useState } from "react";
+import { TDailyLessonListRes } from "../../types/daily-lesson.type";
 
 const KEY = "dashboard-daily-lessons";
 
@@ -18,14 +20,27 @@ const useContainer = () => {
   const { open, opened, close, currentValue } =
     useDisclosureAtom(DeleteDialogAtom);
 
-  const { data: dailyLessons, isLoading } = useApiQuery<
-    { data: TDailyLesson[] },
-    TDailyLesson[]
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(DEFAULT_PAGE_SIZE);
+
+  // Key stays prefixed with KEY so delete / toggle invalidations still
+  // refresh every page.
+  const { data, isLoading } = useApiQuery<
+    { data: TDailyLessonListRes },
+    TDailyLessonListRes
   >({
     url: "dashboard/daily-lesson",
-    key: KEY,
-    select: (data) => data?.data,
+    key: [KEY, page, limit],
+    params: { page, limit },
+    select: (res) => res?.data,
+    // keep the current rows on screen while the next page loads
+    placeholderData: (prev) => prev,
   });
+
+  const handleLimitChange = (value: string) => {
+    setLimit(value);
+    setPage(1);
+  };
 
   const { mutate: deleteItem, isPending } = useMutationQuery({
     method: "delete",
@@ -65,8 +80,13 @@ const useContainer = () => {
 
   return {
     router,
-    dailyLessons,
+    dailyLessons: data?.items || [],
     isLoading,
+    page,
+    setPage,
+    limit,
+    handleLimitChange,
+    totalPages: data?.totalPage || 1,
     open,
     opened,
     close,

@@ -1,4 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -8,9 +9,7 @@ import {
   Button,
   Flex,
   Group,
-  Pagination,
   Paper,
-  Select,
   Stack,
   Text,
   TextInput,
@@ -25,7 +24,6 @@ import { TCardRes } from "../../types/card.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
 import ImportCsvModal from "../ImportCsvModal/ImportCsvModal";
 import useContainer from "./useContainer";
-import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 
 const CardPage = () => {
   const {
@@ -110,28 +108,17 @@ const CardPage = () => {
               </Paper>
             }
             footer={
-              <Flex justify="end" align={"center"} gap={10}>
-                <Select
-                  placeholder="Per page"
-                  data={PAGE_SIZE_OPTIONS}
-                  w={120}
-                  value={params.limit}
-                  allowDeselect={false}
-                  onChange={(v) => {
-                    setParams({ limit: `${v}`, page: 1 });
-                  }}
-                />
-                <Pagination
-                  size="lg"
-                  total={totalPages}
-                  value={params.page}
-                  onChange={(value: number) => {
-                    setParams((prev) => ({ ...prev, page: value }));
-                  }}
-                  siblings={1}
-                  boundaries={1}
-                />
-              </Flex>
+              <TablePagination
+                page={params.page}
+                totalPages={totalPages}
+                limit={params.limit}
+                onPageChange={(page) =>
+                  setParams((prev) => ({ ...prev, page }))
+                }
+                onLimitChange={(limit) =>
+                  setParams((prev) => ({ ...prev, limit, page: 1 }))
+                }
+              />
             }
             emptyLabel={
               hasFilters ? "No cards match these filters" : "No cards yet"

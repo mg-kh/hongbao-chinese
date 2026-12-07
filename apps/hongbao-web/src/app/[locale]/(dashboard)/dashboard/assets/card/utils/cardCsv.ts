@@ -101,14 +101,12 @@ export const parseCardCsv = (text: string): TCsvCardRow[] => {
 
     const readGroups = (prefix: "example" | "phrase", numbers: number[]) =>
       numbers
-        .map(
-          (n): TGroup => ({
-            n,
-            values: Object.fromEntries(
-              GROUP_FIELDS.map((f) => [f, get(groupHeader(prefix, n, f))]),
-            ) as TGroup["values"],
-          }),
-        )
+        .map((n): TGroup => ({
+          n,
+          values: Object.fromEntries(
+            GROUP_FIELDS.map((f) => [f, get(groupHeader(prefix, n, f))]),
+          ) as TGroup["values"],
+        }))
         .filter(({ values }) => Object.values(values).some(Boolean));
     const exampleUsage = readGroups("example", exampleNumbers);
     const phrases = readGroups("phrase", phraseNumbers);

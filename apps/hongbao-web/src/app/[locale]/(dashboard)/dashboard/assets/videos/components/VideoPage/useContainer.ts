@@ -1,41 +1,61 @@
+import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
-import { TVideo } from "../../types/videos.type";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import useCourse from "../../../../hooks/data-fetching/useCourses";
 import useLessons from "../../../../hooks/data-fetching/useLessons";
 import useSubLessons from "../../../../hooks/data-fetching/useSubLessons";
+import { TVideoListRes } from "../../types/videos.type";
 
 const useContainer = () => {
   const filterForm = useForm({});
+  const courseId = filterForm.watch("courseId");
+  const lessonId = filterForm.watch("lessonId");
+  const subLessonId = filterForm.watch("subLessonId");
+  const [params, setParams] = useState({ limit: DEFAULT_PAGE_SIZE, page: 1 });
+
+  // A new filter changes the result set, so start again from page 1.
+  useEffect(() => {
+    setParams((prev) => ({ ...prev, page: 1 }));
+  }, [courseId, lessonId, subLessonId]);
+
   const { open, opened } = useEditDrawer();
   const { courseDropdownData, isLoading: courseDropdownDataLoading } =
     useCourse();
   const { lessonDropdownData, isLoading: lessonDropdownDataLoading } =
     useLessons({
-      courseId: filterForm.watch("courseId"),
+      courseId,
     });
   const { subLessonDropdownData, isLoading: subLessonDropdownDataLoading } =
     useSubLessons({
-      courseId: filterForm.watch("courseId"),
-      lessonId: filterForm.watch("lessonId"),
+      courseId,
+      lessonId,
     });
-  const { data: videos, isLoading } = useApiQuery<{ data: TVideo[] }, TVideo[]>(
-    {
-      url: `dashboard/video`,
-      select: (data) => data?.data,
-      params: {
-        courseId: filterForm.watch("courseId"),
-        lessonId: filterForm.watch("lessonId"),
-        subLessonId: filterForm.watch("subLessonId"),
-      },
+  const { data, isLoading } = useApiQuery<
+    { data: TVideoListRes },
+    TVideoListRes
+  >({
+    url: `dashboard/video`,
+    // same key the edit drawer invalidates after create / update
+    key: "video",
+    params: {
+      page: params.page,
+      limit: params.limit,
+      ...(courseId && { courseId }),
+      ...(lessonId && { lessonId }),
+      ...(subLessonId && { subLessonId }),
     },
-  );
+    select: (res) => res?.data,
+    // keep the current rows on screen while the next page loads
+    placeholderData: (prev) => prev,
+  });
 
   return {
     open,
     opened,
-    videos,
+    videos: data?.items || [],
+    totalPages: data?.totalPage || 1,
     isLoading,
     filterForm,
     courseDropdownData,
@@ -44,6 +64,9 @@ const useContainer = () => {
     lessonDropdownDataLoading,
     subLessonDropdownData,
     subLessonDropdownDataLoading,
+    params,
+    setParams,
+    hasFilters: !!courseId || !!lessonId || !!subLessonId,
   };
 };
 

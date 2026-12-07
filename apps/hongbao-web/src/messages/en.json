@@ -117,7 +117,9 @@
       "in_cart": "In cart",
       "tests_count": "{count, plural, one {# mock test} other {# mock tests}}",
       "cards_count": "{count, plural, one {# card} other {# cards}}",
-      "lifetime_access": "Lifetime access"
+      "lifetime_access": "Lifetime access",
+      "flash_map": "Flash Map - see how words connect",
+      "memo_space": "Memo Space - spaced repetition reviews"
     },
     "BeginYourJourneyBanner": {
       "badge": "Start today — basic lessons are free",
@@ -679,6 +681,7 @@
       "feature_write_title": "Writing practice",
       "feature_write_body": "Trace each character yourself on the practice grid - wrong strokes are caught and hints appear when you get stuck.",
       "supported_by_hongbao": "Supported by Hong Bao",
+      "sample_label": "Example",
       "samples": {
         "rating_again": "Again",
         "rating_hard": "Hard",

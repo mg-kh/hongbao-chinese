@@ -1,13 +1,13 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import PurchaseOrderList from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseOrderList/PurchaseOrderList";
 import CustomSearchInput from "@/components/Inputs/CustomSearchInput/CustomSearchInput";
 import DateRangeInput from "@/components/Inputs/DateRangeInput/DateRangeInput";
 import PurchaseTabs from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseTabs/PurchaseTabs";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { Flex, Group, Pagination, Select, Stack } from "@mantine/core";
+import { Group, Stack } from "@mantine/core";
 import { first, last } from "lodash";
 import useContainer from "./useContainer";
-import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 
 const PageComponent = () => {
   const {
@@ -65,29 +65,15 @@ const PageComponent = () => {
             </div>
           }
           footer={
-            <>
-              <Flex justify="end" align={"center"} gap={10}>
-                <Select
-                  placeholder="Per page"
-                  data={PAGE_SIZE_OPTIONS}
-                  w={120}
-                  value={params?.limit}
-                  onChange={(v) => {
-                    setParams((prev) => ({ ...prev, limit: `${v}`, page: 1 }));
-                  }}
-                />
-                <Pagination
-                  size="lg"
-                  value={Number(params.page)}
-                  total={totalPages}
-                  onChange={(value: number) => {
-                    setParams((prev) => ({ ...prev, page: value }));
-                  }}
-                  siblings={1}
-                  boundaries={1}
-                />
-              </Flex>
-            </>
+            <TablePagination
+              page={Number(params.page)}
+              totalPages={totalPages}
+              limit={params.limit}
+              onPageChange={(page) => setParams((prev) => ({ ...prev, page }))}
+              onLimitChange={(limit) =>
+                setParams((prev) => ({ ...prev, limit, page: 1 }))
+              }
+            />
           }
         />
       </Stack>

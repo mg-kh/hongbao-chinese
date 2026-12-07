@@ -89,7 +89,7 @@ const Questions = () => {
                   headerClass: "text-right!",
                   element: (v) => {
                     return (
-                      <Group justify="end">
+                      <Group justify="end" gap={4} wrap="nowrap">
                         <ActionIcon
                           onClick={(e) => {
                             e.stopPropagation();

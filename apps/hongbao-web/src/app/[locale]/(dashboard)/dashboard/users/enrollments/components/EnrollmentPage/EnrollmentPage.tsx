@@ -1,10 +1,10 @@
 import CopyableText from "@/components/CopyableText/CopyableText";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import { Avatar, Pagination, Select, Text, TextInput } from "@mantine/core";
+import { Avatar, Select, Text, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import {
   ENROLLMENT_STATUS_OPTIONS,
@@ -57,25 +57,13 @@ const EnrollmentPage = () => {
         rows={enrollments}
         noOffset={(page - 1) * Number(limit)}
         footer={
-          <div className="flex items-center justify-end gap-2.5">
-            <Select
-              placeholder="Per page"
-              aria-label="Rows per page"
-              data={PAGE_SIZE_OPTIONS}
-              w={120}
-              value={limit}
-              onChange={handleLimitChange}
-              allowDeselect={false}
-            />
-            <Pagination
-              size="lg"
-              value={page}
-              total={totalPages}
-              onChange={setPage}
-              siblings={1}
-              boundaries={1}
-            />
-          </div>
+          <TablePagination
+            page={page}
+            totalPages={totalPages}
+            limit={limit}
+            onPageChange={setPage}
+            onLimitChange={handleLimitChange}
+          />
         }
         emptyLabel={
           hasFilters

@@ -2,10 +2,12 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { type Prisma } from '@prisma/client';
 import { normalizeQuestion, type TQuestionData } from '@repo/shared';
 import { PrismaService } from '../prisma/prisma.service';
+import { paginated } from '../utils/paginated';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
 import {
   CreateDailyLessonDto,
+  FilterDailyLessonDto,
   UpdateDailyLessonDto,
 } from './dto/daily-lesson.dto';
 
@@ -24,12 +26,17 @@ export class DailyLessonService {
     });
   }
 
-  async findAll() {
+  async findAll({ page, limit }: FilterDailyLessonDto) {
     return withErrorHandling(async () => {
-      const res = await this.prisma.dailyLesson.findMany({
-        orderBy: { createdAt: 'desc' },
-      });
-      return successResponse({ data: res });
+      const [res, total] = await this.prisma.$transaction([
+        this.prisma.dailyLesson.findMany({
+          orderBy: { createdAt: 'desc' },
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        this.prisma.dailyLesson.count(),
+      ]);
+      return successResponse({ data: paginated(res, total, page, limit) });
     });
   }
 

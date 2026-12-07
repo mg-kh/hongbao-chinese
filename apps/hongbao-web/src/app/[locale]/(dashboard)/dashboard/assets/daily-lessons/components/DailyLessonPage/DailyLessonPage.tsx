@@ -2,6 +2,7 @@
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import QuestionOverviewButton from "@/components/MiscellaneousComponents/QuestionOverviewButton/QuestionOverviewButton";
 import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
@@ -25,6 +26,11 @@ const DailyLessonPage = () => {
     router,
     dailyLessons,
     isLoading,
+    page,
+    setPage,
+    limit,
+    handleLimitChange,
+    totalPages,
     opened,
     close,
     open,
@@ -67,10 +73,20 @@ const DailyLessonPage = () => {
         <Box pt={10}>
           <CustomTable<TDailyLesson>
             isLoading={isLoading}
+            noOffset={(page - 1) * Number(limit)}
+            footer={
+              <TablePagination
+                page={page}
+                totalPages={totalPages}
+                limit={limit}
+                onPageChange={setPage}
+                onLimitChange={handleLimitChange}
+              />
+            }
             onTableRowClick={(d) =>
               router.push(`${DAILY_LESSON_LIST}/editor/${d?.id}`)
             }
-            rows={dailyLessons || []}
+            rows={dailyLessons}
             columns={[
               {
                 id: "overview",

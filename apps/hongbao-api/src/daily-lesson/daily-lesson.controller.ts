@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -15,6 +16,7 @@ import { RolesGuard } from '../role/role.guard';
 import { DailyLessonService } from './daily-lesson.service';
 import {
   CreateDailyLessonDto,
+  FilterDailyLessonDto,
   UpdateDailyLessonDto,
 } from './dto/daily-lesson.dto';
 
@@ -33,8 +35,8 @@ export class DailyLessonController {
   }
 
   @Get()
-  findAll() {
-    return this.dailyLessonService.findAll();
+  findAll(@Query() query: FilterDailyLessonDto) {
+    return this.dailyLessonService.findAll(query);
   }
 
   @Get(':id')
