@@ -84,7 +84,11 @@ const CouponCard: React.FC<Props> = ({ coupon }) => {
                       onClick={copy}
                       aria-label={t("copy")}
                     >
-                      {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                      {copied ? (
+                        <CheckIcon size={14} />
+                      ) : (
+                        <CopyIcon size={14} />
+                      )}
                     </ActionIcon>
                   </Tooltip>
                 )}
@@ -94,7 +98,6 @@ const CouponCard: React.FC<Props> = ({ coupon }) => {
           <Badge
             size="sm"
             variant="light"
-            radius="sm"
             color={STATUS_COLOR[coupon.status]}
             className="shrink-0!"
           >
@@ -119,7 +122,9 @@ const CouponCard: React.FC<Props> = ({ coupon }) => {
             : coupon.expiresAt
               ? t("valid_until", { date: formatBlogDate(coupon.expiresAt) })
               : t("no_expiry")}
-          {usesLeft != null && usable && ` · ${t("uses_left", { count: usesLeft })}`}
+          {usesLeft != null &&
+            usable &&
+            ` · ${t("uses_left", { count: usesLeft })}`}
         </Text>
       </div>
     </Paper>

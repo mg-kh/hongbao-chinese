@@ -1,8 +1,9 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { COURSE_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
 import { currencyFormatter } from "@/utils/currencyFormatter";
-import { ActionIcon, Badge, Box, Button, Group, Stack } from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { TCourseRes } from "../../types/courses.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
@@ -53,11 +54,7 @@ const CoursesPage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.isFree ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.isFree} />
                     </>
                   );
                 },
@@ -89,11 +86,7 @@ const CoursesPage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.published ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.published} />
                     </>
                   );
                 },

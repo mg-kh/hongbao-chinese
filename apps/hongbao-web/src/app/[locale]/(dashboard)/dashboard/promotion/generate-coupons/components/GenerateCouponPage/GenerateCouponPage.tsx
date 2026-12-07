@@ -1,12 +1,12 @@
 "use client";
 
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import {
   ActionIcon,
-  Badge,
   Box,
   Button,
   Code,
@@ -121,11 +121,7 @@ const GenerateCouponPage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.isActive ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.isActive} />
                     </>
                   );
                 },

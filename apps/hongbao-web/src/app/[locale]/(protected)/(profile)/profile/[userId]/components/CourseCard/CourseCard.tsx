@@ -43,7 +43,6 @@ const CourseCard: React.FC<Props> = ({ data }) => {
         <>
           <Badge
             size="xs"
-            radius="sm"
             variant="light"
             color={type.color}
             leftSection={<TypeIcon size={10} weight="bold" />}
@@ -55,7 +54,6 @@ const CourseCard: React.FC<Props> = ({ data }) => {
       cornerBadge={
         <Badge
           size="xs"
-          radius="sm"
           variant="dot"
           color={status.color}
           className="bg-white! shadow-sm!"

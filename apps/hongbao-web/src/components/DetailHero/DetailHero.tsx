@@ -24,6 +24,7 @@ const DetailHero: React.FC<Props> = ({ title, badge, stats = [], media }) => {
       <div className="flex! flex-col! gap-4!">
         {badge && (
           <Badge
+            variant="filled"
             size="lg"
             radius="md"
             color="var(--hb-tint-red)"

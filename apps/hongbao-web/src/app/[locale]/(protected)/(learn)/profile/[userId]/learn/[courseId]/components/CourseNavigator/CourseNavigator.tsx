@@ -266,7 +266,6 @@ const CourseNavigator = () => {
           <Group gap={8} className="px-2! pb-1!">
             <Badge
               size="sm"
-              radius="sm"
               variant="light"
               color="hongbao-gold"
               leftSection={<SealQuestionIcon size={11} weight="fill" />}

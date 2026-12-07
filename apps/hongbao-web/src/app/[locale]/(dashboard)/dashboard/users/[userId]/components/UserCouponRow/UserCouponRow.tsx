@@ -34,7 +34,7 @@ const UserCouponRow: React.FC<Props> = ({ coupon, onRemove, isRemoving }) => {
           <Text size="sm" fw={700} c="gray.8" ff="monospace">
             {coupon.code}
           </Text>
-          <Badge size="xs" variant="light" radius="sm" color={status.color}>
+          <Badge size="xs" variant="light" color={status.color}>
             {status.label}
           </Badge>
         </div>

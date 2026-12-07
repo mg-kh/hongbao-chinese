@@ -1,4 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import {
@@ -95,9 +96,11 @@ const HowItWorksVideoPage = () => {
                 id: "status",
                 header: "Status",
                 element: (v) => (
-                  <Badge color={v.isActive ? "green" : "gray"} variant="light">
-                    {v.isActive ? "Active" : "Inactive"}
-                  </Badge>
+                  <BooleanChip
+                    value={v.isActive}
+                    trueLabel="Active"
+                    falseLabel="Inactive"
+                  />
                 ),
               },
               {

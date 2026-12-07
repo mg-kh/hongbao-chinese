@@ -19,7 +19,11 @@ const Page = () => {
       <Stack gap={18}>
         <CustomBreadCrumb
           links={[
-            { label: tc("profile"), href: `/profile/${userId}`, isActive: true },
+            {
+              label: tc("profile"),
+              href: `/profile/${userId}`,
+              isActive: true,
+            },
             {
               label: tc("my_courses"),
               href: `/profile/${userId}/my-purchases?type=course`,
@@ -54,6 +58,7 @@ const Page = () => {
           >
             {courseDetail?.level && (
               <Badge
+                variant="filled"
                 size="lg"
                 radius="md"
                 className="w-fit! bg-surface/95! text-hongbao-red-700! dark:text-night-red!"

@@ -58,7 +58,6 @@ const OrderStatusBadge: React.FC<Props> = ({ status, ...props }) => {
     <Badge
       color={meta.color}
       variant="light"
-      radius="sm"
       leftSection={meta.icon}
       {...props}
     >

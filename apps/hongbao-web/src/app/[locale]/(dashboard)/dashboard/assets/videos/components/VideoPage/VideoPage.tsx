@@ -1,11 +1,12 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import { PlayCircleIcon } from "@phosphor-icons/react";
+import InfoChip from "@/components/InfoChip/InfoChip";
 import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import {
   ActionIcon,
-  Badge,
   Button,
   Flex,
   Group,
@@ -129,7 +130,13 @@ const VideoPage = () => {
               id: "intro",
               header: "Intro",
               element: (v) =>
-                v?.isIntroVideo ? <Badge color="blue">Intro</Badge> : <>-</>,
+                v?.isIntroVideo ? (
+                  <InfoChip tone="info" icon={PlayCircleIcon}>
+                    Intro
+                  </InfoChip>
+                ) : (
+                  <>-</>
+                ),
             },
             {
               id: "description",

@@ -33,7 +33,6 @@ const EnrollmentRow: React.FC<Props> = ({ enrollment }) => {
         <Badge
           size="sm"
           variant="light"
-          radius="sm"
           color={ENROLLMENT_STATUS_COLOR[enrollment.status]}
         >
           {enrollment.status}

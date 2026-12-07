@@ -7,15 +7,7 @@ import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyBu
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
 import useCart from "@/hooks/useCart";
 import { Link } from "@/i18n/navigation";
-import {
-  Badge,
-  Box,
-  Divider,
-  Image,
-  Paper,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Badge, Box, Divider, Image, Paper, Stack, Text } from "@mantine/core";
 import { useMounted } from "@mantine/hooks";
 import { ImageIcon } from "@phosphor-icons/react";
 import { IconCheck, IconShoppingBagPlus } from "@tabler/icons-react";
@@ -139,6 +131,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
 
           {data.level && (
             <Badge
+              variant="filled"
               size="lg"
               radius="md"
               className={`absolute! top-3! left-3! bg-surface/95! ${styles.levelBadge}`}
@@ -149,6 +142,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
 
           {data?.isFree ? (
             <Badge
+              variant="filled"
               size="lg"
               radius="md"
               color="dark.9"
@@ -159,6 +153,7 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
           ) : (
             data.discount > 0 && (
               <Badge
+                variant="filled"
                 size="lg"
                 radius="md"
                 color="hongbao-gold.6"

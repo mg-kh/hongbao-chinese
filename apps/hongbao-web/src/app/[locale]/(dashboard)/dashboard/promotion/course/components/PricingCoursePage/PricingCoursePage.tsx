@@ -1,9 +1,10 @@
 "use client";
 
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { ActionIcon, Badge, Box, Group, Stack } from "@mantine/core";
+import { ActionIcon, Box, Group, Stack } from "@mantine/core";
 import { IconPencil } from "@tabler/icons-react";
 import { TCourseRes } from "../../../../assets/courses/types/courses.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
@@ -46,11 +47,7 @@ const PricingCoursePage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.isFree ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.isFree} />
                     </>
                   );
                 },
@@ -69,11 +66,7 @@ const PricingCoursePage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.published ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.published} />
                     </>
                   );
                 },

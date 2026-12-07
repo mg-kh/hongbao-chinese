@@ -123,7 +123,7 @@ const PageComponent = () => {
             title="Items"
             icon={<PackageIcon size={14} />}
             extra={
-              <Badge size="sm" variant="light" color="gray" radius="sm">
+              <Badge size="sm" variant="light" color="gray">
                 {itemRows.length}
               </Badge>
             }

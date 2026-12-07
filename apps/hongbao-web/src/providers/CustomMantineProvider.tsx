@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Badge,
   createTheme,
   CSSVariablesResolver,
   MantineProvider,
@@ -191,13 +192,55 @@ const theme = createTheme({
         },
       },
     },
-    Badge: {
+    // App-wide chip look, taken from the blog's FEATURED tag: pastel fill,
+    // same-hue hairline border, deep ink, small uppercase tracked label.
+    // Scheme switching lives in `.hb-chip` (globals.css); semantic wrapper
+    // in components/InfoChip.
+    Badge: Badge.extend({
+      defaultProps: { variant: "light", radius: "xl" },
+      classNames: { root: "hb-chip" },
       styles: {
         root: {
-          textTransform: "capitalize",
+          textTransform: "uppercase",
+          fontWeight: 600,
+          letterSpacing: "0.16em",
         },
       },
-    },
+      vars: (theme, props) => {
+        const variant = props.variant ?? "light";
+        const color = props.color ?? theme.primaryColor;
+        // Only soft variants of named palette colors; filled, gradient and
+        // raw CSS colors keep Mantine's defaults.
+        if (
+          (variant !== "light" && variant !== "outline") ||
+          !theme.colors[color]
+        ) {
+          return { root: {} };
+        }
+        const c = (shade: number) => `var(--mantine-color-${color}-${shade})`;
+        // Ink: gray reads best at 7, pale yellows need 9, the rest 8
+        // (gold-8 is the FEATURED tag's text-hongbao-gold-800).
+        const ink =
+          color === "gray" ? 7 : ["yellow", "lime"].includes(color) ? 9 : 8;
+        const pastel = `var(--mantine-color-${color}-light-color)`;
+        return {
+          root: {
+            "--badge-bg":
+              variant === "light" ? "var(--hb-chip-bg)" : "transparent",
+            "--badge-color": "var(--hb-chip-ink)",
+            "--badge-bd": "1px solid var(--hb-chip-bd)",
+            // light scheme
+            "--hb-chip-bg-l": c(0),
+            "--hb-chip-ink-l": c(ink),
+            "--hb-chip-bd-l": `color-mix(in srgb, ${c(3)} 70%, transparent)`,
+            // dark scheme
+            "--hb-chip-bg-d": `var(--mantine-color-${color}-light)`,
+            "--hb-chip-ink-d": pastel,
+            "--hb-chip-bd-d": `color-mix(in srgb, ${pastel} 30%, transparent)`,
+          } as Record<string, string>,
+        };
+      },
+    }),
     // Button: Button.extend({
     //   defaultProps: {
     //     color: "dark.1",
@@ -223,10 +266,7 @@ const theme = createTheme({
 
 const CustomMantineProvider: React.FC<Props> = ({ children }) => {
   return (
-    <MantineProvider
-      theme={theme}
-      cssVariablesResolver={cssVariablesResolver}
-    >
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver}>
       <ModalsProvider>
         <Notifications position="top-right" />
         {children}

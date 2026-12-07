@@ -43,7 +43,7 @@ const UserCouponsSection: React.FC<Props> = ({ userId, coupons }) => {
         icon={<TicketIcon size={14} />}
         extra={
           <Group gap={6}>
-            <Badge size="sm" variant="light" color="gray" radius="sm">
+            <Badge size="sm" variant="light" color="gray">
               {coupons.length}
             </Badge>
             <Button

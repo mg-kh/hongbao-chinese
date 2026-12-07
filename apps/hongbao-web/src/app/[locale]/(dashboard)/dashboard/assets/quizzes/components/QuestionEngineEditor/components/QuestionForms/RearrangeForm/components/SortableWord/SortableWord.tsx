@@ -42,12 +42,7 @@ const SortableWord: React.FC<Props> = ({ id, label, position }) => {
       }`}
     >
       <IconGripVertical size={14} className="shrink-0 text-gray-400" />
-      <Badge
-        size="md"
-        radius="sm"
-        variant="light"
-        className="min-w-6! shrink-0"
-      >
+      <Badge size="md" variant="light" className="min-w-6! shrink-0">
         {position}
       </Badge>
       <Text fw={500}>{label}</Text>

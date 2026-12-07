@@ -1,3 +1,4 @@
+import InfoChip from "@/components/InfoChip/InfoChip";
 import { Link } from "@/i18n/navigation";
 import { TBlog } from "@/types/blog.type";
 import { formatBlogDate } from "@/utils/formatBlogDate";
@@ -45,9 +46,9 @@ const FeaturedArticle: React.FC<Props> = ({ blog }) => {
       {/* text */}
       <div className="min-w-0!">
         <div className="mb-4! flex! flex-wrap! items-center! gap-x-3! gap-y-2!">
-          <span className="rounded-full! border! border-hongbao-gold-300/70! bg-hongbao-gold-50! px-2.5! py-0.5! text-[0.65rem]! font-semibold! uppercase! tracking-[0.18em]! text-hongbao-gold-800! dark:border-night-gold/30! dark:text-night-gold!">
+          <InfoChip color="hongbao-gold" icon={false}>
             {t("featured")}
-          </span>
+          </InfoChip>
           <Text
             truncate
             className="text-[0.65rem]! font-semibold! uppercase! tracking-[0.2em]! text-gray-500!"

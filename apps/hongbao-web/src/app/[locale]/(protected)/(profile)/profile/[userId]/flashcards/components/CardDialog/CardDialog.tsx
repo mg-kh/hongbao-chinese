@@ -122,7 +122,6 @@ const CardDialog: React.FC<Props> = (props) => {
             <span className="flex! flex-wrap! items-center! gap-1!">
               <Badge
                 size="xs"
-                radius="sm"
                 variant="light"
                 color="hongbao-orange"
                 className="tabular-nums!"
@@ -130,12 +129,7 @@ const CardDialog: React.FC<Props> = (props) => {
                 {t("card_position", { position, total })}
               </Badge>
               {card && (
-                <Badge
-                  size="xs"
-                  radius="sm"
-                  variant="dot"
-                  color={statusBadge.color}
-                >
+                <Badge size="xs" variant="dot" color={statusBadge.color}>
                   {statusBadge.label}
                 </Badge>
               )}

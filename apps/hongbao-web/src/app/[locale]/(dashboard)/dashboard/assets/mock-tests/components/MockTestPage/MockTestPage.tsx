@@ -1,16 +1,9 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { currencyFormatter } from "@/utils/currencyFormatter";
-import {
-  ActionIcon,
-  Badge,
-  Box,
-  Button,
-  Group,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { TMockTestRes } from "../../types/mock-test.type";
@@ -94,11 +87,7 @@ const MockTestPage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.published ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.published} />
                     </>
                   );
                 },

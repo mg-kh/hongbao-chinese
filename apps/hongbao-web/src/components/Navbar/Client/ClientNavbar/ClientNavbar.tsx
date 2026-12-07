@@ -269,7 +269,6 @@ const ClientNavbar = () => {
                         {user?.role && (
                           <Badge
                             size="xs"
-                            radius="sm"
                             variant="light"
                             color="hongbao-gold"
                             className="w-fit! mt-0.5!"
@@ -430,7 +429,6 @@ const ClientNavbar = () => {
                   {user?.role && (
                     <Badge
                       size="xs"
-                      radius="sm"
                       variant="light"
                       color="hongbao-gold"
                       className="w-fit!"

@@ -29,6 +29,7 @@ const BeginYourJourneyBanner = () => {
           className="text-center! gap-5! sm:gap-[26px]!"
         >
           <Badge
+            variant="filled"
             color="hongbao-red.0"
             c={"hongbao-red"}
             leftSection={<IconFlame size={16} />}

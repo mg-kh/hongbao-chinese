@@ -111,7 +111,7 @@ const UserInfo = () => {
                   >
                     {user?.name || ""}
                   </Text>
-                  <Badge color={roleColor[role]} radius="sm" variant="light">
+                  <Badge color={roleColor[role]} variant="light">
                     {t(`roles.${role}`)}
                   </Badge>
                 </div>

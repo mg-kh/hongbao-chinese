@@ -115,17 +115,12 @@ const CardMapPage: React.FC = () => {
                     </Text>
                   )}
                   {typeLabel && (
-                    <Badge size="xs" radius="sm" variant="light" color="gray">
+                    <Badge size="xs" variant="light" color="gray">
                       {typeLabel}
                     </Badge>
                   )}
                   {card.flashcard && (
-                    <Badge
-                      size="xs"
-                      radius="sm"
-                      variant="light"
-                      color="hongbao-orange"
-                    >
+                    <Badge size="xs" variant="light" color="hongbao-orange">
                       {card.flashcard.name}
                     </Badge>
                   )}

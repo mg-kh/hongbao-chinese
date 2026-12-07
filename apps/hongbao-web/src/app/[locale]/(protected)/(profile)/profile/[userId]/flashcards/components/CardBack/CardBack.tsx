@@ -74,7 +74,6 @@ const CardBack: React.FC<Props> = ({ card }) => {
                     size="sm"
                     variant="light"
                     color="hongbao-red"
-                    radius="sm"
                     tt="lowercase"
                   >
                     {typeLabel}

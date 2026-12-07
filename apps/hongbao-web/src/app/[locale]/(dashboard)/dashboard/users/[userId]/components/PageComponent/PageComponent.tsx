@@ -77,12 +77,7 @@ const PageComponent = () => {
               <Text size="lg" fw={700} c="gray.9" lineClamp={1}>
                 {user.name}
               </Text>
-              <Badge
-                size="sm"
-                variant="light"
-                radius="sm"
-                color={ROLE_COLOR[user.role]}
-              >
+              <Badge size="sm" variant="light" color={ROLE_COLOR[user.role]}>
                 {user.role}
               </Badge>
             </div>
@@ -103,7 +98,7 @@ const PageComponent = () => {
             title="Enrollments"
             icon={<GraduationCapIcon size={14} />}
             extra={
-              <Badge size="sm" variant="light" color="gray" radius="sm">
+              <Badge size="sm" variant="light" color="gray">
                 {user._count.enrollments}
               </Badge>
             }
@@ -125,7 +120,7 @@ const PageComponent = () => {
             title="Purchases"
             icon={<ReceiptIcon size={14} />}
             extra={
-              <Badge size="sm" variant="light" color="gray" radius="sm">
+              <Badge size="sm" variant="light" color="gray">
                 {user._count.purchases}
               </Badge>
             }

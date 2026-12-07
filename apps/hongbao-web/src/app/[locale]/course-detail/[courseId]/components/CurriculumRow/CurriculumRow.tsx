@@ -39,7 +39,6 @@ const CurriculumRow: React.FC<Props> = ({ title, type }) => {
       <Badge
         size="xs"
         variant="light"
-        radius="sm"
         color={isVideo ? "hongbao-red" : "hongbao-gold"}
         className="shrink-0!"
       >

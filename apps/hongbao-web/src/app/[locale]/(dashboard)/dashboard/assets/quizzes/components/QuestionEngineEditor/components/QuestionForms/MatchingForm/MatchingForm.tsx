@@ -169,13 +169,12 @@ const MatchingForm = () => {
                     {value ? (
                       <Badge
                         variant="light"
-                        radius="sm"
                         leftSection={<IconArrowRight size={12} />}
                       >
                         {value}
                       </Badge>
                     ) : (
-                      <Badge variant="outline" color="gray" radius="sm">
+                      <Badge variant="outline" color="gray">
                         No answer
                       </Badge>
                     )}

@@ -58,7 +58,11 @@ const PageComponent = () => {
       <CustomBreadCrumb
         links={[
           { label: tc("my_courses"), href: myCoursesHref, isActive: true },
-          { label: courseTitle || tc("course"), href: courseHref, isActive: true },
+          {
+            label: courseTitle || tc("course"),
+            href: courseHref,
+            isActive: true,
+          },
           { label: video?.title || tc("video"), href: "", isActive: false },
         ]}
       />
@@ -180,7 +184,6 @@ const PageComponent = () => {
               {duration && (
                 <Badge
                   size="sm"
-                  radius="sm"
                   variant="light"
                   color="gray"
                   leftSection={<ClockIcon size={11} weight="fill" />}

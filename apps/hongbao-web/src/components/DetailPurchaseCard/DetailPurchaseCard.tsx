@@ -51,7 +51,6 @@ const DetailPurchaseCard: React.FC<Props> = ({
           {!isFree && discount > 0 && (
             <Badge
               size="md"
-              radius="sm"
               variant="light"
               color="hongbao-red"
               className="w-fit!"

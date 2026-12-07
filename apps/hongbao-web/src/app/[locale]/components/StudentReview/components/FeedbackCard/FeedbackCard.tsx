@@ -39,7 +39,6 @@ const FeedbackCard: React.FC<Props> = ({ data, index = 0 }) => {
           <div className="flex flex-wrap items-center gap-1">
             <Badge
               size="xs"
-              radius="sm"
               variant="light"
               color="hongbao-gold"
               leftSection={<UserIcon size={10} weight="bold" />}

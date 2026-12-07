@@ -199,7 +199,6 @@ const PageComponent = () => {
                       {f.byHongbao && (
                         <Badge
                           size="sm"
-                          radius="sm"
                           variant="light"
                           color="hongbao-red"
                           className="normal-case!"

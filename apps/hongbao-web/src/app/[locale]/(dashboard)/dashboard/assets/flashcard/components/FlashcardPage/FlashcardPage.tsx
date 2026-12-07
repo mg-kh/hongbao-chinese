@@ -1,7 +1,10 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import { GiftIcon } from "@phosphor-icons/react";
+import InfoChip from "@/components/InfoChip/InfoChip";
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { ActionIcon, Badge, Box, Button, Group, Stack } from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { TFlashcardRes } from "../../types/flashcard.type";
 import EditDrawer from "../EditDrawer/EditDrawer";
@@ -60,7 +63,9 @@ const FlashcardPage = () => {
                   return v?.price ? (
                     <>{v.price.toLocaleString()} MMK</>
                   ) : (
-                    <Badge color="green">Free</Badge>
+                    <InfoChip tone="success" icon={GiftIcon}>
+                      Free
+                    </InfoChip>
                   );
                 },
               },
@@ -75,11 +80,7 @@ const FlashcardPage = () => {
                 id: "published",
                 header: "Is published",
                 element: (v) => {
-                  return v?.published ? (
-                    <Badge color="green">Yes</Badge>
-                  ) : (
-                    <Badge color="gray">No</Badge>
-                  );
+                  return <BooleanChip value={!!v?.published} />;
                 },
               },
               {

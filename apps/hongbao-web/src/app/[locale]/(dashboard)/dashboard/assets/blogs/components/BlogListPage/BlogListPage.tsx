@@ -1,4 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/InfoChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import TablePagination from "@/components/TablePagination/TablePagination";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -139,12 +140,13 @@ const BlogListPage = () => {
             {
               id: "published",
               header: "Status",
-              element: (v) =>
-                v.published ? (
-                  <Badge color="green">Published</Badge>
-                ) : (
-                  <Badge color="gray">Draft</Badge>
-                ),
+              element: (v) => (
+                <BooleanChip
+                  value={!!v.published}
+                  trueLabel="Published"
+                  falseLabel="Draft"
+                />
+              ),
             },
             {
               id: "createdAt",

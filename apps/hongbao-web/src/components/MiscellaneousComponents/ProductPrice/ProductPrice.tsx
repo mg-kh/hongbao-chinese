@@ -45,8 +45,8 @@ const ProductPrice: React.FC<Props> = ({
     <Group gap={8} align="center" wrap="wrap">
       {hasDiscount && (
         <Badge
+          variant="filled"
           color="hongbao-red"
-          radius="sm"
           leftSection={<IconRosetteDiscount size={13} />}
         >
           {t("percent_off", { discount: product.discount })}

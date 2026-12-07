@@ -282,7 +282,8 @@
   opacity: 0.35;
   mix-blend-mode: soft-light;
   filter: invert(1);
-}[data-mantine-color-scheme="dark"] ::selection {
+}
+[data-mantine-color-scheme="dark"] ::selection {
   background-color: rgba(242, 145, 138, 0.3);
   color: #fff;
 }
@@ -418,7 +419,9 @@ img[data-wrap="right"] {
 
 /* Wrapped images can be dragged to a new spot in the text (the image node
    is draggable) - hint that while it's selected. */
-.ProseMirror:not([contenteditable="false"]) .ProseMirror-selectednode[data-wrap] img {
+.ProseMirror:not([contenteditable="false"])
+  .ProseMirror-selectednode[data-wrap]
+  img {
   cursor: grab;
 }
 
@@ -574,14 +577,26 @@ span[data-annotation] {
 }
 
 @media (min-width: 40rem) {
-  [data-type="columns"][data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-type="columns"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  [data-type="columns"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-type="columns"][data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-type="columns"][data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-type="columns"][data-cols="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.ProseMirror [data-type="columns"][data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ProseMirror [data-type="columns"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ProseMirror [data-type="columns"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ProseMirror [data-type="columns"][data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ProseMirror [data-type="columns"][data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ProseMirror [data-type="columns"][data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 
 [data-type="column"] {
   display: flow-root;
@@ -599,7 +614,9 @@ span[data-annotation] {
   outline: 1px dashed var(--mantine-color-gray-4);
 }
 
-:where([data-mantine-color-scheme="dark"]) .ProseMirror:not([contenteditable="false"]) [data-type="column"] {
+:where([data-mantine-color-scheme="dark"])
+  .ProseMirror:not([contenteditable="false"])
+  [data-type="column"] {
   outline-color: var(--mantine-color-dark-3);
 }
 
@@ -726,13 +743,27 @@ mark[data-color] {
   -webkit-box-decoration-break: clone;
 }
 
-mark[data-color="yellow"] { background-color: var(--rte-highlight-yellow); }
-mark[data-color="orange"] { background-color: var(--rte-highlight-orange); }
-mark[data-color="red"] { background-color: var(--rte-highlight-red); }
-mark[data-color="pink"] { background-color: var(--rte-highlight-pink); }
-mark[data-color="purple"] { background-color: var(--rte-highlight-purple); }
-mark[data-color="blue"] { background-color: var(--rte-highlight-blue); }
-mark[data-color="green"] { background-color: var(--rte-highlight-green); }
+mark[data-color="yellow"] {
+  background-color: var(--rte-highlight-yellow);
+}
+mark[data-color="orange"] {
+  background-color: var(--rte-highlight-orange);
+}
+mark[data-color="red"] {
+  background-color: var(--rte-highlight-red);
+}
+mark[data-color="pink"] {
+  background-color: var(--rte-highlight-pink);
+}
+mark[data-color="purple"] {
+  background-color: var(--rte-highlight-purple);
+}
+mark[data-color="blue"] {
+  background-color: var(--rte-highlight-blue);
+}
+mark[data-color="green"] {
+  background-color: var(--rte-highlight-green);
+}
 
 /* Rich text (editor + rendered lesson/blog HTML) in dark mode - lift the
    saturated reds/browns to the softened night palette for readable ink. */
@@ -833,5 +864,49 @@ html:lang(my) {
 @layer utilities {
   html:lang(my) :is(.leading-none, [class*="leading-[1."]) {
     line-height: 1.45 !important;
+  }
+}
+
+/* Chips (Mantine Badge, see CustomMantineProvider + components/InfoChip).
+   One look app-wide, modelled on the blog FEATURED tag: pastel fill, a
+   same-hue hairline border, deep ink, small uppercase tracked label.
+   The -l / -d values are set per color by the Badge vars resolver. */
+.hb-chip {
+  --hb-chip-bg: var(--hb-chip-bg-l);
+  --hb-chip-ink: var(--hb-chip-ink-l, currentColor);
+  --hb-chip-bd: var(--hb-chip-bd-l, transparent);
+  font-variant-numeric: tabular-nums;
+}
+[data-mantine-color-scheme="dark"] .hb-chip {
+  --hb-chip-bg: var(--hb-chip-bg-d);
+  --hb-chip-ink: var(--hb-chip-ink-d, currentColor);
+  --hb-chip-bd: var(--hb-chip-bd-d, transparent);
+}
+/* Burmese has no case and wide tracking breaks its stacked marks. */
+:lang(my) .hb-chip {
+  letter-spacing: 0;
+}
+.hb-chip .mantine-Badge-section {
+  display: inline-flex;
+}
+/* InfoChip status dot - a tiny dot with a soft halo of the same hue. */
+.hb-chip-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 0 0.2em color-mix(in srgb, currentColor 22%, transparent);
+}
+.hb-chip-dot[data-pulse] {
+  animation: hb-chip-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hb-chip-pulse {
+  50% {
+    box-shadow: 0 0 0 0.32em color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-chip-dot[data-pulse] {
+    animation: none;
   }
 }

@@ -60,7 +60,6 @@ const MockTestDetailPage: React.FC = () => {
             {mockTestDetail?.category && (
               <Badge
                 size="xs"
-                radius="sm"
                 variant="light"
                 color="hongbao-gold"
                 className="self-start!"

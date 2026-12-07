@@ -48,7 +48,7 @@ const PurchaseTabs = () => {
               <Group gap={8}>
                 <Text size="sm">{tab.label}</Text>
                 {!!tab.count && (
-                  <Badge color={tab.color} size="xs">
+                  <Badge color={tab.color} size="xs" variant="filled">
                     {tab.count}
                   </Badge>
                 )}
