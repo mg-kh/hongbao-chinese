@@ -34,6 +34,22 @@ const useContainer = () => {
 
   const inCart = mounted && !!product && isInCart(product.id);
 
+  /** Lesson + sub-lesson quizzes plus the course-level final assessment. */
+  const totalQuizCount = useMemo(() => {
+    const lessonQuizzes =
+      courseDetail?.lessons?.reduce(
+        (sum, lesson) =>
+          sum +
+          (lesson?.quizzes?.length || 0) +
+          (lesson?.subLessons?.reduce(
+            (subSum, sl) => subSum + (sl?.quizzes?.length || 0),
+            0,
+          ) || 0),
+        0,
+      ) || 0;
+    return lessonQuizzes + (courseDetail?.quizzes?.length || 0);
+  }, [courseDetail]);
+
   const handleBuyNow = useCallback(() => {
     if (!product) return;
     addItem(product);
@@ -48,6 +64,7 @@ const useContainer = () => {
     courseDetail,
     isFetching,
     inCart,
+    totalQuizCount,
     handleBuyNow,
     handleToggleCart,
   };

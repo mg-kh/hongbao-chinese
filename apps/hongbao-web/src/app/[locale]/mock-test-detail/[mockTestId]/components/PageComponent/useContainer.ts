@@ -3,9 +3,11 @@ import useMockTestDetail from "@/hooks/global-data-fetching/useMockTestDetail";
 import useCart from "@/hooks/useCart";
 import { useRouter } from "@/i18n/navigation";
 import { useMounted } from "@mantine/hooks";
+import { useTranslations } from "next-intl";
 import { useCallback, useMemo } from "react";
 
 const useContainer = () => {
+  const t = useTranslations("MockTestDetail.PageComponent");
   const router = useRouter();
   const { mockTestDetail, isFetching, isLoading } = useMockTestDetail();
   const { isInCart, addItem, toggleItem } = useCart();
@@ -35,6 +37,16 @@ const useContainer = () => {
 
   const inCart = mounted && !!product && isInCart(product.id);
 
+  /** "What's included" checklist for the purchase card. */
+  const includedItems = useMemo(() => {
+    if (!mockTestDetail) return [];
+    const items = [t("papers_count", { count: mockTestDetail.quizzes.length })];
+    if (mockTestDetail.questionCount > 0) {
+      items.push(t("questions_count", { count: mockTestDetail.questionCount }));
+    }
+    return items;
+  }, [mockTestDetail, t]);
+
   const handleBuyNow = useCallback(() => {
     if (!product) return;
     addItem(product);
@@ -50,6 +62,7 @@ const useContainer = () => {
     isFetching,
     isLoading,
     inCart,
+    includedItems,
     handleBuyNow,
     handleToggleCart,
   };

@@ -354,6 +354,16 @@
       "back": "၁၅ စက္ကန့် နောက်ပြန်",
       "forward": "၁၅ စက္ကန့် ရှေ့ကျော်",
       "close": "ပလေယာ ပိတ်မည်"
+    },
+    "DetailPurchaseCard": {
+      "buy_now": "ယခု ဝယ်ယူမည်",
+      "add_to_cart": "ခြင်းထဲထည့်မည်",
+      "in_cart": "ခြင်းထဲတွင်ရှိသည်",
+      "whats_included": "ပါဝင်သည်များ",
+      "percent_off": "{pct}% လျှော့စျေး"
+    },
+    "MobilePurchaseBar": {
+      "buy_now": "ယခု ဝယ်ယူမည်"
     }
   },
   "Blogs": {
@@ -623,7 +633,10 @@
       "add_to_cart": "ခြင်းထဲထည့်မည်",
       "in_cart": "ခြင်းထဲတွင်ရှိသည်",
       "whats_included": "ပါဝင်သည်များ",
-      "share_course": "ဤသင်တန်းကို မျှဝေမည်"
+      "share_course": "ဤသင်တန်းကို မျှဝေမည်",
+      "about_course": "ဤသင်တန်းအကြောင်း",
+      "expand_all": "အားလုံးဖွင့်မည်",
+      "collapse_all": "အားလုံးပိတ်မည်"
     }
   },
   "MockTestDetail": {
@@ -637,7 +650,10 @@
       "add_to_cart": "ခြင်းထဲထည့်မည်",
       "in_cart": "ခြင်းထဲတွင်ရှိသည်",
       "included_papers": "ပါဝင်သော မေးခွန်းဟောင်းများ",
-      "level": "အဆင့်"
+      "level": "အဆင့်",
+      "about_test": "ဤစာမေးပွဲအကြောင်း",
+      "papers_count": "{count, plural, one {မေးခွန်းဟောင်း # စုံ} other {မေးခွန်းဟောင်း # စုံ}}",
+      "questions_count": "{count, plural, one {မေးခွန်း # ခု} other {မေးခွန်း # ခု}}"
     }
   },
   "Profile": {

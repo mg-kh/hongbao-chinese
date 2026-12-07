@@ -354,6 +354,16 @@
       "back": "Back 15 seconds",
       "forward": "Forward 15 seconds",
       "close": "Close player"
+    },
+    "DetailPurchaseCard": {
+      "buy_now": "Buy Now",
+      "add_to_cart": "Add to cart",
+      "in_cart": "In cart",
+      "whats_included": "What's included",
+      "percent_off": "{pct}% off"
+    },
+    "MobilePurchaseBar": {
+      "buy_now": "Buy Now"
     }
   },
   "Blogs": {
@@ -623,7 +633,10 @@
       "add_to_cart": "Add to cart",
       "in_cart": "In cart",
       "whats_included": "What's included",
-      "share_course": "Share this course"
+      "share_course": "Share this course",
+      "about_course": "About this course",
+      "expand_all": "Expand all",
+      "collapse_all": "Collapse all"
     }
   },
   "MockTestDetail": {
@@ -637,7 +650,10 @@
       "add_to_cart": "Add to cart",
       "in_cart": "In cart",
       "included_papers": "Old questions",
-      "level": "Level"
+      "level": "Level",
+      "about_test": "About this test",
+      "papers_count": "{count, plural, one {# old question set} other {# old question sets}}",
+      "questions_count": "{count, plural, one {# question} other {# questions}}"
     }
   },
   "Profile": {
