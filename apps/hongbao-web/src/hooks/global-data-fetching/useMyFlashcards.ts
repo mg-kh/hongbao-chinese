@@ -15,10 +15,11 @@ export type TCardCategory = {
   name: string;
 };
 
-/** The user's spaced-repetition state for a card; `null` = never reviewed. */
+/** The user's FSRS state for a card; `null` = never reviewed. */
 export type TCardReview = {
   interval: number;
-  ease: number;
+  stability: number; // days until recall chance falls to 90%
+  difficulty: number; // 1 (easy) - 10 (hard)
   reps: number;
   lapses: number;
   lastRating: TCardReviewRating | null;

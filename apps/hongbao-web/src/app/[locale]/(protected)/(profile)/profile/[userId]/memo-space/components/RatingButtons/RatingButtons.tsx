@@ -5,8 +5,7 @@ import type { TCardReview } from "@/hooks/global-data-fetching/useMyFlashcards";
 import { cn } from "@/utils/cn";
 import {
   CARD_REVIEW_RATINGS,
-  newCardSchedule,
-  nextReviewInterval,
+  previewCardReview,
   type TCardReviewRating,
 } from "@repo/shared";
 import {
@@ -56,7 +55,7 @@ interface Props {
 
 /**
  * Again / Hard / Good / Easy, each showing when the card would appear again
- * (computed with the same scheduler the API saves with). Keys 1-4.
+ * (computed with the same FSRS scheduler the API saves with). Keys 1-4.
  */
 const RatingButtons: React.FC<Props> = ({
   review,
@@ -66,7 +65,7 @@ const RatingButtons: React.FC<Props> = ({
   className,
 }) => {
   const t = useTranslations("Profile.MemoSpace");
-  const schedule = review ?? newCardSchedule();
+  const preview = previewCardReview(review);
 
   return (
     <div className={cn("grid grid-cols-4 gap-2", className)}>
@@ -91,7 +90,7 @@ const RatingButtons: React.FC<Props> = ({
             </span>
             <span className="text-[10px]! opacity-60! tabular-nums!">
               {formatInterval(
-                nextReviewInterval(schedule, rating),
+                preview[rating].interval,
                 (key, values) => t(`interval.${key}`, values),
               )}
               {!compact && ` · ${i + 1}`}

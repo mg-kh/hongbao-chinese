@@ -1,12 +1,13 @@
 // Spaced-repetition state of one card for one user (Flashcards + Memo Space).
-// No row = the card is new to the user. The schedule itself is computed by
-// `scheduleCardReview` in @repo/shared.
+// No row = the card is new to the user. The schedule itself is computed with
+// FSRS-6 by `scheduleCardReview` in @repo/shared.
 model CardReview {
   id             String    @id @default(uuid())
   userId         String
   cardId         String
   interval       Int       @default(0) // days until due again
-  ease           Float     @default(2.5)
+  stability      Float // FSRS: days until recall chance falls to 90%
+  difficulty     Float // FSRS: 1 (easy) - 10 (hard)
   reps           Int       @default(0) // successful reviews in a row
   lapses         Int       @default(0) // "again" after the card was learned
   lastRating     String? // again | hard | good | easy

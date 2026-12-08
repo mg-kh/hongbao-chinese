@@ -1,9 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import {
-  newCardSchedule,
-  scheduleCardReview,
-  type TReviewCard,
-} from '@repo/shared';
+import { scheduleCardReview, type TReviewCard } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
 import { activeEnrollmentWhere } from '../../utils/enrollment';
 import { successResponse } from '../../utils/response';
@@ -11,7 +7,8 @@ import { withErrorHandling } from '../../utils/withErrorHandling';
 
 export const cardReviewSelect = {
   interval: true,
-  ease: true,
+  stability: true,
+  difficulty: true,
   reps: true,
   lapses: true,
   lastRating: true,
@@ -42,11 +39,8 @@ export class ClientCardReviewService {
       if (!card) throw new NotFoundException('Card not found');
 
       const now = new Date();
-      const next = scheduleCardReview(
-        card.reviews[0] ?? newCardSchedule(),
-        rating,
-        now,
-      );
+      // FSRS-6; no saved review = a new card
+      const next = scheduleCardReview(card.reviews[0] ?? null, rating, now);
       const data = {
         ...next,
         lastRating: rating,

@@ -7,7 +7,6 @@ import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   CARD_REVIEW_RATINGS,
-  newCardSchedule,
   nextReviewInterval,
   type TCardReviewRating,
 } from "@repo/shared";
@@ -33,7 +32,7 @@ const useContainer = ({ card, onClose, onOpenMap }: Params) => {
 
   const rate = (rating: TCardReviewRating) => {
     if (!card) return;
-    const days = nextReviewInterval(card.review ?? newCardSchedule(), rating);
+    const days = nextReviewInterval(card.review, rating);
     const message =
       days <= 0
         ? t("rated_now", { word: card.cnWord })

@@ -69,7 +69,8 @@ Table CardReview {
   userId String [not null]
   cardId String [not null]
   interval Int [not null, default: 0]
-  ease Float [not null, default: 2.5]
+  stability Float [not null]
+  difficulty Float [not null]
   reps Int [not null, default: 0]
   lapses Int [not null, default: 0]
   lastRating String
