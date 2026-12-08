@@ -1,11 +1,12 @@
 import { useCompletedQuizzes } from "@/hooks/global-data-fetching/useCompletedQuizzes";
 import { useCompletedVideos } from "@/hooks/global-data-fetching/useCompletedVideos";
 import useLearnCourseDetail from "@/hooks/global-data-fetching/useLearnCourseDetail";
+import { useLocalStorage } from "@mantine/hooks";
 import { useParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 type TItem = { id: string; isCompleted?: boolean };
-type TLessonStats = { done: number; total: number; isDone: boolean };
+export type TLessonStats = { done: number; total: number; isDone: boolean };
 
 const useContainer = () => {
   const { courseId, userId, videoId, quizId } = useParams<{
@@ -14,7 +15,11 @@ const useContainer = () => {
     videoId?: string;
     quizId?: string;
   }>();
-  const [expandSidbar, setExpendSidebar] = useState(true);
+  // remembered per browser so a collapsed sidebar stays collapsed between lessons/visits
+  const [expandSidbar, setExpendSidebar] = useLocalStorage<boolean>({
+    key: "learn-course-navigator-expanded",
+    defaultValue: true,
+  });
   const { courseDetail, isLoading } = useLearnCourseDetail();
   const { completedSet: completedVideoSet, isVideoCompleted } =
     useCompletedVideos();
@@ -99,6 +104,37 @@ const useContainer = () => {
     )?.id;
   }, [courseDetail, videoId, quizId]);
 
+  // Auto-expand the lesson containing the active video/quiz. Kept additive
+  // (never removes an id) so navigating doesn't collapse lessons the user
+  // opened manually. The open is deferred to a rAF tick - toggling Accordion's `value` in the very same
+  // commit that mounts its panel content trips Mantine's height
+  // measurement and leaves the panel visually collapsed at height:0.
+  const [openLessons, setOpenLessons] = useState<string[]>([]);
+  useEffect(() => {
+    if (!activeLessonId) return;
+    const id = requestAnimationFrame(() => {
+      setOpenLessons((prev) =>
+        prev.includes(activeLessonId) ? prev : [...prev, activeLessonId],
+      );
+    });
+    return () => cancelAnimationFrame(id);
+  }, [activeLessonId]);
+
+  /** Collapsed rail -> full sidebar, optionally opening a specific lesson. */
+  const expandSidebar = useCallback(
+    (lessonId?: string) => {
+      setExpendSidebar(true);
+      if (!lessonId) return;
+      // Defer to the next frame: the Accordion mounts in this commit (see note above).
+      requestAnimationFrame(() => {
+        setOpenLessons((prev) =>
+          prev.includes(lessonId) ? prev : [...prev, lessonId],
+        );
+      });
+    },
+    [setExpendSidebar],
+  );
+
   return {
     expandSidbar,
     setExpendSidebar,
@@ -113,6 +149,9 @@ const useContainer = () => {
     isVideoCompleted,
     isQuizCompleted,
     activeLessonId,
+    openLessons,
+    setOpenLessons,
+    expandSidebar,
   };
 };
 

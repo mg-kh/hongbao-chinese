@@ -1105,7 +1105,8 @@
       "final_assessment": "Final Assessment",
       "open_course_content": "Open course content",
       "course_content": "Course content",
-      "show_course_menu": "Show course menu"
+      "show_course_menu": "Show course menu",
+      "hide_course_menu": "Hide course menu"
     },
     "Video": {
       "not_found_title": "Video not found",

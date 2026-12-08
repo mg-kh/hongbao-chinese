@@ -2,9 +2,9 @@
 
 import {
   Accordion,
+  ActionIcon,
   Badge,
   Box,
-  Burger,
   Drawer,
   Group,
   Paper,
@@ -18,10 +18,11 @@ import {
   CheckCircleIcon,
   ListBulletsIcon,
   SealQuestionIcon,
+  SidebarSimpleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import CollapsedRail from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseNavigator/components/CollapsedRail/CollapsedRail";
 import NavItem from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseNavigator/components/NavItem/NavItem";
 import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseNavigator/useContainer";
 
@@ -39,29 +40,13 @@ const CourseNavigator = () => {
     isVideoCompleted,
     isQuizCompleted,
     activeLessonId,
+    openLessons,
+    setOpenLessons,
+    expandSidebar,
   } = useContainer();
   const t = useTranslations("Learn.Navigator");
   const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
     useDisclosure(false);
-
-  // Auto-expand the lesson containing the active video/quiz. Kept additive
-  // (never removes an id) so navigating doesn't collapse lessons the user
-  // opened manually. Seeded synchronously when possible (data already
-  // cached) so it renders already-open instead of animating open on mount;
-  // the effect below covers later navigations. Both paths defer the actual
-  // open to a rAF tick - toggling Accordion's `value` in the very same
-  // commit that mounts its panel content trips Mantine's height
-  // measurement and leaves the panel visually collapsed at height:0.
-  const [openLessons, setOpenLessons] = useState<string[]>([]);
-  useEffect(() => {
-    if (!activeLessonId) return;
-    const id = requestAnimationFrame(() => {
-      setOpenLessons((prev) =>
-        prev.includes(activeLessonId) ? prev : [...prev, activeLessonId],
-      );
-    });
-    return () => cancelAnimationFrame(id);
-  }, [activeLessonId]);
 
   const videoHref = (id?: string) =>
     `/profile/${userId}/learn/${courseId}/video/${id}`;
@@ -69,7 +54,7 @@ const CourseNavigator = () => {
     `/profile/${userId}/learn/${courseId}/quiz/${id}`;
 
   /** Gradient course header + progress bar. */
-  const header = (withBurger: boolean) => (
+  const header = (withCollapse: boolean) => (
     <Stack
       gap={14}
       p={18}
@@ -98,13 +83,20 @@ const CourseNavigator = () => {
             {courseDetail?.title}
           </Text>
         </Stack>
-        {withBurger && (
-          <Burger
-            opened={expandSidbar}
-            onClick={() => setExpendSidebar((prev) => !prev)}
-            size="sm"
-            color="white"
-          />
+        {withCollapse && (
+          <Tooltip label={t("hide_course_menu")} position="bottom" withArrow>
+            <ActionIcon
+              variant="subtle"
+              color="white"
+              size={32}
+              radius="md"
+              onClick={() => setExpendSidebar(false)}
+              aria-label={t("hide_course_menu")}
+              className="shrink-0! text-white! bg-white/10! hover:bg-white/20! transition-colors! duration-200!"
+            >
+              <SidebarSimpleIcon size={18} weight="bold" />
+            </ActionIcon>
+          </Tooltip>
         )}
       </Group>
 
@@ -142,6 +134,7 @@ const CourseNavigator = () => {
         radius={14}
         chevronPosition="right"
         classNames={{
+          root: "flex! flex-col! gap-1.5!",
           content: "px-2! pb-2!",
           control: "rounded-xl! hover:bg-hongbao-cream-50/70!",
         }}
@@ -360,20 +353,14 @@ const CourseNavigator = () => {
           </Box>
         </Paper>
       ) : (
-        <Paper
-          withBorder
-          bdrs={14}
-          p={6}
-          className="hidden! lg:block! border-gray-200! shadow-sm!"
-        >
-          <Tooltip label={t("show_course_menu")} position="right">
-            <Burger
-              opened={expandSidbar}
-              onClick={() => setExpendSidebar((prev) => !prev)}
-              size="sm"
-            />
-          </Tooltip>
-        </Paper>
+        <CollapsedRail
+          lessons={courseDetail?.lessons}
+          hasFinalAssessment={(courseDetail?.quizzes?.length || 0) > 0}
+          progress={progress}
+          lessonStats={lessonStats}
+          activeLessonId={activeLessonId}
+          onExpand={expandSidebar}
+        />
       )}
     </>
   );

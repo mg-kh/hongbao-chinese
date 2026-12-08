@@ -1105,7 +1105,8 @@
       "final_assessment": "နောက်ဆုံး အကဲဖြတ်စာမေးပွဲ",
       "open_course_content": "သင်တန်း အကြောင်းအရာကို ဖွင့်မည်",
       "course_content": "သင်တန်း အကြောင်းအရာ",
-      "show_course_menu": "သင်တန်း မီနူးကို ပြမည်"
+      "show_course_menu": "သင်တန်း မီနူးကို ပြမည်",
+      "hide_course_menu": "သင်တန်း မီနူးကို ဖျောက်မည်"
     },
     "Video": {
       "not_found_title": "ဗီဒီယို ရှာမတွေ့ပါ",
