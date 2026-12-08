@@ -326,6 +326,10 @@
       "for_months": "for {count} months"
     },
     "PurchaseOrderCard": {
+      "copy_order_no": "Copy order no",
+      "order_no_copied": "Copied",
+      "order_no": "Order no",
+      "ordered_at": "Ordered at",
       "txn": "Txn {number}",
       "no_payment_info": "No payment info",
       "type_course": "Course",
@@ -938,6 +942,7 @@
       "coming_soon_description": "Account preferences and notification controls will live here."
     },
     "PurchaseHistory": {
+      "status_filter_label": "Order status",
       "title": "Purchase history",
       "breadcrumb_profile": "Profile",
       "go_to_shop": "Go to shop",
@@ -947,7 +952,6 @@
         "all": "You haven't placed any orders yet.",
         "pending": "Nothing is waiting for review.",
         "approved": "No active purchases right now.",
-        "expired": "Nothing has expired.",
         "cancelled": "No declined orders.",
         "date_range": "No orders in this date range."
       },
@@ -960,13 +964,11 @@
       "status": {
         "pending": "Under review",
         "approved": "Active",
-        "cancelled": "Declined",
-        "expired": "Expired"
+        "cancelled": "Declined"
       },
       "OrderCard": {
         "buy_again": "Buy again",
         "start_learning": "Start learning",
-        "renew_access": "Renew access",
         "try_again": "Try again"
       },
       "Timeline": {
@@ -979,9 +981,7 @@
         "order_declined": "Order declined",
         "see_reason": "See the reason above",
         "not_verified": "The transfer couldn't be verified",
-        "payment_confirmed": "Payment confirmed",
-        "access_ended": "Access ended",
-        "access_active": "Access active"
+        "payment_confirmed": "Payment confirmed"
       }
     },
     "Coupons": {

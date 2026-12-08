@@ -27,8 +27,6 @@ const useContainer = () => {
   const filters: { value: OrderFilter; label: string; count: number }[] = [
     { value: "ALL", label: t("filter_all"), count: stats.total },
     { value: "PENDING", label: t("status.pending"), count: stats.pending },
-    { value: "APPROVED", label: t("status.approved"), count: stats.approved },
-    { value: "EXPIRED", label: t("status.expired"), count: stats.expired },
     {
       value: "CANCELLED",
       label: t("status.cancelled"),

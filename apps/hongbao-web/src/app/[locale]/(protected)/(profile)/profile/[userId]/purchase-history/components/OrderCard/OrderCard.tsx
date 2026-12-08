@@ -23,7 +23,12 @@ const OrderCard: React.FC<Props> = ({ order }) => {
   return (
     <PurchaseOrderCard
       order={order}
-      badge={<OrderStatusBadge status={order.status} size="sm" />}
+      badge={
+        // No chip for approved orders: they're simply part of the record.
+        order.status !== "APPROVED" && (
+          <OrderStatusBadge status={order.status} size="sm" />
+        )
+      }
       surfaceClassName={
         (statusMeta[order.status] ?? statusMeta.PENDING).surface
       }

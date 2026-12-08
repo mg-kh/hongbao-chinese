@@ -1,6 +1,15 @@
 "use client";
 
-import { Box, Collapse, Paper, Text, UnstyledButton } from "@mantine/core";
+import {
+  ActionIcon,
+  Box,
+  Collapse,
+  CopyButton,
+  Paper,
+  Text,
+  Tooltip,
+  UnstyledButton,
+} from "@mantine/core";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -8,6 +17,8 @@ import {
 } from "@/components/icons/productTypeIcons";
 import {
   CaretDownIcon,
+  CheckIcon,
+  CopyIcon,
   CreditCardIcon,
   InfoIcon,
   TicketIcon,
@@ -68,7 +79,7 @@ interface Props {
   order: TPurchaseCardOrder;
   /** Status badge - wording differs between customer and admin views. */
   badge: React.ReactNode;
-  /** Line under the order number; defaults to the order date. */
+  /** Value of the "Ordered at" row; defaults to the order date. */
   subtitle?: React.ReactNode;
   /** Order-level actions next to the total (e.g. Approve / Reject). */
   action?: React.ReactNode;
@@ -108,20 +119,55 @@ const PurchaseOrderCard: React.FC<Props> = ({
       {/* ---------- always-visible summary ---------- */}
       <Box className="px-3! pt-3! pb-2.5! sm:px-4!">
         <div className="flex items-start justify-between gap-2">
-          <Box className="min-w-0!">
-            <Text
-              size="sm"
-              fw={700}
-              lh="var(--hb-lh-tight)"
-              className="font-mono! tracking-tight! text-gray-900! select-all!"
-              lineClamp={1}
-            >
-              {order.reference}
+          {/* label | ":" | value grid so both colons line up */}
+          <div className="grid min-w-0 grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-1.5 gap-y-0.5">
+            <Text size="xs" c="gray.5" className="whitespace-nowrap!">
+              {t("order_no")}
             </Text>
-            <Text size="11px" c="gray.5" lineClamp={1}>
+            <Text size="xs" c="gray.5">
+              :
+            </Text>
+            <div className="flex min-w-0 items-center gap-1">
+              <Text
+                size="sm"
+                fw={700}
+                lh="var(--hb-lh-tight)"
+                className="font-mono! tracking-tight! text-gray-900! select-all!"
+                lineClamp={1}
+              >
+                {order.reference}
+              </Text>
+              <CopyButton value={order.reference} timeout={1500}>
+                {({ copied, copy }) => (
+                  <Tooltip
+                    label={copied ? t("order_no_copied") : t("copy_order_no")}
+                    withArrow
+                  >
+                    <ActionIcon
+                      variant="subtle"
+                      color={copied ? "green" : "gray"}
+                      size="sm"
+                      onClick={copy}
+                      aria-label={t("copy_order_no")}
+                      className="shrink-0!"
+                    >
+                      {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                    </ActionIcon>
+                  </Tooltip>
+                )}
+              </CopyButton>
+            </div>
+
+            <Text size="xs" c="gray.5" className="whitespace-nowrap!">
+              {t("ordered_at")}
+            </Text>
+            <Text size="xs" c="gray.5">
+              :
+            </Text>
+            <Text size="xs" c="gray.7" lineClamp={1}>
               {subtitle ?? format(new Date(order.createdAt), "d MMM yyyy")}
             </Text>
-          </Box>
+          </div>
           <Box className="shrink-0!">{badge}</Box>
         </div>
 

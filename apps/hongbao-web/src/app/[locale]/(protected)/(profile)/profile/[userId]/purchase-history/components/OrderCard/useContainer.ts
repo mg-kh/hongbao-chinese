@@ -22,9 +22,6 @@ const useContainer = (order: TPurchaseOrder) => {
         variant: "filled",
       };
     }
-    if (order.status === "EXPIRED") {
-      return { label: t("renew_access"), href: "/shop", variant: "filled" };
-    }
     if (order.status === "CANCELLED") {
       return { label: t("try_again"), href: "/shop", variant: "filled" };
     }

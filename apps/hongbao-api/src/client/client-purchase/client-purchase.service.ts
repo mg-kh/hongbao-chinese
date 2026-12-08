@@ -258,23 +258,6 @@ export class ClientPurchaseService {
     return withErrorHandling(async () => {
       const { page, limit, status, start_date, end_date } = query;
 
-      // An approved order is "active" while an active enrollment still points
-      // at it. Renewals overwrite Enrollment.orderNo, so an order whose access
-      // ran out (or was superseded by a renewal) counts as expired.
-      const activeEnrollments = await this.prisma.enrollment.findMany({
-        where: { userId, ...activeEnrollmentWhere() },
-        select: { orderNo: true },
-        distinct: ['orderNo'],
-      });
-      const activeOrderNos = activeEnrollments.map((e) => e.orderNo);
-
-      const statusWhere: Record<OrderStatus, Prisma.PurchaseWhereInput> = {
-        PENDING: { status: 'PENDING' },
-        APPROVED: { status: 'APPROVED', orderNo: { in: activeOrderNos } },
-        EXPIRED: { status: 'APPROVED', orderNo: { notIn: activeOrderNos } },
-        CANCELLED: { status: 'CANCELLED' },
-      };
-
       // User + date range. The status filter is layered on top, so the
       // per-status counts don't depend on the selected tab.
       const baseWhere: Prisma.PurchaseWhereInput = {
@@ -291,11 +274,11 @@ export class ClientPurchaseService {
         }),
       };
       const withStatus = (s: OrderStatus): Prisma.PurchaseWhereInput => ({
-        AND: [baseWhere, statusWhere[s]],
+        AND: [baseWhere, { status: s }],
       });
       const where = status ? withStatus(status) : baseWhere;
 
-      const [items, total, all, pending, approved, expired, cancelled] =
+      const [items, total, all, pending, approved, cancelled] =
         await this.prisma.$transaction([
           this.prisma.purchase.findMany({
             where,
@@ -308,19 +291,12 @@ export class ClientPurchaseService {
           this.prisma.purchase.count({ where: baseWhere }),
           this.prisma.purchase.count({ where: withStatus('PENDING') }),
           this.prisma.purchase.count({ where: withStatus('APPROVED') }),
-          this.prisma.purchase.count({ where: withStatus('EXPIRED') }),
           this.prisma.purchase.count({ where: withStatus('CANCELLED') }),
         ]);
 
-      const activeSet = new Set(activeOrderNos);
-      const toOrderStatus = (p: (typeof items)[number]): OrderStatus => {
-        if (p.status !== 'APPROVED') return p.status;
-        return activeSet.has(p.orderNo) ? 'APPROVED' : 'EXPIRED';
-      };
-
       return successResponse({
         data: {
-          items: items.map((p) => ({ ...p, orderStatus: toOrderStatus(p) })),
+          items,
           page,
           limit,
           total,
@@ -329,7 +305,6 @@ export class ClientPurchaseService {
             ALL: all,
             PENDING: pending,
             APPROVED: approved,
-            EXPIRED: expired,
             CANCELLED: cancelled,
           },
         },

@@ -52,14 +52,12 @@ export type CreateClientPurchaseRequest = z.input<
 >;
 
 /**
- * Customer-facing order status for `purchase/my-purchases`. Not a DB enum:
- * APPROVED / EXPIRED split approved purchases by whether the order still
- * grants access; PENDING / CANCELLED match the DB status.
+ * Order status filter for `purchase/my-purchases`. Purchase history is a
+ * record of what was bought, so it mirrors the DB purchase status as-is.
  */
 export const OrderStatus = {
   PENDING: "PENDING",
   APPROVED: "APPROVED",
-  EXPIRED: "EXPIRED",
   CANCELLED: "CANCELLED",
 } as const;
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];

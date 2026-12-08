@@ -16,7 +16,7 @@ import {
 
 const toOrder = (p: TMyPurchase): TPurchaseOrder => ({
   ...toPurchaseCardOrder(p),
-  status: p.orderStatus,
+  status: p.status,
   paidAt: p.paidAt,
   updatedAt: p.updatedAt,
 });
@@ -81,7 +81,6 @@ const usePurchaseOrders = () => {
     pending: data?.counts?.PENDING ?? 0,
     approved: data?.counts?.APPROVED ?? 0,
     cancelled: data?.counts?.CANCELLED ?? 0,
-    expired: data?.counts?.EXPIRED ?? 0,
   };
 
   return {
