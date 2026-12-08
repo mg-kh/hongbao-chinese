@@ -3,8 +3,8 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import { TLessonListRes } from "../../types/lessons.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import { TLessonListRes } from "@/app/[locale]/(dashboard)/dashboard/assets/lessons/types/lessons.type";
 
 type TLessonFilter = { courseId: string | null };
 

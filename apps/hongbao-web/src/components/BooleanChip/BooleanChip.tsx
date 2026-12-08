@@ -1,5 +1,5 @@
 import React from "react";
-import InfoChip, { ChipTone, InfoChipProps } from "./InfoChip";
+import InfoChip, { ChipTone, InfoChipProps } from "@/components/InfoChip/InfoChip";
 
 interface Props extends Omit<InfoChipProps, "tone" | "children"> {
   value: boolean | null | undefined;

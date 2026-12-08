@@ -8,9 +8,9 @@ import { CalendarDotIcon, ListNumbersIcon } from "@phosphor-icons/react";
 import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
 import React from "react";
-import MockTestAccessState from "./components/MockTestAccessState/MockTestAccessState";
-import QuestionSetItem from "./components/QuestionSetItem/QuestionSetItem";
-import useContainer from "./useContainer";
+import MockTestAccessState from "@/app/[locale]/(protected)/(profile)/profile/[userId]/mock-tests/[mockTestId]/components/MockTestDetailPage/components/MockTestAccessState/MockTestAccessState";
+import QuestionSetItem from "@/app/[locale]/(protected)/(profile)/profile/[userId]/mock-tests/[mockTestId]/components/MockTestDetailPage/components/QuestionSetItem/QuestionSetItem";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/mock-tests/[mockTestId]/components/MockTestDetailPage/useContainer";
 
 const MockTestDetailPage: React.FC = () => {
   const {

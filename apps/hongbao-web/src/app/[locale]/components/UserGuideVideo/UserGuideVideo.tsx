@@ -18,7 +18,7 @@ import {
   defaultLayoutIcons,
 } from "@vidstack/react/player/layouts/default";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/UserGuideVideo/useContainer";
 
 /**
  * Plays the videos flagged "Show on home page" in Dashboard > General >

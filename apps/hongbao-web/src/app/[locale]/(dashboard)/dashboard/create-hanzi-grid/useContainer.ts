@@ -3,11 +3,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import useDb from "./hooks/useDb";
+import useDb from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/hooks/useDb";
 import {
   CreateHanziGridSchema,
   FormField,
-} from "./schemas/CreateHanziGridSchema";
+} from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
 
 const useContainer = () => {
   const { db, getData } = useDb();

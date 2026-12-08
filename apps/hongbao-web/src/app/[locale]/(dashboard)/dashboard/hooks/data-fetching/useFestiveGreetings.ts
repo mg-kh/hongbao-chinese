@@ -1,5 +1,5 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TFestiveGreetingRes } from "../../general/types/general.type";
+import { TFestiveGreetingRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
 
 const useFestiveGreetings = () => {
   const { data, isLoading, isFetching } = useApiQuery<

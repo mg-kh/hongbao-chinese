@@ -1,7 +1,7 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { map } from "lodash";
 import { useMemo } from "react";
-import { TMockTestRes } from "../../assets/mock-tests/types/mock-test.type";
+import { TMockTestRes } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/mock-test.type";
 
 const useMockTests = () => {
   const {

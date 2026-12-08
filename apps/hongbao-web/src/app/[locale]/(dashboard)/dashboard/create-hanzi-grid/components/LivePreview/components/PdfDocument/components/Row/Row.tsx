@@ -2,7 +2,7 @@ import { RowField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid
 import { Path, Svg, Text, View } from "@react-pdf/renderer";
 import HanziWriter from "hanzi-writer";
 import React, { useEffect, useState } from "react";
-import style from "../../pdf.style";
+import style from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/pdf.style";
 
 type StrokeMap = Record<string, string[]>;
 const columnCount = 15;

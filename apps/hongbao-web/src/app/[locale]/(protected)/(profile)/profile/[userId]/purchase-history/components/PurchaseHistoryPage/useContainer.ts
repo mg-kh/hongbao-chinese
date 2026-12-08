@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { OrderFilter } from "../../../types/purchase-history.type";
-import usePurchaseOrders from "../../hooks/usePurchaseOrders";
+import { OrderFilter } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
+import usePurchaseOrders from "@/app/[locale]/(protected)/(profile)/profile/[userId]/purchase-history/hooks/usePurchaseOrders";
 
 const useContainer = () => {
   const {

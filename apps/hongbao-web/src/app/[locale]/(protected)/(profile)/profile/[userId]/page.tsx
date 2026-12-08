@@ -21,9 +21,9 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import StatTile from "./components/StatTile/StatTile";
-import UserInfo from "./components/UserInfo/UserInfo";
-import { buildReviewQueue } from "./memo-space/review";
+import StatTile from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/StatTile/StatTile";
+import UserInfo from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/UserInfo/UserInfo";
+import { buildReviewQueue } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/memo-space/review";
 
 /** Small heading that groups a row of related tiles. */
 const StatGroupLabel: React.FC<{ children: React.ReactNode }> = ({

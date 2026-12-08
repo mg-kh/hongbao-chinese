@@ -11,9 +11,9 @@ import {
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconX } from "@tabler/icons-react";
-import LoaderComponent from "../LoaderComponent/LoaderComponent";
-import DeleteDialog from "../Modals/DeleteDialog/DeleteDialog";
-import { DeleteDialogFromDrawerAtom } from "./store/edit-drawer-frame.store";
+import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
+import DeleteDialog from "@/components/Modals/DeleteDialog/DeleteDialog";
+import { DeleteDialogFromDrawerAtom } from "@/components/EditDrawerFrame/store/edit-drawer-frame.store";
 
 interface Props {
   children: React.ReactNode;

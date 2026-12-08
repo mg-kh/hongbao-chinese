@@ -43,7 +43,9 @@ export const toHttpException = (error: unknown): HttpException => {
       case 'P2003':
         return new BadRequestException('Invalid reference to related record');
       default:
-        return new BadRequestException(error.message);
+        // Prisma messages can contain query/schema details; keep them in
+        // `cause` for logs instead of sending them to the client.
+        return new BadRequestException('Invalid request', { cause: error });
     }
   }
 

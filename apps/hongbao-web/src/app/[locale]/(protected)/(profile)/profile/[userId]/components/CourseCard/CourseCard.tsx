@@ -12,7 +12,7 @@ import {
   XCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import useContainer, { TMetaKind } from "./useContainer";
+import useContainer, { TMetaKind } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/CourseCard/useContainer";
 
 interface Props {
   data: TMyCourse;

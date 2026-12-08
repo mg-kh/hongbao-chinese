@@ -17,13 +17,13 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import ExampleSample from "./components/FeatureSamples/ExampleSample";
-import FlashMapSample from "./components/FeatureSamples/FlashMapSample";
-import MemoSpaceSample from "./components/FeatureSamples/MemoSpaceSample";
-import PinyinSample from "./components/FeatureSamples/PinyinSample";
-import StrokeSample from "./components/FeatureSamples/StrokeSample";
-import FlashcardHero from "./components/FlashcardHero/FlashcardHero";
-import useContainer from "./useContainer";
+import ExampleSample from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/ExampleSample/ExampleSample";
+import FlashMapSample from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/FlashMapSample/FlashMapSample";
+import MemoSpaceSample from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/MemoSpaceSample/MemoSpaceSample";
+import PinyinSample from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/PinyinSample/PinyinSample";
+import StrokeSample from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/StrokeSample/StrokeSample";
+import FlashcardHero from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FlashcardHero/FlashcardHero";
+import useContainer from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const t = useTranslations("FlashcardDetail.PageComponent");

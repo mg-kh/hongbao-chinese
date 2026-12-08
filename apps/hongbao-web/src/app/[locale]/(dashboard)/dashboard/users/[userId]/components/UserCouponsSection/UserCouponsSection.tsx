@@ -13,7 +13,7 @@ import {
   Text,
 } from "@mantine/core";
 import { PlusIcon, TicketIcon } from "@phosphor-icons/react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserCouponsSection/useContainer";
 
 interface Props {
   userId: string;

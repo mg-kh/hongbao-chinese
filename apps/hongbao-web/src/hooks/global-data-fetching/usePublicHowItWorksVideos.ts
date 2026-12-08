@@ -1,4 +1,4 @@
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 /** Active tutorial video (Dashboard > General > How It Works Videos). */
 export type TPublicHowItWorksVideo = {

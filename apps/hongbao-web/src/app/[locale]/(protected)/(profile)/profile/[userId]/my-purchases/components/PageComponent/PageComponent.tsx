@@ -19,7 +19,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import CourseCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/CourseCard/CourseCard";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/my-purchases/components/PageComponent/useContainer";
 
 /** Message keys for the copy shown when a type filter turns up nothing. */
 const emptyByType = {

@@ -1,4 +1,4 @@
-import CheckoutPage from "./components/CheckoutPage/CheckoutPage";
+import CheckoutPage from "@/app/[locale]/shop/checkout/components/CheckoutPage/CheckoutPage";
 
 const Checkout = () => <CheckoutPage />;
 

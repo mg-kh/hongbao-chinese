@@ -5,9 +5,9 @@ import { NextResponse } from "next/server";
 import {
   getDashboardHome,
   getDashboardPaths,
-} from "./constants/dashboardAccess";
-import { routing } from "./i18n/routing";
-import { TRole } from "./types/roles";
+} from "@/constants/dashboardAccess";
+import { routing } from "@/i18n/routing";
+import { TRole } from "@/types/roles";
 
 // type TUser = {
 //   id: string;

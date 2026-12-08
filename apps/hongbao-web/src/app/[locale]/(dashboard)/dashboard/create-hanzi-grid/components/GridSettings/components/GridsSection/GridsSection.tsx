@@ -4,9 +4,9 @@ import { Accordion, ActionIcon, Box, Button, Group, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconDeviceFloppy, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
-import useDb from "../../../../hooks/useDb";
-import { FormField } from "../../../../schemas/CreateHanziGridSchema";
-import RowsFields from "./components/RowsFields/RowsFields";
+import useDb from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/hooks/useDb";
+import { FormField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
+import RowsFields from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/GridSettings/components/GridsSection/components/RowsFields/RowsFields";
 
 const GridsSection = () => {
   const { setData } = useDb();

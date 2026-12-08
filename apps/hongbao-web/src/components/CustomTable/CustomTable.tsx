@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
 import { Box, Stack, Table, TableProps, Text } from "@mantine/core";
 import { IconDatabaseOff } from "@tabler/icons-react";
 import React from "react";
-import LoaderComponent from "../LoaderComponent/LoaderComponent";
+import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 
 interface Props<T> extends TableProps {
   onTableRowClick?: (data: T) => void;

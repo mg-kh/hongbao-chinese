@@ -9,10 +9,10 @@ import { omit } from "lodash";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import useLessons from "../../../../hooks/data-fetching/useLessons";
-import useSubLessons from "../../../../hooks/data-fetching/useSubLessons";
-import { TVideoDetail } from "../../types/videos.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import useLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useLessons";
+import useSubLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useSubLessons";
+import { TVideoDetail } from "@/app/[locale]/(dashboard)/dashboard/assets/videos/types/videos.type";
 
 const schema = z.object({
   isIntroVideo: z.boolean(),

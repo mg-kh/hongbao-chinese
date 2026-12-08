@@ -12,7 +12,7 @@ import {
   defaultLayoutIcons,
 } from "@vidstack/react/player/layouts/default";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/how-it-works/components/PageComponent/useContainer";
 
 // Videos are managed in Dashboard > General > How It Works Videos.
 const PageComponent = () => {

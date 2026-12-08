@@ -2,7 +2,7 @@ import { ActionIcon, Skeleton, Text, Tooltip } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import React, { memo } from "react";
-import useContainer, { TIntensity } from "./useContainer";
+import useContainer, { TIntensity } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/LearningStreak/useContainer";
 
 /** Monday-first, matching the grid rows. */
 const DAY_LABELS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;

@@ -8,8 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
-import useFlashcards from "../../../../hooks/data-fetching/useFlashcards";
-import { TCardRes } from "../../types/card.type";
+import useFlashcards from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useFlashcards";
+import { TCardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/card/types/card.type";
 
 const schema = z.object({
   cnWord: z.string().min(1),

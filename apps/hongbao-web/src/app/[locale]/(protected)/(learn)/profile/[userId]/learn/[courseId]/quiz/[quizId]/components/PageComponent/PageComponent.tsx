@@ -17,10 +17,10 @@ import {
   SealQuestionIcon,
 } from "@phosphor-icons/react";
 import { FormProvider } from "react-hook-form";
-import QuestionCard from "./components/QuestionCard/QuestionCard";
-import QuizResult from "./components/QuizResult/QuizResult";
+import QuestionCard from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/QuestionCard";
+import QuizResult from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuizResult/QuizResult";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/useContainer";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 
 const PageComponent = () => {

@@ -1,7 +1,7 @@
 import { useAtomValue } from "jotai";
 import { useMemo, useState } from "react";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import { AttachTargetAtom } from "../../types/attach-quizzes.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import { AttachTargetAtom } from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/types/attach-quizzes.type";
 
 const useContainer = () => {
   const [search, setSearch] = useState("");

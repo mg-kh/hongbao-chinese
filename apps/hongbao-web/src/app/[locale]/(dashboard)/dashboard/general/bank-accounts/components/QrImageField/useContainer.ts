@@ -5,7 +5,7 @@ import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti } from "@/utils/notifications-helper";
 import { useState } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
-import { TBankAccountFormField } from "../EditDrawer/schema";
+import { TBankAccountFormField } from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/EditDrawer/schema";
 
 interface Props {
   form: UseFormReturn<TBankAccountFormField>;

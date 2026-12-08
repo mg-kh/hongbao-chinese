@@ -18,11 +18,11 @@ import {
   IconPlus,
   IconSearch,
 } from "@tabler/icons-react";
-import { TCardRes } from "../../types/card.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import ImportCsvModal from "../ImportCsvModal/ImportCsvModal";
+import { TCardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/card/types/card.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/EditDrawer/EditDrawer";
+import ImportCsvModal from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/ImportCsvModal/ImportCsvModal";
 import FilterBar from "@/components/FilterBar/FilterBar";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/CardPage/useContainer";
 
 const CardPage = () => {
   const {

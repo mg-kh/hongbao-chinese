@@ -8,8 +8,8 @@ import {
 } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
 import { DAILY_LESSON_QUESTION_TYPES } from "@repo/shared";
-import QuestionEngineEditor from "../../../mock-tests/components/QuestionEngineEditor/QuestionEngineEditor";
-import { TQuestionEditorConfig } from "../../../mock-tests/components/QuestionEngineEditor/types";
+import QuestionEngineEditor from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/QuestionEngineEditor";
+import { TQuestionEditorConfig } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/types";
 
 /** Daily lessons are kept light: multiple choice and true/false only. */
 const config: TQuestionEditorConfig = {

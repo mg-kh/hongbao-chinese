@@ -14,8 +14,8 @@ import { CalendarDotsIcon } from "@phosphor-icons/react";
 import dayjs from "dayjs";
 import { map } from "lodash";
 import { Controller } from "react-hook-form";
-import AttachProductSection from "../AttachProductSection/AttachProductSection";
-import useContainer from "./useContianer";
+import AttachProductSection from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/components/AttachProductSection/AttachProductSection";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/components/EditDrawer/useContianer";
 
 const DISCOUNT_TYPE_OPTIONS = [
   { label: "Percentage", value: "PERCENTAGE" },

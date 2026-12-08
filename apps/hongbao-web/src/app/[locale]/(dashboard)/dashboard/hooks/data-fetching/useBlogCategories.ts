@@ -1,7 +1,7 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { map } from "lodash";
 import { useMemo } from "react";
-import { TBlogCategoryRes } from "../../assets/blog-category/types/blog-category.type";
+import { TBlogCategoryRes } from "@/app/[locale]/(dashboard)/dashboard/assets/blog-category/types/blog-category.type";
 
 const useBlogCategories = () => {
   const {

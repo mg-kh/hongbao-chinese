@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import { TFestiveGreetingRes } from "../../../types/general.type";
+import { TFestiveGreetingRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);

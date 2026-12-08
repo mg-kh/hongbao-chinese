@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/constants/site";
 import { routing } from "@/i18n/routing";
 import type { MetadataRoute } from "next";
-import { blogListPath, blogPath, getPublicBlogs } from "./[locale]/blogs/blogs.server";
+import { blogListPath, blogPath, getPublicBlogs } from "@/app/[locale]/blogs/blogs.server";
 
 // Rebuilt at most every 5 minutes, so new posts appear without a deploy.
 export const revalidate = 300;

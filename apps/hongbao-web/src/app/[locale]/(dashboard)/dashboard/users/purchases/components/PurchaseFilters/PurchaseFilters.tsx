@@ -2,7 +2,7 @@ import FilterBar from "@/components/FilterBar/FilterBar";
 import DateRangeInput from "@/components/Inputs/DateRangeInput/DateRangeInput";
 import { TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import { TPurchaseOrders } from "../../hooks/usePurchaseOrders";
+import { TPurchaseOrders } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseOrders";
 
 type Props = Pick<
   TPurchaseOrders,

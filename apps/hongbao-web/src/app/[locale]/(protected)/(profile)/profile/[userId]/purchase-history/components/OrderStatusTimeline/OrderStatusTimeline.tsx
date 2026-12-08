@@ -2,7 +2,7 @@ import { Box, Text } from "@mantine/core";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { format } from "date-fns";
 import { useTranslations } from "next-intl";
-import { TPurchaseOrder } from "../../../types/purchase-history.type";
+import { TPurchaseOrder } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
 
 type StepState = "done" | "current" | "failed" | "upcoming";
 

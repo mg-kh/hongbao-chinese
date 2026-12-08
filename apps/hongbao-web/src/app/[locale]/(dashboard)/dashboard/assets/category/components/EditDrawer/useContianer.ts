@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { TCategoryRes } from "../../types/category.type";
+import { TCategoryRes } from "@/app/[locale]/(dashboard)/dashboard/assets/category/types/category.type";
 
 const schema = z.object({
   name: z.string().min(1),

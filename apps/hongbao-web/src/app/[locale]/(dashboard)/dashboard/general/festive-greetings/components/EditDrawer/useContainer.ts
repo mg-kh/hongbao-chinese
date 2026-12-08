@@ -7,8 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { DEFAULT_FESTIVE_GRADIENT } from "@/components/FestiveGreetingBanner/festiveColors";
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import useFestiveGreetings from "../../../../hooks/data-fetching/useFestiveGreetings";
-import { festiveGreetingFormSchema, TFestiveGreetingFormField } from "./schema";
+import useFestiveGreetings from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useFestiveGreetings";
+import { festiveGreetingFormSchema, TFestiveGreetingFormField } from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/EditDrawer/schema";
 
 // The home page reads the public greeting.
 const INVALIDATE_KEYS = ["festive_greeting", "public_festive_greeting"];

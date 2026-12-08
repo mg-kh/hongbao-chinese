@@ -27,7 +27,7 @@ import {
 } from "@vidstack/react/player/layouts/default";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/video/[videoId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const {

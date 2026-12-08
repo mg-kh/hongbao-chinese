@@ -1,4 +1,4 @@
-import { TQuestion } from "../../mock-tests/types/question.type";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/question.type";
 
 /** A daily lesson is a standalone question (no quiz) with an on/off switch. */
 export type TDailyLesson = Pick<

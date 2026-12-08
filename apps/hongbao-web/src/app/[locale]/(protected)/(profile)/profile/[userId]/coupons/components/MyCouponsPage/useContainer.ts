@@ -1,6 +1,6 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useMemo } from "react";
-import { TMyCoupon } from "../../../types/my-coupons.type";
+import { TMyCoupon } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/my-coupons.type";
 
 /** Still usable now or later; everything else is history. */
 const USABLE = new Set<TMyCoupon["status"]>(["AVAILABLE", "UPCOMING"]);

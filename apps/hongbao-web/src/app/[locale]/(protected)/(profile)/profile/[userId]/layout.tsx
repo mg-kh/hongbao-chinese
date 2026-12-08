@@ -8,7 +8,7 @@ import { BrainIcon, GearIcon, HouseSimpleIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import React from "react";
-import SideBarNavigation from "./components/SideBarNavigation/SideBarNavigation";
+import SideBarNavigation from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/SideBarNavigation/SideBarNavigation";
 
 interface Props {
   children: React.ReactNode;

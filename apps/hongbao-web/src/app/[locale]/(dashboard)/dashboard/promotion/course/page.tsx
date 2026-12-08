@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import PricingCoursePage from "./components/PricingCoursePage/PricingCoursePage";
+import PricingCoursePage from "@/app/[locale]/(dashboard)/dashboard/promotion/course/components/PricingCoursePage/PricingCoursePage";
 
 const PricingCourse = () => {
   return (

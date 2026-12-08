@@ -1,6 +1,6 @@
 "use client";
 
-import EnrollmentPage from "./components/EnrollmentPage/EnrollmentPage";
+import EnrollmentPage from "@/app/[locale]/(dashboard)/dashboard/users/enrollments/components/EnrollmentPage/EnrollmentPage";
 
 const Page = () => {
   return <EnrollmentPage />;

@@ -10,13 +10,13 @@ import { useDisclosure } from "@mantine/hooks";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FieldErrors, useForm } from "react-hook-form";
-import { TDashboardBlogRes } from "../../types/blog.type";
-import { slugify } from "../../utils/slugify";
+import { TDashboardBlogRes } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/types/blog.type";
+import { slugify } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/utils/slugify";
 import {
   BlogFormField,
   BlogFormSchema,
   emptyBlogValues,
-} from "./blog-editor-schema";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/blog-editor-schema";
 
 // Every list that can show this post, dashboard and public.
 const BLOG_QUERY_KEYS = ["blog", "public_blogs", "public_blog_detail"];

@@ -8,8 +8,8 @@ import RichTextContent from "@/components/RichTextContent/RichTextContent";
 import usePublicPrivacyPolicy from "@/hooks/global-data-fetching/usePublicPrivacyPolicy";
 import { Box, Divider, Stack, Text } from "@mantine/core";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { policySections } from "./policy.data";
-import PolicySection from "./components/PolicySection/PolicySection";
+import { policySections } from "@/app/[locale]/privacy-policy/components/PageComponent/policy.data";
+import PolicySection from "@/app/[locale]/privacy-policy/components/PageComponent/components/PolicySection/PolicySection";
 
 const PageComponent = () => {
   const t = useTranslations("PrivacyPolicy");

@@ -5,7 +5,7 @@ import {
   ShopProductType,
   TShopProduct,
   TShopProductRes,
-} from "../types/shop.type";
+} from "@/app/[locale]/shop/types/shop.type";
 
 type Filters = {
   type: "all" | ShopProductType;

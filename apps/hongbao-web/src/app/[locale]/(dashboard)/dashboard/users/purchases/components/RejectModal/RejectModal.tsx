@@ -2,7 +2,7 @@
 
 import { TPurchaseActionTarget } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseActions";
 import { Button, Group, Stack, Text, Textarea } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/RejectModal/useContainer";
 
 interface Props {
   purchase: Pick<TPurchaseActionTarget, "orderNo" | "user">;

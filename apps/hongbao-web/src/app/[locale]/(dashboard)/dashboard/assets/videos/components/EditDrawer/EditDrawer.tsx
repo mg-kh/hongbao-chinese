@@ -2,7 +2,7 @@ import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/videos/components/EditDrawer/useContainer";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";

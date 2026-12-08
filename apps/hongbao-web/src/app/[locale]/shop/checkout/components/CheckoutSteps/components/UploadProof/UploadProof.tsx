@@ -12,8 +12,8 @@ import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
 import { CaretDownIcon, UploadSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
-import { TCheckoutErrorKey } from "../../schema/checkout.schema";
-import useContainer from "./useContainer";
+import { TCheckoutErrorKey } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/schema/checkout.schema";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/UploadProof/useContainer";
 
 const UploadProof = () => {
   const t = useTranslations("Checkout.UploadProof");

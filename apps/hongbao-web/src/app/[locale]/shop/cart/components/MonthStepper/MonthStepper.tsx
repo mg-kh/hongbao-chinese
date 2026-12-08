@@ -6,7 +6,7 @@ import {
   SHOP_MAX_MONTHS,
   SHOP_MIN_MONTHS,
   clampMonths,
-} from "../../../types/shop.type";
+} from "@/app/[locale]/shop/types/shop.type";
 
 interface Props {
   value: number;

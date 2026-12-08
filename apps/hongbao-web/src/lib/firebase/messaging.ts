@@ -4,7 +4,7 @@ import {
   isSupported,
   onMessage,
 } from "firebase/messaging";
-import { app } from "./config";
+import { app } from "@/lib/firebase/config";
 
 export async function getFCMToken(
   serviceWorkerRegistration?: ServiceWorkerRegistration,

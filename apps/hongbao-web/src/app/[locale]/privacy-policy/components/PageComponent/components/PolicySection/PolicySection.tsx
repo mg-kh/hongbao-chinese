@@ -1,6 +1,6 @@
 import { List, Stack, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import type { PolicySection as PolicySectionType } from "../../policy.data";
+import type { PolicySection as PolicySectionType } from "@/app/[locale]/privacy-policy/components/PageComponent/policy.data";
 
 interface Props {
   section: PolicySectionType;

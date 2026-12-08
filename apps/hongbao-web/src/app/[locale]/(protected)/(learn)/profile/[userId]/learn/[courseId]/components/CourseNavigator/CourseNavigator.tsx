@@ -22,8 +22,8 @@ import {
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import NavItem from "./components/NavItem/NavItem";
-import useContainer from "./useContainer";
+import NavItem from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseNavigator/components/NavItem/NavItem";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseNavigator/useContainer";
 
 const CourseNavigator = () => {
   const {

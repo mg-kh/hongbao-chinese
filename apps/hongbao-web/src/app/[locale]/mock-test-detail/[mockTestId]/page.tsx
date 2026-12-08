@@ -1,4 +1,4 @@
-import PageComponent from "./components/PageComponent/PageComponent";
+import PageComponent from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/PageComponent";
 
 const page = () => {
   return <PageComponent />;

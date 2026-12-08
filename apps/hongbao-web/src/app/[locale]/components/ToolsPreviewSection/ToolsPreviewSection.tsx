@@ -1,8 +1,8 @@
 "use client";
 
 import { Paper, Stack, Tabs } from "@mantine/core";
-import StrokeStyle from "./components/StrokeStyle/StrokeStyle";
-import DailyLesson from "./components/DailyLesson/DailyLesson";
+import StrokeStyle from "@/app/[locale]/components/ToolsPreviewSection/components/StrokeStyle/StrokeStyle";
+import DailyLesson from "@/app/[locale]/components/ToolsPreviewSection/components/DailyLesson/DailyLesson";
 import { useTranslations } from "next-intl";
 
 const ToolsPreviewSection = () => {

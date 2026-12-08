@@ -23,7 +23,7 @@ import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/B
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import ArticleAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/ArticleAudioPlayer";
 import ReadingProgress from "@/app/[locale]/blogs/[slug]/components/ReadingProgress/ReadingProgress";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/blogs/[slug]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const { blog, articleRef, related, isLoading } = useContainer();

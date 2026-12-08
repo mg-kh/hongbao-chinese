@@ -1,7 +1,7 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { map } from "lodash";
 import { useMemo } from "react";
-import { TCategoryRes } from "../../assets/category/types/category.type";
+import { TCategoryRes } from "@/app/[locale]/(dashboard)/dashboard/assets/category/types/category.type";
 
 const useCategories = () => {
   const {

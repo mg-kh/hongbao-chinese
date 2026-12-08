@@ -7,7 +7,7 @@ import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { ActionIcon, Button, Flex, Stack, Text } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import useContainer from "./useContianer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/EditDrawer/useContianer";
 
 const EditDrawer = () => {
   const {

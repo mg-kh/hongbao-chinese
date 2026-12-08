@@ -1,7 +1,7 @@
 import useCart from "@/hooks/useCart";
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
-import usePublicBankAccounts from "../../hooks/usePublicBankAccounts";
+import usePublicBankAccounts from "@/app/[locale]/shop/checkout/components/CheckoutSteps/hooks/usePublicBankAccounts";
 
 const useContainer = () => {
   const { control, setValue } = useFormContext();

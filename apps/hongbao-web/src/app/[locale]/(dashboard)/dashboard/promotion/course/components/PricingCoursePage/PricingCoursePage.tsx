@@ -1,14 +1,14 @@
 "use client";
 
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Group, Stack } from "@mantine/core";
 import { IconPencil } from "@tabler/icons-react";
-import { TCourseRes } from "../../../../assets/courses/types/courses.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/promotion/course/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/promotion/course/components/PricingCoursePage/useContainer";
 
 const PricingCoursePage = () => {
   const { open, opened, courseRes, isLoading } = useContainer();

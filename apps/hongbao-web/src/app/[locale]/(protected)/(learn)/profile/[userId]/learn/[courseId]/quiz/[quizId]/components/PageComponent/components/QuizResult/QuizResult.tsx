@@ -22,7 +22,7 @@ import {
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import { reviewPromptOf } from "@/utils/quizGrading";
 import { useTranslations } from "next-intl";
-import { TGradedQuestion } from "../../types/quiz.type";
+import { TGradedQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 
 interface Props {
   graded: TGradedQuestion[];

@@ -3,8 +3,8 @@ import { showErrorNoti } from "@/utils/notifications-helper";
 import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
 import { IconUpload, IconX } from "@tabler/icons-react";
 import { UseFormReturn } from "react-hook-form";
-import { TFestiveGreetingFormField } from "../EditDrawer/schema";
-import useContainer from "./useContainer";
+import { TFestiveGreetingFormField } from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/EditDrawer/schema";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/ImageField/useContainer";
 
 const MAX_IMAGE_MB = 5;
 

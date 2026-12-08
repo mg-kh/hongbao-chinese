@@ -2,9 +2,9 @@
 
 import { Box, Flex } from "@mantine/core";
 import { FormProvider } from "react-hook-form";
-import GridSettings from "./components/GridSettings/GridSettings";
-import LivePreview from "./components/LivePreview/LivePreview";
-import useContainer from "./useContainer";
+import GridSettings from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/GridSettings/GridSettings";
+import LivePreview from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/LivePreview";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/useContainer";
 
 const CreateHanziGrid = () => {
   const { form } = useContainer();

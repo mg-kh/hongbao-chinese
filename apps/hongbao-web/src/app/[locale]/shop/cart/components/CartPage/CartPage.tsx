@@ -18,9 +18,9 @@ import {
 import { ShoppingBagIcon, StorefrontIcon } from "@phosphor-icons/react";
 import { IconArrowRight, IconLogin2, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import CartLine from "../CartLine/CartLine";
-import CartSummary from "../CartSummary/CartSummary";
-import useContainer from "./useContainer";
+import CartLine from "@/app/[locale]/shop/cart/components/CartLine/CartLine";
+import CartSummary from "@/app/[locale]/shop/cart/components/CartSummary/CartSummary";
+import useContainer from "@/app/[locale]/shop/cart/components/CartPage/useContainer";
 
 const CartPage = () => {
   const t = useTranslations("Cart.CartPage");

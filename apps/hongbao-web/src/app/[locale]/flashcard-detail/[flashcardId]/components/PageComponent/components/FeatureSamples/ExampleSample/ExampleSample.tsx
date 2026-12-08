@@ -1,6 +1,6 @@
 import { Text } from "@mantine/core";
-import SampleSpeaker from "./SampleSpeaker";
-import { SAMPLE_EXAMPLE, SAMPLE_LANG_TAG } from "./sampleData";
+import SampleSpeaker from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/SampleSpeaker/SampleSpeaker";
+import { SAMPLE_EXAMPLE, SAMPLE_LANG_TAG } from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/sampleData";
 
 /** One example sentence with the word highlighted, like a card's back. */
 const ExampleSample = () => (

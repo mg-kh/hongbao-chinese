@@ -9,7 +9,7 @@ import {
   buildFeedbackCsvTemplate,
   parseFeedbackCsv,
   type TCsvFeedbackRow,
-} from "../../utils/feedbackCsv";
+} from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/utils/feedbackCsv";
 
 export type TImportStatus =
   "ready" | "invalid" | "creating" | "created" | "failed";

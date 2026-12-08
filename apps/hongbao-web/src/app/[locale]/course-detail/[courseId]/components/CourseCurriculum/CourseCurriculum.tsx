@@ -7,7 +7,7 @@ import { Accordion, Box, Button, Text } from "@mantine/core";
 import { SealQuestionIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import useContainer, { FINAL_ASSESSMENT_VALUE } from "./useContainer";
+import useContainer, { FINAL_ASSESSMENT_VALUE } from "@/app/[locale]/course-detail/[courseId]/components/CourseCurriculum/useContainer";
 
 interface Props {
   lessons: TCourseLesson[];

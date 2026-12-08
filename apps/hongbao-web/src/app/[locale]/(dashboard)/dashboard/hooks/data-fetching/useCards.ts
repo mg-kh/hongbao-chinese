@@ -1,5 +1,5 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TCardListRes } from "../../assets/card/types/card.type";
+import { TCardListRes } from "@/app/[locale]/(dashboard)/dashboard/assets/card/types/card.type";
 
 type TCardFilter = {
   flashcardId?: string | null;

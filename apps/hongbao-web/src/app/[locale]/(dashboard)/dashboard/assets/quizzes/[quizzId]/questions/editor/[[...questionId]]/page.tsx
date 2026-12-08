@@ -4,8 +4,8 @@ import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { DASHBOARD, QUIZZES_LIST } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
-import QuestionEngineEditor from "../../../../components/QuestionEngineEditor/QuestionEngineEditor";
-import useContainer from "./useContainer";
+import QuestionEngineEditor from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/QuestionEngineEditor";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/[quizzId]/questions/editor/[[...questionId]]/useContainer";
 
 const QuestionEditor = () => {
   const { form, handleFormSubmit, isLoading, quizzId } = useContainer();

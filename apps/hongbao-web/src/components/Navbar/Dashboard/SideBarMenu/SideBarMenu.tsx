@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import LinkPanel from "./components/LinkPanel/LinkPanel";
-import SectionRail from "./components/SectionRail/SectionRail";
-import useContainer from "./useContainer";
+import LinkPanel from "@/components/Navbar/Dashboard/SideBarMenu/components/LinkPanel/LinkPanel";
+import SectionRail from "@/components/Navbar/Dashboard/SideBarMenu/components/SectionRail/SectionRail";
+import useContainer from "@/components/Navbar/Dashboard/SideBarMenu/useContainer";
 
 interface Props {
   /** Called when a nav link is selected (used to close the mobile drawer). */

@@ -1,6 +1,6 @@
 "use client";
 
-import UserPage from "./components/UserPage/UserPage";
+import UserPage from "@/app/[locale]/(dashboard)/dashboard/users/components/UserPage/UserPage";
 
 const Page = () => {
   return <UserPage />;

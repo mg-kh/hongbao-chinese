@@ -5,8 +5,8 @@ import {
   blogOgImagePath,
   localizedAlternates,
   ogBase,
-} from "./blogs.server";
-import PageComponent from "./components/PageComponent/PageComponent";
+} from "@/app/[locale]/blogs/blogs.server";
+import PageComponent from "@/app/[locale]/blogs/components/PageComponent/PageComponent";
 
 export async function generateMetadata({
   params,

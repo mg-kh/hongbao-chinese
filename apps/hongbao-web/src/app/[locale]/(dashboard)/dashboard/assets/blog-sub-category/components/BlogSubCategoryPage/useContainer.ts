@@ -1,8 +1,8 @@
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { filter } from "lodash";
 import { useState } from "react";
-import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
-import useBlogSubCategories from "../../../../hooks/data-fetching/useBlogSubCategories";
+import useBlogCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogCategories";
+import useBlogSubCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogSubCategories";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

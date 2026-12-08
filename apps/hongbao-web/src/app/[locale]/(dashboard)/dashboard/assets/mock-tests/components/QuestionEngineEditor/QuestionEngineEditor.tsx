@@ -3,11 +3,11 @@
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { Stack } from "@mantine/core";
 import { FormProvider } from "react-hook-form";
-import FormFooter from "./components/FormFooter/FormFooter";
-import QuestionSection from "./components/QuestionSection/QuestionSection";
-import QuestionTypeSelector from "./components/QuestionTypeSelector/QuestionTypeSelector";
-import { TQuestionEditorConfig } from "./types";
-import useContainer from "./useContainer";
+import FormFooter from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/components/FormFooter/FormFooter";
+import QuestionSection from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/components/QuestionSection/QuestionSection";
+import QuestionTypeSelector from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
+import { TQuestionEditorConfig } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/types";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/useContainer";
 
 interface Props {
   /** Omit for mock-test quiz questions (read from the route). */

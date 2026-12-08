@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import { isEmpty } from "lodash";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/QuizDialog/useContainer";
 
 const QuizDialog = () => {
   const {

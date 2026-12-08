@@ -1,4 +1,4 @@
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TCourseRes = {
   id: string;

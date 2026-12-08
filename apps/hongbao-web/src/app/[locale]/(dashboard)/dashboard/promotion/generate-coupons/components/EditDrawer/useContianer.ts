@@ -10,10 +10,10 @@ import { compact, map } from "lodash";
 import { useEffect } from "react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import useFlashcards from "../../../../hooks/data-fetching/useFlashcards";
-import useMockTests from "../../../../hooks/data-fetching/useMockTests";
-import { TCouponRes } from "../../types/coupon.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import useFlashcards from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useFlashcards";
+import useMockTests from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useMockTests";
+import { TCouponRes } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/types/coupon.type";
 
 const schema = z
   .object({

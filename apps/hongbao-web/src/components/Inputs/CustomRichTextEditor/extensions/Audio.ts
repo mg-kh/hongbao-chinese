@@ -1,6 +1,6 @@
 import { mergeAttributes, Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import AudioView from "./components/AudioView";
+import AudioView from "@/components/Inputs/CustomRichTextEditor/extensions/components/AudioView/AudioView";
 
 export interface AudioOptions {
   HTMLAttributes: Record<string, unknown>;

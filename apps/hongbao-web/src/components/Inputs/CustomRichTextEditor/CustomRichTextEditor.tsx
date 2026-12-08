@@ -1,6 +1,6 @@
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
-import RichTextEditorField from "./components/RichTextEditorField/RichTextEditorField";
-import { RichTextEditorCommand } from "./types/richTextEditor.type";
+import RichTextEditorField from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/RichTextEditorField";
+import { RichTextEditorCommand } from "@/components/Inputs/CustomRichTextEditor/types/richTextEditor.type";
 
 interface Props<T extends FieldValues> {
   control: Control<T>;

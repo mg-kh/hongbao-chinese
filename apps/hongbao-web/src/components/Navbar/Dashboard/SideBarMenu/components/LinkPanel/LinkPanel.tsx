@@ -1,6 +1,6 @@
 import { ScrollArea } from "@mantine/core";
-import type { NavLink, NavLinkGroup } from "../../types/sideBarMenu.type";
-import LinkGroupBlock from "./components/LinkGroupBlock/LinkGroupBlock";
+import type { NavLink, NavLinkGroup } from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
+import LinkGroupBlock from "@/components/Navbar/Dashboard/SideBarMenu/components/LinkPanel/components/LinkGroupBlock/LinkGroupBlock";
 
 interface Props {
   title: string;

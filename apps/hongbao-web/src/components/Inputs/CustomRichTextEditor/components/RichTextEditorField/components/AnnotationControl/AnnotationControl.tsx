@@ -3,7 +3,7 @@ import { Button, Modal } from "@mantine/core";
 import { RichTextEditor } from "@mantine/tiptap";
 import { NoteIcon } from "@phosphor-icons/react";
 import { memo } from "react";
-import useContainer, { ANNOTATION_EDITOR_COMMANDS } from "./useContainer";
+import useContainer, { ANNOTATION_EDITOR_COMMANDS } from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/AnnotationControl/useContainer";
 
 const AnnotationControl: React.FC = () => {
   const {

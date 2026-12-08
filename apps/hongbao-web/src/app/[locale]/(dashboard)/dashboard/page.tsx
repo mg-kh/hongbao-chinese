@@ -1,4 +1,4 @@
-import DashboardOverviewPage from "./components/DashboardOverviewPage/DashboardOverviewPage";
+import DashboardOverviewPage from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/DashboardOverviewPage";
 
 const Dashboard = () => {
   return <DashboardOverviewPage />;

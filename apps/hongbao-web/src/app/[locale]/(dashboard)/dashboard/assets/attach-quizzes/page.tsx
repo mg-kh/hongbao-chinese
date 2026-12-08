@@ -1,6 +1,6 @@
 "use client";
 
-import AttachQuizzesPage from "./components/AttachQuizzesPage/AttachQuizzesPage";
+import AttachQuizzesPage from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/AttachQuizzesPage/AttachQuizzesPage";
 
 const page = () => {
   return <AttachQuizzesPage />;

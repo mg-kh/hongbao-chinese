@@ -1,5 +1,5 @@
 import { useParams } from "next/navigation";
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 /**
  * Public pre-purchase preview from `all-flashcards/:id` - the deck's info and

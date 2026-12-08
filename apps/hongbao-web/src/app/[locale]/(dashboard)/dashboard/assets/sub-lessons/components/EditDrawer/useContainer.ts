@@ -8,9 +8,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import useLessons from "../../../../hooks/data-fetching/useLessons";
-import { TSubLessonRes } from "../../types/sub-lesson.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import useLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useLessons";
+import { TSubLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/types/sub-lesson.type";
 import { omit } from "lodash";
 
 const schema = z.object({

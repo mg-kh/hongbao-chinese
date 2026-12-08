@@ -1,4 +1,4 @@
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 /** Greeting running today (Dashboard > General > Festive Greetings). */
 export type TPublicFestiveGreeting = {

@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import GenerateCouponPage from "./components/GenerateCouponPage/GenerateCouponPage";
+import GenerateCouponPage from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/components/GenerateCouponPage/GenerateCouponPage";
 
 const PricingCourse = () => {
   return (

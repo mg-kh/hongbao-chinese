@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import PageComponent from "./components/PageComponent/PageComponent";
+import PageComponent from "@/app/[locale]/(dashboard)/dashboard/users/purchases/approved/components/PageComponent/PageComponent";
 
 const Page = () => {
   return (

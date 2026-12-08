@@ -5,10 +5,10 @@ import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TSubLessonRes } from "../../types/sub-lesson.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
+import { TSubLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/types/sub-lesson.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/components/EditDrawer/EditDrawer";
 import FilterBar from "@/components/FilterBar/FilterBar";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/components/SubLessonPage/useContainer";
 
 const SubLessonPage = () => {
   const {

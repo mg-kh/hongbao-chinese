@@ -4,7 +4,7 @@ import {
   ShieldCheckIcon,
   StorefrontIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { TBottomNavItem } from "./MobileBottomNav";
+import { TBottomNavItem } from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 
 /**
  * Bottom-bar destinations for the public (signed-out) site. Mirrors the

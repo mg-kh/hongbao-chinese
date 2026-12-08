@@ -1,6 +1,6 @@
 import { Text } from "@mantine/core";
-import SampleSpeaker from "./SampleSpeaker";
-import { SAMPLE_LANG_TAG, SAMPLE_TONE_CLASS, SAMPLE_WORD } from "./sampleData";
+import SampleSpeaker from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/SampleSpeaker/SampleSpeaker";
+import { SAMPLE_LANG_TAG, SAMPLE_TONE_CLASS, SAMPLE_WORD } from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/sampleData";
 
 const meaningClass = "text-[20px]! leading-normal! text-gray-900!";
 

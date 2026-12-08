@@ -8,7 +8,7 @@ import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "@/fonts/misans.css";
-import "./globals.css";
+import "@/app/[locale]/globals.css";
 import { SITE_NAME, SITE_URL } from "@/constants/site";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";

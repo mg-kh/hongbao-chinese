@@ -8,7 +8,7 @@ import {
 import { Link, usePathname } from "@/i18n/navigation";
 import { Badge, Group, Tabs, Text } from "@mantine/core";
 import { last, split } from "lodash";
-import usePurchaseList from "../../hooks/usePurchaseList";
+import usePurchaseList from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseList";
 
 /** Approved / Pending / Rejected tabs shared by every purchases page. */
 const PurchaseTabs = () => {

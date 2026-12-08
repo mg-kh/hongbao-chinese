@@ -1,6 +1,6 @@
 "use client";
 
-import useContainer from "./useContainer";
+import useContainer from "@/components/VidstackRejectionGuard/useContainer";
 
 /** Silences vidstack's harmless "provider destroyed" rejection on unmount. */
 const VidstackRejectionGuard: React.FC = () => {

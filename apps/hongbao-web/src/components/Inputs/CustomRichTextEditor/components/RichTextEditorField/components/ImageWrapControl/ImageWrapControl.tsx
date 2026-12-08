@@ -4,7 +4,7 @@ import ImageWrapRightIcon from "@/components/icons/ImageWrapRightIcon";
 import type { ImageWrap } from "@/components/Inputs/CustomRichTextEditor/extensions/ResizableImage";
 import { RichTextEditor } from "@mantine/tiptap";
 import { memo } from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ImageWrapControl/useContainer";
 
 const WRAP_OPTIONS: { value: ImageWrap; label: string; Icon: typeof ImageWrapInlineIcon }[] = [
   { value: "none", label: "In line with text", Icon: ImageWrapInlineIcon },

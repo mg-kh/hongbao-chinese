@@ -1,7 +1,7 @@
 "use client";
 
 import React, { RefObject } from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/blogs/[slug]/components/ReadingProgress/useContainer";
 
 interface Props {
   /** The article body; progress runs from its top to its bottom. */

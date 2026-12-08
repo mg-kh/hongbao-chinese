@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { TErrorOptions } from "./../../../../src/types/general.type";
+import { TErrorOptions } from "@/types/general.type";
 
 const schema = z.object({});
 type FormField = z.infer<typeof schema>;
@@ -28,7 +28,6 @@ const useContainer = () => {
       {
         onSuccess: () => {
           showSuccessNoti();
-          close();
         },
         onError: (e: TErrorOptions) => {
           showErrorNoti(e.message);

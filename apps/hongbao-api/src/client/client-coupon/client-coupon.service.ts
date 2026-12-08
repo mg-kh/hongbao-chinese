@@ -224,8 +224,15 @@ export class ClientCouponService {
       const target = productTarget(data);
 
       await this.prisma.$transaction(async (tx) => {
+        // Only redemptions not yet tied to a placed order can be removed;
+        // otherwise removing would free usage limits the order already spent.
         const redemption = await tx.couponRedemption.findFirst({
-          where: { userId, [target.field]: target.id, coupon: { code } },
+          where: {
+            userId,
+            [target.field]: target.id,
+            coupon: { code },
+            purchaseItem: null,
+          },
           orderBy: { createdAt: 'desc' },
         });
         if (!redemption) {

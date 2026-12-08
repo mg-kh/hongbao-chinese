@@ -7,8 +7,8 @@ import {
   IconCoin,
   IconUsers,
 } from "@tabler/icons-react";
-import { TDashboardStats } from "../../../../types/dashboardOverview.type";
-import StatCard from "../../../StatCard/StatCard";
+import { TDashboardStats } from "@/app/[locale]/(dashboard)/dashboard/types/dashboardOverview.type";
+import StatCard from "@/app/[locale]/(dashboard)/dashboard/components/StatCard/StatCard";
 
 interface Props {
   stats: TDashboardStats;

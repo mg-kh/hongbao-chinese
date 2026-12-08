@@ -26,14 +26,14 @@ import {
 } from "react";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
-import { QuizAnswersFormField, QuizAnswersSchema } from "./quiz-answers-schema";
+import { QuizAnswersFormField, QuizAnswersSchema } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/quiz-answers-schema";
 import {
   QuestionType,
   TGradedQuestion,
   TQuiz,
   TQuizQuestion,
   TQuizSubmission,
-} from "./types/quiz.type";
+} from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 
 /** Performance bands drive the headline message on the results screen.
  * `key` maps to `Learn.Quiz.band.<key>.{title,body}` messages. */

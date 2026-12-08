@@ -15,7 +15,7 @@ import {
 } from "@mantine/core";
 import { IconCheck } from "@tabler/icons-react";
 import { Controller, UseFormReturn, useWatch } from "react-hook-form";
-import { TFestiveGreetingFormField } from "../EditDrawer/schema";
+import { TFestiveGreetingFormField } from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/EditDrawer/schema";
 
 interface Props {
   form: UseFormReturn<TFestiveGreetingFormField>;

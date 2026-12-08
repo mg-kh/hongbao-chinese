@@ -1,10 +1,10 @@
 import { Collapse } from "@mantine/core";
 import { IconFileText } from "@tabler/icons-react";
 import React from "react";
-import { TSubLessonRes } from "../../../sub-lessons/types/sub-lesson.type";
-import AttachedQuizList from "../AttachedQuizList/AttachedQuizList";
-import NodeRow from "../NodeRow/NodeRow";
-import useContainer from "./useContainer";
+import { TSubLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/types/sub-lesson.type";
+import AttachedQuizList from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/AttachedQuizList/AttachedQuizList";
+import NodeRow from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/NodeRow/NodeRow";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/SubLessonNode/useContainer";
 
 interface Props {
   subLesson: TSubLessonRes;

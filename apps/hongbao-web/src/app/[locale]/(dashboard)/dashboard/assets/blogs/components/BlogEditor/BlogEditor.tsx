@@ -12,12 +12,12 @@ import DeleteDialog from "@/components/Modals/DeleteDialog/DeleteDialog";
 import { BLOG_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
 import { useWatch } from "react-hook-form";
-import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
-import useBlogSubCategories from "../../../../hooks/data-fetching/useBlogSubCategories";
-import BlogAudioField from "./components/BlogAudioField/BlogAudioField";
-import CoverImagePreview from "./components/CoverImagePreview/CoverImagePreview";
-import EditorFooter from "./components/EditorFooter/EditorFooter";
-import useContainer from "./useContainer";
+import useBlogCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogCategories";
+import useBlogSubCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogSubCategories";
+import BlogAudioField from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/components/BlogAudioField/BlogAudioField";
+import CoverImagePreview from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/components/CoverImagePreview/CoverImagePreview";
+import EditorFooter from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/components/EditorFooter/EditorFooter";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/useContainer";
 
 const BlogEditor = () => {
   const {

@@ -8,9 +8,9 @@ import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Anchor, Image, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import MockTestHero from "./components/MockTestHero/MockTestHero";
-import QuizCard from "./components/QuizCard/QuizCard";
-import useContainer from "./useContainer";
+import MockTestHero from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/components/MockTestHero/MockTestHero";
+import QuizCard from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/components/QuizCard/QuizCard";
+import useContainer from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const t = useTranslations("MockTestDetail.PageComponent");

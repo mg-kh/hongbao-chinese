@@ -1,5 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import {
@@ -12,9 +12,9 @@ import {
   Text,
 } from "@mantine/core";
 import { IconExternalLink, IconPencil, IconPlus } from "@tabler/icons-react";
-import { TReviewFormLinkRes } from "../../../types/general.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TReviewFormLinkRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/general/review-form-links/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/review-form-links/components/ReviewFormLinkPage/useContainer";
 
 const ReviewFormLinkPage = () => {
   const { open, opened, reviewFormLinks, isLoading } = useContainer();

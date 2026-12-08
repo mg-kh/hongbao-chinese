@@ -2,7 +2,7 @@
 
 import { SpeakerHighIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { canSpeak, speak } from "../../speech";
+import { canSpeak, speak } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/speech";
 
 interface Props {
   text: string;

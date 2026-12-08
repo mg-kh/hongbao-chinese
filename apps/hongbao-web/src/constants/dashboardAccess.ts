@@ -1,5 +1,5 @@
-import type { TRole } from "../types/roles";
-import { COURSE_LIST, DASHBOARD } from "./DashboardRoutes";
+import type { TRole } from "@/types/roles";
+import { COURSE_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
 
 /**
  * Single source of truth for which roles can use which dashboard section.

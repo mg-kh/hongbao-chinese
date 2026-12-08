@@ -16,7 +16,7 @@ import {
 import { useDisclosure } from "@mantine/hooks";
 import { CaretDownIcon, PencilSimpleIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { SHOP_TYPE_META } from "../../../types/shop.type";
+import { SHOP_TYPE_META } from "@/app/[locale]/shop/types/shop.type";
 
 const money = (value: number) =>
   currencyFormatter({ value, currencySample: "MMK" });

@@ -5,7 +5,7 @@ import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumbe
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContianer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/promotion/course/components/EditDrawer/useContianer";
 
 const EditDrawer = () => {
   const {

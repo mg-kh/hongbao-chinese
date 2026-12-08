@@ -11,7 +11,7 @@ import {
   TMyPurchase,
   TMyPurchaseRes,
   TPurchaseOrder,
-} from "../../types/purchase-history.type";
+} from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
 
 
 const toOrder = (p: TMyPurchase): TPurchaseOrder => ({

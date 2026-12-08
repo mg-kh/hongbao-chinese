@@ -1,6 +1,6 @@
 import type { DashboardSectionId } from "@/constants/dashboardAccess";
 import { Tooltip, UnstyledButton } from "@mantine/core";
-import type { NavSection } from "../../types/sideBarMenu.type";
+import type { NavSection } from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 interface Props {
   sections: NavSection[];

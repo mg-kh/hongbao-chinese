@@ -8,7 +8,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/LanguageSwitch/useContainer";
 
 interface Props {
   className?: string;

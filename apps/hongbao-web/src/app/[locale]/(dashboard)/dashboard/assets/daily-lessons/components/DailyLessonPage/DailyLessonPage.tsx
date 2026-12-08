@@ -14,8 +14,8 @@ import {
 } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group, Switch, Text } from "@mantine/core";
 import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
-import { TDailyLesson } from "../../types/daily-lesson.type";
-import useContainer from "./useContainer";
+import { TDailyLesson } from "@/app/[locale]/(dashboard)/dashboard/assets/daily-lessons/types/daily-lesson.type";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/daily-lessons/components/DailyLessonPage/useContainer";
 
 /**
  * Pool of quick questions for the home page "Today's lesson": each visit

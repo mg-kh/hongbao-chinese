@@ -5,12 +5,12 @@ import { BULK_CREATE_CARD_LIMIT } from "@repo/shared";
 import { useQueryClient } from "@tanstack/react-query";
 import { chunk } from "lodash";
 import { useState } from "react";
-import useFlashcards from "../../../../hooks/data-fetching/useFlashcards";
+import useFlashcards from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useFlashcards";
 import {
   buildCardCsvTemplate,
   parseCardCsv,
   type TCsvCardRow,
-} from "../../utils/cardCsv";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/card/utils/cardCsv";
 
 export type TImportStatus =
   "ready" | "invalid" | "creating" | "created" | "failed";

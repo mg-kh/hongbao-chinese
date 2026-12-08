@@ -1,6 +1,6 @@
 import { Paper } from "@mantine/core";
 import { createPortal } from "react-dom";
-import useContainer from "./useContainer";
+import useContainer from "@/components/AnnotationPopup/useContainer";
 
 interface Props {
   /** Element whose annotated text (`span[data-annotation]`) should show the popup. */

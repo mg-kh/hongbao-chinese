@@ -4,7 +4,7 @@ import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { DASHBOARD, MOCK_TEST_LIST } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
 
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/[quizzId]/[sectionId]/editor/[[...questionId]]/useContainer";
 import QuestionEngineEditor from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/QuestionEngineEditor";
 
 const QuestionEditor = () => {

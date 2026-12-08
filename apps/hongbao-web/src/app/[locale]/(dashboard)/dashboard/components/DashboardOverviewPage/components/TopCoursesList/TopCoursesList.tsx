@@ -9,7 +9,7 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { TTopCourse } from "../../../../types/dashboardOverview.type";
+import { TTopCourse } from "@/app/[locale]/(dashboard)/dashboard/types/dashboardOverview.type";
 
 interface Props {
   data: TTopCourse[];

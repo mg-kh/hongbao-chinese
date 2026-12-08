@@ -1,7 +1,7 @@
 import {
   TCompletedProgress,
   useCompletedProgress,
-} from "./useCompletedProgress";
+} from "@/hooks/global-data-fetching/useCompletedProgress";
 
 /**
  * Tracks which quizzes a user has marked complete. Backed by the

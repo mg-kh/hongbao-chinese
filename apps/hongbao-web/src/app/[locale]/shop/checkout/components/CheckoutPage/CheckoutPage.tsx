@@ -8,8 +8,8 @@ import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Box, Button, Container, Stack, Text } from "@mantine/core";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import CheckoutStepsContainer from "../CheckoutSteps/CheckoutStepsContainer/CheckoutStepsContainer";
-import useContainer from "./useContainer";
+import CheckoutStepsContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/CheckoutStepsContainer/CheckoutStepsContainer";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutPage/useContainer";
 
 const CheckoutPage = () => {
   const t = useTranslations("Checkout.CheckoutPage");

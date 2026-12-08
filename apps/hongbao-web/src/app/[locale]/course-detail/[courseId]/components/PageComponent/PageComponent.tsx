@@ -10,7 +10,7 @@ import RichTextContent from "@/components/RichTextContent/RichTextContent";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/course-detail/[courseId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const t = useTranslations("CourseDetail.PageComponent");

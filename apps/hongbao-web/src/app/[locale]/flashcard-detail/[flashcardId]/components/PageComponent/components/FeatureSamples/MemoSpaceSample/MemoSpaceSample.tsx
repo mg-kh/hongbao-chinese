@@ -6,7 +6,7 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import { SAMPLE_MEMO_CARD, SAMPLE_MEMO_RATINGS } from "./sampleData";
+import { SAMPLE_MEMO_CARD, SAMPLE_MEMO_RATINGS } from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/sampleData";
 
 const styles: Record<
   (typeof SAMPLE_MEMO_RATINGS)[number]["key"],

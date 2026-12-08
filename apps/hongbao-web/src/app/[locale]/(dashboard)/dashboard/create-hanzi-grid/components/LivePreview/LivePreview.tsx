@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useFormContext, useWatch } from "react-hook-form";
-import PdfDocument from "./components/PdfDocument/PdfDocument";
+import PdfDocument from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/PdfDocument";
 
 const PDFViewer = dynamic(
   () => import("@react-pdf/renderer").then((mod) => mod.PDFViewer),

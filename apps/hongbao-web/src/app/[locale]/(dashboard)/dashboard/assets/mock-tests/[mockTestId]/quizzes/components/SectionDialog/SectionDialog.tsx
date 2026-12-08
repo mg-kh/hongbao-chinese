@@ -1,7 +1,7 @@
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import OperationDialog from "@/components/Modals/OperationDialog/OperationDialog";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/components/SectionDialog/useContainer";
 
 const SectionDialog = () => {
   const { opened, close, form, isPending, disabled, handleFormSubmit } =

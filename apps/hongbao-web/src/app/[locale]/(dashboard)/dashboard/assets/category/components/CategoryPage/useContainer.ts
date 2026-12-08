@@ -1,5 +1,5 @@
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
-import useCategories from "../../../../hooks/data-fetching/useCategories";
+import useCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCategories";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

@@ -26,6 +26,10 @@ const WEBP_QUALITY = 80;
 
 const ALLOWED_PDF_MIME_TYPES = ['application/pdf'];
 
+// Every key this service creates lives under one of these folders; deletes
+// are limited to them so a caller can't remove arbitrary bucket objects.
+const DELETABLE_KEY = /^(images|pdfs|audios)\/[\w./-]+$/;
+
 const ALLOWED_AUDIO_MIME_TYPES = [
   'audio/mpeg',
   'audio/mp3',
@@ -175,6 +179,9 @@ export class R2Service {
     return withErrorHandling(async () => {
       if (!key) {
         throw new BadRequestException('Image key is required');
+      }
+      if (!DELETABLE_KEY.test(key) || key.includes('..')) {
+        throw new BadRequestException('Invalid file key');
       }
 
       await this.deleteFile(key);

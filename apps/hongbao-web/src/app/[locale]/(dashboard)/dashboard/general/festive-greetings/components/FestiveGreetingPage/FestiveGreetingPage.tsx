@@ -12,14 +12,14 @@ import {
   Text,
 } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TFestiveGreetingRes } from "../../../types/general.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
+import { TFestiveGreetingRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/EditDrawer/EditDrawer";
 import {
   FESTIVE_STATUS_BADGE,
   formatFestiveDate,
   getFestiveStatus,
-} from "./status";
-import useContainer from "./useContainer";
+} from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/FestiveGreetingPage/status";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/FestiveGreetingPage/useContainer";
 
 const FestiveGreetingPage = () => {
   const { open, opened, festiveGreetings, isLoading } = useContainer();

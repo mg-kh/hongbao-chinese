@@ -3,7 +3,7 @@ import { firstImageUrl } from "@repo/shared";
 import Image from "next/image";
 import { useMemo } from "react";
 import { Control, useWatch } from "react-hook-form";
-import { BlogFormField } from "../../blog-editor-schema";
+import { BlogFormField } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/blog-editor-schema";
 
 interface Props {
   control: Control<BlogFormField>;

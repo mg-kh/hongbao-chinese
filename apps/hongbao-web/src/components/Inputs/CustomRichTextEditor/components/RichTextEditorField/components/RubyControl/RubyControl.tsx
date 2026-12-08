@@ -2,7 +2,7 @@ import { Button, Group, Popover, TextInput } from "@mantine/core";
 import { RichTextEditor, useRichTextEditorContext } from "@mantine/tiptap";
 import { memo, useState } from "react";
 
-import RubyIcon from "./RubyIcon";
+import RubyIcon from "@/components/icons/RubyIcon";
 
 const RubyControl: React.FC = () => {
   const { editor } = useRichTextEditorContext();

@@ -2,8 +2,8 @@ import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { useDisclosure } from "@mantine/hooks";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import useCards from "../../../../hooks/data-fetching/useCards";
-import useFlashcards from "../../../../hooks/data-fetching/useFlashcards";
+import useCards from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCards";
+import useFlashcards from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useFlashcards";
 import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
 import useEnterSearch from "@/hooks/useEnterSearch";
 

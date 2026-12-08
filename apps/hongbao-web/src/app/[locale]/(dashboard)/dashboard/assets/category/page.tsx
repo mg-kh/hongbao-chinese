@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import CategoryPage from "./components/CategoryPage/CategoryPage";
+import CategoryPage from "@/app/[locale]/(dashboard)/dashboard/assets/category/components/CategoryPage/CategoryPage";
 
 const Courses = () => {
   return (

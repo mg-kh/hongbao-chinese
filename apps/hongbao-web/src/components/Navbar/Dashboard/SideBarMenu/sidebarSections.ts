@@ -36,7 +36,7 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import type { useTranslations } from "next-intl";
-import type { NavSection } from "./types/sideBarMenu.type";
+import type { NavSection } from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 export const getSidebarSections = (
   t: ReturnType<typeof useTranslations>,

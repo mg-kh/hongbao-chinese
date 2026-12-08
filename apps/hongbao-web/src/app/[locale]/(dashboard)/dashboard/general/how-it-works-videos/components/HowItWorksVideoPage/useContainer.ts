@@ -1,5 +1,5 @@
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
-import useHowItWorksVideos from "../../../../hooks/data-fetching/useHowItWorksVideos";
+import useHowItWorksVideos from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useHowItWorksVideos";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

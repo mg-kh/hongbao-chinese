@@ -1,6 +1,6 @@
 import { DonutChart } from "@mantine/charts";
 import { Center, Group, Paper, Skeleton, Stack, Text } from "@mantine/core";
-import { TCategoryBreakdown } from "../../../../types/dashboardOverview.type";
+import { TCategoryBreakdown } from "@/app/[locale]/(dashboard)/dashboard/types/dashboardOverview.type";
 
 interface Props {
   title: string;

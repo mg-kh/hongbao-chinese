@@ -8,8 +8,8 @@ import { isEmpty, isUndefined } from "lodash";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { TQuestion } from "../../types/question.type";
-import { QuestionType } from "./components/QuestionTypeSelector/QuestionTypeSelector";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/question.type";
+import { QuestionType } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
 import {
   QuizFormField,
   QuizMatchingQuestion,
@@ -18,12 +18,12 @@ import {
   getEmptyMatchingQuestions,
   getEmptyValues,
   getFirstErrorMessage,
-} from "./quiz-editor-schema";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/quiz-editor-schema";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
 import { normalizeTrueOrFalse } from "@/utils/normalizeTrueOrFalse";
 import { normalizeMultipleChoice } from "@/utils/normalizeMultipleChoice";
 import { nanoid } from "nanoid";
-import { TQuestionEditorConfig } from "./types";
+import { TQuestionEditorConfig } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/types";
 
 const useContainer = (config?: TQuestionEditorConfig) => {
   const { mockTestId, quizzId, sectionId, questionId } = useParams();

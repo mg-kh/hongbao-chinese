@@ -7,8 +7,8 @@ import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import QrImageField from "../QrImageField/QrImageField";
-import useContainer from "./useContainer";
+import QrImageField from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/QrImageField/QrImageField";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/EditDrawer/useContainer";
 
 const EditDrawer = () => {
   const {

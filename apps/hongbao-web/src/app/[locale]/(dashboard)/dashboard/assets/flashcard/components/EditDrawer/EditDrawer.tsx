@@ -9,7 +9,7 @@ import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/components/EditDrawer/useContainer";
 
 const EditDrawer = () => {
   const {

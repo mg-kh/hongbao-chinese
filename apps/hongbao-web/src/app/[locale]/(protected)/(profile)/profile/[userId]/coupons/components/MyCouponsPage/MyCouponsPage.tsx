@@ -8,8 +8,8 @@ import { ArrowRightIcon, TicketIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import React from "react";
-import CouponCard from "../CouponCard/CouponCard";
-import useContainer from "./useContainer";
+import CouponCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/coupons/components/CouponCard/CouponCard";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/coupons/components/MyCouponsPage/useContainer";
 
 const MyCouponsPage: React.FC = () => {
   const { isLoading, usable, past, isEmpty } = useContainer();

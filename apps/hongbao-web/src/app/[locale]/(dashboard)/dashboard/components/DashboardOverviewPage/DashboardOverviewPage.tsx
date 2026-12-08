@@ -2,11 +2,11 @@
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { SimpleGrid, Stack } from "@mantine/core";
-import CategoryBreakdownChart from "./components/CategoryBreakdownChart/CategoryBreakdownChart";
-import PendingApprovalBanner from "./components/PendingApprovalBanner/PendingApprovalBanner";
-import StatsGrid from "./components/StatsGrid/StatsGrid";
-import TopCoursesList from "./components/TopCoursesList/TopCoursesList";
-import useContainer from "./useContainer";
+import CategoryBreakdownChart from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/components/CategoryBreakdownChart/CategoryBreakdownChart";
+import PendingApprovalBanner from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/components/PendingApprovalBanner/PendingApprovalBanner";
+import StatsGrid from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/components/StatsGrid/StatsGrid";
+import TopCoursesList from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/components/TopCoursesList/TopCoursesList";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/useContainer";
 
 const DashboardOverviewPage = () => {
   const { overview, isLoading } = useContainer();

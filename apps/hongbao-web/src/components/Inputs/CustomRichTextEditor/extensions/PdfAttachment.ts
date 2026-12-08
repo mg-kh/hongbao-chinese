@@ -1,6 +1,6 @@
 import { mergeAttributes, Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import PdfView from "./components/PdfView";
+import PdfView from "@/components/Inputs/CustomRichTextEditor/extensions/components/PdfView/PdfView";
 
 export interface PdfAttachmentOptions {
   HTMLAttributes: Record<string, unknown>;

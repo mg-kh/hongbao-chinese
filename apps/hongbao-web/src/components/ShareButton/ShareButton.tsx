@@ -4,7 +4,7 @@ import { ActionIcon, Button, CopyButton, Menu, Tooltip } from "@mantine/core";
 import { IconCheck, IconLink, IconShare } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/ShareButton/useContainer";
 
 interface Props {
   /** Title passed to the share sheet / social links. */

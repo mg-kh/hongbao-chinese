@@ -25,7 +25,7 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { memo } from "react";
-import useContainer, { TRole } from "./useContainer";
+import useContainer, { TRole } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/UserInfo/useContainer";
 
 const roleColor: Record<TRole, string> = {
   ADMIN: "hongbao-maroon",

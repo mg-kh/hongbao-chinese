@@ -3,7 +3,7 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import useEnterSearch from "@/hooks/useEnterSearch";
 import { DatesRangeValue } from "@mantine/dates";
 import { useState } from "react";
-import { TPurchaseRes } from "../types/purchases.type";
+import { TPurchaseRes } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/types/purchases.type";
 
 interface Props {
   /** e.g. `dashboard/purchases/approved` */

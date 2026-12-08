@@ -3,10 +3,10 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import useLessons from "../../../../hooks/data-fetching/useLessons";
-import useSubLessons from "../../../../hooks/data-fetching/useSubLessons";
-import { TVideoListRes } from "../../types/videos.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import useLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useLessons";
+import useSubLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useSubLessons";
+import { TVideoListRes } from "@/app/[locale]/(dashboard)/dashboard/assets/videos/types/videos.type";
 
 type TVideoFilter = {
   courseId: string | null;

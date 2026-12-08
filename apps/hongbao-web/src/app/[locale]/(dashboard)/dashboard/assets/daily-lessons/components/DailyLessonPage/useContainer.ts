@@ -9,7 +9,7 @@ import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
 import { useState } from "react";
-import { TDailyLessonListRes } from "../../types/daily-lesson.type";
+import { TDailyLessonListRes } from "@/app/[locale]/(dashboard)/dashboard/assets/daily-lessons/types/daily-lesson.type";
 
 const KEY = "dashboard-daily-lessons";
 

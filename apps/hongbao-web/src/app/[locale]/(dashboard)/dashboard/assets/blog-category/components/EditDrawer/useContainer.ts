@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
+import useBlogCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogCategories";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),

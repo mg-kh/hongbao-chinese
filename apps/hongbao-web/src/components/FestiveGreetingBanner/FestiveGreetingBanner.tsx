@@ -1,6 +1,6 @@
 import { cn } from "@/utils/cn";
 import { Box, Image, Stack, Text } from "@mantine/core";
-import { festiveGradient, festiveTextColors } from "./festiveColors";
+import { festiveGradient, festiveTextColors } from "@/components/FestiveGreetingBanner/festiveColors";
 
 export type TFestiveGreetingContent = {
   colorFrom: string;

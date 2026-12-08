@@ -6,7 +6,7 @@ import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Input, Rating, Stack } from "@mantine/core";
 import { Controller } from "react-hook-form";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/components/EditDrawer/useContainer";
 
 const EditDrawer = () => {
   const {

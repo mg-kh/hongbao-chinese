@@ -21,10 +21,10 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
-import { TFeedbackRes } from "../../types/feedback.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import ImportCsvModal from "../ImportCsvModal/ImportCsvModal";
-import useContainer from "./useContainer";
+import { TFeedbackRes } from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/types/feedback.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/components/EditDrawer/EditDrawer";
+import ImportCsvModal from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/components/ImportCsvModal/ImportCsvModal";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/components/FeedbackPage/useContainer";
 
 const FeedbackPage = () => {
   const {

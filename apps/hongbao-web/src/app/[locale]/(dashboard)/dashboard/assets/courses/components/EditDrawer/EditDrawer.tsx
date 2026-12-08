@@ -9,7 +9,7 @@ import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { ActionIcon, Flex, Stack } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import useContainer from "./useContianer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/useContianer";
 import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
 
 const EditDrawer = () => {

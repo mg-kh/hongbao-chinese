@@ -1,4 +1,4 @@
-import { TDashboardOverviewRes } from "../../types/dashboardOverview.type";
+import { TDashboardOverviewRes } from "@/app/[locale]/(dashboard)/dashboard/types/dashboardOverview.type";
 
 /**
  * Stand-in for GET /dashboard/overview. Shaped exactly like

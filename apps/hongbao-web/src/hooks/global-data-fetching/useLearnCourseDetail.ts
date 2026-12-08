@@ -1,8 +1,8 @@
 import { isAxiosError } from "axios";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
-import useApiQuery from "../fetching/useApiQuery";
-import { TCourseDetail } from "./useCourseDetail";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
+import { TCourseDetail } from "@/hooks/global-data-fetching/useCourseDetail";
 
 /** `errors.code` of the 403 from `learn/course-detail/:id`. */
 export type TCourseAccessErrorCode =

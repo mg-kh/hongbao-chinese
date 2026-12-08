@@ -5,7 +5,7 @@ import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContianer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/category/components/EditDrawer/useContianer";
 
 const EditDrawer = () => {
   const {

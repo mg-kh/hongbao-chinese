@@ -18,7 +18,7 @@ import {
   IconShieldCheck,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { TCartItem } from "../../../types/shop.type";
+import { TCartItem } from "@/app/[locale]/shop/types/shop.type";
 
 interface Props {
   items: TCartItem[];

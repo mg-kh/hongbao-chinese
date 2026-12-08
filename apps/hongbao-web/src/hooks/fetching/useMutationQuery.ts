@@ -4,7 +4,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { type Method } from "axios";
-import useBaseRequest from "./useBaseRequest";
+import useBaseRequest from "@/hooks/fetching/useBaseRequest";
 
 interface UseMutationQueryProps<
   TData = unknown,

@@ -20,7 +20,7 @@ import {
   Text,
 } from "@mantine/core";
 import { IconExternalLink } from "@tabler/icons-react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/privacy-policy/components/PrivacyPolicyEditor/useContainer";
 
 // Blog-only tools (ads, audio, PDFs, Chinese annotations) don't belong in a
 // legal document.

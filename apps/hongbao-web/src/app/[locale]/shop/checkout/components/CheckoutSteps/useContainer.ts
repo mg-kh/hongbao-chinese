@@ -8,8 +8,8 @@ import { useDisclosure } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
-import usePublicBankAccounts from "./hooks/usePublicBankAccounts";
-import { checkoutSteps } from "./schema/checkout.schema";
+import usePublicBankAccounts from "@/app/[locale]/shop/checkout/components/CheckoutSteps/hooks/usePublicBankAccounts";
+import { checkoutSteps } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/schema/checkout.schema";
 
 const useContainer = (onSubmitted: () => void) => {
   const t = useTranslations("Checkout.CheckoutSteps");

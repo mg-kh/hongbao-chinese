@@ -14,7 +14,8 @@ export const JsonSchema: z.ZodType<Json> = z.lazy(() =>
 
 export const PaginationQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().default(10),
+  // Same cap as the dashboard's largest "Per page" option.
+  limit: z.coerce.number().int().positive().max(100).default(10),
 });
 
 /**

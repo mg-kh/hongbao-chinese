@@ -9,8 +9,8 @@ import { map } from "lodash";
 import { useEffect } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
-import useCategories from "../../../../hooks/data-fetching/useCategories";
-import { TCourseRes } from "../../types/courses.type";
+import useCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCategories";
+import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
 
 const schema = z.object({
   title: z.string().min(1),

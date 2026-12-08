@@ -6,7 +6,7 @@ import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSecti
 import { Box, Group, Loader, Stack, Text, UnstyledButton } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconMusic, IconUpload, IconX } from "@tabler/icons-react";
-import useContainer, { TSectionFormField } from "./useContainer";
+import useContainer, { TSectionFormField } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/[quizzId]/[sectionId]/components/EditSectionDrawer/useContainer";
 
 interface Props {
   section: TSectionFormField;

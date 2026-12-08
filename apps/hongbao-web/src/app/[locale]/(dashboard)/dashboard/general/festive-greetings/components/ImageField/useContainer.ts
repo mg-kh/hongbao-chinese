@@ -5,7 +5,7 @@ import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti } from "@/utils/notifications-helper";
 import { useState } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
-import { TFestiveGreetingFormField } from "../EditDrawer/schema";
+import { TFestiveGreetingFormField } from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/EditDrawer/schema";
 
 interface Props {
   form: UseFormReturn<TFestiveGreetingFormField>;

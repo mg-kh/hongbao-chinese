@@ -4,9 +4,9 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useRouter } from "@/i18n/navigation";
 import { DatesRangeValue } from "@mantine/dates";
 import { useState } from "react";
-import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
-import useBlogSubCategories from "../../../../hooks/data-fetching/useBlogSubCategories";
-import { TDashboardBlogPage } from "../../types/blog.type";
+import useBlogCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogCategories";
+import useBlogSubCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogSubCategories";
+import { TDashboardBlogPage } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/types/blog.type";
 
 type TFilters = {
   categoryId?: string | null;

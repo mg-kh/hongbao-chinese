@@ -14,7 +14,7 @@ import {
 import { IconArrowsShuffle } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { FormProvider } from "react-hook-form";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/ToolsPreviewSection/components/DailyLesson/useContainer";
 
 /**
  * Hero "Today's lesson" tab: one random active question at a time, from

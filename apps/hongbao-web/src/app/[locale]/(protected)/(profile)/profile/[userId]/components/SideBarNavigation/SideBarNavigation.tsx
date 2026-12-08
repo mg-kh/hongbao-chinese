@@ -14,7 +14,7 @@ import {
   ReceiptIcon,
   TicketIcon,
 } from "@phosphor-icons/react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/SideBarNavigation/useContainer";
 
 type NavItem = {
   label: string;

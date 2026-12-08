@@ -6,7 +6,7 @@ import {
   XCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { TOrderStatus } from "../../../types/purchase-history.type";
+import { TOrderStatus } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
 
 const statusMeta: Record<
   TOrderStatus,

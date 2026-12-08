@@ -19,9 +19,9 @@ import {
   SHOP_TYPE_META,
   ShopProductType,
   TShopProduct,
-} from "../../../types/shop.type";
-import MonthStepper from "../MonthStepper/MonthStepper";
-import useContainer from "./useContainer";
+} from "@/app/[locale]/shop/types/shop.type";
+import MonthStepper from "@/app/[locale]/shop/cart/components/MonthStepper/MonthStepper";
+import useContainer from "@/app/[locale]/shop/cart/components/CartLine/useContainer";
 
 const gradientByType: Record<ShopProductType, string> = {
   course: "from-hongbao-red-500! to-hongbao-maroon-600!",

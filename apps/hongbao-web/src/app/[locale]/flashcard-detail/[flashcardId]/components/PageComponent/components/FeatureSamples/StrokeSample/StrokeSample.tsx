@@ -1,7 +1,7 @@
 import HanziPractice, {
   type TPracticeMode,
 } from "@/components/HanziPractice/HanziPractice";
-import { SAMPLE_WORD } from "./sampleData";
+import { SAMPLE_WORD } from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/sampleData";
 
 interface Props {
   mode: TPracticeMode;

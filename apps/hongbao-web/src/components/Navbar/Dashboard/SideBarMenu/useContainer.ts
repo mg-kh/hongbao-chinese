@@ -4,13 +4,13 @@ import { compact, includes, isEqual, split } from "lodash";
 import { useTranslations } from "next-intl";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getSidebarSections } from "./sidebarSections";
+import { getSidebarSections } from "@/components/Navbar/Dashboard/SideBarMenu/sidebarSections";
 import {
   isLinkGroup,
   type NavItem,
   type NavLink,
   type NavLinkGroup,
-} from "./types/sideBarMenu.type";
+} from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 const flattenLinks = (items: NavItem[]): NavLink[] =>
   items.flatMap((item) => (isLinkGroup(item) ? item.links : [item]));

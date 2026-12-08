@@ -3,9 +3,9 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import useLessons from "../../../../hooks/data-fetching/useLessons";
-import { TSubLessonListRes } from "../../types/sub-lesson.type";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import useLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useLessons";
+import { TSubLessonListRes } from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/types/sub-lesson.type";
 
 type TSubLessonFilter = {
   courseId: string | null;

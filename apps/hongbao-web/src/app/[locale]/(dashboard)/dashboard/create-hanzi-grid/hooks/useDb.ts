@@ -1,6 +1,6 @@
 import { IDBPDatabase, openDB } from "idb";
 import { useEffect, useState } from "react";
-import { FormField } from "../schemas/CreateHanziGridSchema";
+import { FormField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
 
 export const key = "hanzi-data";
 

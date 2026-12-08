@@ -39,8 +39,8 @@ export class MockTestsService {
         include: {
           ...categoryInclude,
           quizzes: {
-            include: {
-              quiz: { include: { _count: { select: { questions: true } } } },
+            select: {
+              quiz: { select: { _count: { select: { questions: true } } } },
             },
           },
         },
@@ -58,17 +58,7 @@ export class MockTestsService {
     return withErrorHandling(async () => {
       const mockTest = await this.prisma.mockTest.findUnique({
         where: { id },
-        include: {
-          ...categoryInclude,
-          quizzes: {
-            orderBy: { quiz: { createdAt: 'asc' } },
-            include: {
-              quiz: {
-                include: { questions: { orderBy: { createdAt: 'asc' } } },
-              },
-            },
-          },
-        },
+        include: categoryInclude,
       });
       if (!mockTest) throw new NotFoundException('Mock test not found');
       return successResponse({ data: mockTest });

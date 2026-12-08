@@ -16,7 +16,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/Footer/useContainer";
 
 const Footer = () => {
   const t = useTranslations("Footer");

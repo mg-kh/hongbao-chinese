@@ -12,7 +12,7 @@ import {
 } from "@/app/[locale]/(dashboard)/dashboard/users/enrollments/constants/enrollment.constants";
 import { TDashboardEnrollment } from "@/app/[locale]/(dashboard)/dashboard/users/enrollments/types/enrollment.type";
 import FilterBar from "@/components/FilterBar/FilterBar";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/enrollments/components/EnrollmentPage/useContainer";
 
 const EnrollmentPage = () => {
   const {

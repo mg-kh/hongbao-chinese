@@ -8,8 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useCategories from "../../../../hooks/data-fetching/useCategories";
-import { TMockTestRes } from "../../types/mock-test.type";
+import useCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCategories";
+import { TMockTestRes } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/mock-test.type";
 
 const schema = z.object({
   title: z

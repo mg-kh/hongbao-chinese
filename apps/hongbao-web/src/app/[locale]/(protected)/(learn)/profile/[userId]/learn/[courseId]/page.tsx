@@ -5,7 +5,7 @@ import { Badge, Box, Group, Image, Stack, Text } from "@mantine/core";
 import { BookOpenIcon, VideoIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/useContainer";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 
 const Page = () => {

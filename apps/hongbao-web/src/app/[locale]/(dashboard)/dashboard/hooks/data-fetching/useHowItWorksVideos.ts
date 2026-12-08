@@ -1,5 +1,5 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { THowItWorksVideoRes } from "../../general/types/general.type";
+import { THowItWorksVideoRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
 
 const useHowItWorksVideos = () => {
   const { data, isLoading, isFetching } = useApiQuery<

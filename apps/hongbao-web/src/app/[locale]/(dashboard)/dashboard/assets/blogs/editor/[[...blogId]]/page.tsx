@@ -1,6 +1,6 @@
 "use client";
 
-import BlogEditor from "../../components/BlogEditor/BlogEditor";
+import BlogEditor from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/BlogEditor";
 
 const BlogEditorPage = () => {
   return <BlogEditor />;

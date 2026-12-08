@@ -1,4 +1,4 @@
-import usePurchaseOrders from "../../../hooks/usePurchaseOrders";
+import usePurchaseOrders from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseOrders";
 
 const useContainer = () =>
   usePurchaseOrders({

@@ -1,6 +1,6 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
-import { TCouponRes } from "../../types/coupon.type";
+import { TCouponRes } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/types/coupon.type";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

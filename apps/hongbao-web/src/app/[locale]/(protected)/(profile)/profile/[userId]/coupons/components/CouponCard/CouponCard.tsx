@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { TMyCoupon, TMyCouponStatus } from "../../../types/my-coupons.type";
+import { TMyCoupon, TMyCouponStatus } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/my-coupons.type";
 
 const STATUS_COLOR: Record<TMyCouponStatus, string> = {
   AVAILABLE: "green",

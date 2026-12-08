@@ -6,7 +6,7 @@ import { modals } from "@mantine/modals";
 import { useQueryClient } from "@tanstack/react-query";
 import { createElement, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { TPrivacyPolicyRes } from "../../../types/general.type";
+import { TPrivacyPolicyRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
 
 export type TPolicyLocale = TPrivacyPolicyRes["locale"];
 

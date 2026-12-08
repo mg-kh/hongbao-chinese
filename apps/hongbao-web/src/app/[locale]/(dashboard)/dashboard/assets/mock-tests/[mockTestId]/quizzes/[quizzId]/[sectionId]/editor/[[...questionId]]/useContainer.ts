@@ -1,6 +1,6 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useParams } from "next/navigation";
-import { TSectionDetail } from "../../../../../../types/question.type";
+import { TSectionDetail } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/question.type";
 
 const useContainer = () => {
   const { mockTestId, quizzId, sectionId } = useParams();

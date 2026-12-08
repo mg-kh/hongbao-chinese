@@ -8,8 +8,8 @@ import SpaceRepeatIcon from "@/components/icons/SpaceRepeatIcon";
 import VideoPlayIcon from "@/components/icons/VideoPlayIcon";
 import { Box, Container, Space } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import SectionTitle from "../../../../components/SectionTitle/SectionTitle";
-import StatusCard from "./components/StatusCard/StatusCard";
+import SectionTitle from "@/components/SectionTitle/SectionTitle";
+import StatusCard from "@/app/[locale]/components/WeOffer/components/StatusCard/StatusCard";
 
 const WeOffer = () => {
   const t = useTranslations("Home.WeOffer");

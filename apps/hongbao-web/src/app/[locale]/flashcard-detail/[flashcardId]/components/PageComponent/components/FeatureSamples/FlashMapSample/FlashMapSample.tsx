@@ -1,72 +1,15 @@
 import React from "react";
-import { SAMPLE_MAP, type TSampleMapLeaf } from "./sampleData";
-
-// Static layout (SVG units): center card on the left, a hub per shared
-// character in the middle, the related words on the right.
-const W = 600;
-const H = 340;
-const CENTER = { x: 110, y: H / 2, w: 140, h: 76 };
-const HUB = { x: 290, w: 48, h: 38 };
-const LEAF = { x: 380, w: 150, h: 48, gap: 56 };
-const HUB_Y = [90, 250];
-
-const curve = (x1: number, y1: number, x2: number, y2: number) => {
-  const mid = (x1 + x2) / 2;
-  return `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`;
-};
-
-/** Word with the shared character emphasized. */
-const Word: React.FC<{ word: string; char: string }> = ({ word, char }) => (
-  <>
-    {Array.from(word).map((c, i) => (
-      <tspan
-        key={i}
-        fontWeight={c === char ? 900 : 700}
-        className={c === char ? "fill-hongbao-orange-600!" : "fill-gray-900!"}
-      >
-        {c}
-      </tspan>
-    ))}
-  </>
-);
-
-const Leaf: React.FC<{ leaf: TSampleMapLeaf; char: string; y: number }> = ({
-  leaf,
-  char,
-  y,
-}) => (
-  <g>
-    <rect
-      x={LEAF.x}
-      y={y - LEAF.h / 2}
-      width={LEAF.w}
-      height={LEAF.h}
-      rx={12}
-      strokeWidth={1.5}
-      className="fill-surface! stroke-hongbao-orange-100!"
-    />
-    <text
-      lang="zh"
-      x={LEAF.x + LEAF.w / 2}
-      y={y - 7}
-      textAnchor="middle"
-      dominantBaseline="central"
-      fontSize={20}
-    >
-      <Word word={leaf.word} char={char} />
-    </text>
-    <text
-      x={LEAF.x + LEAF.w / 2}
-      y={y + 14}
-      textAnchor="middle"
-      dominantBaseline="central"
-      fontSize={11}
-      className="fill-gray-500!"
-    >
-      {leaf.pinyin}
-    </text>
-  </g>
-);
+import Leaf from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/FlashMapSample/components/Leaf/Leaf";
+import {
+  CENTER,
+  curve,
+  H,
+  HUB,
+  HUB_Y,
+  LEAF,
+  W,
+} from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/FlashMapSample/flashMapLayout";
+import { SAMPLE_MAP } from "@/app/[locale]/flashcard-detail/[flashcardId]/components/PageComponent/components/FeatureSamples/sampleData";
 
 /** A static picture of the Flash Map on sample words; display only. */
 const FlashMapSample = () => {

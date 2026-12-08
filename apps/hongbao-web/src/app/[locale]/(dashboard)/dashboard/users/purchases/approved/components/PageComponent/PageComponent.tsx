@@ -7,7 +7,7 @@ import PurchaseOrderList from "@/app/[locale]/(dashboard)/dashboard/users/purcha
 import PurchaseTabs from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseTabs/PurchaseTabs";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { Group, Stack } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/approved/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const purchases = useContainer();

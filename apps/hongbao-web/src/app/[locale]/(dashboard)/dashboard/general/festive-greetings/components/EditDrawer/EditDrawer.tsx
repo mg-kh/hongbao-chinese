@@ -8,9 +8,9 @@ import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Group, Stack, Text } from "@mantine/core";
-import ImageField from "../ImageField/ImageField";
-import GradientPicker from "../GradientPicker/GradientPicker";
-import useContainer from "./useContainer";
+import ImageField from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/ImageField/ImageField";
+import GradientPicker from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/GradientPicker/GradientPicker";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/festive-greetings/components/EditDrawer/useContainer";
 
 const EditDrawer = () => {
   const {

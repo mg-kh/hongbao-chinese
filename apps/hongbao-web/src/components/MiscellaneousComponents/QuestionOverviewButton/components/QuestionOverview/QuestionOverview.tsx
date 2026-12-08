@@ -2,7 +2,7 @@ import React from "react";
 import { FormProvider } from "react-hook-form";
 import QuestionCard from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/QuestionCard";
 import { TQuizQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
-import useContainer from "./useContainer";
+import useContainer from "@/components/MiscellaneousComponents/QuestionOverviewButton/components/QuestionOverview/useContainer";
 
 interface Props {
   question: TQuizQuestion;

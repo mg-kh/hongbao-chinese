@@ -1,5 +1,5 @@
-import ShopPage from "./components/ShopPage/ShopPage";
-import { ShopProductType } from "./types/shop.type";
+import ShopPage from "@/app/[locale]/shop/components/ShopPage/ShopPage";
+import { ShopProductType } from "@/app/[locale]/shop/types/shop.type";
 
 const isShopType = (v?: string): v is ShopProductType =>
   v === "course" || v === "mock-test" || v === "flashcard";

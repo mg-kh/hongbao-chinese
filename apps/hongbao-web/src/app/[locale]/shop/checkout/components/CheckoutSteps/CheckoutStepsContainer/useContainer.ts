@@ -4,7 +4,7 @@ import useProfile from "@/hooks/global-data-fetching/useProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { CheckoutFormFields, CheckoutSchema } from "../schema/checkout.schema";
+import { CheckoutFormFields, CheckoutSchema } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/schema/checkout.schema";
 
 const useContainer = () => {
   const { data: profile } = useProfile();

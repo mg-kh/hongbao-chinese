@@ -1,14 +1,14 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { GiftIcon } from "@phosphor-icons/react";
 import InfoChip from "@/components/InfoChip/InfoChip";
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TFlashcardRes } from "../../types/flashcard.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TFlashcardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/types/flashcard.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/components/FlashcardPage/useContainer";
 
 const FlashcardPage = () => {
   const { open, opened, flashcardRes, isLoading } = useContainer();

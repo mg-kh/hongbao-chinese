@@ -8,14 +8,14 @@ import { isEmpty } from "lodash";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { TQuestion } from "../../../../types/question.type";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/types/question.type";
 import {
   QuizFormField,
   QuizSchema,
   getEmptyValues,
   getFirstErrorMessage,
-} from "../../../../components/QuestionEngineEditor/quiz-editor-schema";
-import { QuestionType } from "../../../../components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/quiz-editor-schema";
+import { QuestionType } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
 import { normalizeTrueOrFalse } from "@/utils/normalizeTrueOrFalse";
 import { normalizeMultipleChoice } from "@/utils/normalizeMultipleChoice";

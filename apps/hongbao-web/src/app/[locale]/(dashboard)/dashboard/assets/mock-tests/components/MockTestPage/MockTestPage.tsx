@@ -1,14 +1,14 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
-import { TMockTestRes } from "../../types/mock-test.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TMockTestRes } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/mock-test.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/MockTestPage/useContainer";
 
 const MockTestPage = () => {
   const { open, opened, mockTests, isLoading } = useContainer();

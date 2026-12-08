@@ -14,7 +14,7 @@ import {
 } from "@mantine/core";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/StudentReview/useContainer";
 
 const StudentReview = () => {
   const t = useTranslations("Home.StudentReview");

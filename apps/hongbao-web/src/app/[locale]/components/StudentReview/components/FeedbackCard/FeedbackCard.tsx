@@ -6,7 +6,7 @@ import { TPublicFeedback } from "@/app/[locale]/components/StudentReview/types/f
 import { Badge, Paper, Text } from "@mantine/core";
 import { UserIcon } from "@phosphor-icons/react";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/StudentReview/components/FeedbackCard/useContainer";
 
 interface Props {
   data: TPublicFeedback;

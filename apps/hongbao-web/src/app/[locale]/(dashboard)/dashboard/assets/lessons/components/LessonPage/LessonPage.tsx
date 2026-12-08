@@ -6,10 +6,10 @@ import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { FunnelIcon } from "@phosphor-icons/react";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TLessonRes } from "../../types/lessons.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
+import { TLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/lessons/types/lessons.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/lessons/components/EditDrawer/EditDrawer";
 import FilterBar from "@/components/FilterBar/FilterBar";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/lessons/components/LessonPage/useContainer";
 
 const LessonPage = () => {
   const {

@@ -21,12 +21,12 @@ import {
   SHOP_TYPE_META,
   ShopProductType,
   TShopProduct,
-} from "../../../../types/shop.type";
+} from "@/app/[locale]/shop/types/shop.type";
 import {
   formatCompact,
   productRating,
   productSold,
-} from "../../../../utils/productSignals";
+} from "@/app/[locale]/shop/utils/productSignals";
 
 const typeAccent: Record<
   ShopProductType,

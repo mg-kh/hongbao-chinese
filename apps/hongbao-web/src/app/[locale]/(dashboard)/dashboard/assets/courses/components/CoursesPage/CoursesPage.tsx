@@ -1,13 +1,13 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { COURSE_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TCourseRes } from "../../types/courses.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/CoursesPage/useContainer";
 
 const CoursesPage = () => {
   const { open, opened, courseRes, isLoading } = useContainer();

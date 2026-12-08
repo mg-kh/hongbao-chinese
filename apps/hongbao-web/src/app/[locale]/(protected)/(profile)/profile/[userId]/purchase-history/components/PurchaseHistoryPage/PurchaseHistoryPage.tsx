@@ -23,8 +23,8 @@ import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
-import OrderCard from "../OrderCard/OrderCard";
-import useContainer from "./useContainer";
+import OrderCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/purchase-history/components/OrderCard/OrderCard";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/purchase-history/components/PurchaseHistoryPage/useContainer";
 
 /** Message keys for the copy shown when a status filter turns up nothing. */
 const emptyByFilter = {

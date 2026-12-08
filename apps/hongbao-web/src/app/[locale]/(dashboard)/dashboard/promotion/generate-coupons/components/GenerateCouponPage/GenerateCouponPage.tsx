@@ -1,6 +1,6 @@
 "use client";
 
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -16,9 +16,9 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { IconCheck, IconCopy, IconPencil, IconPlus } from "@tabler/icons-react";
-import { TCouponRes } from "../../types/coupon.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TCouponRes } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/types/coupon.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/components/GenerateCouponPage/useContainer";
 
 const GenerateCouponPage = () => {
   const { open, opened, coupons, isLoading } = useContainer();

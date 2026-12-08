@@ -1,6 +1,6 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TDashboardOverviewRes } from "../../types/dashboardOverview.type";
-import { MOCK_DASHBOARD_OVERVIEW } from "./mockDashboardOverview";
+import { TDashboardOverviewRes } from "@/app/[locale]/(dashboard)/dashboard/types/dashboardOverview.type";
+import { MOCK_DASHBOARD_OVERVIEW } from "@/app/[locale]/(dashboard)/dashboard/components/DashboardOverviewPage/mockDashboardOverview";
 
 const useContainer = () => {
   // TODO(api): backend endpoint isn't built yet. Flip `enabled` to `true`

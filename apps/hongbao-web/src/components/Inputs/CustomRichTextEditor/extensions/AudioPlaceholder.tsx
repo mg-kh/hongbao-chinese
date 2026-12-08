@@ -1,5 +1,5 @@
 import { MusicNotesIcon } from "@phosphor-icons/react";
-import { createMediaPlaceholder } from "./createMediaPlaceholder";
+import { createMediaPlaceholder } from "@/components/Inputs/CustomRichTextEditor/extensions/createMediaPlaceholder";
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {

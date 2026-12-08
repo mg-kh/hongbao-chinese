@@ -13,7 +13,7 @@ import { formatBlogDate } from "@/utils/formatBlogDate";
 import { Avatar, Badge, Select, Text, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import FilterBar from "@/components/FilterBar/FilterBar";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/components/UserPage/useContainer";
 
 const UserPage = () => {
   const {

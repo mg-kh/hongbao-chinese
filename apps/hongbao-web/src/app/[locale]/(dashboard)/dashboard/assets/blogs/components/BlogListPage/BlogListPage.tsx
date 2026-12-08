@@ -1,5 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import BooleanChip from "@/components/InfoChip/BooleanChip";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import TablePagination from "@/components/TablePagination/TablePagination";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -18,9 +18,9 @@ import {
 } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { categoryBadge } from "@/app/[locale]/blogs/blogs.data";
-import { TDashboardBlogRes } from "../../types/blog.type";
+import { TDashboardBlogRes } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/types/blog.type";
 import FilterBar from "@/components/FilterBar/FilterBar";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogListPage/useContainer";
 
 const BlogListPage = () => {
   const {

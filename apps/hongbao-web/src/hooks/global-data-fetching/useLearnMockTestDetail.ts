@@ -1,7 +1,7 @@
 import { isAxiosError } from "axios";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 /** `errors.code` of the 403 from `learn/mock-test-detail/:id`. */
 export type TMockTestAccessErrorCode =

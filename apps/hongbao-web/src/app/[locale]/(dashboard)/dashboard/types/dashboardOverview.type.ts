@@ -1,4 +1,4 @@
-import { TDashboardStat } from "./common.type";
+import { TDashboardStat } from "@/app/[locale]/(dashboard)/dashboard/types/common.type";
 
 export type TDashboardStats = {
   totalStudents: TDashboardStat;

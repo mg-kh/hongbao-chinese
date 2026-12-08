@@ -11,7 +11,7 @@ import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { TQuiz } from "../../../../types/quiz.type";
+import { TQuiz } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/quiz.type";
 
 const schema = z.object({
   title: z.string().min(1),

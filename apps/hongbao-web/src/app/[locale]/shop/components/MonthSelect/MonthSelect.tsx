@@ -2,7 +2,7 @@
 
 import { Select } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import { clampMonths, MONTH_VALUES } from "../../types/shop.type";
+import { clampMonths, MONTH_VALUES } from "@/app/[locale]/shop/types/shop.type";
 
 interface Props {
   value: number;

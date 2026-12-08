@@ -1,9 +1,9 @@
 import { useDisclosure } from "@mantine/hooks";
 import { useSetAtom } from "jotai";
-import useSubLessons from "../../../../hooks/data-fetching/useSubLessons";
-import { TLessonRes } from "../../../lessons/types/lessons.type";
-import useQuizAttachment from "../../hooks/useQuizAttachment";
-import { AttachTargetAtom } from "../../types/attach-quizzes.type";
+import useSubLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useSubLessons";
+import { TLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/lessons/types/lessons.type";
+import useQuizAttachment from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/hooks/useQuizAttachment";
+import { AttachTargetAtom } from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/types/attach-quizzes.type";
 
 const useContainer = (lesson: TLessonRes, courseId: string) => {
   const [expanded, { toggle }] = useDisclosure(false);

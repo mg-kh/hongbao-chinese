@@ -8,12 +8,12 @@ import {
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import CheckoutSummary from "../CheckoutSummary/CheckoutSummary";
-import CheckoutProgress from "./components/CheckoutProgress/CheckoutProgress";
-import ContactDetails from "./components/ContactDetails/ContactDetails";
-import PaymentMethod from "./components/PaymentMethod/PaymentMethod";
-import UploadProof from "./components/UploadProof/UploadProof";
-import useContainer from "./useContainer";
+import CheckoutSummary from "@/app/[locale]/shop/checkout/components/CheckoutSummary/CheckoutSummary";
+import CheckoutProgress from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/CheckoutProgress/CheckoutProgress";
+import ContactDetails from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/ContactDetails/ContactDetails";
+import PaymentMethod from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/PaymentMethod/PaymentMethod";
+import UploadProof from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/UploadProof/UploadProof";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/useContainer";
 
 const STEP_KEYS = ["details", "payment", "confirm"] as const;
 

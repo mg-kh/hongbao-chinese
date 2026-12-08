@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { SectionDialogAtom } from "../../store/quizzes.store";
+import { SectionDialogAtom } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/store/quizzes.store";
 
 const schema = z.object({
   title: z.string().min(1),

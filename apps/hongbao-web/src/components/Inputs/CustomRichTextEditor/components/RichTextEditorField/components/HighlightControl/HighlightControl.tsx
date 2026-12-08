@@ -3,7 +3,7 @@ import { Button, ColorSwatch, Popover, Tooltip } from "@mantine/core";
 import { RichTextEditor } from "@mantine/tiptap";
 import { CheckIcon, HighlighterIcon } from "@phosphor-icons/react";
 import { memo } from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/HighlightControl/useContainer";
 
 const HighlightControl: React.FC = () => {
   const { opened, toggle, close, activeColor, applyColor, removeHighlight } =

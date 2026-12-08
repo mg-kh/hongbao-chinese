@@ -1,4 +1,4 @@
-import { TCardRes } from "../../card/types/card.type";
+import { TCardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/card/types/card.type";
 
 export type TFlashcardRes = {
   id: string;

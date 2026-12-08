@@ -1,6 +1,6 @@
 "use client";
 
-import PageComponent from "./components/PageComponent/PageComponent";
+import PageComponent from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/PageComponent";
 
 const page = () => {
   return <PageComponent />;

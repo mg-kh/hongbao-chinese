@@ -1,4 +1,4 @@
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 /** Written in Dashboard > General > Privacy Policy; null when not set. */
 export type TPublicPrivacyPolicy = {

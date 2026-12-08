@@ -1,7 +1,7 @@
 import type { TCardReviewRating } from "@repo/shared";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TCardExampleUsage = {
   pinyin: string;

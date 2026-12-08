@@ -1,6 +1,6 @@
 "use client";
 
-import useContainer from "./useContainer";
+import useContainer from "@/components/ServiceWorkerRegister/useContainer";
 
 const ServiceWorkerRegister: React.FC = () => {
   useContainer();

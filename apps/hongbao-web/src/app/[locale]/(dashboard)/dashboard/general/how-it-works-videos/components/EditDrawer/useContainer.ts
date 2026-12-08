@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useHowItWorksVideos from "../../../../hooks/data-fetching/useHowItWorksVideos";
+import useHowItWorksVideos from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useHowItWorksVideos";
 
 const schema = z.object({
   title: z.string().trim().min(1, "Title is required").max(150),

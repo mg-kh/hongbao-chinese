@@ -7,7 +7,7 @@ import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { ActionIcon, Flex, Stack } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import useContainer from "./useContianer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/promotion/flash-cards/components/EditDrawer/useContianer";
 
 const EditDrawer = () => {
   const {

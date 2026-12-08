@@ -5,10 +5,10 @@ import { Link } from "@/i18n/navigation";
 import { Box, Container, Group, Space } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import PricingCard, { PricingAccent } from "./component/PricingCard";
-import useContainer from "./useContainer";
+import PricingCard, { PricingAccent } from "@/app/[locale]/components/PlanAndPricing/components/PricingCard/PricingCard";
+import useContainer from "@/app/[locale]/components/PlanAndPricing/useContainer";
 import React from "react";
-import SectionTitle from "../../../../components/SectionTitle/SectionTitle";
+import SectionTitle from "@/components/SectionTitle/SectionTitle";
 
 const accentOrder: PricingAccent[] = [
   "red",

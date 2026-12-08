@@ -1,6 +1,6 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useMemo } from "react";
-import { ShopProductType, TShopOverviewRes } from "../types/shop.type";
+import { ShopProductType, TShopOverviewRes } from "@/app/[locale]/shop/types/shop.type";
 
 /** Product counts per type (`shop/product-overview`) - shown on the category filter. */
 const useShopOverview = () => {

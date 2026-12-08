@@ -2,9 +2,9 @@
 
 import { Document, Font, Image, Page, Text, View } from "@react-pdf/renderer";
 import React from "react";
-import { PageField } from "../../../../schemas/CreateHanziGridSchema";
-import Row from "./components/Row/Row";
-import style from "./pdf.style";
+import { PageField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
+import Row from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/components/Row/Row";
+import style from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/pdf.style";
 
 Font.register({
   family: "MiSans",

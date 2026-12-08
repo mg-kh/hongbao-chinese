@@ -18,8 +18,8 @@ import { CaretRightIcon } from "@phosphor-icons/react";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { isEmpty } from "lodash";
 import Link from "next/link";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/components/QuizListPage/useContainer";
 
 const QuizListPage = () => {
   const { open, opened, quizzes, isLoading } = useContainer();

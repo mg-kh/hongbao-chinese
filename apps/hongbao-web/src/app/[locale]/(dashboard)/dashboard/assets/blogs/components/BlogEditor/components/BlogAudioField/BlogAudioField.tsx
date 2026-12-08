@@ -2,8 +2,8 @@ import { Box, Group, Loader, Stack, Text, UnstyledButton } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconMusic, IconUpload, IconX } from "@tabler/icons-react";
 import { UseFormReturn } from "react-hook-form";
-import { BlogFormField } from "../../blog-editor-schema";
-import useContainer from "./useContainer";
+import { BlogFormField } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/blog-editor-schema";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/components/BlogAudioField/useContainer";
 
 const MAX_AUDIO_MB = 50;
 const ACCEPTED_AUDIO = [

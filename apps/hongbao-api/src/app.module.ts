@@ -23,6 +23,7 @@ import { QuizModule } from './quiz/quiz.module';
 import { R2Module } from './r2/r2.module';
 import { SubLessonModule } from './sub_lesson/sub_lesson.module';
 import { CustomThrottlerGuard } from './throttler/custom-throttler.guard';
+import { RolesGuard } from './role/role.guard';
 import { VideoModule } from './video/video.module';
 import { ClientLearningProgressModule } from './client/client-learning-progress/client-learning-progress.module';
 import { CouponModule } from './coupon/coupon.module';
@@ -145,10 +146,12 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
       provide: APP_GUARD,
       useClass: CustomThrottlerGuard,
     },
-    // {
-    //   provide: APP_GUARD,
-    //   useClass: RolesGuard,
-    // },
+    // Last, so it sees req.user set by AuthGuard (same order as the former
+    // app.useGlobalGuards registration in main.ts).
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
+    },
   ],
 })
 export class AppModule {}

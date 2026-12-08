@@ -4,7 +4,7 @@ import AudioPlayerCard from "@/components/AudioPlayerCard/AudioPlayerCard";
 import MiniAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/components/MiniAudioPlayer/MiniAudioPlayer";
 import { useTranslations } from "next-intl";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/useContainer";
 
 interface Props {
   src: string;

@@ -1,4 +1,4 @@
-import MyCouponsPage from "./components/MyCouponsPage/MyCouponsPage";
+import MyCouponsPage from "@/app/[locale]/(protected)/(profile)/profile/[userId]/coupons/components/MyCouponsPage/MyCouponsPage";
 
 const Page = () => <MyCouponsPage />;
 

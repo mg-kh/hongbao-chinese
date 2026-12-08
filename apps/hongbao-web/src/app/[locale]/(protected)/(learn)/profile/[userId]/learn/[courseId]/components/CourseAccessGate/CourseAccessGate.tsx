@@ -10,7 +10,7 @@ import {
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseAccessGate/useContainer";
 
 interface Props {
   children: React.ReactNode;

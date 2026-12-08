@@ -39,8 +39,8 @@ import ColorSchemeToggle from "@/components/ColorSchemeToggle/ColorSchemeToggle"
 import LanguageSwitch from "@/components/LanguageSwitch/LanguageSwitch";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import CartButton from "./components/CartButton/CartButton";
-import MemoSpaceButton from "./components/MemoSpaceButton/MemoSpaceButton";
+import CartButton from "@/components/Navbar/Client/ClientNavbar/components/CartButton/CartButton";
+import MemoSpaceButton from "@/components/Navbar/Client/ClientNavbar/components/MemoSpaceButton/MemoSpaceButton";
 
 /** A single row in the mobile drawer menu. */
 const DrawerRow: React.FC<{

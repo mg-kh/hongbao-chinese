@@ -1,7 +1,7 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { filter, map } from "lodash";
 import { useMemo } from "react";
-import { TBlogSubCategoryRes } from "../../assets/blog-sub-category/types/blog-sub-category.type";
+import { TBlogSubCategoryRes } from "@/app/[locale]/(dashboard)/dashboard/assets/blog-sub-category/types/blog-sub-category.type";
 
 /**
  * Every blog sub-category, fetched once and narrowed here: pass `categoryId`

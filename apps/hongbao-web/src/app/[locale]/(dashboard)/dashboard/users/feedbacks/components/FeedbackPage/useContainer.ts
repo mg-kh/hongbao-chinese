@@ -3,7 +3,7 @@ import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
-import { TFeedbackPage } from "../../types/feedback.type";
+import { TFeedbackPage } from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/types/feedback.type";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

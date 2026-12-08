@@ -1,6 +1,6 @@
 import Link from "next/link";
 import "@/fonts/misans.css";
-import "./[locale]/globals.css";
+import "@/app/[locale]/globals.css";
 
 // Last-resort 404 for requests that never get a valid locale: unmatched URLs
 // the proxy matcher skips (e.g. /unknown.txt) and an unknown [locale] value

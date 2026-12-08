@@ -1,4 +1,4 @@
-import CartPage from "./components/CartPage/CartPage";
+import CartPage from "@/app/[locale]/shop/cart/components/CartPage/CartPage";
 
 const Cart = () => <CartPage />;
 

@@ -4,9 +4,9 @@ import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import Link from "next/link";
-import { TQuiz } from "../../types/quiz.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TQuiz } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/types/quiz.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuizzPage/useContainer";
 
 const QuizzPage = () => {
   const { open, opened, quizzes, isLoading } = useContainer();

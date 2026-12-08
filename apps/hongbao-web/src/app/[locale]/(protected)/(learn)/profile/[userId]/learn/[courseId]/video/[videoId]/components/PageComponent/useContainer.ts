@@ -11,7 +11,7 @@ import { flattenCourseItems, TCourseItem } from "@/utils/flattenCourseItems";
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { TVideo } from "./types/video.type";
+import { TVideo } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/video/[videoId]/components/PageComponent/types/video.type";
 
 /** Video is considered "watched" once playback passes this fraction. */
 const COMPLETE_THRESHOLD = 0.9;
