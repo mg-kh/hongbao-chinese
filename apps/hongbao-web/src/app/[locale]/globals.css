@@ -910,3 +910,299 @@ html:lang(my) {
     animation: none;
   }
 }
+
+/* ==================================================================
+   Liquid glass (LiquidGlass component + client navbar)
+   - glassmorphism / blur & transparency: __refract tint + backdrop blur
+   - refraction / lensing: SVG displacement via --hb-lg-filter (Chromium)
+   - specular highlights: __sheen rim, top glare, pointer-following light
+   - fluid animation: morphing capsule + flowing nav lens
+   ================================================================== */
+.hb-liquid-glass {
+  --lg-tint-a: rgba(255, 255, 255, 0.5);
+  --lg-tint-b: rgba(255, 255, 255, 0.18);
+  --lg-rim-hi: rgba(255, 255, 255, 0.95);
+  --lg-rim-lo: rgba(255, 255, 255, 0.35);
+  --lg-glare: rgba(255, 255, 255, 0.45);
+  --lg-spot: rgba(255, 255, 255, 0.55);
+  --lg-blur: 14px;
+  --lg-tone: brightness(1.05);
+  position: relative;
+  box-shadow:
+    0 14px 34px -16px rgba(120, 24, 24, 0.32),
+    0 3px 10px -4px rgba(120, 24, 24, 0.12);
+}
+[data-mantine-color-scheme="dark"] .hb-liquid-glass {
+  --lg-tint-a: rgba(52, 42, 43, 0.55);
+  --lg-tint-b: rgba(29, 25, 26, 0.3);
+  --lg-rim-hi: rgba(255, 255, 255, 0.32);
+  --lg-rim-lo: rgba(255, 255, 255, 0.08);
+  --lg-glare: rgba(255, 255, 255, 0.08);
+  --lg-spot: rgba(255, 220, 200, 0.16);
+  --lg-tone: brightness(0.85);
+  box-shadow:
+    0 16px 40px -16px rgba(0, 0, 0, 0.75),
+    0 3px 10px -4px rgba(0, 0, 0, 0.45);
+}
+
+.hb-liquid-glass__refract,
+.hb-liquid-glass__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Frosted body. Fallback first; Chromium swaps in refraction below. */
+.hb-liquid-glass__refract {
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    var(--lg-tint-a) 0%,
+    var(--lg-tint-b) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%) var(--lg-tone);
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%) var(--lg-tone);
+}
+.hb-liquid-glass[data-refract] .hb-liquid-glass__refract {
+  /* light blur, then bend - the rim warps a still-readable backdrop */
+  backdrop-filter: blur(5px) var(--hb-lg-filter) saturate(190%) var(--lg-tone);
+}
+
+/* Specular: crisp top rim, soft bottom bounce, inner caustic glow. */
+.hb-liquid-glass__sheen {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    var(--lg-glare) 0%,
+    transparent 42%,
+    transparent 78%,
+    color-mix(in srgb, var(--lg-glare) 40%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim-hi),
+    inset 0 -1px 0.5px var(--lg-rim-lo),
+    inset 0 0 0 1px color-mix(in srgb, var(--lg-rim-lo) 60%, transparent),
+    inset 0 -10px 18px -14px var(--lg-rim-hi);
+}
+/* Angled gradient rim - light catching opposite edges. */
+.hb-liquid-glass__sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    var(--lg-rim-hi) 0%,
+    transparent 28%,
+    transparent 68%,
+    var(--lg-rim-lo) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* Light that follows the pointer across the glass. */
+.hb-liquid-glass__sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    160px 90px at var(--hb-mx, 50%) var(--hb-my, 0%),
+    var(--lg-spot),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+.hb-liquid-glass:hover .hb-liquid-glass__sheen::after {
+  opacity: 1;
+}
+
+.hb-liquid-glass__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Navbar bar - flat edge-to-edge glass: only the bottom rim catches light,
+   and it turns a touch denser once content scrolls beneath it. */
+.hb-nav-glass {
+  box-shadow: 0 8px 24px -18px rgba(120, 24, 24, 0.35);
+  transition: box-shadow 300ms ease-out;
+}
+.hb-nav-glass .hb-liquid-glass__sheen {
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    color-mix(in srgb, var(--lg-glare) 45%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 -1px 0 var(--lg-rim-hi),
+    inset 0 -2px 0 color-mix(in srgb, var(--lg-rim-lo) 60%, transparent);
+}
+.hb-nav-glass .hb-liquid-glass__sheen::before {
+  display: none;
+}
+.hb-nav-glass[data-scrolled] {
+  box-shadow: 0 10px 28px -16px rgba(120, 24, 24, 0.4);
+}
+[data-mantine-color-scheme="dark"] .hb-nav-glass {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -18px rgba(0, 0, 0, 0.8);
+}
+.hb-nav-glass[data-scrolled] {
+  --lg-tint-a: rgba(255, 255, 255, 0.62);
+  --lg-tint-b: rgba(255, 255, 255, 0.3);
+}
+[data-mantine-color-scheme="dark"] .hb-nav-glass[data-scrolled] {
+  --lg-tint-a: rgba(52, 42, 43, 0.68);
+  --lg-tint-b: rgba(29, 25, 26, 0.45);
+}
+
+/* Action chips (language, theme, cart, memo, avatar) become small glass
+   beads instead of opaque white circles. */
+.hb-nav-actions :is(.bg-surface\!, .hb-glass-chip) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.2)
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px -3px rgba(120, 24, 24, 0.25);
+  transition:
+    background 200ms ease-out,
+    scale 200ms ease-out;
+}
+.hb-nav-actions .hb-glass-chip {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.hb-nav-actions :is(.bg-surface\!, .hb-glass-chip):hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 240, 232, 0.45)
+  ) !important;
+}
+.hb-nav-actions :is(a, button).bg-surface\!:active {
+  scale: 0.94;
+}
+[data-mantine-color-scheme="dark"]
+  .hb-nav-actions
+  :is(.bg-surface\!, .hb-glass-chip) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.03)
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px -3px rgba(0, 0, 0, 0.5);
+}
+[data-mantine-color-scheme="dark"]
+  .hb-nav-actions
+  :is(.bg-surface\!, .hb-glass-chip):hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.06)
+  ) !important;
+}
+
+/* Flowing lens behind the primary nav links (lensing + fluid motion). */
+.hb-nav-lens {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 36px;
+  width: var(--lens-w, 0px);
+  translate: var(--lens-x, 0px) -50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7),
+    color-mix(in srgb, var(--mantine-color-hongbao-red-1) 55%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 -6px 10px -8px var(--mantine-color-hongbao-red-3),
+    0 6px 14px -8px rgba(200, 30, 40, 0.45);
+  -webkit-backdrop-filter: blur(2px) saturate(200%) brightness(1.06);
+  backdrop-filter: blur(2px) saturate(200%) brightness(1.06);
+  transition: opacity 220ms ease-out;
+}
+.hb-nav-lens[data-visible] {
+  opacity: 1;
+}
+.hb-nav-lens[data-ready] {
+  transition:
+    translate 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 600ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 220ms ease-out;
+}
+[data-mantine-color-scheme="dark"] .hb-nav-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(242, 145, 138, 0.1)
+  );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 6px 14px -8px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(2px) saturate(160%) brightness(1.15);
+  backdrop-filter: blur(2px) saturate(160%) brightness(1.15);
+}
+
+/* Chromium: the lens also wobbles what's behind it, like a water droplet. */
+.hb-nav-lens[style*="--hb-lens-filter"] {
+  backdrop-filter: blur(1px) var(--hb-lens-filter) saturate(200%)
+    brightness(1.06);
+}
+[data-mantine-color-scheme="dark"] .hb-nav-lens[style*="--hb-lens-filter"] {
+  backdrop-filter: blur(1px) var(--hb-lens-filter) saturate(160%)
+    brightness(1.15);
+}
+
+/* User menu dropdown - same glass family as the bar. */
+.hb-glass-dropdown {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 44px -18px rgba(120, 24, 24, 0.35) !important;
+}
+[data-mantine-color-scheme="dark"] .hb-glass-dropdown {
+  background: rgba(36, 30, 31, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px -18px rgba(0, 0, 0, 0.8) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-nav-lens[data-ready],
+  .hb-nav-glass {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hb-liquid-glass__refract {
+    background: var(--hb-surface);
+    backdrop-filter: none;
+  }
+}
