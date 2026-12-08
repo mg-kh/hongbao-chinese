@@ -8,12 +8,18 @@ import {
   Group,
   Pagination,
   Paper,
+  SegmentedControl,
   SimpleGrid,
   Stack,
   Tabs,
   Text,
 } from "@mantine/core";
-import { ArrowRightIcon, ShoppingCartIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  RowsIcon,
+  ShoppingCartIcon,
+  SquaresFourIcon,
+} from "@phosphor-icons/react";
 import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -42,6 +48,8 @@ const PageComponent = () => {
     setType,
     typeFilters,
     shopHref,
+    layout,
+    setLayout,
   } = useContainer();
   const { userId } = useParams();
   const t = useTranslations("Profile.MyPurchases");
@@ -90,9 +98,9 @@ const PageComponent = () => {
         </Tabs.List>
       </Tabs>
 
-      {/* item count for the selected type */}
+      {/* item count for the selected type + grid / row layout switcher */}
       {stats.total > 0 && !isLoading && (
-        <Group gap={8} align="center" wrap="wrap">
+        <Group justify="space-between" align="center" wrap="nowrap" gap={8}>
           <Text size="sm" c="gray.6">
             {t.rich("showing_count", {
               count: stats.total,
@@ -103,6 +111,34 @@ const PageComponent = () => {
               ),
             })}
           </Text>
+          <SegmentedControl
+            size="xs"
+            radius="md"
+            className="shrink-0!"
+            value={layout}
+            onChange={(value) => setLayout(value as typeof layout)}
+            aria-label={t("layout.label")}
+            data={[
+              {
+                value: "grid",
+                label: (
+                  <Group gap={4} wrap="nowrap" title={t("layout.grid")}>
+                    <SquaresFourIcon size={14} weight="bold" />
+                    <span className="sr-only">{t("layout.grid")}</span>
+                  </Group>
+                ),
+              },
+              {
+                value: "list",
+                label: (
+                  <Group gap={4} wrap="nowrap" title={t("layout.list")}>
+                    <RowsIcon size={14} weight="bold" />
+                    <span className="sr-only">{t("layout.list")}</span>
+                  </Group>
+                ),
+              },
+            ]}
+          />
         </Group>
       )}
 
@@ -147,13 +183,13 @@ const PageComponent = () => {
         </Paper>
       ) : (
         <SimpleGrid
-          cols={{ base: 1, xs: 2, md: 3 }}
+          cols={layout === "list" ? 1 : { base: 1, xs: 2, md: 3 }}
           spacing={12}
-          verticalSpacing={12}
+          verticalSpacing={layout === "list" ? 8 : 12}
           className={`transition-opacity! duration-200! ${isFetching ? "opacity-60!" : ""}`}
         >
           {filteredCourses.map((c) => (
-            <CourseCard key={c?.id} data={c} />
+            <CourseCard key={c?.id} data={c} layout={layout} />
           ))}
         </SimpleGrid>
       )}

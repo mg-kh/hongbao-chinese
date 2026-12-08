@@ -924,7 +924,12 @@
         "flashcard": "Flashcards",
         "mock_test": "Mock tests"
       },
-      "type_filter_label": "Filter by type"
+      "type_filter_label": "Filter by type",
+      "layout": {
+        "label": "Layout",
+        "grid": "Grid view",
+        "list": "List view"
+      }
     },
     "MockTestDetail": {
       "breadcrumb_profile": "Profile",

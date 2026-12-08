@@ -924,7 +924,12 @@
         "flashcard": "ဖလက်ရှ်ကတ်များ",
         "mock_test": "စမ်းသပ်စာမေးပွဲများ"
       },
-      "type_filter_label": "အမျိုးအစားအလိုက် စစ်ထုတ်မည်"
+      "type_filter_label": "အမျိုးအစားအလိုက် စစ်ထုတ်မည်",
+      "layout": {
+        "label": "ပြသပုံ",
+        "grid": "ကတ်ပုံစံ",
+        "list": "စာရင်းပုံစံ"
+      }
     },
     "MockTestDetail": {
       "breadcrumb_profile": "ပရိုဖိုင်",

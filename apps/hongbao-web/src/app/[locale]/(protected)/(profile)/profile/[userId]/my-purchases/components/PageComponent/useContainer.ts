@@ -1,6 +1,7 @@
 import useMyCourses, {
   TEnrollmentTypeFilter,
 } from "@/hooks/global-data-fetching/useMyCourses";
+import { useLocalStorage } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
@@ -25,6 +26,8 @@ const shopHrefByType: Record<TEnrollmentTypeFilter, string> = {
   "mock-test": "/shop?type=mock-test",
 };
 
+export type TPurchaseLayout = "grid" | "list";
+
 const useContainer = () => {
   const searchParams = useSearchParams();
   const {
@@ -39,6 +42,11 @@ const useContainer = () => {
     setType,
   } = useMyCourses(parseType(searchParams.get("type")));
   const tType = useTranslations("Profile.MyPurchases.types");
+  // remembered per browser so the chosen view sticks between visits
+  const [layout, setLayout] = useLocalStorage<TPurchaseLayout>({
+    key: "my-purchases-layout",
+    defaultValue: "grid",
+  });
 
   const typeFilters: { value: TEnrollmentTypeFilter; label: string }[] = [
     { value: "all", label: tType("all") },
@@ -59,6 +67,8 @@ const useContainer = () => {
     typeFilters,
     shopHref: shopHrefByType[type],
     filteredCourses: coursesRes,
+    layout,
+    setLayout,
   };
 };
 

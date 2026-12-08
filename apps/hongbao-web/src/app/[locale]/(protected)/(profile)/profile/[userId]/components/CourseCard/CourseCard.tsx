@@ -16,6 +16,7 @@ import useContainer, { TMetaKind } from "@/app/[locale]/(protected)/(profile)/pr
 
 interface Props {
   data: TMyCourse;
+  layout?: "grid" | "list";
 }
 
 const metaIcons: Record<TMetaKind, React.ReactNode> = {
@@ -24,7 +25,7 @@ const metaIcons: Record<TMetaKind, React.ReactNode> = {
   rejected: <XCircleIcon size={13} />,
 };
 
-const CourseCard: React.FC<Props> = ({ data }) => {
+const CourseCard: React.FC<Props> = ({ data, layout = "grid" }) => {
   const { type, status, meta, isActive, isExpired, isMuted, href, renewHref } =
     useContainer(data);
   const TypeIcon = PRODUCT_TYPE_ICONS[data.type];
@@ -39,6 +40,7 @@ const CourseCard: React.FC<Props> = ({ data }) => {
       muted={isMuted}
       dashed={isExpired}
       href={isActive ? href : null}
+      layout={layout}
       badges={
         <>
           <Badge
