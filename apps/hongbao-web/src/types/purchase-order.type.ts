@@ -31,6 +31,9 @@ export type TRawPurchase = {
   createdAt: string;
   currency: string;
   totalAmount: number;
+  /** Bank account paid to; `null` if it was deleted. */
+  bankAccountId?: string | null;
+  /** Bank name snapshot taken at checkout - display only. */
   paymentType: string | null;
   transactionNo: string | null;
   rejectReason?: string | null;

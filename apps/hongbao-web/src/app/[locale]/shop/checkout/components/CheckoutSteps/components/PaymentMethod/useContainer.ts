@@ -7,15 +7,15 @@ const useContainer = () => {
   const { control, setValue } = useFormContext();
   const { total } = useCart();
   const { accounts, isLoading, isError } = usePublicBankAccounts();
-  const paymentType = useWatch({ control, name: "payment_type" });
+  const bankAccountId = useWatch({ control, name: "bank_account_id" });
 
   // Default to the first account, and recover if the chosen one was removed.
   useEffect(() => {
     if (!accounts.length) return;
-    if (!accounts.some((a) => a.id === paymentType)) {
-      setValue("payment_type", accounts[0].id, { shouldValidate: true });
+    if (!accounts.some((a) => a.id === bankAccountId)) {
+      setValue("bank_account_id", accounts[0].id, { shouldValidate: true });
     }
-  }, [accounts, paymentType, setValue]);
+  }, [accounts, bankAccountId, setValue]);
 
   return { control, total, accounts, isLoading, isError };
 };

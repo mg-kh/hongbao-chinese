@@ -1,7 +1,8 @@
 // Accounts shoppers transfer payment to at checkout. Managed by ADMIN only.
-// `bankName` is what gets stored on `Purchase.paymentType` for an order.
+// Orders reference the account by `Purchase.bankAccountId` and keep a
+// `bankName` snapshot in `Purchase.paymentType` for display.
 model BankAccount {
-  id            String   @id @default(uuid())
+  id            String     @id @default(uuid())
   bankName      String
   accountName   String
   accountNumber String
@@ -9,11 +10,12 @@ model BankAccount {
   qrImageUrl    String?
   note          String?
   // Inactive accounts are hidden from checkout but kept for reference.
-  isActive      Boolean  @default(true)
+  isActive      Boolean    @default(true)
   // Lower comes first at checkout.
-  sortOrder     Int      @default(0)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  sortOrder     Int        @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  purchases     Purchase[]
 
   @@index([isActive, sortOrder])
 }
@@ -36,16 +38,16 @@ model ReviewFormLink {
 // page. `url` is anything the Vidstack player accepts (YouTube, Vimeo, mp4,
 // HLS). Managed by ADMIN only.
 model HowItWorksVideo {
-  id          String   @id @default(uuid())
-  title       String
-  url         String
-  description String?
-  isActive    Boolean  @default(true)
-  sortOrder   Int      @default(0)
+  id             String   @id @default(uuid())
+  title          String
+  url            String
+  description    String?
+  isActive       Boolean  @default(true)
+  sortOrder      Int      @default(0)
   // Also shown in the home page "Watch how Hong Bao works" section.
-  showOnHomePage Boolean @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  showOnHomePage Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([isActive, sortOrder])
   @@index([isActive, showOnHomePage, sortOrder])

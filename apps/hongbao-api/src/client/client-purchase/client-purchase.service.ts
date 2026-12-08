@@ -86,7 +86,16 @@ export class ClientPurchaseService {
 
   async createPurchase(data: CreateClientPurchaseDto, userId: string) {
     return withErrorHandling(async () => {
-      const { items, paymentType, transactionNo, totalAmount } = data;
+      const { items, bankAccountId, transactionNo, totalAmount } = data;
+
+      // Only accounts shown at checkout (active) can be paid to.
+      const bankAccount = await this.prisma.bankAccount.findFirst({
+        where: { id: bankAccountId, isActive: true },
+        select: { id: true, bankName: true },
+      });
+      if (!bankAccount) {
+        throw new BadRequestException('Payment method is not available');
+      }
 
       const purchaseItems: Prisma.PurchaseItemCreateManyPurchaseInput[] = [];
 
@@ -131,7 +140,8 @@ export class ClientPurchaseService {
             userId,
             orderNo: generateOrderNo(),
             totalAmount,
-            paymentType,
+            bankAccountId: bankAccount.id,
+            paymentType: bankAccount.bankName,
             transactionNo,
           },
         });

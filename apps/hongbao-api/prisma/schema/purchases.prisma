@@ -5,6 +5,10 @@ model Purchase {
   status        PurchaseStatus @default(PENDING)
   totalAmount   Int
   currency      String         @default("MMK")
+  // Bank account chosen at checkout; SET NULL if the account is deleted.
+  bankAccountId String?
+  // Snapshot of that account's bankName at checkout, for display only - it
+  // survives account renames / deletion. Filter on bankAccountId, not this.
   paymentType   String?
   transactionNo String?        @unique
   createdAt     DateTime       @default(now())
@@ -14,10 +18,12 @@ model Purchase {
   updatedAt     DateTime       @updatedAt
   // Restrict: payment history must survive user deletion attempts
   user          User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  bankAccount   BankAccount?   @relation(fields: [bankAccountId], references: [id], onDelete: SetNull)
   items         PurchaseItem[]
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
+  @@index([bankAccountId])
 }
 
 // productName / price / durationDays are snapshots taken at checkout.

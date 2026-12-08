@@ -17,6 +17,8 @@ export const PurchasePaginationSchema = PaginationQuerySchema.extend({
   search: z.string().nullish(),
   start_date: z.string().nullish(),
   end_date: z.string().nullish(),
+  /** Bank account the order was paid to (`Purchase.bankAccountId`). */
+  bank_account_id: z.string().nullish(),
 });
 export type PurchasePaginationQuery = z.input<typeof PurchasePaginationSchema>;
 
@@ -40,7 +42,8 @@ export const CreateClientPurchaseSchema = z.object({
       }),
     )
     .min(1),
-  paymentType: z.string().min(1),
+  /** Active bank account paid to; its bankName is snapshotted on the order. */
+  bankAccountId: z.string().min(1),
   transactionNo: z.string().trim().min(6).max(6),
   totalAmount: z.number().int().nonnegative(),
 });

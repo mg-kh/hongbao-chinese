@@ -18,7 +18,7 @@ const useContainer = () => {
       email: "",
       phone: "",
       // Set to the first available account by `PaymentMethod`.
-      payment_type: "",
+      bank_account_id: "",
       transaction_no: undefined,
     },
   });

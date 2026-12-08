@@ -351,10 +351,12 @@ export class PurchasesService {
     const limit = query.limit ?? 10;
     const skip = (page - 1) * limit;
 
-    const { search, start_date, end_date } = query;
+    const { search, start_date, end_date, bank_account_id } = query;
 
     const where: Prisma.PurchaseWhereInput = {
       status,
+
+      ...(bank_account_id && { bankAccountId: bank_account_id }),
 
       ...(search && {
         OR: [

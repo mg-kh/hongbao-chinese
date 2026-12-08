@@ -20,9 +20,8 @@ export const ContactSchema = z.object({
 });
 
 export const PaymentSchema = z.object({
-  // Id of the chosen bank account (Dashboard > General > Bank Accounts);
-  // sent to the API as its bank name.
-  payment_type: z.string().min(1),
+  // Id of the chosen bank account (Dashboard > General > Bank Accounts).
+  bank_account_id: z.string().min(1),
 });
 
 export const ProofSchema = z.object({
@@ -46,7 +45,7 @@ export const checkoutSteps = [
   },
   {
     title: "Payment",
-    fields: ["payment_type"] as const,
+    fields: ["bank_account_id"] as const,
     schema: PaymentSchema,
   },
   {

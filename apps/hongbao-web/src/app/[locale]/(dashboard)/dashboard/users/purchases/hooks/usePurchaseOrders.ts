@@ -4,6 +4,7 @@ import useEnterSearch from "@/hooks/useEnterSearch";
 import { DatesRangeValue } from "@mantine/dates";
 import { useState } from "react";
 import { TPurchaseRes } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/types/purchases.type";
+import useBankAccountOptions from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/useBankAccountOptions";
 
 interface Props {
   /** e.g. `dashboard/purchases/approved` */
@@ -12,7 +13,7 @@ interface Props {
   queryKey: string;
 }
 
-/** One purchases tab: its order list, search, date filter and paging. */
+/** One purchases tab: its order list, search, date / payment filters and paging. */
 const usePurchaseOrders = ({ url, queryKey }: Props) => {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState<string>(DEFAULT_PAGE_SIZE);
@@ -27,12 +28,15 @@ const usePurchaseOrders = ({ url, queryKey }: Props) => {
   const [start, end] = dateRange;
   // Only a full range filters; the first click of a pick is [start, null].
   const hasDateRange = !!start && !!end;
+  const [bankAccountId, setBankAccountId] = useState<string | null>(null);
+  const { bankAccountOptions, isBankAccountsLoading } = useBankAccountOptions();
 
   const params = {
     page,
     limit,
     ...(search && { search }),
     ...(hasDateRange && { start_date: String(start), end_date: String(end) }),
+    ...(bankAccountId && { bank_account_id: bankAccountId }),
   };
 
   const { data, isLoading, isFetching } = useApiQuery<
@@ -53,6 +57,11 @@ const usePurchaseOrders = ({ url, queryKey }: Props) => {
     if (!!s === !!e) setPage(1);
   };
 
+  const handleBankAccountChange = (value: string | null) => {
+    setBankAccountId(value);
+    setPage(1);
+  };
+
   const handleLimitChange = (value: string | null) => {
     setLimit(value ?? DEFAULT_PAGE_SIZE);
     setPage(1);
@@ -61,6 +70,7 @@ const usePurchaseOrders = ({ url, queryKey }: Props) => {
   const clearFilters = () => {
     resetSearch();
     setDateRange([null, null]);
+    setBankAccountId(null);
     setPage(1);
   };
 
@@ -77,7 +87,11 @@ const usePurchaseOrders = ({ url, queryKey }: Props) => {
     searchInputProps,
     dateRange,
     handleDateRangeChange,
-    hasFilters: !!search || hasDateRange,
+    bankAccountId,
+    bankAccountOptions,
+    isBankAccountsLoading,
+    handleBankAccountChange,
+    hasFilters: !!search || hasDateRange || !!bankAccountId,
     clearFilters,
   };
 };

@@ -80,9 +80,7 @@ const useContainer = (data: TMyCourse) => {
   const type = typeConfig[data.type];
   const status = statusConfig[data.status];
 
-  const isActive = data.status === "APPROVED";
   const isExpired = data.status === "EXPIRED";
-  const isMuted = isExpired || data.status === "REJECTED";
 
   const href: string | null = {
     course: `/profile/${userId}/learn/${data.productId}`,
@@ -90,13 +88,16 @@ const useContainer = (data: TMyCourse) => {
     flashcard: `/profile/${userId}/flashcards/${data.productId}`,
   }[data.type];
 
+  // only cards with somewhere to go are clickable; the rest are dimmed
+  const isActive = data.status === "APPROVED" && href !== null;
+  const isMuted = !isActive;
+
   return {
     // config stores message keys; resolve them to text here
     type: { ...type, label: t(type.label as Parameters<TFn>[0]) },
     status: { ...status, label: t(status.label as Parameters<TFn>[0]) },
     meta: getMeta(data, t),
-    // only cards with somewhere to go are clickable
-    isActive: isActive && href !== null,
+    isActive,
     isExpired,
     isMuted,
     href,

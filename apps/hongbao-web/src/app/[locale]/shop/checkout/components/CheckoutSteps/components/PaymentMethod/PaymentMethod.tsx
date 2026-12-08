@@ -68,7 +68,7 @@ const PaymentMethod = () => {
       ) : (
         <Controller
           control={control}
-          name="payment_type"
+          name="bank_account_id"
           render={({ field: { value, onChange } }) => {
             const selected =
               accounts.find((a) => a.id === value) ?? accounts[0];

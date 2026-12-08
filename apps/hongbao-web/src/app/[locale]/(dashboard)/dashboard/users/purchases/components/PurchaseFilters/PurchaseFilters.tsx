@@ -1,6 +1,6 @@
 import FilterBar from "@/components/FilterBar/FilterBar";
 import DateRangeInput from "@/components/Inputs/DateRangeInput/DateRangeInput";
-import { TextInput } from "@mantine/core";
+import { Select, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import { TPurchaseOrders } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseOrders";
 
@@ -12,11 +12,15 @@ type Props = Pick<
   | "searchInputProps"
   | "dateRange"
   | "handleDateRangeChange"
+  | "bankAccountId"
+  | "bankAccountOptions"
+  | "isBankAccountsLoading"
+  | "handleBankAccountChange"
   | "hasFilters"
   | "clearFilters"
 >;
 
-/** Search + order date filters shared by every purchases tab. */
+/** Search, order date and payment method filters shared by every purchases tab. */
 const PurchaseFilters = ({
   total,
   isLoading,
@@ -24,6 +28,10 @@ const PurchaseFilters = ({
   searchInputProps,
   dateRange,
   handleDateRangeChange,
+  bankAccountId,
+  bankAccountOptions,
+  isBankAccountsLoading,
+  handleBankAccountChange,
   hasFilters,
   clearFilters,
 }: Props) => {
@@ -47,6 +55,16 @@ const PurchaseFilters = ({
         w="100%"
         value={dateRange}
         onChange={handleDateRangeChange}
+      />
+      <Select
+        label="Payment method"
+        placeholder={isBankAccountsLoading ? "Loading..." : "All methods"}
+        data={bankAccountOptions}
+        value={bankAccountId}
+        onChange={handleBankAccountChange}
+        searchable
+        clearable
+        nothingFoundMessage="No matching method"
       />
     </FilterBar>
   );

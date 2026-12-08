@@ -53,6 +53,15 @@ const PurchaseOrderList: React.FC<Props> = ({
       ),
     },
     {
+      id: "paymentType",
+      header: "Payment Type",
+      element: (p: TPurchase) => (
+        <Text size="sm" c="gray.8" className="whitespace-nowrap!">
+          {p.paymentType || "-"}
+        </Text>
+      ),
+    },
+    {
       id: "ordered",
       header: "Ordered",
       element: (p: TPurchase) => (

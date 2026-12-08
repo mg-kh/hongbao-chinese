@@ -29,6 +29,9 @@ export type TPurchase = {
   status: TPurchaseStatus;
   totalAmount: number;
   currency: string;
+  /** Bank account paid to; `null` if it was deleted. */
+  bankAccountId: string | null;
+  /** Bank name snapshot taken at checkout - display only. */
   paymentType: string | null;
   transactionNo: string | null;
   createdAt: string;
