@@ -14,3 +14,15 @@ export const OG_LOCALE: Record<string, string> = {
   en: "en_US",
   mm: "my_MM",
 };
+
+/**
+ * Public contact + social profiles shown in the footer. Leave a value empty to
+ * hide that entry - the footer never renders a dead icon.
+ */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+
+export const SOCIAL_LINKS = {
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "",
+  tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
+} as const;

@@ -134,10 +134,22 @@
   "Footer": {
     "tagline": "Chinese Online Class",
     "description": "The world's most complete Mandarin Chinese learning platform. From your first greeting to HSK 6 mastery.",
+    "trusted_by": "Trusted by 248,000+ learners worldwide",
     "courses": "Courses",
+    "all_courses": "Browse all courses",
+    "explore": "Explore",
+    "home": "Home",
+    "shop": "Shop",
+    "blogs": "Blogs",
     "support": "Support",
     "privacy_policy": "Privacy Policy",
     "how_it_works": "How it works",
+    "contact_us": "Contact us",
+    "follow_us": "Follow us",
+    "email_us": "Email us",
+    "footer_nav": "Footer",
+    "back_to_top": "Back to top",
+    "opens_new_tab": "(opens in a new tab)",
     "copyright": "© {year} Hong Bao. All rights reserved."
   },
   "Unauthorized": {
