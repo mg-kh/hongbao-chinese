@@ -2,6 +2,7 @@
 
 import useCart from "@/hooks/useCart";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
+import { LIFETIME_LOCKED_PRODUCTS_KEY } from "@/hooks/global-data-fetching/useLifetimeLockedProducts";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { useDisclosure } from "@mantine/hooks";
@@ -35,6 +36,7 @@ const useContainer = (onSubmitted: () => void) => {
 
   const { mutate, isPending } = useMutationQuery({
     url: `purchase`,
+    invalidateKeys: [[LIFETIME_LOCKED_PRODUCTS_KEY]],
   });
 
   const handleConfirm = () => {

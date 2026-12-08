@@ -461,7 +461,9 @@
       "add": "Add",
       "add_to_cart": "Add to cart",
       "add_aria": "Add {title} to cart",
-      "remove_aria": "Remove {title} from cart"
+      "remove_aria": "Remove {title} from cart",
+      "awaiting_approval": "Awaiting approval",
+      "owned": "Owned"
     },
     "ResultsToolbar": {
       "results": "{count, plural, one {# result} other {# results}}",
@@ -524,7 +526,9 @@
       "remove_promo": "Remove promo code",
       "promo_code": "Promo code",
       "apply": "Apply",
-      "use_promo": "Use promo code"
+      "use_promo": "Use promo code",
+      "awaiting_approval": "Awaiting approval",
+      "owned": "Owned"
     },
     "CartSummary": {
       "title": "Order summary",
@@ -542,7 +546,9 @@
       "proceed": "Proceed to checkout",
       "payment_note": "Payment is by bank transfer and reviewed by our team before your purchase is activated.",
       "sign_in_to_checkout": "Sign in to checkout"
-    }
+    },
+    "awaiting_approval_error": "\"{title}\" is already ordered and waiting for approval. You can order it again once that order is reviewed.",
+    "already_owned_error": "\"{title}\" is already yours with lifetime access, so there's no need to buy it again."
   },
   "Checkout": {
     "CheckoutPage": {

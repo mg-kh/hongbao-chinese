@@ -37,6 +37,11 @@ export class ClientPurchaseController {
     return this.clientPurchaseService.getMyEnrollments(query, user.id);
   }
 
+  @Get('lifetime-locked-products')
+  getLifetimeLockedProducts(@CurrentUser() user: User) {
+    return this.clientPurchaseService.getLifetimeLockedProducts(user.id);
+  }
+
   @Get(':id')
   getPurchaseDetail(@CurrentUser() user: User, @Param('id') id: string) {
     return this.clientPurchaseService.getPurchaseDetail(id, user.id);

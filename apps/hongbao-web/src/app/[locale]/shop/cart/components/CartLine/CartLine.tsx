@@ -48,6 +48,7 @@ const CartLine: React.FC<Props> = ({
   const t = useTranslations("Cart.CartLine");
   const tTypes = useTranslations("Shop.Types");
   const {
+    lifetimeLock,
     itemPromo,
     promoOpen,
     togglePromo,
@@ -105,6 +106,11 @@ const CartLine: React.FC<Props> = ({
           <span className="rounded! bg-gray-100! px-1.5! py-0.5! text-[10px]! font-bold! text-gray-600!">
             {tTypes(SHOP_TYPE_META[product.type].labelKey)}
           </span>
+          {lifetimeLock && (
+            <span className="rounded! bg-hongbao-gold-50! px-1.5! py-0.5! text-[10px]! font-bold! text-hongbao-gold-700!">
+              {t(lifetimeLock === "owned" ? "owned" : "awaiting_approval")}
+            </span>
+          )}
           {product.level && (
             <span className="rounded! bg-hongbao-red-50! px-1.5! py-0.5! text-[10px]! font-bold! text-hongbao-red-700! dark:text-night-red!">
               {product.level}

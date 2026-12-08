@@ -13,6 +13,8 @@ import {
 import { ImageIcon } from "@phosphor-icons/react";
 import {
   IconCheck,
+  IconCircleCheck,
+  IconHourglass,
   IconShoppingBagPlus,
   IconStarFilled,
 } from "@tabler/icons-react";
@@ -53,11 +55,13 @@ interface Props {
 const ProductCard: React.FC<Props> = ({ product }) => {
   const t = useTranslations("Shop.ProductCard");
   const tTypes = useTranslations("Shop.Types");
-  const { isInCart, toggleItem } = useCart();
+  const { isInCart, getLifetimeLock, toggleItem } = useCart();
   const accent = typeAccent[product.type];
   // Cart state lives in localStorage, so it's only trustworthy after mount.
   const mounted = useMounted();
   const inCart = mounted && isInCart(product.id);
+  // Lifetime product already owned or awaiting approval: can't add it again.
+  const lock = mounted && !inCart ? getLifetimeLock(product.id) : null;
 
   const hasDiscount = !product.isFree && product.discount > 0;
   const rating = productRating(product.id);
@@ -167,18 +171,29 @@ const ProductCard: React.FC<Props> = ({ product }) => {
         <button
           type="button"
           onClick={() => toggleItem(product)}
+          disabled={!!lock}
           aria-label={
             inCart
               ? t("remove_aria", { title: product.title })
               : t("add_aria", { title: product.title })
           }
-          className={`flex! w-full! items-center! justify-center! gap-1.5! rounded-lg! py-2! text-xs! font-bold! cursor-pointer! transition-colors! duration-200! ${
-            inCart
-              ? "bg-hongbao-red-50! text-hongbao-red-700! dark:text-night-red! hover:bg-hongbao-red-100!"
-              : "bg-hongbao-red-500! text-white! hover:bg-hongbao-red-600!"
+          className={`flex! w-full! items-center! justify-center! gap-1.5! rounded-lg! py-2! text-xs! font-bold! cursor-pointer! transition-colors! duration-200! disabled:cursor-not-allowed! ${
+            lock
+              ? "bg-gray-100! text-gray-500!"
+              : inCart
+                ? "bg-hongbao-red-50! text-hongbao-red-700! dark:text-night-red! hover:bg-hongbao-red-100!"
+                : "bg-hongbao-red-500! text-white! hover:bg-hongbao-red-600!"
           }`}
         >
-          {inCart ? (
+          {lock === "owned" ? (
+            <>
+              <IconCircleCheck size={14} /> {t("owned")}
+            </>
+          ) : lock === "pending" ? (
+            <>
+              <IconHourglass size={14} /> {t("awaiting_approval")}
+            </>
+          ) : inCart ? (
             <>
               <IconCheck size={14} stroke={3} /> {t("in_cart")}
             </>

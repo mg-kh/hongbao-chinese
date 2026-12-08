@@ -49,8 +49,7 @@ const useContainer = () => {
 
   const handleBuyNow = useCallback(() => {
     if (!product) return;
-    addItem(product);
-    router.push("/shop/cart");
+    if (addItem(product)) router.push("/shop/cart");
   }, [addItem, product, router]);
 
   const handleToggleCart = useCallback(() => {

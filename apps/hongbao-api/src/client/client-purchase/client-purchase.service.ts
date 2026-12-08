@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -97,6 +98,11 @@ export class ClientPurchaseService {
         throw new BadRequestException('Payment method is not available');
       }
 
+      const productIds = items.map((i) => i.productId);
+      if (new Set(productIds).size !== productIds.length) {
+        throw new BadRequestException('The same product is in the order twice');
+      }
+
       const purchaseItems: Prisma.PurchaseItemCreateManyPurchaseInput[] = [];
 
       for (const { productType, productId, months, promoCode } of items) {
@@ -135,6 +141,11 @@ export class ClientPurchaseService {
       // Access is only granted once an admin confirms the payment
       // (PurchasesService.confirmPurchase).
       const res = await this.prisma.$transaction(async (tx) => {
+        // Serialize checkouts per user so two concurrent orders (double
+        // submit, web + API) can't both pass the lifetime duplicate check.
+        await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+        await this.assertNoLifetimeDuplicate(tx, userId, purchaseItems);
+
         const purchase = await tx.purchase.create({
           data: {
             userId,
@@ -161,6 +172,88 @@ export class ClientPurchaseService {
       });
 
       return successResponse({ data: res });
+    });
+  }
+
+  /**
+   * Lifetime products the user can't order again: ones they already own for
+   * life, and ones in an order an admin hasn't reviewed yet. Lifetime access
+   * can't stack (a later timed purchase can't extend it either), so another
+   * order would only pay twice for the same thing.
+   */
+  private async findLifetimeLocks(
+    db: Pick<Prisma.TransactionClient, 'enrollment' | 'purchaseItem'>,
+    userId: string,
+  ) {
+    const [owned, pending] = await Promise.all([
+      db.enrollment.findMany({
+        where: { userId, status: 'APPROVED', expiredAt: null },
+        select: { courseId: true, mockTestId: true, flashcardId: true },
+      }),
+      db.purchaseItem.findMany({
+        where: { durationDays: null, purchase: { userId, status: 'PENDING' } },
+        select: {
+          courseId: true,
+          mockTestId: true,
+          flashcardId: true,
+          purchase: { select: { orderNo: true } },
+        },
+      }),
+    ]);
+
+    const idOf = (p: {
+      courseId: string | null;
+      mockTestId: string | null;
+      flashcardId: string | null;
+    }) => p.courseId ?? p.mockTestId ?? p.flashcardId;
+
+    const ownedIds = new Set(owned.map(idOf).filter((id) => id !== null));
+    // Product id -> order it's waiting in. Owned wins if somehow both.
+    const pendingOrders = new Map<string, string>();
+    for (const item of pending) {
+      const id = idOf(item);
+      if (id && !ownedIds.has(id)) pendingOrders.set(id, item.purchase.orderNo);
+    }
+    return { ownedIds, pendingOrders };
+  }
+
+  /** Rejects the order if any line is a lifetime product the user can't buy again. */
+  private async assertNoLifetimeDuplicate(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    items: Prisma.PurchaseItemCreateManyPurchaseInput[],
+  ) {
+    const { ownedIds, pendingOrders } = await this.findLifetimeLocks(
+      tx,
+      userId,
+    );
+    for (const item of items) {
+      const id = item.courseId ?? item.mockTestId ?? item.flashcardId;
+      if (!id) continue;
+      if (ownedIds.has(id)) {
+        throw new ConflictException(
+          `You already own ${item.productName} with lifetime access`,
+        );
+      }
+      const orderNo = pendingOrders.get(id);
+      if (orderNo) {
+        throw new ConflictException(
+          `${item.productName} is already ordered (${orderNo}) and waiting for approval`,
+        );
+      }
+    }
+  }
+
+  /** Lifetime products the user can't order again, split by reason. */
+  async getLifetimeLockedProducts(userId: string) {
+    return withErrorHandling(async () => {
+      const { ownedIds, pendingOrders } = await this.findLifetimeLocks(
+        this.prisma,
+        userId,
+      );
+      return successResponse({
+        data: { owned: [...ownedIds], pending: [...pendingOrders.keys()] },
+      });
     });
   }
 

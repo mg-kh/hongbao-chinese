@@ -11,6 +11,7 @@ const useContainer = (productId: string) => {
     removeItemPromo,
     isApplyingPromo,
     isRemovingPromo,
+    getLifetimeLock,
   } = useCart();
   const [promoOpen, { toggle: togglePromo, close: closePromo }] =
     useDisclosure(false);
@@ -36,6 +37,7 @@ const useContainer = (productId: string) => {
   };
 
   return {
+    lifetimeLock: getLifetimeLock(productId),
     itemPromo,
     promoOpen,
     togglePromo,
