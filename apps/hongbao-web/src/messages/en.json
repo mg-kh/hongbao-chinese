@@ -61,7 +61,6 @@
     },
     "InstallAppSection": {
       "pwa_badge": "Progressive Web App",
-      "loved_by": "Loved by 248,000+ learners worldwide",
       "benefits": {
         "one_tap": {
           "title": "Opens in one tap",
@@ -86,18 +85,44 @@
       "eyebrow": "Why Learn With Us",
       "title": "We Generously Offer",
       "subtitle": "Everything you need to start learning Chinese — free courses, lessons, videos, quizzes and more.",
-      "free_courses": "Free Courses",
-      "free_lessons": "Free Lessons",
-      "free_videos": "Free Videos",
-      "free_quizzes": "Free Quizzes",
-      "mock_test": "Mock Test",
-      "spaced_repetition": "Spaced Repetition System"
+      "explore": "Explore",
+      "items": {
+        "courses": {
+          "title": "Free Courses",
+          "description": "Structured HSK-aligned courses that take you from your first characters to everyday conversation.",
+          "tag": "Free"
+        },
+        "lessons": {
+          "title": "Free Lessons",
+          "description": "Bite-sized lessons with pinyin, tones and example sentences you can finish in minutes.",
+          "tag": "Free"
+        },
+        "videos": {
+          "title": "Free Videos",
+          "description": "Clear video explanations so you can hear real pronunciation and see every stroke.",
+          "tag": "Free"
+        },
+        "quizzes": {
+          "title": "Free Quizzes",
+          "description": "Quick quizzes after each lesson to check what stuck and fix what didn't.",
+          "tag": "Free"
+        },
+        "mock_test": {
+          "title": "Mock Tests",
+          "description": "Timed, exam-style HSK practice tests that show you exactly where you stand.",
+          "tag": "Exam prep"
+        },
+        "spaced_repetition": {
+          "title": "Spaced Repetition",
+          "description": "Smart flashcard reviews scheduled right before you forget, so words stay for good.",
+          "tag": "Smart review"
+        }
+      }
     },
     "StudentReview": {
       "eyebrow": "Testimonials",
       "title": "Our Student Feedbacks",
       "subtitle": "Real stories from learners who went from their first character to real confidence with Hong Bao.",
-      "loved_by": "Loved by {count, plural, one {# learner} other {# learners}}",
       "previous_aria": "Previous feedbacks",
       "next_aria": "Next feedbacks",
       "go_to_page_aria": "Go to page {page}",
@@ -127,8 +152,7 @@
       "description": "Join thousands of learners mastering Mandarin with structured HSK courses, AI-powered tone coaching, and lessons that fit your schedule.",
       "start_with_basics": "Start with basics",
       "view_all_courses": "View all courses",
-      "no_card_required": "No card required to start — upgrade anytime as you progress.",
-      "loved_by": "Loved by 248,000+ learners worldwide"
+      "no_card_required": "No card required to start — upgrade anytime as you progress."
     }
   },
   "Footer": {

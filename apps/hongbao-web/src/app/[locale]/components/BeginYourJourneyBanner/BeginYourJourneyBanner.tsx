@@ -8,7 +8,7 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { IconArrowRight, IconFlame, IconStarFilled } from "@tabler/icons-react";
+import { IconArrowRight, IconFlame } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 const BeginYourJourneyBanner = () => {
@@ -86,21 +86,6 @@ const BeginYourJourneyBanner = () => {
           <Text size="xs" c="gray.5" className="opacity-80!">
             {t("no_card_required")}
           </Text>
-
-          <Group gap={10} wrap="nowrap" mt={4}>
-            <Group gap={2} wrap="nowrap">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <IconStarFilled
-                  key={i}
-                  size={14}
-                  className="text-hongbao-gold-300!"
-                />
-              ))}
-            </Group>
-            <Text size="xs" fw={600} c="gray.4">
-              {t("loved_by")}
-            </Text>
-          </Group>
         </Stack>
       </Container>
     </Box>
