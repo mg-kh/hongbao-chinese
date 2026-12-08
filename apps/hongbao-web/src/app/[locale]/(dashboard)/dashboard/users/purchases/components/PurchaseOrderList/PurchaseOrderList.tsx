@@ -3,7 +3,8 @@
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseOrderList/useContainer";
 import { TPurchase } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/types/purchases.type";
 import CustomTable from "@/components/CustomTable/CustomTable";
-import { Text } from "@mantine/core";
+import { Group, Text, Tooltip } from "@mantine/core";
+import { TicketIcon } from "@phosphor-icons/react";
 
 interface Props {
   rows: TPurchase[];
@@ -26,22 +27,46 @@ const PurchaseOrderList: React.FC<Props> = ({
   emptyLabel = "No orders found",
   noOffset = 0,
 }) => {
-  const { openDetail, formatTotal, formatOrderedAt, formatOrderedAgo } =
-    useContainer();
+  const {
+    openDetail,
+    formatTotal,
+    formatOrderedAt,
+    formatOrderedAgo,
+    getCouponCodes,
+  } = useContainer();
 
   const columns = [
     {
       id: "orderNo",
       header: "Order No",
-      element: (p: TPurchase) => (
-        <Text
-          size="sm"
-          fw={700}
-          className="font-mono! tracking-tight! whitespace-nowrap! text-gray-900!"
-        >
-          {p.orderNo}
-        </Text>
-      ),
+      element: (p: TPurchase) => {
+        const couponCodes = getCouponCodes(p);
+        return (
+          <Group gap={6} wrap="nowrap">
+            <Text
+              size="sm"
+              fw={700}
+              className="font-mono! tracking-tight! whitespace-nowrap! text-gray-900!"
+            >
+              {p.orderNo}
+            </Text>
+            {couponCodes.length > 0 && (
+              <Tooltip
+                label={`Coupon: ${couponCodes.join(", ")}`}
+                withArrow
+                withinPortal
+              >
+                <span
+                  aria-label={`Coupon used: ${couponCodes.join(", ")}`}
+                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-hongbao-gold-50 p-1 text-hongbao-gold-700"
+                >
+                  <TicketIcon size={14} weight="fill" />
+                </span>
+              </Tooltip>
+            )}
+          </Group>
+        );
+      },
     },
     {
       id: "customer",

@@ -148,11 +148,10 @@
     },
     "BeginYourJourneyBanner": {
       "badge": "Start today — basic lessons are free",
-      "title": "Your Chinese journey begins right now",
+      "title": "Your <highlight>Chinese journey</highlight> begins right now",
       "description": "Join thousands of learners mastering Mandarin with structured HSK courses, AI-powered tone coaching, and lessons that fit your schedule.",
       "start_with_basics": "Start with basics",
-      "view_all_courses": "View all courses",
-      "no_card_required": "No card required to start — upgrade anytime as you progress."
+      "view_all_courses": "View all courses"
     }
   },
   "Footer": {

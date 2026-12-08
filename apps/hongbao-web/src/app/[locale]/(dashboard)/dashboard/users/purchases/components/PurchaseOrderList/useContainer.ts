@@ -16,6 +16,14 @@ const useContainer = () => {
       format(purchase.createdAt, "d MMM yyyy, hh:mm a"),
     formatOrderedAgo: (purchase: TPurchase) =>
       formatDistanceToNow(new Date(purchase.createdAt), { addSuffix: true }),
+    /** Distinct coupon codes used across the order's items. */
+    getCouponCodes: (purchase: TPurchase) => [
+      ...new Set(
+        (purchase.items ?? [])
+          .map((item) => item.couponCode)
+          .filter((code): code is string => !!code),
+      ),
+    ],
   };
 };
 
