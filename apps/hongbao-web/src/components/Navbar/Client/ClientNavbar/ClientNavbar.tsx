@@ -24,6 +24,7 @@ import {
   IconCaretDownFilled,
   IconChevronRight,
   IconDashboard,
+  IconDeviceGamepad2,
   IconLogin2,
   IconLogout,
   IconPlayerPlay,
@@ -105,6 +106,7 @@ const navItems = [
   { labelKey: "home", href: "/", match: "/" },
   { labelKey: "shop", href: "/shop", match: "shop" },
   { labelKey: "reading_blogs", href: "/blogs", match: "blogs" },
+  { labelKey: "games", href: "/games", match: "games" },
 ] as const;
 
 const ClientNavbar = () => {
@@ -556,6 +558,12 @@ const ClientNavbar = () => {
               icon={<IconArticle size={18} />}
               label={t("reading_blogs")}
               href="/blogs"
+              onClick={closeMenu}
+            />
+            <DrawerRow
+              icon={<IconDeviceGamepad2 size={18} />}
+              label={t("games")}
+              href="/games"
               onClick={closeMenu}
             />
             <DrawerRow

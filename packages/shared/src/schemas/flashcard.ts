@@ -29,3 +29,9 @@ export const FilterFlashcardSchema = z.object({
   categoryId: z.string().optional(),
 });
 export type FilterFlashcardQuery = z.input<typeof FilterFlashcardSchema>;
+
+// Public vocabulary game: words from one category (HSK level).
+export const GameWordsSchema = z.object({
+  categoryId: z.string().min(1),
+});
+export type GameWordsQuery = z.input<typeof GameWordsSchema>;

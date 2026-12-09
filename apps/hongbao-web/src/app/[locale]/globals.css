@@ -1282,3 +1282,34 @@ html:lang(my) {
     backdrop-filter: none;
   }
 }
+
+/* ---------- HongBao Word Defense ---------- */
+@keyframes hb-wd-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+.hb-wd-float {
+  animation: hb-wd-float 3.2s ease-in-out infinite;
+}
+
+@keyframes hb-wd-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.hb-wd-feedback {
+  animation: hb-wd-feedback-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-wd-float,
+  .hb-wd-feedback {
+    animation: none;
+  }
+}

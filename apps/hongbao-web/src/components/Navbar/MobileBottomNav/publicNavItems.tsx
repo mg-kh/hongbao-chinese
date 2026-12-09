@@ -1,5 +1,6 @@
 import {
   ArticleIcon,
+  GameControllerIcon,
   HouseSimpleIcon,
   ShieldCheckIcon,
   StorefrontIcon,
@@ -31,6 +32,12 @@ export const publicBottomNavItems: TBottomNavItem[] = [
     href: "/blogs",
     match: "blogs",
     icon: <ArticleIcon size={20} weight="fill" />,
+  },
+  {
+    labelKey: "games",
+    href: "/games",
+    match: "games",
+    icon: <GameControllerIcon size={20} weight="fill" />,
   },
   {
     labelKey: "privacy",

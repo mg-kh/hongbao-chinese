@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Box, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 
-export type TPublicNavLabelKey = "home" | "shop" | "blogs" | "privacy";
+export type TPublicNavLabelKey = "home" | "shop" | "blogs" | "games" | "privacy";
 
 export interface TBottomNavItem {
   /** Already-translated label. Ignored when `labelKey` is set. */

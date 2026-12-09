@@ -307,7 +307,8 @@
       "welcome_title": "Welcome to Hong Bao",
       "welcome_body": "Sign in to track your progress and pick up where you left off.",
       "trusted_by": "Trusted by 248,000+ learners worldwide",
-      "browse": "Browse"
+      "browse": "Browse",
+      "games": "Games"
     },
     "CartButton": {
       "cart": "Cart",
@@ -324,7 +325,8 @@
       "home": "Home",
       "shop": "Shop",
       "blogs": "Blogs",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "games": "Games"
     }
   },
   "Shared": {
@@ -1294,6 +1296,89 @@
       "your_answer": "Your answer",
       "not_answered": "Not answered",
       "correct_answer": "Correct answer"
+    }
+  },
+  "Games": {
+    "Breadcrumb": {
+      "home": "Home",
+      "games": "Games"
+    },
+    "Hub": {
+      "eyebrow": "Learn by playing",
+      "title": "Games",
+      "subtitle": "Quick arcade games that drill your Chinese vocabulary. Pick an HSK level and start playing - no sign-in needed.",
+      "badge_new": "New",
+      "word_defense_title": "HongBao Word Defense",
+      "word_defense_body": "Red envelopes are falling with Chinese words on them. Pick the right meaning before they hit the wall!",
+      "word_defense_meta": "Arcade · Vocabulary · 2-5 min",
+      "play": "Play",
+      "coming_soon_title": "More games coming soon",
+      "coming_soon_body": "We're building more ways to practise tones, characters and listening."
+    },
+    "WordDefense": {
+      "eyebrow": "Arcade vocabulary game",
+      "title": "HongBao Word Defense",
+      "intro": "Chinese words fall from the sky in red envelopes. Pick the right meaning to burst each one before it reaches the city wall.",
+      "rule_answer": "Choose the correct meaning out of 5 to destroy the falling word.",
+      "rule_lives": "A word that reaches the bottom costs a life. You have {lives}.",
+      "rule_combo": "Answer quickly and in a row for combo bonuses.",
+      "level_label": "HSK level",
+      "level_hint": "Words are picked at random from that level's flashcards.",
+      "level_none": "No words available yet. Please check back soon.",
+      "level_placeholder": "Choose a level",
+      "word_count": "{count, plural, one {# word} other {# words}}",
+      "start": "Start game",
+      "keyboard_hint": "Tip: on a keyboard, press 1-5 to answer and P to pause. Faster speeds earn more points.",
+      "canvas_label": "Play field with the falling word",
+      "score": "Score",
+      "combo": "Combo",
+      "lives": "Lives",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused",
+      "quit": "Quit game",
+      "mute": "Mute sound",
+      "unmute": "Turn sound on",
+      "choices_label": "Meanings",
+      "feedback_empty": "Pick the meaning of the falling word.",
+      "feedback_correct": "Correct",
+      "feedback_missed": "Missed - the answer was",
+      "game_over": "Game over",
+      "final_score": "Final score",
+      "stat_correct": "Correct",
+      "stat_accuracy": "Accuracy",
+      "stat_best_combo": "Best combo",
+      "rank_rookie": "Lantern Rookie",
+      "rank_apprentice": "Envelope Apprentice",
+      "rank_guardian": "Wall Guardian",
+      "rank_champion": "Golden Champion",
+      "rank_legend": "Dragon Legend",
+      "play_again": "Play again",
+      "share": "Share",
+      "download": "Save card",
+      "change_level": "Change level",
+      "review_title": "Words to review",
+      "review_subtitle": "These reached the wall. Have another look before your next round.",
+      "card_footer": "Learn Chinese with Hong Bao",
+      "card_failed": "Couldn't create the score card. Please try again.",
+      "share_text": "I scored {score} in HongBao Word Defense with {accuracy}% accuracy and a {combo}x combo! Can you beat me?",
+      "share_copied": "Result copied - paste it anywhere to share.",
+      "share_failed": "Couldn't share right now. Try saving the card instead.",
+      "speed_label": "Speed",
+      "speed_points": "Points ×{multiplier}",
+      "speed_slow": "Slow",
+      "speed_normal": "Normal",
+      "speed_fast": "Fast",
+      "speed_extreme": "Extreme",
+      "time_label": "Game time",
+      "time_endless": "Endless",
+      "time_minutes": "{count} min",
+      "time_hint_endless": "Play until your lives run out",
+      "time_hint_timed": "Score as much as you can in time",
+      "time_left": "Time left",
+      "times_up": "Time's up",
+      "stat_missed": "Missed",
+      "cooldown_label": "Wrong - wait"
     }
   }
 }
