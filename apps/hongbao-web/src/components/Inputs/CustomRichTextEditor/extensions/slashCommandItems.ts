@@ -14,6 +14,7 @@ import {
   TextTIcon,
 } from "@phosphor-icons/react";
 import type { Editor, Range } from "@tiptap/core";
+import { TEXT_STYLES } from "@/components/Inputs/CustomRichTextEditor/extensions/textStyles";
 import { RichTextEditorCommand } from "@/components/Inputs/CustomRichTextEditor/types/richTextEditor.type";
 
 export interface SlashCommandItem {
@@ -41,6 +42,17 @@ export const SLASH_COMMAND_ITEMS: SlashCommandItem[] = [
     keywords: ["paragraph", "plain", "p"],
     run: (editor, range) => chain(editor, range).setParagraph().run(),
   },
+  ...TEXT_STYLES.map(
+    (style): SlashCommandItem => ({
+      title: style.label,
+      description: style.description,
+      group: "Basic blocks",
+      icon: style.icon,
+      keywords: style.keywords,
+      requires: style.command,
+      run: (editor, range) => style.apply(chain(editor, range)).run(),
+    }),
+  ),
   {
     title: "Bulleted list",
     description: "Simple bulleted list",

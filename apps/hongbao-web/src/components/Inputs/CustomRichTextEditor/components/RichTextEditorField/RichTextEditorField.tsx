@@ -21,6 +21,9 @@ import PdfAttachment from "@/components/Inputs/CustomRichTextEditor/extensions/P
 import PdfPlaceholder from "@/components/Inputs/CustomRichTextEditor/extensions/PdfPlaceholder";
 import ResizableImage from "@/components/Inputs/CustomRichTextEditor/extensions/ResizableImage";
 import Ruby from "@/components/Inputs/CustomRichTextEditor/extensions/Ruby";
+import Subtitle from "@/components/Inputs/CustomRichTextEditor/extensions/Subtitle";
+import { TEXT_STYLE_COMMANDS } from "@/components/Inputs/CustomRichTextEditor/extensions/textStyles";
+import Title from "@/components/Inputs/CustomRichTextEditor/extensions/Title";
 import TextColor from "@/components/Inputs/CustomRichTextEditor/extensions/TextColor";
 import TextHighlight from "@/components/Inputs/CustomRichTextEditor/extensions/TextHighlight";
 import SlashCommand, {
@@ -41,6 +44,7 @@ import FontSizeControl from "@/components/Inputs/CustomRichTextEditor/components
 import ImageControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ImageControl/ImageControl";
 import ImageWrapControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ImageWrapControl/ImageWrapControl";
 import PdfControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/PdfControl/PdfControl";
+import TextStyleControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/TextStyleControl/TextStyleControl";
 import RubyControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/RubyControl/RubyControl";
 
 // Nodes whose deletion (button, backspace, cut, selection replace...) should
@@ -70,11 +74,13 @@ const editorExtensions = [
   StarterKit.configure({
     code: false,
     codeBlock: false,
-    heading: false,
+    heading: { levels: [1, 2, 3] },
     link: {
       openOnClick: false,
     },
   }),
+  Title,
+  Subtitle,
   Ruby,
   Annotation,
   TextHighlight,
@@ -101,7 +107,7 @@ const editorExtensions = [
     lineHeight: false,
   }),
   TextAlign.configure({
-    types: ["paragraph", "blockquote", "image"],
+    types: ["paragraph", "heading", "title", "subtitle", "blockquote", "image"],
     alignments: ["left", "center", "right"],
   }),
 ];
@@ -252,6 +258,12 @@ const RichTextEditorField: React.FC<Props> = ({
           <>
             {showHeader && (
               <RichTextEditor.Toolbar sticky stickyOffset={0}>
+                {anyEnabled(...TEXT_STYLE_COMMANDS) && (
+                  <RichTextEditor.ControlsGroup>
+                    <TextStyleControl enabledCommands={commands} />
+                  </RichTextEditor.ControlsGroup>
+                )}
+
                 {anyEnabled(
                   "bold",
                   "italic",
@@ -329,6 +341,12 @@ const RichTextEditorField: React.FC<Props> = ({
         {editor && !isPreview && (
           <BubbleMenu editor={editor} className="z-1000! rte-bubble-menu">
             <RichTextEditor.Toolbar className="rounded-b-(--mantine-radius-default)!">
+              {anyEnabled(...TEXT_STYLE_COMMANDS) && (
+                <RichTextEditor.ControlsGroup>
+                  <TextStyleControl enabledCommands={commands} />
+                </RichTextEditor.ControlsGroup>
+              )}
+
               {anyEnabled(
                 "bold",
                 "italic",

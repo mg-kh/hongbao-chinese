@@ -22,11 +22,23 @@ import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
 import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import ArticleAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/ArticleAudioPlayer";
+import ArticleOutline from "@/app/[locale]/blogs/[slug]/components/ArticleOutline/ArticleOutline";
+import PinyinToggle from "@/app/[locale]/blogs/[slug]/components/PinyinToggle/PinyinToggle";
 import ReadingProgress from "@/app/[locale]/blogs/[slug]/components/ReadingProgress/ReadingProgress";
 import useContainer from "@/app/[locale]/blogs/[slug]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
-  const { blog, articleRef, related, isLoading } = useContainer();
+  const {
+    blog,
+    contentHtml,
+    outlineItems,
+    hasPinyin,
+    hidePinyin,
+    togglePinyin,
+    articleRef,
+    related,
+    isLoading,
+  } = useContainer();
   const t = useTranslations("Blogs.DetailPage");
 
   if (isLoading) {
@@ -161,16 +173,52 @@ const PageComponent = () => {
         <Box className="absolute! inset-x-0! bottom-0! h-px! bg-gradient-to-r! from-transparent! via-hongbao-gold-400/60! to-transparent! dark:via-night-gold/30!" />
       </Box>
 
-      {/* ---------- article body ---------- */}
-      <Container size={"md"} px={{ base: 16, sm: 24 }}>
-        <article
-          ref={articleRef}
-          className="mx-auto! max-w-[720px]! pt-10! pb-12! sm:pt-14! sm:pb-16!"
-        >
-          {/* `rte-content` mirrors the editor's content typography, so the post
-              renders exactly as it was authored. */}
-          <RichTextContent html={blog.content} className="rte-content" />
-        </article>
+      {/* ---------- article body + outline ---------- */}
+      {/* Three columns on desktop keep the article centred under the hero;
+          the outline sits in the right gutter. */}
+      <Container size={"xl"} px={{ base: 16, sm: 24 }}>
+        <div className="lg:grid! lg:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)]! lg:gap-10!">
+          <article
+            ref={articleRef}
+            className={`mx-auto! max-w-[720px]! pt-10! pb-12! sm:pt-14! sm:pb-16! lg:col-start-2! lg:w-full! ${
+              hidePinyin ? "hb-hide-pinyin" : ""
+            }`}
+          >
+            {(outlineItems.length > 0 || hasPinyin) && (
+              <div className="mb-8! flex! flex-col! gap-3! lg:hidden!">
+                <ArticleOutline items={outlineItems} variant="inline" />
+                {hasPinyin && (
+                  <PinyinToggle
+                    hidden={hidePinyin}
+                    onToggle={togglePinyin}
+                    className="self-start!"
+                  />
+                )}
+              </div>
+            )}
+            {/* `rte-content` mirrors the editor's content typography, so the post
+                renders exactly as it was authored. */}
+            <RichTextContent html={contentHtml} className="rte-content" />
+          </article>
+
+          <aside className="hidden! lg:block! pt-14! pb-16!">
+            {/* Map and pinyin toggle stick together while reading. */}
+            <div className="sticky! top-[104px]! flex! max-h-[calc(100vh-128px)]! max-w-[240px]! flex-col! gap-5!">
+              <ArticleOutline
+                items={outlineItems}
+                variant="sidebar"
+                className="min-h-0!"
+              />
+              {hasPinyin && (
+                <PinyinToggle
+                  hidden={hidePinyin}
+                  onToggle={togglePinyin}
+                  className="shrink-0! self-start!"
+                />
+              )}
+            </div>
+          </aside>
+        </div>
       </Container>
 
       {/* ---------- keep reading ---------- */}

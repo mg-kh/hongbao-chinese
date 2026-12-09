@@ -469,6 +469,11 @@ ruby[data-rt]::after {
   user-select: none;
 }
 
+/* Blog "Hide pinyin" toggle (blogs/[slug] PinyinToggle). */
+.hb-hide-pinyin ruby[data-rt]::after {
+  display: none;
+}
+
 /* CustomRichTextEditor - popup notes (Annotation mark).
    Dotted underline hints that the word has a note; AnnotationPopup shows it
    on hover/tap. Unscoped so it applies in the editor and in saved HTML. */
@@ -559,6 +564,77 @@ span[data-annotation] {
   border: 0;
   border-top: 1px solid var(--mantine-color-gray-4);
   margin: 1em 0;
+}
+
+/* CustomRichTextEditor - Title, Subtitle and Heading 1-3 (extensions/Title.ts,
+   extensions/Subtitle.ts, StarterKit heading). Unscoped to .rte-content as
+   well so saved HTML keeps the same type scale. */
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.rte-content h1,
+.rte-content h2,
+.rte-content h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #2a1416;
+  text-wrap: balance;
+}
+
+.ProseMirror h1[data-type="title"],
+.rte-content h1[data-type="title"] {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 1.4em 0 0.3em;
+}
+
+.ProseMirror p[data-type="subtitle"],
+.rte-content p[data-type="subtitle"] {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--mantine-color-gray-6);
+  margin: 0 0 1em;
+}
+
+.ProseMirror h1:not([data-type]),
+.rte-content h1:not([data-type]) {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  margin: 1.3em 0 0.5em;
+}
+
+.ProseMirror h2,
+.rte-content h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 1.2em 0 0.45em;
+}
+
+.ProseMirror h3,
+.rte-content h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 1.1em 0 0.4em;
+}
+
+.ProseMirror > :is(h1, h2, h3):first-child,
+.rte-content > :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}
+
+/* Jump targets of the blog outline: land below the 80px sticky header. */
+.rte-content :is(h1, h2, h3, p[data-type="subtitle"])[id] {
+  scroll-margin-top: 104px;
+}
+
+:where([data-mantine-color-scheme="dark"]) .ProseMirror :is(h1, h2, h3),
+:where([data-mantine-color-scheme="dark"]) .rte-content :is(h1, h2, h3) {
+  color: #f3ece9;
+}
+
+:where([data-mantine-color-scheme="dark"]) .ProseMirror p[data-type="subtitle"],
+:where([data-mantine-color-scheme="dark"]) .rte-content p[data-type="subtitle"] {
+  color: var(--color-night-brown);
 }
 
 .ProseMirror hr.ProseMirror-selectednode {

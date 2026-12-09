@@ -436,6 +436,9 @@
       "min": "{minutes} min"
     },
     "DetailPage": {
+      "hide_pinyin": "Hide pinyin",
+      "show_pinyin": "Show pinyin",
+      "on_this_page": "On this page",
       "listen": "Listen to this article",
       "not_found_title": "Article not found",
       "not_found_body": "This article may have been moved or removed.",
