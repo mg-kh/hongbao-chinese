@@ -4,7 +4,7 @@
  * audio before one.
  */
 
-type TSfx = "hit" | "wrong" | "miss" | "gameover" | "tick";
+type TSfx = "hit" | "wrong" | "miss" | "gameover" | "tick" | "shoot";
 
 export class Sfx {
   private ctx: AudioContext | null = null;
@@ -73,6 +73,9 @@ export class Sfx {
         break;
       case "tick":
         this.tone(880, 0, 0.08, "square", 0.04);
+        break;
+      case "shoot":
+        this.tone(960, 0, 0.09, "square", 0.03, 320);
         break;
     }
   }

@@ -156,6 +156,61 @@ const GamesHubPage: React.FC = () => {
             </div>
           </Link>
 
+          {/* Word Shooter */}
+          <Link
+            href="/games/word-shooter"
+            className="group! relative! flex! min-h-[300px]! flex-col! justify-between! overflow-hidden! rounded-[28px]! bg-gradient-to-br! from-[#0d2b4d]! via-[#1c5d94]! to-[#3d9be0]! p-6! text-white! no-underline! shadow-[0_24px_50px_-28px_rgba(13,43,77,0.9)]! ring-1! ring-hongbao-gold-300/30! transition-transform! duration-300! ease-out! hover:-translate-y-1! sm:p-8!"
+          >
+            {/* a bird flying with its word sign */}
+            <div
+              aria-hidden
+              className="pointer-events-none! absolute! -right-1! top-8! h-[170px]! w-[150px]! transition-transform! duration-500! ease-out! group-hover:-translate-x-3! group-hover:-translate-y-2!"
+            >
+              <span className="absolute! left-1/2! top-0! h-[70px]! w-[82px]! -translate-x-1/2! rounded-[50%]! bg-gradient-to-br! from-[#8fd0ff]! to-[#5bb8ff]!">
+                <span className="absolute! -left-2! top-0! h-[44px]! w-[28px]! -rotate-[35deg]! rounded-[50%]! bg-[#c7e8ff]! ring-2! ring-[#3a8fdc]! transition-transform! duration-300! group-hover:-rotate-[60deg]!" />
+                <span className="absolute! bottom-1.5! right-3! h-[30px]! w-[46px]! rounded-[50%]! bg-[#e3f4ff]!" />
+                <span className="absolute! right-[18px]! top-[18px]! h-3.5! w-3.5! rounded-full! bg-white!">
+                  <span className="absolute! right-0.5! top-1! h-2! w-2! rounded-full! bg-[#2a1410]!" />
+                </span>
+                <span className="absolute! -right-3.5! top-[24px]! h-0! w-0! border-y-[7px]! border-l-[16px]! border-y-transparent! border-l-[#ffb703]!" />
+              </span>
+              <span className="absolute! left-[52px]! top-[70px]! h-5! w-px! rotate-[18deg]! bg-[#5a2814]!" />
+              <span className="absolute! right-[52px]! top-[70px]! h-5! w-px! -rotate-[18deg]! bg-[#5a2814]!" />
+              <span
+                lang="zh"
+                className="absolute! left-1/2! top-[88px]! flex! h-[50px]! w-[104px]! -translate-x-1/2! items-center! justify-center! rounded-xl! border-2! border-hongbao-gold-300! bg-gradient-to-b! from-hongbao-red-500! to-hongbao-red-700! text-2xl! font-bold! text-[#fff4d6]! shadow-[0_0_30px_rgba(255,208,77,0.4)]!"
+              >
+                飞鸟
+              </span>
+            </div>
+
+            <div className="relative! max-w-[62%]!">
+              <span className="rounded-full! bg-hongbao-gold-300! px-2.5! py-0.5! text-[11px]! font-extrabold! uppercase! tracking-wider! text-hongbao-red-800!">
+                {t("badge_new")}
+              </span>
+              <Text
+                component="h2"
+                fw={800}
+                className="mt-4! text-3xl! text-white!"
+              >
+                {t("word_shooter_title")}
+              </Text>
+              <Text className="mt-2! text-sm! leading-relaxed! text-white/80!">
+                {t("word_shooter_body")}
+              </Text>
+            </div>
+
+            <div className="relative! mt-6! flex! items-center! justify-between!">
+              <span className="text-xs! font-semibold! text-white/60!">
+                {t("word_shooter_meta")}
+              </span>
+              <span className="inline-flex! items-center! gap-2! rounded-full! bg-hongbao-gold-300! px-4! py-2! text-sm! font-extrabold! text-hongbao-red-800! transition-transform! duration-200! group-hover:translate-x-1!">
+                {t("play")}
+                <ArrowRightIcon size={16} weight="bold" />
+              </span>
+            </div>
+          </Link>
+
           {/* coming soon */}
           <div className="flex! min-h-[300px]! flex-col! items-center! justify-center! gap-3! rounded-[28px]! border-2! border-dashed! border-gray-300! p-6! text-center!">
             <span className="flex! h-12! w-12! items-center! justify-center! rounded-2xl! bg-hongbao-gold-50! text-hongbao-gold-700!">
@@ -163,9 +218,6 @@ const GamesHubPage: React.FC = () => {
             </span>
             <Text fw={700} className="text-lg! text-gray-800!">
               {t("coming_soon_title")}
-            </Text>
-            <Text size="sm" c="gray.6" className="max-w-[300px]!">
-              {t("coming_soon_body")}
             </Text>
           </div>
         </div>
