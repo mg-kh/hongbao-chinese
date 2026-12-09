@@ -50,7 +50,7 @@ const FeedbackCard: React.FC<Props> = ({ data, index = 0 }) => {
           <Text
             size="sm"
             fw={700}
-            c="dark.7"
+            c="var(--hb-text)"
             lineClamp={1}
             className="leading-snug!"
           >

@@ -119,7 +119,7 @@ const ProductCard: React.FC<Props> = ({ product }) => {
       </Text>
 
       {product.level && (
-        <span className="w-fit! rounded! bg-hongbao-red-50! px-1.5! py-0.5! text-[10px]! font-bold! text-hongbao-red-700! dark:text-night-red!">
+        <span className="w-fit! rounded! bg-hongbao-red-50! px-1.5! py-0.5! text-[10px]! font-bold! text-hongbao-red-700! dark:bg-night-red/15! dark:text-night-red! dark:ring-1! dark:ring-night-red/35!">
           {product.level}
         </span>
       )}

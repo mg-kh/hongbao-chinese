@@ -98,7 +98,7 @@ const ProductCard: React.FC<Props> = ({
           size="sm"
           fw={700}
           lineClamp={1}
-          c={muted ? "gray.6" : "dark.7"}
+          c={muted ? "gray.6" : "var(--hb-text)"}
           className="leading-snug!"
         >
           {title}
@@ -132,7 +132,7 @@ const ProductCard: React.FC<Props> = ({
           size="sm"
           fw={700}
           lineClamp={2}
-          c={muted ? "gray.6" : "dark.7"}
+          c={muted ? "gray.6" : "var(--hb-text)"}
           className="leading-snug!"
         >
           {title}

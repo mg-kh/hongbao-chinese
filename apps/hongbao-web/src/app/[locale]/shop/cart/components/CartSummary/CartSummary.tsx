@@ -160,7 +160,17 @@ const CartSummary: React.FC<Props> = ({
         color="hongbao-red"
         label={
           <Text size="xs" c="gray.6">
-            {t("agree_terms")}
+            {t.rich("agree_terms", {
+              link: (chunks) => (
+                <Link
+                  href="/privacy-policy"
+                  target="_blank"
+                  className="font-semibold! text-hongbao-red-600! dark:text-night-red! underline! underline-offset-2!"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
           </Text>
         }
       />

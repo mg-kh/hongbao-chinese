@@ -553,7 +553,7 @@
       "empty_title": "Your cart is empty",
       "empty_body": "Browse courses, flashcards, and mock tests to get started.",
       "browse_shop": "Browse the shop",
-      "agree_terms": "I agree to the Terms and Conditions and Privacy Policy",
+      "agree_terms": "I agree to the <link>Terms and Conditions and Privacy Policy</link>",
       "total_count": "Total ({count})",
       "checkout": "Checkout",
       "sign_in_to_checkout": "Sign in to checkout"
@@ -583,7 +583,7 @@
       "promo_codes": "Promo codes",
       "total": "Total",
       "saving": "You're saving {amount}",
-      "agree_terms": "I agree to the Terms and Conditions and Privacy Policy",
+      "agree_terms": "I agree to the <link>Terms and Conditions and Privacy Policy</link>",
       "proceed": "Proceed to checkout",
       "payment_note": "Payment is by bank transfer and reviewed by our team before your purchase is activated.",
       "sign_in_to_checkout": "Sign in to checkout"

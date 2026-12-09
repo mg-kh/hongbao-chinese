@@ -62,7 +62,7 @@ const userDetailSelect = {
     },
   },
   userCoupons: {
-    orderBy: { assignedAt: 'desc' },
+    orderBy: { assignedAt: 'asc' },
     select: {
       assignedAt: true,
       coupon: {
