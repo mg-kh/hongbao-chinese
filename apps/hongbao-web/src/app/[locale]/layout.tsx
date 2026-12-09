@@ -10,7 +10,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "@/fonts/misans.css";
 import "@/app/[locale]/globals.css";
-import { SITE_NAME, SITE_URL } from "@/constants/site";
+import { SITE_NAME, SITE_URL, SITE_VERIFICATION } from "@/constants/site";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 
@@ -18,8 +18,32 @@ export const metadata: Metadata = {
   // Lets pages use relative URLs for canonical / Open Graph / Twitter tags.
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | Hong Bao` },
-  description: "Chinese online class",
+  description:
+    "Learn Mandarin Chinese online with HSK 1–5 courses, lessons, mock tests and spaced-repetition flashcards.",
   applicationName: "Hong Bao",
+  publisher: SITE_NAME,
+  category: "education",
+  // Stop iOS Safari turning numbers (prices, HSK levels) into phone links.
+  formatDetection: { telephone: false, email: false, address: false },
+  // Let Google show large image previews and full snippets in results.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    ...(SITE_VERIFICATION.google ? { google: SITE_VERIFICATION.google } : {}),
+    ...(SITE_VERIFICATION.yandex ? { yandex: SITE_VERIFICATION.yandex } : {}),
+    ...(SITE_VERIFICATION.bing
+      ? { other: { "msvalidate.01": SITE_VERIFICATION.bing } }
+      : {}),
+  },
   openGraph: { type: "website", siteName: SITE_NAME },
   twitter: { card: "summary_large_image" },
   manifest: "/manifest.json",

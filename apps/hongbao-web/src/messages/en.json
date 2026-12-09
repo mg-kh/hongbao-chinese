@@ -19,6 +19,14 @@
     "not_now": "Not now"
   },
   "Home": {
+    "Seo": {
+      "title": "Learn Chinese Online – HSK 1–5 Courses | Hong Bao",
+      "description": "Learn Mandarin Chinese online with free HSK 1–5 courses, video lessons, quizzes, timed HSK mock tests, spaced-repetition flashcards and word games.",
+      "og_title": "Learn Chinese Online – From HSK 1 to 5",
+      "og_eyebrow": "Learn Chinese Online",
+      "og_image_alt": "Hong Bao – learn Mandarin Chinese online, from HSK 1 to 5",
+      "keywords": "learn Chinese online, Mandarin course, HSK 1, HSK 2, HSK 3, HSK 4, HSK 5, HSK mock test, Chinese flashcards, spaced repetition, Chinese characters, pinyin, learn Chinese in Myanmar"
+    },
     "HeroSection": {
       "trusted_badge": "Trusted by 248,000+ learners worldwide",
       "headline_1": "Master Chinese.",
@@ -1495,5 +1503,17 @@
       "card_footer": "Learn Chinese with Hong Bao",
       "card_failed": "Couldn't create the score card. Please try again."
     }
+  },
+  "Seo": {
+    "shop_title": "Shop Chinese Courses, HSK Mock Tests & Flashcards",
+    "shop_description": "Browse Hong Bao's HSK 1–5 Chinese courses, timed HSK mock tests and flashcard decks. Buy by the month or for life and start learning today.",
+    "course_fallback_title": "Chinese Course",
+    "course_fallback_description": "An HSK Chinese course on Hong Bao with video lessons, quizzes and a final assessment.",
+    "mock_test_fallback_title": "HSK Mock Test",
+    "mock_test_description": "{title} – a timed HSK mock test built from real past papers. Practise under exam conditions on Hong Bao.",
+    "flashcard_fallback_title": "Chinese Flashcards",
+    "flashcard_description": "{name}: {count, plural, one {# Chinese flashcard} other {# Chinese flashcards}} with pinyin, meanings and example usage, plus spaced-repetition reviews on Hong Bao.",
+    "sign_in_title": "Sign in",
+    "sign_up_title": "Create your account"
   }
 }

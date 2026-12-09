@@ -26,3 +26,13 @@ export const SOCIAL_LINKS = {
   tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
 } as const;
+
+/**
+ * Search-console ownership tokens (just the content value of the meta tag).
+ * Empty = tag not rendered.
+ */
+export const SITE_VERIFICATION = {
+  google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  bing: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
+  yandex: process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION ?? "",
+} as const;
