@@ -7,6 +7,7 @@ import QuizIcon from "@/components/icons/QuizIcon";
 import SpaceRepeatIcon from "@/components/icons/SpaceRepeatIcon";
 import VideoPlayIcon from "@/components/icons/VideoPlayIcon";
 import { Box, Container, Space } from "@mantine/core";
+import { IconDeviceGamepad2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import StatusCard, {
@@ -20,7 +21,8 @@ type OfferKey =
   | "videos"
   | "quizzes"
   | "mock_test"
-  | "spaced_repetition";
+  | "spaced_repetition"
+  | "games";
 
 const offers: {
   key: OfferKey;
@@ -67,6 +69,12 @@ const offers: {
     icon: SpaceRepeatIcon,
     color: "cream",
     href: "/shop?type=flashcard",
+  },
+  {
+    key: "games",
+    icon: IconDeviceGamepad2,
+    color: "red",
+    href: "/games",
   },
 ];
 

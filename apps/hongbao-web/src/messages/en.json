@@ -116,6 +116,11 @@
           "title": "Spaced Repetition",
           "description": "Smart flashcard reviews scheduled right before you forget, so words stay for good.",
           "tag": "Smart review"
+        },
+        "games": {
+          "title": "Free Games",
+          "description": "Fun word games that turn vocabulary practice into play — defend, whack and shoot your way to fluency.",
+          "tag": "Play & learn"
         }
       }
     },
