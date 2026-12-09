@@ -19,7 +19,15 @@ export type TScoreCardData = {
   stats: { label: string; value: string }[];
   footer: string;
   date: string;
+  /** Backdrop gradient, top-left to bottom-right. Defaults to HongBao red. */
+  background?: [string, string, string];
 };
+
+const RED_BACKGROUND: [string, string, string] = [
+  "#d91e26",
+  "#8c1515",
+  "#3d0f0f",
+];
 
 export const drawScoreCard = async (data: TScoreCardData): Promise<Blob> => {
   // make sure MiSans is loaded, or the card falls back to a system font
@@ -40,9 +48,10 @@ export const drawScoreCard = async (data: TScoreCardData): Promise<Blob> => {
 
   // backdrop
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#d91e26");
-  bg.addColorStop(0.6, "#8c1515");
-  bg.addColorStop(1, "#3d0f0f");
+  const [from, via, to] = data.background ?? RED_BACKGROUND;
+  bg.addColorStop(0, from);
+  bg.addColorStop(0.6, via);
+  bg.addColorStop(1, to);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 

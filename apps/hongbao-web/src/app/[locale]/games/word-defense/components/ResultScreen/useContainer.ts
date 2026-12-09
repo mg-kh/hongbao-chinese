@@ -5,7 +5,7 @@ import { accuracyOf } from "@/app/[locale]/games/word-defense/engine/GameEngine"
 import { drawScoreCard } from "@/app/[locale]/games/word-defense/engine/scoreCard";
 import type { TGameSettings } from "@/app/[locale]/games/word-defense/engine/types";
 import { settingsSummary } from "@/app/[locale]/games/word-defense/settingLabels";
-import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
+import { showErrorNoti } from "@/utils/notifications-helper";
 import gsap from "gsap";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -25,7 +25,7 @@ interface Args {
 }
 
 /**
- * Results: count-up animations, and the share / download of a score card
+ * Results: count-up animations, and the download of a score card
  * image drawn on the fly. Nothing is saved anywhere.
  */
 const useContainer = ({ result, deckName, settings }: Args) => {
@@ -39,7 +39,7 @@ const useContainer = ({ result, deckName, settings }: Args) => {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const scoreRef = useRef<HTMLSpanElement>(null);
-  const [busy, setBusy] = useState<"share" | "download" | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const statItems = useMemo(
     () => [
@@ -173,7 +173,7 @@ const useContainer = ({ result, deckName, settings }: Args) => {
   const fileName = `hongbao-word-defense-${stats.score}.png`;
 
   const download = useCallback(async () => {
-    setBusy("download");
+    setSaving(true);
     try {
       const blob = await buildCard();
       const url = URL.createObjectURL(blob);
@@ -187,37 +187,9 @@ const useContainer = ({ result, deckName, settings }: Args) => {
     } catch {
       showErrorNoti(t("card_failed"));
     } finally {
-      setBusy(null);
+      setSaving(false);
     }
   }, [buildCard, fileName, t]);
-
-  const share = useCallback(async () => {
-    setBusy("share");
-    const text = t("share_text", {
-      score: stats.score,
-      accuracy,
-      combo: stats.maxCombo,
-    });
-    const url = window.location.href;
-    try {
-      const blob = await buildCard();
-      const file = new File([blob], fileName, { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: t("title"), text });
-      } else if (navigator.share) {
-        await navigator.share({ title: t("title"), text, url });
-      } else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        showSuccessNoti(t("share_copied"));
-      }
-    } catch (error) {
-      // closing the share sheet is not an error
-      if ((error as Error)?.name !== "AbortError")
-        showErrorNoti(t("share_failed"));
-    } finally {
-      setBusy(null);
-    }
-  }, [accuracy, buildCard, fileName, stats.maxCombo, stats.score, t]);
 
   return {
     rootRef,
@@ -228,8 +200,7 @@ const useContainer = ({ result, deckName, settings }: Args) => {
     summary,
     statItems,
     missedWords,
-    busy,
-    share,
+    saving,
     download,
   };
 };

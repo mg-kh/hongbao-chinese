@@ -10,7 +10,6 @@ import {
   ArrowCounterClockwiseIcon,
   DownloadSimpleIcon,
   ListIcon,
-  ShareNetworkIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
@@ -39,8 +38,7 @@ const ResultScreen: React.FC<Props> = ({
     summary,
     statItems,
     missedWords,
-    busy,
-    share,
+    saving,
     download,
   } = useContainer({ result, deckName, settings });
 
@@ -114,7 +112,7 @@ const ResultScreen: React.FC<Props> = ({
 
       <div
         data-anim="actions"
-        className="grid! grid-cols-2! gap-2.5! sm:grid-cols-4!"
+        className="grid! grid-cols-2! gap-2.5! sm:grid-cols-3!"
       >
         <Button
           size="md"
@@ -130,23 +128,10 @@ const ResultScreen: React.FC<Props> = ({
           size="md"
           radius="xl"
           color="hongbao-gold"
-          onClick={share}
-          loading={busy === "share"}
-          disabled={busy !== null}
-          leftSection={<ShareNetworkIcon size={18} weight="bold" />}
-          className="bg-hongbao-gold-300! text-hongbao-red-800! shadow-[0_10px_24px_-12px_rgba(255,208,77,0.9)]! hover:bg-[#ffdc70]! data-[disabled]:opacity-50! data-[disabled]:shadow-none!"
-        >
-          {t("share")}
-        </Button>
-        <Button
-          size="md"
-          radius="xl"
-          variant="outline"
-          color="hongbao-red"
           onClick={download}
-          loading={busy === "download"}
-          disabled={busy !== null}
+          loading={saving}
           leftSection={<DownloadSimpleIcon size={18} weight="bold" />}
+          className="bg-hongbao-gold-300! text-hongbao-red-800! shadow-[0_10px_24px_-12px_rgba(255,208,77,0.9)]! hover:bg-[#ffdc70]!"
         >
           {t("download")}
         </Button>
@@ -156,7 +141,6 @@ const ResultScreen: React.FC<Props> = ({
           variant="default"
           onClick={onBackToMenu}
           leftSection={<ListIcon size={18} weight="bold" />}
-          className="col-span-2! sm:col-span-1!"
         >
           {t("change_level")}
         </Button>

@@ -103,6 +103,59 @@ const GamesHubPage: React.FC = () => {
             </div>
           </Link>
 
+          {/* Word Mole */}
+          <Link
+            href="/games/word-mole"
+            className="group! relative! flex! min-h-[300px]! flex-col! justify-between! overflow-hidden! rounded-[28px]! bg-gradient-to-br! from-[#14361a]! via-[#245c25]! to-[#3f8f34]! p-6! text-white! no-underline! shadow-[0_24px_50px_-28px_rgba(20,70,25,0.9)]! ring-1! ring-hongbao-gold-300/30! transition-transform! duration-300! ease-out! hover:-translate-y-1! sm:p-8!"
+          >
+            {/* a mole peeking out of its hole, holding a word */}
+            <div
+              aria-hidden
+              className="pointer-events-none! absolute! -right-2! bottom-16! h-[170px]! w-[150px]! transition-transform! duration-500! ease-out! group-hover:-translate-y-3!"
+            >
+              <span
+                lang="zh"
+                className="absolute! left-1/2! top-0! flex! h-[50px]! w-[104px]! -translate-x-1/2! rotate-[-6deg]! items-center! justify-center! rounded-xl! border-2! border-hongbao-gold-300! bg-gradient-to-b! from-hongbao-red-500! to-hongbao-red-700! text-2xl! font-bold! text-[#fff4d6]! shadow-[0_0_30px_rgba(255,208,77,0.4)]!"
+              >
+                朋友
+              </span>
+              <span className="absolute! bottom-[18px]! left-1/2! h-[96px]! w-[90px]! -translate-x-1/2! rounded-t-[45px]! bg-gradient-to-b! from-[#b9824f]! to-[#87592f]!">
+                <span className="absolute! left-[25px]! top-[30px]! h-2.5! w-2.5! rounded-full! bg-[#2a1410]!" />
+                <span className="absolute! right-[25px]! top-[30px]! h-2.5! w-2.5! rounded-full! bg-[#2a1410]!" />
+                <span className="absolute! left-1/2! top-[44px]! h-2.5! w-4! -translate-x-1/2! rounded-full! bg-[#ff8fa3]!" />
+                <span className="absolute! bottom-0! left-1/2! h-[40px]! w-[54px]! -translate-x-1/2! rounded-t-full! bg-[#fbe6c6]!" />
+              </span>
+              <span className="absolute! bottom-0! left-1/2! h-[38px]! w-[148px]! -translate-x-1/2! rounded-[50%]! bg-gradient-to-b! from-[#c48a5a]! to-[#8a5532]!" />
+              <span className="absolute! bottom-[10px]! left-1/2! h-[18px]! w-[110px]! -translate-x-1/2! rounded-[50%]! bg-[#1d0e07]!" />
+            </div>
+
+            <div className="relative! max-w-[62%]!">
+              <span className="rounded-full! bg-hongbao-gold-300! px-2.5! py-0.5! text-[11px]! font-extrabold! uppercase! tracking-wider! text-hongbao-red-800!">
+                {t("badge_new")}
+              </span>
+              <Text
+                component="h2"
+                fw={800}
+                className="mt-4! text-3xl! text-white!"
+              >
+                {t("word_mole_title")}
+              </Text>
+              <Text className="mt-2! text-sm! leading-relaxed! text-white/80!">
+                {t("word_mole_body")}
+              </Text>
+            </div>
+
+            <div className="relative! mt-6! flex! items-center! justify-between!">
+              <span className="text-xs! font-semibold! text-white/60!">
+                {t("word_mole_meta")}
+              </span>
+              <span className="inline-flex! items-center! gap-2! rounded-full! bg-hongbao-gold-300! px-4! py-2! text-sm! font-extrabold! text-hongbao-red-800! transition-transform! duration-200! group-hover:translate-x-1!">
+                {t("play")}
+                <ArrowRightIcon size={16} weight="bold" />
+              </span>
+            </div>
+          </Link>
+
           {/* coming soon */}
           <div className="flex! min-h-[300px]! flex-col! items-center! justify-center! gap-3! rounded-[28px]! border-2! border-dashed! border-gray-300! p-6! text-center!">
             <span className="flex! h-12! w-12! items-center! justify-center! rounded-2xl! bg-hongbao-gold-50! text-hongbao-gold-700!">
