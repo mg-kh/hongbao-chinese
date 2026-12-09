@@ -18,7 +18,7 @@ const FooterColumn: React.FC<Props> = ({ id, title, className, children }) => {
           component="h2"
           size="xs"
           fw={700}
-          c="gray.3"
+          c="#dcd3c9"
           tt="uppercase"
           className="tracking-[0.12em]!"
         >

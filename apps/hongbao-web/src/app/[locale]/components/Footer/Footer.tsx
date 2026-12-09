@@ -38,6 +38,8 @@ const Footer = () => {
     scrollToTop,
   } = useContainer();
 
+  // Always-dark band in both schemes, so it uses fixed warm inks instead of
+  // the gray ramp (which inverts in dark mode and would turn light text dark).
   return (
     <footer>
       {/* brand accent line */}
@@ -68,17 +70,17 @@ const Footer = () => {
                       alt=""
                     />
                     <Stack gap={0}>
-                      <Text fw={800} size="lg" c="hongbao-red" lh={1.2}>
+                      <Text fw={800} size="lg" c="hongbao-red.6" lh={1.2}>
                         Hong Bao
                       </Text>
-                      <Text fw={600} size="sm" c="gray.7">
+                      <Text fw={600} size="sm" c="#5f5650">
                         {t("tagline")}
                       </Text>
                     </Stack>
                   </Group>
                 </Link>
 
-                <Text c="gray.4" size="sm" lh={1.7}>
+                <Text c="#cbc0b4" size="sm" lh={1.7}>
                   {t("description")}
                 </Text>
 
@@ -87,7 +89,7 @@ const Footer = () => {
                     size={16}
                     className="shrink-0 text-hongbao-cream-500"
                   />
-                  <Text size="sm" fw={600} c="gray.3">
+                  <Text size="sm" fw={600} c="#dcd3c9">
                     {t("trusted_by")}
                   </Text>
                 </div>
@@ -105,7 +107,7 @@ const Footer = () => {
 
                 {socials.length > 0 && (
                   <Stack gap={8}>
-                    <Text size="xs" c="gray.5">
+                    <Text size="xs" c="#a89d91">
                       {t("follow_us")}
                     </Text>
                     <div className="flex gap-2.5">
@@ -121,7 +123,7 @@ const Footer = () => {
                           color="dark.6"
                           radius="xl"
                           size={40}
-                          className="text-gray-300! transition-colors! duration-200! hover:bg-hongbao-red-600! hover:text-white!"
+                          className="text-[#cbc0b4]! transition-colors! duration-200! hover:bg-hongbao-red-600! hover:text-white!"
                         >
                           <Icon size={18} />
                         </ActionIcon>
@@ -162,7 +164,7 @@ const Footer = () => {
               <li className="pt-1">
                 <Link
                   href="/shop"
-                  className="group inline-flex! items-center! gap-1! text-sm! font-semibold! text-hongbao-red-300! transition-colors! duration-200! hover:text-hongbao-red-200! focus-visible:underline! focus-visible:outline-none!"
+                  className="group inline-flex! items-center! gap-1! text-sm! font-semibold! text-hongbao-red-300! transition-colors! duration-200! hover:text-ondark-red! focus-visible:underline! focus-visible:outline-none!"
                 >
                   {t("all_courses")}
                   <IconArrowRight
@@ -230,7 +232,7 @@ const Footer = () => {
 
           {/* Bottom bar */}
           <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Text c="gray.5" size="xs">
+            <Text c="#a89d91" size="xs">
               {t("copyright", { year: new Date().getFullYear() })}
             </Text>
             <div className="flex items-center gap-3">
@@ -238,7 +240,7 @@ const Footer = () => {
               <UnstyledButton
                 onClick={scrollToTop}
                 aria-label={t("back_to_top")}
-                className="flex! h-10! items-center! gap-1.5! rounded-full! border! border-gray-700! px-3.5! text-xs! font-semibold! text-gray-300! transition-colors! duration-200! hover:border-hongbao-red-400! hover:text-white! focus-visible:outline-2! focus-visible:outline-hongbao-red-400!"
+                className="flex! h-10! items-center! gap-1.5! rounded-full! border! border-[#3a332e]! px-3.5! text-xs! font-semibold! text-[#cbc0b4]! transition-colors! duration-200! hover:border-hongbao-red-400! hover:text-white! focus-visible:outline-2! focus-visible:outline-hongbao-red-400!"
               >
                 <IconArrowUp size={14} />
                 <span className="hidden sm:inline">{t("back_to_top")}</span>

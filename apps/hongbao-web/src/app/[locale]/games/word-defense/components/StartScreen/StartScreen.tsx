@@ -66,7 +66,7 @@ const StartScreen: React.FC<Props> = ({
 
         <div className="relative! grid! items-center! gap-8! md:grid-cols-[1fr_auto]!">
           <div className="min-w-0!">
-            <span className="inline-flex! items-center! gap-2! rounded-full! bg-white/10! px-3! py-1! text-xs! font-bold! uppercase! tracking-[0.14em]! text-hongbao-gold-200! ring-1! ring-white/15!">
+            <span className="inline-flex! items-center! gap-2! rounded-full! bg-white/10! px-3! py-1! text-xs! font-bold! uppercase! tracking-[0.14em]! text-ondark-gold! ring-1! ring-white/15!">
               {t("eyebrow")}
             </span>
             <Text

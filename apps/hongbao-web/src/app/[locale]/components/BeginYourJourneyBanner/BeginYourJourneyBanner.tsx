@@ -47,8 +47,10 @@ const BeginYourJourneyBanner = () => {
         <Stack align="center" className="text-center! gap-5! sm:gap-6!">
           <Badge
             variant="filled"
-            color="hongbao-red.0"
-            c={"hongbao-red"}
+            // scheme-aware tint + ink: a fixed pastel fill turned the
+            // (lightened) dark-mode red ink unreadable
+            color="var(--hb-tint-red)"
+            c="var(--hb-accent-text)"
             leftSection={<IconFlame size={16} />}
             size="md"
             className="shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)]! max-w-full!"
@@ -85,7 +87,9 @@ const BeginYourJourneyBanner = () => {
 
           <Text
             size="lg"
-            c={"gray.4"}
+            // fixed ink: this banner is dark in both schemes, and the gray
+            // ramp inverts in dark mode
+            c="#cbc0b4"
             className="max-w-[520px]! leading-relaxed! text-pretty!"
           >
             {t("description")}

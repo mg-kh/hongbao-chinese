@@ -133,15 +133,21 @@
   /* Softened accents for text on dark surfaces (used only via `dark:`).
      Fully saturated brand reds vibrate on near-black; these keep the hue
      but lift lightness / drop chroma to ~AA contrast without glare. */
-  --color-night-red: #f2918a;
-  --color-night-orange: #f5a86e;
-  --color-night-gold: #e8c66a;
-  --color-night-brown: #d6bba9;
-  --color-night-maroon: #e4a7a7;
-  --color-night-green: #86d19e;
-  --color-night-blue: #93b8ef;
-  --color-night-teal: #7fd1c7;
-  --color-night-violet: #b9a6f0;
+  --color-night-red: #eb9a8f;
+  --color-night-orange: #eba977;
+  --color-night-gold: #dfc177;
+  --color-night-brown: #d0bba8;
+  --color-night-maroon: #dba7a1;
+  --color-night-green: #8fc9a0;
+  --color-night-blue: #9bb9e3;
+  --color-night-teal: #88c8bf;
+  --color-night-violet: #b8a9e6;
+
+  /* Pastel ink for surfaces that are dark in BOTH schemes (games, footer,
+     banners). The hongbao-*-50..200 ramps turn into dark tints in dark mode,
+     so text set in them disappears on those surfaces; use these instead. */
+  --color-ondark-gold: #ffdc70;
+  --color-ondark-red: #ff8a8a;
 }
 
 /* Semantic surface/text tokens - resolve per color scheme. */
@@ -164,63 +170,69 @@
 }
 
 /* ------------------------------------------------------------------
-   Dark mode - "lantern night"
-   Warm charcoal (a faint red undertone that matches the brand) instead
-   of pure black, off-white text instead of #fff, and low-chroma tints
-   for the pastel brand fills. Layering: page bg < card < raised.
-     page  #141112   card  #1d191a   raised #262122   border #352e2f
+   Dark mode - "lamplight"
+   Tuned for long night-time reading: a warm sepia charcoal (no blue,
+   no pure black, lifted just enough to avoid halation around glyphs),
+   parchment text at ~12-13:1 instead of a glaring ~15:1 off-white,
+   and low-chroma accents / tints so nothing vibrates on the dark page.
+   Layering: page bg < card < raised.
+     page  #171412   card  #1f1b18   raised #28231f   border #342d29
    Light-mode values are untouched - every override lives in this scope.
    Applies site-wide, dashboard included.
    ------------------------------------------------------------------ */
 [data-mantine-color-scheme="dark"] {
   color-scheme: dark;
 
-  --hb-surface: #1d191a;
-  --hb-text: #ece6e4;
-  --hb-text-soft: #b5acac;
-  --hb-hero-bg: #1a1516;
+  --hb-surface: #1f1b18;
+  --hb-text: #e2d9cf;
+  --hb-text-soft: #b3a89c;
+  --hb-hero-bg: #1b1715;
   --hb-accent-text: var(--color-night-red);
   --hb-accent-strong: var(--color-night-red);
   --hb-success-text: var(--color-night-green);
   --hb-danger-text: var(--color-night-red);
   --hb-gold-text: var(--color-night-gold);
-  --hb-tint-red: #2a1a1b;
-  --hb-tint-cream: #231d1b;
+  --hb-tint-red: #2a1c1a;
+  --hb-tint-cream: #221d1a;
+
+  /* Same pastels, eased off a little for night viewing. */
+  --color-ondark-gold: #ecd28a;
+  --color-ondark-red: #f0a39a;
 
   /* Neutral ramp, inverted: low numbers = backgrounds, high = text.
      Covers bg-gray-50 / border-gray-200 / text-gray-900 etc. */
-  --color-gray-50: #141112;
-  --color-gray-100: #262122;
-  --color-gray-200: #352e2f;
-  --color-gray-300: #463d3e;
-  --color-gray-400: #7d7374;
-  --color-gray-500: #9c9293;
-  --color-gray-600: #b5acac;
-  --color-gray-700: #cbc3c2;
-  --color-gray-800: #ddd6d5;
-  --color-gray-900: #ece6e4;
-  --color-gray-950: #f6f1ef;
+  --color-gray-50: #171412;
+  --color-gray-100: #28231f;
+  --color-gray-200: #342d29;
+  --color-gray-300: #453d37;
+  --color-gray-400: #7a7067;
+  --color-gray-500: #988d82;
+  --color-gray-600: #b3a89c;
+  --color-gray-700: #cbc0b4;
+  --color-gray-800: #dcd3c9;
+  --color-gray-900: #e2d9cf;
+  --color-gray-950: #ece4da;
 
   /* Pastel brand fills (50-200) become deep, desaturated tints. 300+ stay
      as-is so solid buttons, gradients and banners keep their identity. */
-  --color-hongbao-red-50: #2a1a1b;
-  --color-hongbao-red-100: #3a1f21;
-  --color-hongbao-red-200: #5a2a2c;
-  --color-hongbao-maroon-50: #261a1a;
-  --color-hongbao-maroon-100: #352020;
-  --color-hongbao-maroon-200: #4f2b2b;
-  --color-hongbao-gold-50: #2a2418;
-  --color-hongbao-gold-100: #3a311c;
-  --color-hongbao-gold-200: #574823;
-  --color-hongbao-orange-50: #2b1e16;
-  --color-hongbao-orange-100: #3c281a;
-  --color-hongbao-orange-200: #5a3820;
-  --color-hongbao-brown-50: #241d1a;
-  --color-hongbao-brown-100: #33281f;
-  --color-hongbao-brown-200: #4a3a2e;
-  --color-hongbao-cream-50: #231d1b;
-  --color-hongbao-cream-100: #2c2421;
-  --color-hongbao-cream-200: #3a302b;
+  --color-hongbao-red-50: #2a1c1a;
+  --color-hongbao-red-100: #392320;
+  --color-hongbao-red-200: #553029;
+  --color-hongbao-maroon-50: #261b19;
+  --color-hongbao-maroon-100: #33221f;
+  --color-hongbao-maroon-200: #4b2e2a;
+  --color-hongbao-gold-50: #28231a;
+  --color-hongbao-gold-100: #37301f;
+  --color-hongbao-gold-200: #514528;
+  --color-hongbao-orange-50: #2a1f18;
+  --color-hongbao-orange-100: #3a2a1e;
+  --color-hongbao-orange-200: #543a26;
+  --color-hongbao-brown-50: #241e1a;
+  --color-hongbao-brown-100: #322a23;
+  --color-hongbao-brown-200: #473a30;
+  --color-hongbao-cream-50: #221d1a;
+  --color-hongbao-cream-100: #2b2521;
+  --color-hongbao-cream-200: #39312b;
 
   /* Status tints */
   --color-green-50: #172219;
@@ -269,7 +281,7 @@
       rgba(122, 31, 31, 0.16),
       transparent 60%
     ),
-    linear-gradient(180deg, #1d1718 0%, #141112 100%);
+    linear-gradient(180deg, #1f1a17 0%, #171412 100%);
 }
 
 .hb-grain {
@@ -284,8 +296,30 @@
   filter: invert(1);
 }
 [data-mantine-color-scheme="dark"] ::selection {
-  background-color: rgba(242, 145, 138, 0.3);
-  color: #fff;
+  background-color: rgba(235, 154, 143, 0.3);
+  color: #f5eee6;
+}
+
+/* Night reading comfort.
+   - Light-on-dark text renders heavier with subpixel AA; grayscale AA thins
+     strokes back to their designed weight (big win for Chinese characters).
+   - A touch more leading in long-form text keeps light lines from blurring
+     into each other.
+   - Photos / illustrations inside articles are dimmed slightly so a bright
+     image doesn't flash against the dark page; full brightness on hover. */
+[data-mantine-color-scheme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+[data-mantine-color-scheme="dark"] .rte-content {
+  line-height: calc(var(--mantine-line-height) + 0.05);
+}
+[data-mantine-color-scheme="dark"] .rte-content img {
+  filter: brightness(0.88) contrast(1.04);
+  transition: filter 200ms ease-out;
+}
+[data-mantine-color-scheme="dark"] .rte-content img:hover {
+  filter: none;
 }
 
 /* CustomRichTextEditor - draggable resize handles for inline images */
@@ -629,7 +663,7 @@ span[data-annotation] {
 
 :where([data-mantine-color-scheme="dark"]) .ProseMirror :is(h1, h2, h3),
 :where([data-mantine-color-scheme="dark"]) .rte-content :is(h1, h2, h3) {
-  color: #f3ece9;
+  color: #ece4da;
 }
 
 :where([data-mantine-color-scheme="dark"]) .ProseMirror p[data-type="subtitle"],
@@ -770,7 +804,7 @@ a[data-type="pdf-attachment"]:hover {
    (see extensions/TextHighlight.ts, TextColor.ts, editorColors.ts).
    Saved as <mark data-color="name">, so the color resolves per scheme here
    rather than being baked into the HTML. Each pair keeps >= 7:1 (WCAG AAA)
-   contrast with the scheme's text color (#141414 light / #ece6e4 dark). */
+   contrast with the scheme's text color (#141414 light / #e2d9cf dark). */
 :root {
   --rte-highlight-yellow: #fef08a;
   --rte-highlight-orange: #fed7aa;
@@ -849,7 +883,7 @@ mark[data-color="green"] {
 
 :where([data-mantine-color-scheme="dark"]) .ProseMirror blockquote,
 :where([data-mantine-color-scheme="dark"]) .rte-content blockquote {
-  border-inline-start-color: #5a2a2c;
+  border-inline-start-color: #553029;
   color: var(--color-night-brown);
 }
 
@@ -874,9 +908,9 @@ mark[data-color="green"] {
    reset --hb-text so <Text> inside a label stays readable too. A `color`
    prop on a Tooltip still wins (it sets --tooltip-bg inline). */
 :where([data-mantine-color-scheme="dark"]) .mantine-Tooltip-tooltip {
-  --tooltip-bg: #e6dfdc;
-  --tooltip-color: #1d191a;
-  --hb-text: #1d191a;
+  --tooltip-bg: #ddd4c9;
+  --tooltip-color: #1f1b18;
+  --hb-text: #1f1b18;
 }
 
 /* ------------------------------------------------------------------
@@ -1009,8 +1043,8 @@ html:lang(my) {
     0 3px 10px -4px rgba(120, 24, 24, 0.12);
 }
 [data-mantine-color-scheme="dark"] .hb-liquid-glass {
-  --lg-tint-a: rgba(52, 42, 43, 0.55);
-  --lg-tint-b: rgba(29, 25, 26, 0.3);
+  --lg-tint-a: rgba(50, 43, 38, 0.55);
+  --lg-tint-b: rgba(31, 27, 24, 0.3);
   --lg-rim-hi: rgba(255, 255, 255, 0.32);
   --lg-rim-lo: rgba(255, 255, 255, 0.08);
   --lg-glare: rgba(255, 255, 255, 0.08);
@@ -1136,8 +1170,8 @@ html:lang(my) {
   --lg-tint-b: rgba(255, 255, 255, 0.3);
 }
 [data-mantine-color-scheme="dark"] .hb-nav-glass[data-scrolled] {
-  --lg-tint-a: rgba(52, 42, 43, 0.68);
-  --lg-tint-b: rgba(29, 25, 26, 0.45);
+  --lg-tint-a: rgba(50, 43, 38, 0.68);
+  --lg-tint-b: rgba(31, 27, 24, 0.45);
 }
 
 /* Action chips (language, theme, cart, memo, avatar) become small glass
@@ -1231,7 +1265,7 @@ html:lang(my) {
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14),
-    rgba(242, 145, 138, 0.1)
+    rgba(235, 154, 143, 0.1)
   );
   box-shadow:
     inset 0 1px 0.5px rgba(255, 255, 255, 0.3),
@@ -1263,7 +1297,7 @@ html:lang(my) {
     0 20px 44px -18px rgba(120, 24, 24, 0.35) !important;
 }
 [data-mantine-color-scheme="dark"] .hb-glass-dropdown {
-  background: rgba(36, 30, 31, 0.72) !important;
+  background: rgba(37, 32, 28, 0.72) !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),

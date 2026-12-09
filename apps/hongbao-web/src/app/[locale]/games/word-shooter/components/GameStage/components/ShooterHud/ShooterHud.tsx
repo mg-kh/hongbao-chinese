@@ -31,7 +31,7 @@ interface Props {
 const chip =
   "rounded-2xl! bg-[#123a5c]! px-3! py-1! ring-1! ring-white/10! text-[#fff4d6]!";
 const chipLabel =
-  "block! text-[10px]! font-bold! uppercase! tracking-[0.16em]! text-hongbao-gold-200/80!";
+  "block! text-[10px]! font-bold! uppercase! tracking-[0.16em]! text-ondark-gold/80!";
 
 /**
  * Score bar over the sky. Its numbers never come from props: the stage

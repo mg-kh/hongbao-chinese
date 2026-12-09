@@ -39,7 +39,7 @@ const GamesHubPage: React.FC = () => {
             <Text
               component="h1"
               fw={700}
-              className="mt-4! text-[2.25rem]! leading-[1.08]! tracking-[-0.015em]! text-balance! text-[#2a1416]! sm:text-5xl! md:text-[3.75rem]! dark:text-[#f3ece9]!"
+              className="mt-4! text-[2.25rem]! leading-[1.08]! tracking-[-0.015em]! text-balance! text-[#2a1416]! sm:text-5xl! md:text-[3.75rem]! dark:text-[#ece4da]!"
             >
               {t("title")}
             </Text>

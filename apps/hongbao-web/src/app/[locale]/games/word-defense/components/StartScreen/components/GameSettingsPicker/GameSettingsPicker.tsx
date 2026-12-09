@@ -47,7 +47,7 @@ const GameSettingsPicker: React.FC<Props> = ({ settings, onChange }) => {
             />
             {t("speed_label")}
           </Text>
-          <Text className="text-xs! font-semibold! text-hongbao-gold-200!">
+          <Text className="text-xs! font-semibold! text-ondark-gold!">
             {t("speed_points", { multiplier: points })}
           </Text>
         </div>

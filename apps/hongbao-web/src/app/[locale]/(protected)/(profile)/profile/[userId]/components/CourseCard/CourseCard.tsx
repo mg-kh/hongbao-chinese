@@ -58,7 +58,7 @@ const CourseCard: React.FC<Props> = ({ data, layout = "grid" }) => {
           size="xs"
           variant="dot"
           color={status.color}
-          className="bg-white! shadow-sm!"
+          className="bg-surface! shadow-sm!"
         >
           {status.label}
         </Badge>

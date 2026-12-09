@@ -56,7 +56,7 @@ const BlogCard: React.FC<Props> = ({ blog }) => {
           component="h3"
           fw={700}
           lineClamp={2}
-          className="m-0! text-[1.2rem]! leading-snug! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! dark:text-[#f3ece9]! dark:group-hover:text-night-red!"
+          className="m-0! text-[1.2rem]! leading-snug! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! dark:text-[#ece4da]! dark:group-hover:text-night-red!"
         >
           {blog.title}
         </Text>

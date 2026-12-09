@@ -115,7 +115,7 @@ const PageComponent = () => {
             <Text
               component="h1"
               fw={700}
-              className="m-0! text-[2rem]! sm:text-[2.6rem]! md:text-[3rem]! leading-[1.15]! tracking-[-0.015em]! text-balance! text-[#2a1416]! dark:text-[#f3ece9]!"
+              className="m-0! text-[2rem]! sm:text-[2.6rem]! md:text-[3rem]! leading-[1.15]! tracking-[-0.015em]! text-balance! text-[#2a1416]! dark:text-[#ece4da]!"
             >
               {blog.title}
             </Text>
@@ -230,7 +230,7 @@ const PageComponent = () => {
               <Text
                 component="h2"
                 fw={700}
-                className="m-0! text-[1.5rem]! sm:text-[1.75rem]! text-[#2a1416]! dark:text-[#f3ece9]!"
+                className="m-0! text-[1.5rem]! sm:text-[1.75rem]! text-[#2a1416]! dark:text-[#ece4da]!"
               >
                 {t("keep_reading")}
               </Text>

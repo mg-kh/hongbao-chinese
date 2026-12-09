@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const footerLinkClass =
-  "text-sm! text-gray-400! transition-colors! duration-200! hover:text-hongbao-red-300! focus-visible:text-hongbao-red-300! focus-visible:outline-none! focus-visible:underline!";
+  "text-sm! text-[#b3a89c]! transition-colors! duration-200! hover:text-hongbao-red-300! focus-visible:text-hongbao-red-300! focus-visible:outline-none! focus-visible:underline!";
 
 /** Footer text link - internal routes go through the locale-aware Link. */
 const FooterLink: React.FC<Props> = ({

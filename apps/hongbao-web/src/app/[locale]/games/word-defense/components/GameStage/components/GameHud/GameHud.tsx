@@ -54,7 +54,7 @@ const GameHud: React.FC<Props> = ({
     <div className="pointer-events-none! absolute! inset-x-0! top-0! z-[5]! flex! items-start! justify-between! gap-2! p-3! sm:p-4!">
       <div className="flex! flex-col! gap-1.5!">
         <div className="rounded-2xl! bg-black/35! px-3! py-1.5! ring-1! ring-white/10! backdrop-blur-sm!">
-          <div className="text-[10px]! font-bold! uppercase! tracking-[0.18em]! text-hongbao-gold-200/80!">
+          <div className="text-[10px]! font-bold! uppercase! tracking-[0.18em]! text-ondark-gold/80!">
             {t("score")}
           </div>
           <span

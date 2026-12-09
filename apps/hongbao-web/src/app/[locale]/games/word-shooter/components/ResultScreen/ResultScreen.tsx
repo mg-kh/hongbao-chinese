@@ -54,7 +54,7 @@ const ResultScreen: React.FC<Props> = ({
           className="pointer-events-none! absolute! left-1/2! top-24! h-64! w-64! -translate-x-1/2! rounded-full! bg-hongbao-gold-300/25! blur-3xl!"
         />
         <div className="relative!">
-          <Text className="text-xs! font-bold! uppercase! tracking-[0.3em]! text-hongbao-gold-200!">
+          <Text className="text-xs! font-bold! uppercase! tracking-[0.3em]! text-ondark-gold!">
             {heading}
           </Text>
           <Text

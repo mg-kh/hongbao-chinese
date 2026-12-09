@@ -29,7 +29,7 @@ const QuestionCard: React.FC<Props> = ({
       aria-live="polite"
       className="relative! flex! min-h-[78px]! shrink-0! flex-col! items-center! justify-center! overflow-hidden! rounded-[20px]! bg-gradient-to-b! from-hongbao-red-500! to-hongbao-red-700! px-4! py-2.5! text-center! ring-2! ring-hongbao-gold-300! shadow-[0_14px_30px_-18px_rgba(140,21,21,0.9)]!"
     >
-      <span className="text-[10px]! font-bold! uppercase! tracking-[0.2em]! text-hongbao-gold-200!">
+      <span className="text-[10px]! font-bold! uppercase! tracking-[0.2em]! text-ondark-gold!">
         {t("question_label")}
       </span>
       {primary ? (
