@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 /**
  * Vidstack's YouTube/Vimeo providers create a pending promise for every
  * iframe command (mute, setVolume, setPlaybackRate, seekTo...), but only
@@ -7,39 +9,45 @@
  * them, so they surface as an unhandled rejection ("Runtime Error: provider
  * destroyed").
  *
- * The rejection is harmless, so swallow exactly that one. The listener uses
- * the capture phase so it runs before Next's dev overlay handler (which does
- * not honour `defaultPrevented`); every other rejection passes through.
+ * The rejection is harmless, so swallow exactly that one; every other
+ * rejection passes through.
  *
- * It is installed once, when this module loads, and never removed. A
- * useEffect-based listener left gaps: when a player unmounts in the same
- * commit as this guard (locale switch, Fast Refresh, a provider remounting
- * its children), the rejections fired while no listener was attached.
+ * The listener must be registered BEFORE Next's dev overlay listener: at the
+ * window target, browsers run `unhandledrejection` listeners in registration
+ * order (`capture: true` does not move it ahead), and Next's handler ignores
+ * `defaultPrevented`. Next registers its handler while its client bundle
+ * boots, so a listener installed from a React module always lands after it.
+ * Hence this runs as an inline <head> script, which executes while the HTML
+ * is parsed, ahead of Next's async chunks. `stopImmediatePropagation` then keeps the
+ * event from ever reaching Next's handler.
  */
-const VIDSTACK_DESTROYED = "provider destroyed";
+const GUARD_SCRIPT = `(function(){
+if (window.__vidstackRejectionGuard) return;
+window.__vidstackRejectionGuard = true;
+window.addEventListener("unhandledrejection", function (e) {
+  if (e.reason !== "provider destroyed") return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, { capture: true });
+})();`;
 
-const onUnhandledRejection = (event: PromiseRejectionEvent) => {
-  if (event.reason !== VIDSTACK_DESTROYED) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-};
+const subscribe = () => () => {};
 
-let installed = false;
-
-const install = () => {
-  if (installed || typeof window === "undefined") return;
-  installed = true;
-  window.addEventListener("unhandledrejection", onUnhandledRejection, {
-    capture: true,
-  });
-};
-
-install();
-
-/** Kept as a hook so the guard component pulls this module in; installing
- * again is a no-op. */
+/**
+ * The root layout lives under `[locale]`, so switching language remounts it
+ * on the client. React 19 warns when a <script> is created client-side (it
+ * never executes there anyway), so it is rendered only during SSR /
+ * hydration. The listener installed on the first page load stays for the
+ * life of the document.
+ */
 const useContainer = () => {
-  install();
+  const shouldRender = useSyncExternalStore(
+    subscribe,
+    () => false,
+    () => true,
+  );
+
+  return { shouldRender, script: GUARD_SCRIPT };
 };
 
 export default useContainer;

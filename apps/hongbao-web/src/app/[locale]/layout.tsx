@@ -1,4 +1,5 @@
 import GlobalProvider from "@/providers/GlobalProvider";
+import VidstackRejectionGuard from "@/components/VidstackRejectionGuard/VidstackRejectionGuard";
 import SafeColorSchemeScript from "@/components/MiscellaneousComponents/SafeColorSchemeScript/SafeColorSchemeScript";
 import { mantineHtmlProps } from "@mantine/core";
 import "@vidstack/react/player/styles/base.css";
@@ -61,6 +62,7 @@ export default async function RootLayout({
       {...mantineHtmlProps}
     >
       <head>
+        <VidstackRejectionGuard />
         <SafeColorSchemeScript />
       </head>
       <body className="min-h-full flex flex-col">
