@@ -1,10 +1,24 @@
-"use client";
-
-import { Document, Font, Image, Page, Text, View } from "@react-pdf/renderer";
-import React from "react";
-import { PageField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
+import {
+  Document,
+  DocumentProps,
+  Font,
+  Image,
+  Page,
+  Text,
+  View,
+} from "@react-pdf/renderer";
+import React, { createElement, ReactElement } from "react";
 import Row from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/components/Row/Row";
+import {
+  blockHeight,
+  breakFlags,
+} from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/paginate";
 import style from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/components/LivePreview/components/PdfDocument/pdf.style";
+import { PageField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
+import {
+  hanChars,
+  StrokeMap,
+} from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/utils/hanChars";
 
 Font.register({
   family: "MiSans",
@@ -15,133 +29,97 @@ Font.register({
   src: "/assets/fonts/MiSansMyanmar-Regular.ttf",
 });
 
-interface Props {
+// react-pdf hyphenates by default, which splits pinyin like "chuáng" onto two
+// lines. Keep every word whole.
+Font.registerHyphenationCallback((word) => [word]);
+
+const WATERMARK = "HONG BAO CHINESE ONLINE CLASS";
+const WATERMARK_TOPS = ["30%", "40%", "50%", "60%", "70%"];
+
+export interface PdfDocumentProps {
   website_name: string;
   website_type: string;
-  website_url: string;
+  hidePinyin: boolean;
   pages: PageField[];
+  strokeMap: StrokeMap;
 }
 
-const PdfDocument: React.FC<Props> = ({
+/** Flattens a form page into practice blocks, flagging sheet breaks. */
+const pageBlocks = (
+  page: PageField | undefined,
+  strokeMap: StrokeMap,
+  hidePinyin: boolean,
+) => {
+  const blocks = (page?.rows ?? []).flatMap((row, rowIndex) =>
+    hanChars(row?.text).map((char) => ({
+      key: `${rowIndex}-${char}`,
+      props: {
+        char,
+        word: row.text.trim(),
+        pinyin: row.phinyin?.trim() ?? "",
+        pos: row.pos ?? undefined,
+        strokes: strokeMap[char],
+        hidePinyin,
+      },
+    })),
+  );
+  const breaks = breakFlags(
+    blocks.map((b) => blockHeight(b.props.strokes?.length ?? 0, hidePinyin)),
+  );
+  return blocks.map((b, i) => ({
+    ...b,
+    props: { ...b.props, breakBefore: breaks[i] },
+  }));
+};
+
+/** Pure render of the worksheet; all data (incl. strokes) comes in via props. */
+const PdfDocument: React.FC<PdfDocumentProps> = ({
   website_name,
   website_type,
-  website_url,
+  hidePinyin,
   pages,
+  strokeMap,
 }) => {
   return (
-    <Document>
-      {pages.map((p, i) => {
-        return (
-          <Page key={i} size="A4" style={style.page}>
-            {/* Water Mark */}
-            <Text
-              style={{
-                position: "absolute",
-                fontSize: "30px",
-                transform: "translateX(0%) translateY(0%)",
-                opacity: "0.5",
-                left: "5%",
-                top: "30%",
-                fontWeight: "bold",
-                color: "#e8e8e8",
-              }}
-            >
-              HONG BAO CHINESE ONLINE CLASS
+    <Document title={website_name} creator={website_name}>
+      {pages.map((page, pageIndex) => (
+        <Page key={pageIndex} size="A4" style={style.page}>
+          {WATERMARK_TOPS.map((top) => (
+            <Text key={top} style={[style.watermark, { top }]} fixed>
+              {WATERMARK}
             </Text>
-            <Text
-              style={{
-                position: "absolute",
-                fontSize: "30px",
-                transform: "translateX(0%) translateY(0%)",
-                opacity: "0.5",
-                left: "5%",
-                top: "40%",
-                fontWeight: "bold",
-                color: "#e8e8e8",
-              }}
-            >
-              HONG BAO CHINESE ONLINE CLASS
-            </Text>
-            <Text
-              style={{
-                position: "absolute",
-                fontSize: "30px",
-                transform: "translateX(0%) translateY(0%)",
-                opacity: "0.5",
-                left: "5%",
-                top: "50%",
-                fontWeight: "bold",
-                color: "#e8e8e8",
-              }}
-            >
-              HONG BAO CHINESE ONLINE CLASS
-            </Text>
-            <Text
-              style={{
-                position: "absolute",
-                fontSize: "30px",
-                transform: "translateX(0%) translateY(0%)",
-                opacity: "0.5",
-                left: "5%",
-                top: "60%",
-                fontWeight: "bold",
-                color: "#e8e8e8",
-              }}
-            >
-              HONG BAO CHINESE ONLINE CLASS
-            </Text>
-            <Text
-              style={{
-                position: "absolute",
-                fontSize: "30px",
-                transform: "translateX(0%) translateY(0%)",
-                opacity: "0.5",
-                left: "5%",
-                top: "70%",
-                fontWeight: "bold",
-                color: "#e8e8e8",
-              }}
-            >
-              HONG BAO CHINESE ONLINE CLASS
-            </Text>
+          ))}
 
-            {/* Header */}
-            <View style={style.header_container}>
-              <View style={style.logo_text_container}>
-                <View>
-                  <Image src={"/assets/logo.png"} style={style.logo} />
-                </View>
-                <View>
-                  <Text
-                    style={{
-                      ...style.header_text,
-                      fontSize: "15px",
-                      fontWeight: "bold",
-                      color: "#5c1e1e",
-                    }}
-                  >
-                    {website_name}
-                  </Text>
-                  <Text style={{ ...style.header_text, color: "#b65039" }}>
-                    {website_type}
-                  </Text>
-                </View>
+          {/* Header: `fixed` repeats it on every sheet this page wraps onto */}
+          <View style={style.header_container} fixed>
+            <View style={style.logo_text_container}>
+              {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image */}
+              <Image src="/assets/logo.png" style={style.logo} />
+              <View>
+                <Text style={style.header_title}>{website_name}</Text>
+                <Text style={style.header_subtitle}>{website_type}</Text>
               </View>
-              <Text style={style.header_text}>{i + 1}</Text>
             </View>
-            {/* Row */}
-            {p?.rows?.map((row, i) => {
-              return (
-                <React.Fragment key={i}>
-                  <Row row={row} />
-                </React.Fragment>
-              );
-            })}
-          </Page>
-        );
-      })}
+            <Text
+              style={style.header_text}
+              render={({ pageNumber, totalPages }) =>
+                `${pageNumber} / ${totalPages}`
+              }
+            />
+          </View>
+
+          {/* One practice block per character of each row */}
+          {pageBlocks(page, strokeMap, hidePinyin).map((b) => (
+            <Row key={b.key} {...b.props} />
+          ))}
+        </Page>
+      ))}
     </Document>
   );
 };
+
+/** Element for pdf(): its typing wants a <Document>, which this renders. */
+export const pdfElement = (props: PdfDocumentProps) =>
+  createElement(PdfDocument, props) as unknown as ReactElement<DocumentProps>;
 
 export default PdfDocument;
