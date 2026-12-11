@@ -3,6 +3,7 @@ import { currencyFormatter } from "@/utils/currencyFormatter";
 import { formatBlogDate } from "@/utils/formatBlogDate";
 import { ActionIcon, Badge, Text, Tooltip } from "@mantine/core";
 import { TrashIcon } from "@phosphor-icons/react";
+import { memo } from "react";
 
 interface Props {
   coupon: TUserCoupon;
@@ -64,4 +65,5 @@ const UserCouponRow: React.FC<Props> = ({ coupon, onRemove, isRemoving }) => {
   );
 };
 
-export default UserCouponRow;
+// Memoized: the page re-renders when the assign dialog opens or closes.
+export default memo(UserCouponRow);

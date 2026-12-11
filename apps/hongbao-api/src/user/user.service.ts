@@ -4,13 +4,27 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import {
+  ADMIN_GRANT_PREFIX,
+  GrantableProduct,
+  ProductType,
+} from '@repo/shared';
+import { randomBytes } from 'crypto';
+import { format } from 'date-fns';
 import { PrismaService } from '../prisma/prisma.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
-import { activeEnrollmentWhere } from '../utils/enrollment';
+import {
+  activeEnrollmentWhere,
+  EnrollmentProduct,
+  grantEnrollment,
+} from '../utils/enrollment';
+import { perTimeToDurationDays } from '../utils/purchase';
 import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
 import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
+import { GrantableProductQueryDto } from './dto/grantable-product-query.dto';
 
 const userListSelect = {
   id: true,
@@ -44,7 +58,6 @@ const userDetailSelect = {
       orderNo: true,
       startedAt: true,
       expiredAt: true,
-      createdAt: true,
       ...productSelect,
     },
   },
@@ -57,8 +70,7 @@ const userDetailSelect = {
       totalAmount: true,
       currency: true,
       createdAt: true,
-      paidAt: true,
-      items: { select: { id: true, productName: true } },
+      items: { select: { productName: true } },
     },
   },
   userCoupons: {
@@ -69,19 +81,14 @@ const userDetailSelect = {
         select: {
           id: true,
           code: true,
-          description: true,
           discountType: true,
           discountValue: true,
           perUserLimit: true,
           isActive: true,
-          startsAt: true,
           expiresAt: true,
         },
       },
     },
-  },
-  _count: {
-    select: { enrollments: true, purchases: true, couponRedemptions: true },
   },
 } satisfies Prisma.UserSelect;
 
@@ -105,6 +112,10 @@ const enrollmentStatusWhere = (
     ],
   };
 };
+
+// e.g. ADMIN-20261211-9F3A1C7B: marks the enrollment as granted by an admin.
+const generateAdminGrantNo = () =>
+  `${ADMIN_GRANT_PREFIX}${format(new Date(), 'yyyyMMdd')}-${randomBytes(4).toString('hex').toUpperCase()}`;
 
 @Injectable()
 export class UserService {
@@ -232,29 +243,34 @@ export class UserService {
 
   async findOne(id: string) {
     return withErrorHandling(async () => {
-      const user = await this.prisma.user.findUnique({
-        where: { id },
-        select: userDetailSelect,
-      });
+      // Both run at once: redemptions are counted per coupon for all of the
+      // user's coupons, which also gives the total without a separate count.
+      const [user, redemptions] = await Promise.all([
+        this.prisma.user.findUnique({
+          where: { id },
+          select: userDetailSelect,
+        }),
+        this.prisma.couponRedemption.groupBy({
+          by: ['couponId'],
+          where: { userId: id },
+          _count: { _all: true },
+        }),
+      ]);
       if (!user) throw new NotFoundException('User not found');
 
-      // How many times this user has redeemed each of their coupons.
-      const redemptions = await this.prisma.couponRedemption.groupBy({
-        by: ['couponId'],
-        where: {
-          userId: id,
-          couponId: { in: user.userCoupons.map((uc) => uc.coupon.id) },
-        },
-        _count: { _all: true },
-      });
       const usedBy = new Map(
         redemptions.map((r) => [r.couponId, r._count._all]),
+      );
+      const redeemedCount = redemptions.reduce(
+        (sum, r) => sum + r._count._all,
+        0,
       );
 
       const { userCoupons, ...rest } = user;
       return successResponse({
         data: {
           ...rest,
+          redeemedCount,
           coupons: userCoupons.map(({ assignedAt, coupon }) => ({
             ...coupon,
             assignedAt,
@@ -301,5 +317,134 @@ export class UserService {
       }
       return successResponse({ data: null, message: 'Coupon removed' });
     });
+  }
+
+  /**
+   * Gives a user access to one product without a purchase. Uses the same
+   * rules as an approved purchase: timed access stacks on what is left and
+   * lifetime access is never shortened.
+   */
+  async assignEnrollment(
+    userId: string,
+    { productType, productId, months }: AssignUserEnrollmentDto,
+  ) {
+    return withErrorHandling(async () => {
+      const found = await this.findGrantableProduct(productType, productId);
+      if (!found) throw new NotFoundException('Product not found');
+
+      // Omitted months = the product's own period (flashcards are lifetime).
+      const days =
+        months === undefined
+          ? perTimeToDurationDays(found.perTime)
+          : perTimeToDurationDays(months);
+
+      const enrollment = await this.prisma.$transaction(async (tx) => {
+        const user = await tx.user.findUnique({
+          where: { id: userId },
+          select: { id: true },
+        });
+        if (!user) throw new NotFoundException('User not found');
+
+        // Serialize grants per user, as purchase approval does.
+        await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+
+        return grantEnrollment(tx, {
+          userId,
+          orderNo: generateAdminGrantNo(),
+          product: found.product,
+          days,
+        });
+      });
+
+      return successResponse({
+        data: enrollment,
+        message: `Access to ${found.title} granted`,
+      });
+    });
+  }
+
+  /** Light list (id, title, published, period) for the assign dialog. */
+  async findGrantableProducts({ type }: GrantableProductQueryDto) {
+    return withErrorHandling(async () => {
+      let data: GrantableProduct[];
+      if (type === ProductType.FLASHCARD) {
+        const rows = await this.prisma.flashcard.findMany({
+          orderBy: { name: 'asc' },
+          select: { id: true, name: true, published: true },
+        });
+        data = rows.map(({ name, ...r }) => ({
+          ...r,
+          title: name,
+          perTime: null,
+        }));
+      } else {
+        const select = {
+          id: true,
+          title: true,
+          published: true,
+          perTime: true,
+        } as const;
+        data =
+          type === ProductType.COURSE
+            ? await this.prisma.course.findMany({
+                orderBy: { title: 'asc' },
+                select,
+              })
+            : await this.prisma.mockTest.findMany({
+                orderBy: { title: 'asc' },
+                select,
+              });
+      }
+      return successResponse({ data });
+    });
+  }
+
+  /** Removes a user's access to one product (the enrollment row). */
+  async revokeEnrollment(userId: string, enrollmentId: string) {
+    return withErrorHandling(async () => {
+      const { count } = await this.prisma.enrollment.deleteMany({
+        where: { id: enrollmentId, userId },
+      });
+      if (count === 0) {
+        throw new NotFoundException('This user does not have that enrollment');
+      }
+      return successResponse({ data: null, message: 'Access revoked' });
+    });
+  }
+
+  /** Any course / mock test / flashcard, published or not. */
+  private async findGrantableProduct(
+    productType: AssignUserEnrollmentDto['productType'],
+    id: string,
+  ): Promise<{
+    product: EnrollmentProduct;
+    title: string;
+    perTime: number | null;
+  } | null> {
+    if (productType === ProductType.COURSE) {
+      const course = await this.prisma.course.findUnique({
+        where: { id },
+        select: { title: true, perTime: true },
+      });
+      return course && { product: { courseId: id }, ...course };
+    }
+    if (productType === ProductType.MOCK_TEST) {
+      const mockTest = await this.prisma.mockTest.findUnique({
+        where: { id },
+        select: { title: true, perTime: true },
+      });
+      return mockTest && { product: { mockTestId: id }, ...mockTest };
+    }
+    const flashcard = await this.prisma.flashcard.findUnique({
+      where: { id },
+      select: { name: true },
+    });
+    return (
+      flashcard && {
+        product: { flashcardId: id },
+        title: flashcard.name,
+        perTime: null,
+      }
+    );
   }
 }

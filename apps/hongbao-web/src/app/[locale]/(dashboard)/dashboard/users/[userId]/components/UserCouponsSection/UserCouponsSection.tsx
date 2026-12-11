@@ -14,6 +14,7 @@ import {
 } from "@mantine/core";
 import { PlusIcon, TicketIcon } from "@phosphor-icons/react";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserCouponsSection/useContainer";
+import { memo } from "react";
 
 interface Props {
   userId: string;
@@ -109,4 +110,5 @@ const UserCouponsSection: React.FC<Props> = ({ userId, coupons }) => {
   );
 };
 
-export default UserCouponsSection;
+// Memoized: the page re-renders when the assign dialog opens or closes.
+export default memo(UserCouponsSection);

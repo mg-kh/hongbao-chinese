@@ -1,25 +1,34 @@
 "use client";
 
-import EnrollmentRow from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/EnrollmentRow/EnrollmentRow";
+import AccessSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/AccessSection/AccessSection";
+import AssignAccessModal from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/AssignAccessModal/AssignAccessModal";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/PageComponent/useContainer";
 import UserCouponsSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserCouponsSection/UserCouponsSection";
+import UserHeader from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserHeader/UserHeader";
 import UserPurchaseRow from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserPurchaseRow/UserPurchaseRow";
-import { ROLE_COLOR } from "@/app/[locale]/(dashboard)/dashboard/users/constants/user.constants";
 import CopyableText from "@/components/CopyableText/CopyableText";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import DetailSection from "@/components/DetailSection/DetailSection";
 import InfoRow from "@/components/InfoRow/InfoRow";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { DASHBOARD, USERS } from "@/constants/DashboardRoutes";
-import { Avatar, Badge, Paper, Text } from "@mantine/core";
-import {
-  GraduationCapIcon,
-  IdentificationCardIcon,
-  ReceiptIcon,
-} from "@phosphor-icons/react";
+import { Badge, Paper, Text } from "@mantine/core";
+import { IdentificationCardIcon, ReceiptIcon } from "@phosphor-icons/react";
 
 const PageComponent = () => {
-  const { user, isLoading, isError, joinedAt, joinedAgo } = useContainer();
+  const {
+    user,
+    isLoading,
+    isError,
+    joinedAt,
+    joinedAgo,
+    accesses,
+    stats,
+    assign,
+    openAssign,
+    openExtend,
+    closeAssign,
+  } = useContainer();
 
   const breadcrumb = (
     <CustomBreadCrumb
@@ -62,66 +71,30 @@ const PageComponent = () => {
     <div className="flex flex-col gap-3 p-2.5">
       {breadcrumb}
 
-      {/* ---------- header: avatar · name · role ---------- */}
-      <Paper withBorder bdrs={12} className="border-gray-200! px-4! py-3!">
-        <div className="flex min-w-0 items-center gap-3">
-          <Avatar
-            src={user.imageUrl}
-            name={user.name}
-            color="initials"
-            radius="xl"
-            size="lg"
-          />
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <Text size="lg" fw={700} c="gray.9" lineClamp={1}>
-                {user.name}
-              </Text>
-              <Badge size="sm" variant="light" color={ROLE_COLOR[user.role]}>
-                {user.role}
-              </Badge>
-            </div>
-            <Text size="sm" c="gray.6" className="break-all!">
-              {user.email}
-            </Text>
-            <Text size="xs" c="gray.5">
-              Joined {joinedAt} · {joinedAgo}
-            </Text>
-          </div>
-        </div>
-      </Paper>
+      <UserHeader
+        user={user}
+        joinedAt={joinedAt}
+        joinedAgo={joinedAgo}
+        stats={stats}
+        onAssign={openAssign}
+      />
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-        {/* ---------- left: enrollments + purchases ---------- */}
+        {/* ---------- left: access + purchases ---------- */}
         <div className="flex flex-col gap-3 lg:col-span-2">
-          <DetailSection
-            title="Enrollments"
-            icon={<GraduationCapIcon size={14} />}
-            extra={
-              <Badge size="sm" variant="light" color="gray">
-                {user._count.enrollments}
-              </Badge>
-            }
-          >
-            {user.enrollments.length ? (
-              <div className="flex flex-col divide-y divide-gray-100">
-                {user.enrollments.map((e) => (
-                  <EnrollmentRow key={e.id} enrollment={e} />
-                ))}
-              </div>
-            ) : (
-              <Text size="sm" c="dimmed" className="py-4! text-center!">
-                No enrollments yet
-              </Text>
-            )}
-          </DetailSection>
+          <AccessSection
+            userId={user.id}
+            accesses={accesses}
+            onAssign={openAssign}
+            onExtend={openExtend}
+          />
 
           <DetailSection
             title="Purchases"
             icon={<ReceiptIcon size={14} />}
             extra={
               <Badge size="sm" variant="light" color="gray">
-                {user._count.purchases}
+                {user.purchases.length}
               </Badge>
             }
           >
@@ -155,15 +128,21 @@ const PageComponent = () => {
               <InfoRow label="Email">
                 <CopyableText value={user.email} />
               </InfoRow>
-              <InfoRow label="Coupons redeemed">
-                {user._count.couponRedemptions}
-              </InfoRow>
             </div>
           </DetailSection>
 
           <UserCouponsSection userId={user.id} coupons={user.coupons} />
         </div>
       </div>
+
+      <AssignAccessModal
+        userId={user.id}
+        userName={user.name}
+        opened={assign.opened}
+        onClose={closeAssign}
+        preset={assign.preset}
+        accesses={accesses}
+      />
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import { Enrollment, Prisma } from '@prisma/client';
+import { addDays } from 'date-fns';
 
 export type EnrollmentProduct =
   { courseId: string } | { mockTestId: string } | { flashcardId: string };
@@ -41,4 +42,70 @@ export const hasProductAccess = async (
     select: { status: true, expiredAt: true },
   });
   return isEnrollmentActive(enrollment);
+};
+
+/**
+ * Grants (or extends) access to one product and returns the new expiry.
+ * `days` null = lifetime. Timed access stacks on remaining active time,
+ * otherwise starts from `now`; an active lifetime enrollment is never
+ * shortened. Callers should lock the user row first so concurrent grants
+ * can't both extend from the same expiry.
+ */
+export const grantEnrollment = async (
+  tx: Pick<Prisma.TransactionClient, 'enrollment'>,
+  {
+    userId,
+    orderNo,
+    product,
+    days,
+    now = new Date(),
+  }: {
+    userId: string;
+    orderNo: string;
+    product: EnrollmentProduct;
+    days: number | null;
+    now?: Date;
+  },
+) => {
+  const existing = await tx.enrollment.findUnique({
+    where: enrollmentUniqueWhere(userId, product),
+  });
+  const isActive = isEnrollmentActive(existing, now);
+
+  let expiredAt: Date | null;
+  if (days === null) {
+    // Lifetime grant.
+    expiredAt = null;
+  } else if (isActive && existing.expiredAt === null) {
+    // Already lifetime; a timed grant can't shorten it.
+    expiredAt = null;
+  } else {
+    // Stack on remaining time if still active, otherwise start from now.
+    expiredAt = addDays(
+      isActive && existing.expiredAt ? existing.expiredAt : now,
+      days,
+    );
+  }
+
+  if (existing) {
+    return tx.enrollment.update({
+      where: { id: existing.id },
+      data: {
+        status: 'APPROVED',
+        orderNo,
+        expiredAt,
+        ...(!isActive && { startedAt: now }),
+      },
+    });
+  }
+  return tx.enrollment.create({
+    data: {
+      userId,
+      ...product,
+      orderNo,
+      status: 'APPROVED',
+      startedAt: now,
+      expiredAt,
+    },
+  });
 };

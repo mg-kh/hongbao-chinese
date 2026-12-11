@@ -1,10 +1,6 @@
 import { successResponse } from '@/utils/response';
 import selectFromResponse from '@/utils/selectFromResponse';
-import {
-  EnrollmentProduct,
-  enrollmentUniqueWhere,
-  isEnrollmentActive,
-} from '@/utils/enrollment';
+import { EnrollmentProduct, grantEnrollment } from '@/utils/enrollment';
 import { withErrorHandling } from '@/utils/withErrorHandling';
 import {
   BadRequestException,
@@ -12,7 +8,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma, PurchaseItem, PurchaseStatus } from '@prisma/client';
-import { addDays } from 'date-fns';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { PurchaseApproveDto } from './dto/purchase-approve.dto';
@@ -297,50 +292,14 @@ export class PurchasesService {
       return;
     }
 
-    const existing = await tx.enrollment.findUnique({
-      where: enrollmentUniqueWhere(userId, product),
+    await grantEnrollment(tx, {
+      userId,
+      orderNo,
+      product,
+      days:
+        item.durationDays === null ? null : item.durationDays * item.quantity,
+      now,
     });
-    const isActive = isEnrollmentActive(existing, now);
-    const days =
-      item.durationDays === null ? null : item.durationDays * item.quantity;
-
-    let expiredAt: Date | null;
-    if (days === null) {
-      // Lifetime purchase.
-      expiredAt = null;
-    } else if (isActive && existing.expiredAt === null) {
-      // Already lifetime; a timed purchase can't shorten it.
-      expiredAt = null;
-    } else {
-      // Stack on remaining time if still active, otherwise start from now.
-      expiredAt = addDays(
-        isActive && existing.expiredAt ? existing.expiredAt : now,
-        days,
-      );
-    }
-
-    if (existing) {
-      await tx.enrollment.update({
-        where: { id: existing.id },
-        data: {
-          status: 'APPROVED',
-          orderNo,
-          expiredAt,
-          ...(!isActive && { startedAt: now }),
-        },
-      });
-    } else {
-      await tx.enrollment.create({
-        data: {
-          userId,
-          ...product,
-          orderNo,
-          status: 'APPROVED',
-          startedAt: now,
-          expiredAt,
-        },
-      });
-    }
   }
 
   private async getPurchasesByStatus(

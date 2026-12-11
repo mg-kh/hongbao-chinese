@@ -29,7 +29,6 @@ export type TUserEnrollment = {
   orderNo: string;
   startedAt: string | null;
   expiredAt: string | null;
-  createdAt: string;
   course: TProductRef;
   mockTest: TProductRef;
   flashcard: { id: string; name: string } | null;
@@ -42,20 +41,17 @@ export type TUserPurchase = {
   totalAmount: number;
   currency: string;
   createdAt: string;
-  paidAt: string | null;
-  items: { id: string; productName: string }[];
+  items: { productName: string }[];
 };
 
 /** A coupon given to the user, with how often they have redeemed it. */
 export type TUserCoupon = {
   id: string;
   code: string;
-  description: string | null;
   discountType: TDiscountType;
   discountValue: number;
   perUserLimit: number | null;
   isActive: boolean;
-  startsAt: string | null;
   expiresAt: string | null;
   assignedAt: string;
   usedCount: number;
@@ -67,5 +63,6 @@ export type TDashboardUserDetail = Omit<TDashboardUserRes, "_count"> & {
   enrollments: TUserEnrollment[];
   purchases: TUserPurchase[];
   coupons: TUserCoupon[];
-  _count: { enrollments: number; purchases: number; couponRedemptions: number };
+  /** Times the user has redeemed any coupon. */
+  redeemedCount: number;
 };

@@ -11,8 +11,10 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 import { Roles } from '../role/role.decorator';
 import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
 import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
+import { GrantableProductQueryDto } from './dto/grantable-product-query.dto';
 import { UserService } from './user.service';
 
 @ApiTags('Dashboard - User')
@@ -33,6 +35,12 @@ export class UserController {
     return this.userService.findEnrollments(query);
   }
 
+  // Keep above `:id` too.
+  @Get('grantable-products')
+  findGrantableProducts(@Query() query: GrantableProductQueryDto) {
+    return this.userService.findGrantableProducts(query);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.userService.findOne(id);
@@ -46,5 +54,21 @@ export class UserController {
   @Delete(':id/coupons/:couponId')
   removeCoupon(@Param('id') id: string, @Param('couponId') couponId: string) {
     return this.userService.removeCoupon(id, couponId);
+  }
+
+  @Post(':id/enrollments')
+  assignEnrollment(
+    @Param('id') id: string,
+    @Body() data: AssignUserEnrollmentDto,
+  ) {
+    return this.userService.assignEnrollment(id, data);
+  }
+
+  @Delete(':id/enrollments/:enrollmentId')
+  revokeEnrollment(
+    @Param('id') id: string,
+    @Param('enrollmentId') enrollmentId: string,
+  ) {
+    return this.userService.revokeEnrollment(id, enrollmentId);
   }
 }

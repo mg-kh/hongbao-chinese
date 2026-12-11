@@ -53,3 +53,43 @@ export const AssignUserCouponsSchema = z.object({
   couponIds: z.array(z.string().min(1)).min(1),
 });
 export type AssignUserCouponsRequest = z.input<typeof AssignUserCouponsSchema>;
+
+/** Prefix of the `orderNo` written on enrollments an admin grants by hand. */
+export const ADMIN_GRANT_PREFIX = "ADMIN-";
+
+/** Most months an admin can grant in one go. */
+export const MAX_ADMIN_GRANT_MONTHS = 12;
+
+/**
+ * Dashboard: give a user access to one product without a purchase.
+ * `months`: a number grants that many months (30 days each), stacked on any
+ * remaining access; `null` grants lifetime access; omitted uses the product's
+ * own period (its `perTime`, or lifetime for products without one).
+ */
+export const AssignUserEnrollmentSchema = z.object({
+  productType: z.enum([
+    ProductType.COURSE,
+    ProductType.MOCK_TEST,
+    ProductType.FLASHCARD,
+  ]),
+  productId: z.string().trim().min(1),
+  months: z.number().int().min(1).max(MAX_ADMIN_GRANT_MONTHS).nullish(),
+});
+export type AssignUserEnrollmentRequest = z.input<
+  typeof AssignUserEnrollmentSchema
+>;
+
+/** Dashboard: the products of one type an admin can grant (assign dialog). */
+export const GrantableProductQuerySchema = z.object({
+  type: AssignUserEnrollmentSchema.shape.productType,
+});
+export type GrantableProductQuery = z.input<typeof GrantableProductQuerySchema>;
+
+/** One row of `GET dashboard/users/grantable-products`. */
+export type GrantableProduct = {
+  id: string;
+  title: string;
+  published: boolean;
+  /** Months of access the product sells; null = lifetime. */
+  perTime: number | null;
+};

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { formatBlogDate } from "@/utils/formatBlogDate";
 import { money } from "@/utils/purchaseOrder";
 import { Text } from "@mantine/core";
+import { memo } from "react";
 
 interface Props {
   purchase: TUserPurchase;
@@ -38,4 +39,5 @@ const UserPurchaseRow: React.FC<Props> = ({ purchase }) => (
   </Link>
 );
 
-export default UserPurchaseRow;
+// Memoized: the page re-renders when the assign dialog opens or closes.
+export default memo(UserPurchaseRow);

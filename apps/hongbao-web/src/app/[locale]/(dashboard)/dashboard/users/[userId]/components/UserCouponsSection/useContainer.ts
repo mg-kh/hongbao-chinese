@@ -10,7 +10,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { modals } from "@mantine/modals";
 import { AssignUserCouponsRequest } from "@repo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createElement, useMemo, useState } from "react";
+import { createElement, useCallback, useMemo, useState } from "react";
 
 const useContainer = (userId: string, held: TUserCoupon[]) => {
   const [opened, { open, close }] = useDisclosure(false);
@@ -83,23 +83,27 @@ const useContainer = (userId: string, held: TUserCoupon[]) => {
     );
   };
 
-  const confirmRemove = (coupon: TUserCoupon) =>
-    modals.openConfirmModal({
-      title: "Remove coupon",
-      centered: true,
-      children: createElement(
-        "p",
-        { className: "text-sm" },
-        `Take coupon ${coupon.code} away from this user? Past redemptions are kept.`,
-      ),
-      labels: { confirm: "Remove", cancel: "Cancel" },
-      confirmProps: { color: "red" },
-      onConfirm: () =>
-        remove(coupon.id, {
-          onSuccess: () => showSuccessNoti("Coupon removed"),
-          onError: (e) => showErrorNoti(e.message),
-        }),
-    });
+  // Stable so memoized coupon rows don't re-render with the dialog.
+  const confirmRemove = useCallback(
+    (coupon: TUserCoupon) =>
+      modals.openConfirmModal({
+        title: "Remove coupon",
+        centered: true,
+        children: createElement(
+          "p",
+          { className: "text-sm" },
+          `Take coupon ${coupon.code} away from this user? Past redemptions are kept.`,
+        ),
+        labels: { confirm: "Remove", cancel: "Cancel" },
+        confirmProps: { color: "red" },
+        onConfirm: () =>
+          remove(coupon.id, {
+            onSuccess: () => showSuccessNoti("Coupon removed"),
+            onError: (e) => showErrorNoti(e.message),
+          }),
+      }),
+    [remove],
+  );
 
   return {
     opened,
