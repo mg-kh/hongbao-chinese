@@ -2,6 +2,7 @@
 
 import useContainer from "@/components/Navbar/Client/ClientNavbar/components/MemoSpaceButton/useContainer";
 import { Link } from "@/i18n/navigation";
+import { trackEvent } from "@/lib/analytics";
 import { Indicator, Tooltip } from "@mantine/core";
 import { IconBrain } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -26,6 +27,12 @@ const MemoSpaceButton: React.FC = () => {
       <Link
         href={href}
         aria-label={label}
+        onClick={() =>
+          trackEvent("feature_nav_click", {
+            feature: "memo_space",
+            source: "navbar",
+          })
+        }
         className="no-underline! flex! items-center! justify-center! w-10! h-10! shrink-0! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red!"
       >
         <Indicator

@@ -11,6 +11,7 @@ import {
   GameControllerIcon,
   HourglassIcon,
 } from "@phosphor-icons/react";
+import { trackEvent } from "@/lib/analytics";
 import { useTranslations } from "next-intl";
 import React from "react";
 
@@ -59,6 +60,9 @@ const GamesHubPage: React.FC = () => {
           {/* Word Defense */}
           <Link
             href="/games/word-defense"
+            onClick={() =>
+              trackEvent("game_card_click", { game: "word_defense" })
+            }
             className="group! relative! flex! min-h-[300px]! flex-col! justify-between! overflow-hidden! rounded-[28px]! bg-gradient-to-br! from-[#3d0f0f]! via-[#661a1a]! to-[#b71c1c]! p-6! text-white! no-underline! shadow-[0_24px_50px_-28px_rgba(140,21,21,0.9)]! ring-1! ring-hongbao-gold-300/30! transition-transform! duration-300! ease-out! hover:-translate-y-1! sm:p-8!"
           >
             <div
@@ -106,6 +110,7 @@ const GamesHubPage: React.FC = () => {
           {/* Word Mole */}
           <Link
             href="/games/word-mole"
+            onClick={() => trackEvent("game_card_click", { game: "word_mole" })}
             className="group! relative! flex! min-h-[300px]! flex-col! justify-between! overflow-hidden! rounded-[28px]! bg-gradient-to-br! from-[#14361a]! via-[#245c25]! to-[#3f8f34]! p-6! text-white! no-underline! shadow-[0_24px_50px_-28px_rgba(20,70,25,0.9)]! ring-1! ring-hongbao-gold-300/30! transition-transform! duration-300! ease-out! hover:-translate-y-1! sm:p-8!"
           >
             {/* a mole peeking out of its hole, holding a word */}
@@ -159,6 +164,9 @@ const GamesHubPage: React.FC = () => {
           {/* Word Shooter */}
           <Link
             href="/games/word-shooter"
+            onClick={() =>
+              trackEvent("game_card_click", { game: "word_shooter" })
+            }
             className="group! relative! flex! min-h-[300px]! flex-col! justify-between! overflow-hidden! rounded-[28px]! bg-gradient-to-br! from-[#0d2b4d]! via-[#1c5d94]! to-[#3d9be0]! p-6! text-white! no-underline! shadow-[0_24px_50px_-28px_rgba(13,43,77,0.9)]! ring-1! ring-hongbao-gold-300/30! transition-transform! duration-300! ease-out! hover:-translate-y-1! sm:p-8!"
           >
             {/* a bird flying with its word sign */}

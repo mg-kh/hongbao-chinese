@@ -2,6 +2,7 @@ import GlobalProvider from "@/providers/GlobalProvider";
 import VidstackRejectionGuard from "@/components/VidstackRejectionGuard/VidstackRejectionGuard";
 import SafeColorSchemeScript from "@/components/MiscellaneousComponents/SafeColorSchemeScript/SafeColorSchemeScript";
 import { mantineHtmlProps } from "@mantine/core";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "@vidstack/react/player/styles/base.css";
 import "@vidstack/react/player/styles/default/layouts/video.css";
 import "@vidstack/react/player/styles/default/theme.css";
@@ -94,6 +95,9 @@ export default async function RootLayout({
           <GlobalProvider>{children}</GlobalProvider>
         </NextIntlClientProvider>
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID ? (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      ) : null}
     </html>
   );
 }

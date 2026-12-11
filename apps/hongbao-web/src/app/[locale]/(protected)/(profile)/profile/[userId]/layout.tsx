@@ -51,6 +51,7 @@ const ProfileLayout: React.FC<Props> = ({ children }) => {
             label: t("memo_space"),
             href: `/profile/${userId}/memo-space`,
             match: "memo-space",
+            trackFeature: "memo_space",
             icon: <BrainIcon size={20} weight="fill" />,
           },
           {

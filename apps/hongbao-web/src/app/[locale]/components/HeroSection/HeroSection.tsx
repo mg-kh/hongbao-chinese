@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import ToolsPreviewSection from "@/app/[locale]/components/ToolsPreviewSection/ToolsPreviewSection";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Staggered entrance; `both` keeps each item hidden until its turn.
@@ -90,6 +91,7 @@ const HeroSection = () => {
               <RubyButtonComponent
                 component={Link}
                 href="/shop"
+                onClick={() => trackEvent("hero_cta_click", { cta: "lessons" })}
                 size="lg"
                 radius="xl"
                 rightSection={
@@ -105,6 +107,9 @@ const HeroSection = () => {
               <Button
                 component={Link}
                 href="/how-it-works"
+                onClick={() =>
+                  trackEvent("hero_cta_click", { cta: "how_it_works" })
+                }
                 size="lg"
                 radius="xl"
                 variant="default"

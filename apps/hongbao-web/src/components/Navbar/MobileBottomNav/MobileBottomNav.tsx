@@ -3,6 +3,7 @@
 import { useActiveRoute } from "@/hooks/useActiveRoute";
 import { Link } from "@/i18n/navigation";
 import { Box, Text } from "@mantine/core";
+import { trackEvent } from "@/lib/analytics";
 import { useTranslations } from "next-intl";
 
 export type TPublicNavLabelKey =
@@ -20,6 +21,8 @@ export interface TBottomNavItem {
    * (e.g. a nested route like "shop"). Falls back to `href`.
    */
   match?: string | readonly string[];
+  /** Sends a `feature_nav_click` event with this feature name on click. */
+  trackFeature?: string;
 }
 
 interface Props {
@@ -74,6 +77,15 @@ const MobileBottomNav: React.FC<Props> = ({ items }) => {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                onClick={
+                  item.trackFeature
+                    ? () =>
+                        trackEvent("feature_nav_click", {
+                          feature: item.trackFeature,
+                          source: "bottom_nav",
+                        })
+                    : undefined
+                }
                 className="flex-1! no-underline! min-w-0!"
               >
                 {/* icon sits inside its own pill so the highlight reads as a

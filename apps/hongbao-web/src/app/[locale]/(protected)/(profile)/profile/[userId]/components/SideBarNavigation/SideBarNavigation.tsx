@@ -14,6 +14,7 @@ import {
   ReceiptIcon,
   TicketIcon,
 } from "@phosphor-icons/react";
+import { trackEvent } from "@/lib/analytics";
 import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/SideBarNavigation/useContainer";
 
 type NavItem = {
@@ -22,6 +23,8 @@ type NavItem = {
   /** Route fragment used for the active check when it differs from `href`. */
   match: string | readonly string[];
   icon: React.ReactNode;
+  /** Sends a `feature_nav_click` event with this feature name on click. */
+  trackFeature?: string;
 };
 
 const SideBarNavigation = () => {
@@ -59,12 +62,14 @@ const SideBarNavigation = () => {
       label: t("memo_space"),
       href: `/profile/${userId}/memo-space`,
       match: "memo-space",
+      trackFeature: "memo_space",
       icon: <BrainIcon size={17} weight="fill" />,
     },
     {
       label: t("flash_map"),
       href: `/profile/${userId}/flash-map`,
       match: "flash-map",
+      trackFeature: "flash_map",
       icon: <GraphIcon size={17} weight="fill" />,
     },
     {
@@ -104,6 +109,15 @@ const SideBarNavigation = () => {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
+              onClick={
+                item.trackFeature
+                  ? () =>
+                      trackEvent("feature_nav_click", {
+                        feature: item.trackFeature,
+                        source: "sidebar",
+                      })
+                  : undefined
+              }
               className="no-underline!"
             >
               <Box
