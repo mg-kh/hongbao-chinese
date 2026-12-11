@@ -8,7 +8,7 @@ import React from "react";
 interface NavItem {
   label: string;
   href: string;
-  match: string;
+  match: string | readonly string[];
 }
 
 interface Props {

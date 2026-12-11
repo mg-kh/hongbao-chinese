@@ -46,7 +46,7 @@ export const getSidebarSections = (
     label: "Dashboard",
     icon: IconLayoutDashboard,
     links: [
-      { label: "Overview", href: DASHBOARD },
+      { label: "Overview", href: DASHBOARD, exact: true },
       { label: "Revenue", href: REVENUE, segment: "revenue" },
     ],
   },

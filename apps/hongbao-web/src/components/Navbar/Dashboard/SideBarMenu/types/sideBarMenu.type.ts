@@ -5,8 +5,14 @@ import type { ComponentType } from "react";
 export type NavLink = {
   label: string;
   href: string;
-  /** path segment that keeps the link active on nested routes */
+  /**
+   * Links stay active on routes nested under their href. Set `segment` when
+   * the href points below the path the link owns: the link then owns the
+   * href up to and including this segment.
+   */
   segment?: string;
+  /** active only on its exact href (for a root link like /dashboard) */
+  exact?: boolean;
 };
 
 /** a labeled cluster of links, written once instead of per-link */

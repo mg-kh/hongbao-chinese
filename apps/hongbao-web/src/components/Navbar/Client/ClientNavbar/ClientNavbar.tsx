@@ -104,7 +104,12 @@ const DrawerRow: React.FC<{
 /** Primary nav - kept short deliberately; scannability drops past ~5-7 items. */
 const navItems = [
   { labelKey: "home", href: "/", match: "/" },
-  { labelKey: "shop", href: "/shop", match: "shop" },
+  {
+    labelKey: "shop",
+    href: "/shop",
+    // product detail pages live outside /shop but belong to it
+    match: ["shop", "course-detail", "flashcard-detail", "mock-test-detail"],
+  },
   { labelKey: "reading_blogs", href: "/blogs", match: "blogs" },
   { labelKey: "games", href: "/games", match: "games" },
 ] as const;

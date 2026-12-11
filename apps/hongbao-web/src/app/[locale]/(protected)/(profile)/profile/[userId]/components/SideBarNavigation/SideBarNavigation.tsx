@@ -20,7 +20,7 @@ type NavItem = {
   label: string;
   href: string;
   /** Route fragment used for the active check when it differs from `href`. */
-  match: string;
+  match: string | readonly string[];
   icon: React.ReactNode;
 };
 
@@ -39,7 +39,8 @@ const SideBarNavigation = () => {
     {
       label: t("my_purchases"),
       href: `/profile/${userId}/my-purchases`,
-      match: "my-purchases",
+      // purchased flashcard / mock-test detail pages open from here
+      match: ["my-purchases", "flashcards", "mock-tests"],
       icon: <CourseTypeIcon size={17} weight="fill" />,
     },
     {

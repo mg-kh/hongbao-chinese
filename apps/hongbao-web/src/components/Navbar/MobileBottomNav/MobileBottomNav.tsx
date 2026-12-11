@@ -5,7 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { Box, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 
-export type TPublicNavLabelKey = "home" | "shop" | "blogs" | "games" | "privacy";
+export type TPublicNavLabelKey =
+  "home" | "shop" | "blogs" | "games" | "privacy";
 
 export interface TBottomNavItem {
   /** Already-translated label. Ignored when `labelKey` is set. */
@@ -18,7 +19,7 @@ export interface TBottomNavItem {
    * Route fragment used for the active check when it differs from `href`
    * (e.g. a nested route like "shop"). Falls back to `href`.
    */
-  match?: string;
+  match?: string | readonly string[];
 }
 
 interface Props {

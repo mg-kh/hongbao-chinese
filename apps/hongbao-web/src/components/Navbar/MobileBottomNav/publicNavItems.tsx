@@ -24,7 +24,7 @@ export const publicBottomNavItems: TBottomNavItem[] = [
   {
     labelKey: "shop",
     href: "/shop",
-    match: "shop",
+    match: ["shop", "course-detail", "flashcard-detail", "mock-test-detail"],
     icon: <StorefrontIcon size={20} weight="fill" />,
   },
   {

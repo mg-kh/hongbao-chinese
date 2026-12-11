@@ -44,7 +44,7 @@ const ProfileLayout: React.FC<Props> = ({ children }) => {
           {
             label: t("my_purchases_short"),
             href: `/profile/${userId}/my-purchases`,
-            match: "my-purchases",
+            match: ["my-purchases", "flashcards", "mock-tests"],
             icon: <CourseTypeIcon size={20} weight="fill" />,
           },
           {

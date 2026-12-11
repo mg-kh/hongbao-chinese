@@ -18,7 +18,7 @@ type Lens = { x: number; width: number; visible: boolean };
  * flows to whichever link is hovered / focused, and squishes like a droplet
  * while it travels.
  */
-const useContainer = (matches: readonly string[]) => {
+const useContainer = (matches: readonly (string | readonly string[])[]) => {
   const isActiveRoute = useActiveRoute();
   const activeIndex = matches.findIndex((m) => isActiveRoute(m));
 
