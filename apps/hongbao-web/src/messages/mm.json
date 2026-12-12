@@ -210,7 +210,14 @@
   },
   "Auth": {
     "AuthLayout": {
-      "back_to_home_aria": "ပင်မစာမျက်နှာသို့ ပြန်သွားမည်"
+      "back_to_home_aria": "ပင်မစာမျက်နှာသို့ ပြန်သွားမည်",
+      "eyebrow": "Hong Bao နှင့် တရုတ်စာ လေ့လာပါ",
+      "headline": "သင့် HSK ခရီးစဉ် ဒီမှာ စတင်ပါ။",
+      "subtitle": "သင်ခန်းစာများ၊ စမ်းသပ်စာမေးပွဲများနှင့် flashcard များကို တစ်နေရာတည်းတွင် ဆက်လက်လေ့လာပါ။",
+      "feature_courses": "Quiz ပါဝင်သော HSK 1–5 ဗီဒီယို သင်တန်းများ",
+      "feature_mock_tests": "ယခင်မေးခွန်းဟောင်းများမှ အချိန်သတ်မှတ် စမ်းသပ်စာမေးပွဲများ",
+      "feature_flashcards": "မှတ်မိလွယ်စေသော spaced-repetition flashcard များ",
+      "footer": "နေ့စဉ် နည်းနည်းချင်း လေ့လာပါ"
     }
   },
   "HowItWorks": {

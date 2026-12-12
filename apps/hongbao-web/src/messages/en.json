@@ -210,7 +210,14 @@
   },
   "Auth": {
     "AuthLayout": {
-      "back_to_home_aria": "Back to home"
+      "back_to_home_aria": "Back to home",
+      "eyebrow": "Learn Mandarin with Hong Bao",
+      "headline": "Your HSK journey starts here.",
+      "subtitle": "Pick up where you left off - courses, mock tests and flashcards, all in one place.",
+      "feature_courses": "HSK 1–5 video courses with quizzes",
+      "feature_mock_tests": "Timed mock tests from real past papers",
+      "feature_flashcards": "Spaced-repetition flashcards that stick",
+      "footer": "Learn a little every day"
     }
   },
   "HowItWorks": {

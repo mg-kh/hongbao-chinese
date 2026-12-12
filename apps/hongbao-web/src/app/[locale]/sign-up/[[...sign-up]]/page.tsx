@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { NO_INDEX } from "@/lib/seo.server";
 import { authUrls } from "@/utils/auth/locale";
 import { SignUp } from "@clerk/nextjs";
-import { Center, Container } from "@mantine/core";
 
 export async function generateMetadata({
   params,
@@ -22,11 +21,5 @@ export default async function Page({
 }) {
   const { locale } = await params;
   const urls = authUrls(locale);
-  return (
-    <Container size={"sm"}>
-      <Center>
-        <SignUp routing="path" path={urls.signUp} signInUrl={urls.signIn} />
-      </Center>
-    </Container>
-  );
+  return <SignUp routing="path" path={urls.signUp} signInUrl={urls.signIn} />;
 }

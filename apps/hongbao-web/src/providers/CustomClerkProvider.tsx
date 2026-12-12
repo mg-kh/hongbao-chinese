@@ -1,3 +1,4 @@
+import { clerkAppearance } from "@/utils/auth/clerkAppearance";
 import { authUrls } from "@/utils/auth/locale";
 import { ClerkProvider } from "@clerk/nextjs";
 import React from "react";
@@ -15,6 +16,7 @@ const CustomClerkProvider: React.FC<Props> = ({ locale, children }) => {
   const urls = authUrls(locale);
   return (
     <ClerkProvider
+      appearance={clerkAppearance}
       signInUrl={urls.signIn}
       signUpUrl={urls.signUp}
       signInFallbackRedirectUrl={urls.home}
