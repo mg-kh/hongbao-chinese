@@ -83,7 +83,7 @@ export class CardService {
       const [items, total] = await this.prisma.$transaction([
         this.prisma.card.findMany({
           where,
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: 'asc' },
           include: cardInclude,
           skip,
           take: limit,

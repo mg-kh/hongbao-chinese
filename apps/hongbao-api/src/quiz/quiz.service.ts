@@ -29,6 +29,7 @@ export class QuizService {
     return withErrorHandling(async () => {
       const res = await this.prisma.quiz.findMany({
         where: { isMockTest: false },
+        orderBy: { createdAt: 'asc' },
         include: {
           sections: {
             orderBy: { createdAt: 'asc' },

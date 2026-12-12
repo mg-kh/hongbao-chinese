@@ -35,7 +35,7 @@ export class MockTestsService {
     return withErrorHandling(async () => {
       const res = await this.prisma.mockTest.findMany({
         where: categoryId ? { categoryId } : undefined,
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: 'asc' },
         include: {
           ...categoryInclude,
           quizzes: {

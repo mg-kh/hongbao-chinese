@@ -115,9 +115,9 @@ const PageComponent = () => {
               </Text>
             </Text>
             {mockTestDetail.quizzes.length > 0 ? (
-              <div className="grid! grid-cols-1! gap-3! sm:grid-cols-2!">
-                {mockTestDetail.quizzes.map((quiz) => (
-                  <QuizCard key={quiz.id} quiz={quiz} />
+              <div className="grid! grid-cols-1! gap-3! sm:grid-cols-2! md:grid-cols-3!">
+                {mockTestDetail.quizzes.map((quiz, index) => (
+                  <QuizCard key={quiz.id} quiz={quiz} index={index} />
                 ))}
               </div>
             ) : (

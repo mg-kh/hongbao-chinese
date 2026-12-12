@@ -52,7 +52,7 @@ export class CourseService {
           },
         },
         orderBy: {
-          createdAt: 'desc',
+          createdAt: 'asc',
         },
       });
       const data = map(res, (course) => ({

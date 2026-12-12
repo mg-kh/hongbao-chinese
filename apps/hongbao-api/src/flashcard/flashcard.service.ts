@@ -33,7 +33,7 @@ export class FlashcardService {
     return withErrorHandling(async () => {
       const res = await this.prisma.flashcard.findMany({
         where: categoryId ? { categoryId } : undefined,
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: 'asc' },
         include: flashcardInclude,
       });
       return successResponse({ data: res });
@@ -46,7 +46,7 @@ export class FlashcardService {
         where: { id },
         include: {
           ...flashcardInclude,
-          cards: { orderBy: { createdAt: 'desc' } },
+          cards: { orderBy: { createdAt: 'asc' } },
         },
       });
       if (!flashcard) throw new NotFoundException('Flashcard not found');

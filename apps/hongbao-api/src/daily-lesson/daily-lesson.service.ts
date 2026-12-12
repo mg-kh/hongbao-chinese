@@ -30,7 +30,7 @@ export class DailyLessonService {
     return withErrorHandling(async () => {
       const [res, total] = await this.prisma.$transaction([
         this.prisma.dailyLesson.findMany({
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: 'asc' },
           skip: (page - 1) * limit,
           take: limit,
         }),

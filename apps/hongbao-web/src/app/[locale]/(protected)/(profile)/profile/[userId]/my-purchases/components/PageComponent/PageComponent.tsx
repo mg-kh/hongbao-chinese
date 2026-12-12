@@ -22,7 +22,7 @@ import {
 } from "@phosphor-icons/react";
 import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
 import CourseCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/CourseCard/CourseCard";
 import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/my-purchases/components/PageComponent/useContainer";
