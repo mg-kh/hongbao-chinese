@@ -2,6 +2,7 @@
 
 import useCart from "@/hooks/useCart";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
+import useTurnstile from "@/hooks/useTurnstile";
 import { LIFETIME_LOCKED_PRODUCTS_KEY } from "@/hooks/global-data-fetching/useLifetimeLockedProducts";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
@@ -15,7 +16,12 @@ const useContainer = (onSubmitted: () => void) => {
   const t = useTranslations("Checkout.CheckoutSteps");
   const form = useFormContext();
   const { control, setValue, getValues, trigger } = form;
-  const [opened, { open, close }] = useDisclosure(false);
+  const turnstile = useTurnstile();
+  const [opened, { open, close: closeModal }] = useDisclosure(false);
+  const close = () => {
+    closeModal();
+    turnstile.reset();
+  };
   const { items, total, clearCart, getItemPromo } = useCart();
 
   const step = useWatch({ control, name: "step" });
@@ -37,6 +43,7 @@ const useContainer = (onSubmitted: () => void) => {
   const { mutate, isPending } = useMutationQuery({
     url: `purchase`,
     invalidateKeys: [[LIFETIME_LOCKED_PRODUCTS_KEY]],
+    headers: turnstile.headers,
   });
 
   const handleConfirm = () => {
@@ -62,6 +69,8 @@ const useContainer = (onSubmitted: () => void) => {
       },
       onError: (e: TErrorOptions) => {
         showErrorNoti(e.message);
+        // Turnstile tokens are single-use: get a fresh one for the retry.
+        turnstile.reset();
       },
     });
   };
@@ -77,6 +86,7 @@ const useContainer = (onSubmitted: () => void) => {
     close,
     handleConfirm,
     isPending,
+    turnstile,
   };
 };
 

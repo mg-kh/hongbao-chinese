@@ -44,6 +44,7 @@ import { ClientFeedbackModule } from './client/client-feedback/client-feedback.m
 import { LoggerModule } from './logger/logger.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { TelegramModule } from './telegram/telegram.module';
+import { TurnstileModule } from './turnstile/turnstile.module';
 import { BlogModule } from './blog/blog.module';
 import { BlogCategoryModule } from './blog-category/blog-category.module';
 import { BlogSubCategoryModule } from './blog-sub-category/blog-sub-category.module';
@@ -60,6 +61,7 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
     }),
     LoggerModule,
     TelegramModule,
+    TurnstileModule,
     // Multiple named tiers are checked on every request; a request must pass
     // ALL of them to proceed. This gives burst protection (short) as well as
     // sustained-abuse protection (medium/long) at the same time.

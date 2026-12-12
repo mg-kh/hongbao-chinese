@@ -8,6 +8,7 @@ import {
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import TurnstileWidget from "@/components/Turnstile/TurnstileWidget";
 import CheckoutSummary from "@/app/[locale]/shop/checkout/components/CheckoutSummary/CheckoutSummary";
 import CheckoutProgress from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/CheckoutProgress/CheckoutProgress";
 import ContactDetails from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/ContactDetails/ContactDetails";
@@ -34,6 +35,7 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
     close,
     handleConfirm,
     isPending,
+    turnstile,
   } = useContainer(onSubmitted);
 
   return (
@@ -57,6 +59,11 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
               {t("confirm_body")}
             </Text>
           </Stack>
+          <TurnstileWidget
+            action="purchase"
+            {...turnstile.widgetProps}
+            className="w-full!"
+          />
           <Group
             justify="end"
             gap={10}
@@ -78,6 +85,7 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
               radius="xl"
               color="hongbao-red"
               loading={isPending}
+              disabled={!turnstile.isVerified}
               className="w-full! sm:w-auto!"
             >
               {t("confirm_order")}

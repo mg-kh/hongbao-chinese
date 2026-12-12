@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { type User } from '@prisma/client';
+import { RequireTurnstile } from '../../turnstile/turnstile.decorator';
 import { CurrentUser } from '../../decorators/current-user.decorator';
 import { ClientPurchaseService } from './client-purchase.service';
 import { CreateClientPurchaseDto } from './dto/create-client-purchase.dto';
@@ -14,6 +15,7 @@ export class ClientPurchaseController {
   constructor(private readonly clientPurchaseService: ClientPurchaseService) {}
 
   @Post()
+  @RequireTurnstile('purchase')
   createPurchase(
     @CurrentUser() user: User,
     @Body() data: CreateClientPurchaseDto,
