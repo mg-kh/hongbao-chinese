@@ -8,15 +8,12 @@ import {
 } from "@/constants/dashboardAccess";
 import { routing } from "@/i18n/routing";
 import { TRole } from "@/types/roles";
-
-// type TUser = {
-//   id: string;
-//   name: string;
-//   clerkId: string;
-//   email: string;
-//   role: TRole;
-//   createdAt: string;
-// };
+import {
+  finishingSetupRedirect,
+  localizedRedirect,
+  signInRedirect,
+  unauthorizedRedirect,
+} from "@/utils/auth/locale";
 
 // 🌐 public routes (WITH locale!)
 const isPublicRoute = createRouteMatcher([
@@ -41,6 +38,10 @@ const PROFILE_ROUTE = /^\/((en|mm)\/)?profile/;
 // Checkout sits under the public /shop, but placing an order needs an
 // account: signed-out visitors are sent to sign in and brought back.
 const CHECKOUT_ROUTE = /^\/((en|mm)\/)?shop\/checkout(\/|$)/;
+// Signed in, but the session has no role yet (e.g. right after sign-up,
+// before Clerk's next token refresh). This page sets the account up and
+// sends the user back to where they were going.
+const FINISHING_SETUP_ROUTE = /^\/((en|mm)\/)?finishing-setup\/?$/;
 
 // Dashboard access per role comes from constants/dashboardAccess.ts (shared
 // with the sidebar). Keep in step with the API's @Roles.
@@ -62,7 +63,6 @@ const handleI18nRouting = createIntlMiddleware({
 
 export default clerkMiddleware(
   async (auth, req) => {
-    const defaultLocale = "mm";
     const pathname = req.nextUrl.pathname;
     const intlResponse = handleI18nRouting(req);
 
@@ -72,49 +72,43 @@ export default clerkMiddleware(
       return intlResponse;
     }
 
+    // Every redirect below keeps the language of the requested page.
+    const requestUrl = req.nextUrl;
+
+    let role: TRole | undefined;
     try {
       const { sessionClaims } = await auth.protect();
-      const role = sessionClaims?.metadata?.role;
-      if (isUndefined(role)) {
-        return NextResponse.redirect(
-          new URL(`/${defaultLocale}/sign-in`, req.url),
-        );
-      }
-
-      // 🔐 3. Protected route
-      if (!isRouteAllowed(role, pathname)) {
-        // roles without the overview (e.g. TEACHER) land on their own home
-        const home = getDashboardHome(role);
-        if (DASHBOARD_ROOT.test(pathname) && home) {
-          const locale = pathname.split("/")[1];
-          return NextResponse.redirect(new URL(`/${locale}${home}`, req.url));
-        }
-
-        return NextResponse.redirect(
-          new URL(`/${defaultLocale}/unauthorized`, req.url),
-        );
-      }
-
-      return intlResponse;
-    } catch (error) {
-      if (isPublicRoute(req) && !isCheckout) {
-        return intlResponse;
-      }
-      if (isCheckout) {
-        // sign in in the same language, then come back to checkout
-        const locale = pathname.match(LOCALE_PREFIX)?.[1] ?? defaultLocale;
-        const signIn = new URL(`/${locale}/sign-in`, req.url);
-        signIn.searchParams.set("redirect_url", req.nextUrl.href);
-        return NextResponse.redirect(signIn);
-      }
-      return NextResponse.redirect(
-        new URL(`/${defaultLocale}/sign-in`, req.url),
-      );
+      role = sessionClaims?.metadata?.role;
+    } catch {
+      // Signed out: sign in (same language), then come back here.
+      return NextResponse.redirect(signInRedirect(requestUrl));
     }
+
+    // Any signed-in user may open the setup page, with or without a role.
+    if (FINISHING_SETUP_ROUTE.test(pathname)) {
+      return intlResponse;
+    }
+
+    if (isUndefined(role)) {
+      // Signed in, so don't send them to sign-in: finish setting up the
+      // account, then come back here.
+      return NextResponse.redirect(finishingSetupRedirect(requestUrl));
+    }
+
+    if (!isRouteAllowed(role, pathname)) {
+      // roles without the overview (e.g. TEACHER) land on their own home
+      const home = getDashboardHome(role);
+      if (DASHBOARD_ROOT.test(pathname) && home) {
+        return NextResponse.redirect(localizedRedirect(requestUrl, home));
+      }
+      return NextResponse.redirect(unauthorizedRedirect(requestUrl));
+    }
+
+    return intlResponse;
   },
   { debug: false },
 );
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/([\\w-]+)?/users/(.+)"],
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };

@@ -2,7 +2,7 @@
 
 import { hasDashboardAccess } from "@/constants/dashboardAccess";
 import { Link } from "@/i18n/navigation";
-import { Show, SignInButton, SignOutButton } from "@clerk/nextjs";
+import { Show, SignInButton } from "@clerk/nextjs";
 import {
   Avatar,
   Badge,
@@ -115,7 +115,15 @@ const navItems = [
 ] as const;
 
 const ClientNavbar = () => {
-  const { user, menuOpened, openMenu, closeMenu, scrolled } = useContainer();
+  const {
+    user,
+    menuOpened,
+    openMenu,
+    closeMenu,
+    scrolled,
+    handleSignOut,
+    isSigningOut,
+  } = useContainer();
   const t = useTranslations("Navbar.ClientNavbar");
   return (
     <>
@@ -317,20 +325,20 @@ const ClientNavbar = () => {
                     <Menu.Divider />
 
                     <Menu.Label>{t("danger_zone")}</Menu.Label>
-                    <SignOutButton component="div">
-                      <Menu.Item
-                        className="hover:bg-red-50!"
-                        leftSection={
-                          <Box className="flex! items-center! justify-center! w-8! h-8! rounded-lg! bg-red-50! text-red-600! dark:text-night-red!">
-                            <IconLogout size={15} />
-                          </Box>
-                        }
-                      >
-                        <Text size="sm" fw={600} c="var(--hb-danger-text)">
-                          {t("sign_out")}
-                        </Text>
-                      </Menu.Item>
-                    </SignOutButton>
+                    <Menu.Item
+                      className="hover:bg-red-50!"
+                      disabled={isSigningOut}
+                      onClick={() => void handleSignOut()}
+                      leftSection={
+                        <Box className="flex! items-center! justify-center! w-8! h-8! rounded-lg! bg-red-50! text-red-600! dark:text-night-red!">
+                          <IconLogout size={15} />
+                        </Box>
+                      }
+                    >
+                      <Text size="sm" fw={600} c="var(--hb-danger-text)">
+                        {t("sign_out")}
+                      </Text>
+                    </Menu.Item>
                   </Menu.Dropdown>
                 </Menu>
               </Show>
@@ -437,21 +445,23 @@ const ClientNavbar = () => {
 
               <Divider my={12} className="border-white/20!" />
 
-              <SignOutButton component="div">
-                <UnstyledButton className="w-full!">
-                  <Group
-                    gap={8}
-                    justify="center"
-                    py={8}
-                    className="rounded-xl! bg-white/15! transition-colors! duration-200! ease-out! hover:bg-white/25! active:bg-white/30!"
-                  >
-                    <IconLogout size={16} className="text-white!" />
-                    <Text size="sm" fw={600} c="white">
-                      {t("sign_out")}
-                    </Text>
-                  </Group>
-                </UnstyledButton>
-              </SignOutButton>
+              <UnstyledButton
+                className="w-full!"
+                disabled={isSigningOut}
+                onClick={() => void handleSignOut()}
+              >
+                <Group
+                  gap={8}
+                  justify="center"
+                  py={8}
+                  className="rounded-xl! bg-white/15! transition-colors! duration-200! ease-out! hover:bg-white/25! active:bg-white/30!"
+                >
+                  <IconLogout size={16} className="text-white!" />
+                  <Text size="sm" fw={600} c="white">
+                    {t("sign_out")}
+                  </Text>
+                </Group>
+              </UnstyledButton>
             </Box>
 
             {/* account links */}

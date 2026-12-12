@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { NO_INDEX } from "@/lib/seo.server";
+import { authUrls } from "@/utils/auth/locale";
 import { SignIn } from "@clerk/nextjs";
 import { Center, Container } from "@mantine/core";
 
@@ -14,11 +15,17 @@ export async function generateMetadata({
   return { title: t("sign_in_title"), ...NO_INDEX };
 }
 
-export default function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const urls = authUrls(locale);
   return (
     <Container size={"sm"}>
       <Center>
-        <SignIn />
+        <SignIn routing="path" path={urls.signIn} signUpUrl={urls.signUp} />
       </Center>
     </Container>
   );

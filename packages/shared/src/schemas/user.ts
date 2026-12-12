@@ -93,3 +93,12 @@ export type GrantableProduct = {
   /** Months of access the product sells; null = lifetime. */
   perTime: number | null;
 };
+
+/**
+ * Dashboard: change a user's role. Our database is the source of truth; the
+ * API copies the new role to Clerk so the web app's page checks see it.
+ */
+export const UpdateUserRoleSchema = z.object({
+  role: z.enum(Role),
+});
+export type UpdateUserRoleRequest = z.input<typeof UpdateUserRoleSchema>;

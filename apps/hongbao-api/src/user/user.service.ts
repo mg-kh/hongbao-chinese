@@ -1,9 +1,10 @@
 import {
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma, type User } from '@prisma/client';
 import {
   ADMIN_GRANT_PREFIX,
   GrantableProduct,
@@ -11,6 +12,7 @@ import {
 } from '@repo/shared';
 import { randomBytes } from 'crypto';
 import { format } from 'date-fns';
+import { AuthService } from '../auth/auth.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
@@ -25,6 +27,7 @@ import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
 import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
 import { GrantableProductQueryDto } from './dto/grantable-product-query.dto';
+import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 
 const userListSelect = {
   id: true,
@@ -119,7 +122,48 @@ const generateAdminGrantNo = () =>
 
 @Injectable()
 export class UserService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(UserService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly authService: AuthService,
+  ) {}
+
+  /**
+   * Changes a user's role. Our database is the source of truth: it is saved
+   * first, then copied to Clerk (publicMetadata.role) so the web app's page
+   * checks see it once the user's session token refreshes (about a minute).
+   * If the copy to Clerk fails, the change still stands: AuthGuard repairs
+   * Clerk on the user's next request. `clerkSynced` tells the admin which.
+   */
+  async updateRole(actor: User, id: string, { role }: UpdateUserRoleDto) {
+    return withErrorHandling(async () => {
+      if (actor.id === id) {
+        // Stops an admin locking themselves out of the dashboard.
+        throw new BadRequestException("You can't change your own role");
+      }
+      const user = await this.prisma.user.update({
+        where: { id },
+        data: { role },
+      });
+
+      let clerkSynced = true;
+      try {
+        await this.authService.pushRoleToClerk(user);
+      } catch (error) {
+        clerkSynced = false;
+        this.logger.warn(
+          { err: error as Error },
+          `Role of user ${user.id} saved, but not copied to Clerk`,
+        );
+      }
+
+      return successResponse({
+        data: { id: user.id, role: user.role, clerkSynced },
+        message: 'Role updated',
+      });
+    });
+  }
 
   async findAll({
     search,

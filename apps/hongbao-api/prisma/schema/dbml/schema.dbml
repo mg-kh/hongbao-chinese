@@ -531,6 +531,9 @@ Table User {
   role Role [not null, default: 'STUDENT']
   createdAt DateTime [default: `now()`, not null]
   imageUrl String
+  deletedAt DateTime [note: 'Set when the Clerk account is deleted (user.deleted webhook). The row is
+kept so purchases and enrollments stay; signing up again with the same
+verified email restores it.']
   couponRedemptions CouponRedemption [not null]
   userCoupons UserCoupon [not null]
   courses Course [not null]

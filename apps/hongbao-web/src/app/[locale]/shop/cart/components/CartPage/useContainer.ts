@@ -36,7 +36,7 @@ const useContainer = () => {
   const locale = useLocale();
   const signInHref =
     isLoaded && !isSignedIn
-      ? `/sign-in?redirect_url=${encodeURIComponent(`/${locale}/shop/checkout`)}`
+      ? `/${locale}/sign-in?redirect_url=${encodeURIComponent(`/${locale}/shop/checkout`)}`
       : null;
 
   return {

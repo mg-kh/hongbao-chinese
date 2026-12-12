@@ -6,6 +6,10 @@ model User {
   role              Role               @default(STUDENT)
   createdAt         DateTime           @default(now())
   imageUrl          String?
+  /// Set when the Clerk account is deleted (user.deleted webhook). The row is
+  /// kept so purchases and enrollments stay; signing up again with the same
+  /// verified email restores it.
+  deletedAt         DateTime?
   couponRedemptions CouponRedemption[]
   userCoupons       UserCoupon[]
   courses           Course[]

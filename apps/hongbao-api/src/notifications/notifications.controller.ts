@@ -1,8 +1,9 @@
 import { CurrentUser } from '@/decorators/current-user.decorator';
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role, type User } from '@prisma/client';
 import { Roles } from '../role/role.decorator';
+import { RemoveNotificationTokenDto } from './dto/remove-notification-token.dto';
 import { SaveNotificationTokenDto } from './dto/save-notification-token.dto';
 import { SendNotificationDto } from './dto/send-notification.dto';
 import { NotificationsService } from './notifications.service';
@@ -25,5 +26,15 @@ export class NotificationsController {
     @Body() data: SaveNotificationTokenDto,
   ) {
     return this.notificationsService.saveNotiToken(data, user?.id);
+  }
+
+  /** Called on sign-out so a shared device stops getting this user's pushes. */
+  @Post('remove-noti-token')
+  @HttpCode(HttpStatus.OK)
+  removeNotiToken(
+    @CurrentUser() user: User,
+    @Body() data: RemoveNotificationTokenDto,
+  ) {
+    return this.notificationsService.removeNotiToken(data, user.id);
   }
 }
