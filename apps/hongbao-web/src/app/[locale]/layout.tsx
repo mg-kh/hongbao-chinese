@@ -86,7 +86,9 @@ export default async function RootLayout({
       className="h-full antialiased scroll-smooth"
       {...mantineHtmlProps}
     >
-      <head>
+      {/* Browser extensions (e.g. LocatorJS) inject attributes on <head>
+          before hydration; ignore those attribute mismatches. */}
+      <head suppressHydrationWarning>
         <VidstackRejectionGuard />
         <SafeColorSchemeScript />
       </head>
