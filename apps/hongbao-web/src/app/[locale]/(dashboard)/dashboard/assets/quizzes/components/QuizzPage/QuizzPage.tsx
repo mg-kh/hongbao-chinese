@@ -1,15 +1,33 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
-import { IconArrowRight, IconPlus } from "@tabler/icons-react";
+import {
+  ActionIcon,
+  Box,
+  Button,
+  Group,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
+import { IconArrowRight, IconPlus, IconSearch } from "@tabler/icons-react";
 import Link from "next/link";
 import { TQuiz } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/types/quiz.type";
+import FilterBar from "@/components/FilterBar/FilterBar";
 import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/EditDrawer/EditDrawer";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuizzPage/useContainer";
 
 const QuizzPage = () => {
-  const { open, opened, quizzes, isLoading } = useContainer();
+  const {
+    open,
+    opened,
+    quizzes,
+    isLoading,
+    isFetching,
+    searchInputProps,
+    hasFilters,
+    clearFilters,
+  } = useContainer();
   return (
     <>
       <Stack p={10}>
@@ -34,6 +52,26 @@ const QuizzPage = () => {
         <Box>
           <CustomTable<TQuiz>
             isLoading={isLoading}
+            emptyLabel={
+              hasFilters ? "No quizzes match these filters" : "No quizzes yet"
+            }
+            header={
+              <FilterBar
+                total={quizzes?.length ?? 0}
+                noun={["quiz", "quizzes"]}
+                isLoading={isLoading}
+                isFetching={isFetching}
+                hasFilters={hasFilters}
+                onClear={clearFilters}
+              >
+                <TextInput
+                  label="Search"
+                  placeholder="Title or description, then Enter"
+                  leftSection={<IconSearch size={16} />}
+                  {...searchInputProps}
+                />
+              </FilterBar>
+            }
             onTableRowClick={(d) => {
               open(d.id);
             }}

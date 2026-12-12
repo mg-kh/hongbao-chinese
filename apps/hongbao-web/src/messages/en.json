@@ -1315,11 +1315,20 @@
       "review": "Review your answers",
       "filter_all": "All",
       "filter_missed": "Missed",
-      "nothing_missed": "Nothing missed - every answer was correct.",
+      "filter_wrong": "Wrong",
+      "nothing_missed": "Nothing missed - every question was answered.",
+      "nothing_wrong": "No wrong answers.",
       "question_number": "Question {number}",
       "your_answer": "Your answer",
       "not_answered": "Not answered",
       "correct_answer": "Correct answer"
+    },
+    "FinalAssessment": {
+      "eyebrow": "Final assessment",
+      "back_to_course": "Back to course",
+      "not_found_title": "Assessment not found",
+      "not_found_description": "It may have been removed from this course.",
+      "error_title": "Couldn't load this assessment"
     }
   },
   "Games": {

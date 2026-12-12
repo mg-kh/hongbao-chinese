@@ -1,7 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ProgressEntityType, ProgressStatus } from '@prisma/client';
+import {
+  gradeAnswer,
+  toPlayableQuestion,
+  type TQuizSubmitResult,
+} from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
 import { assertCourseAccess } from '../../utils/course-access';
+import { asQuestionData } from '../../utils/question-data';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
@@ -110,7 +116,10 @@ export class ClientLearningProgressService {
 
   async findQuiz(id: string, userId: string) {
     return withErrorHandling(async () => {
-      await this.assertQuizAccess(id, userId);
+      const { isFinalAssessment } = await this.assertQuizAccess(id, userId);
+      // The final assessment is graded by the server: its answers are only
+      // served through the play/submit routes, never here.
+      if (isFinalAssessment) throw new NotFoundException('Quiz not found');
       const quiz = await this.prisma.quiz.findUniqueOrThrow({
         where: { id },
         select: selectFromResponse(['id', 'title', 'description']),
@@ -132,6 +141,124 @@ export class ClientLearningProgressService {
         ]),
       });
       return successResponse({ data: { ...quiz, questions } });
+    });
+  }
+
+  // ---------- played like a mock test ----------
+
+  /** Every question of a quiz: filed under it directly or under one of its
+   * sections (see findQuiz). */
+  private findQuizQuestions(quizId: string) {
+    return this.prisma.question.findMany({
+      where: { OR: [{ quizId }, { section: { quizId } }] },
+      orderBy: [{ createdAt: 'asc' }, { order: 'asc' }],
+      select: {
+        id: true,
+        title: true,
+        explanation: true,
+        order: true,
+        type: true,
+        data: true,
+        sectionId: true,
+      },
+    });
+  }
+
+  /**
+   * A course quiz (the final assessment, or a lesson / sub lesson quiz with
+   * sections) played like a mock test: its sections (audio, time limit) and
+   * every question WITHOUT its answer or explanation - submitQuiz grades.
+   */
+  async findPlayableQuiz(id: string, userId: string) {
+    return withErrorHandling(async () => {
+      await this.assertQuizAccess(id, userId);
+
+      const [quiz, rawQuestions] = await Promise.all([
+        this.prisma.quiz.findUniqueOrThrow({
+          where: { id },
+          select: {
+            ...selectFromResponse(['id', 'title', 'description']),
+            courseQuiz: {
+              select: { course: { select: { id: true, title: true } } },
+            },
+            sections: {
+              orderBy: { createdAt: 'asc' },
+              select: {
+                id: true,
+                title: true,
+                description: true,
+                timeLimit: true,
+                audioUrl: true,
+                order: true,
+              },
+            },
+          },
+        }),
+        this.findQuizQuestions(id),
+      ]);
+
+      const { courseQuiz, sections, ...rest } = quiz;
+      // Explanations come back with the graded result, not before.
+      const questions = rawQuestions.map((q) =>
+        toPlayableQuestion({
+          id: q.id,
+          title: q.title,
+          order: q.order,
+          type: q.type,
+          sectionId: q.sectionId,
+          data: asQuestionData(q.data),
+        }),
+      );
+      const sectionIds = new Set(sections.map((s) => s.id));
+      const data = {
+        ...rest,
+        course: courseQuiz?.course ?? null,
+        sections: sections.map((section) => ({
+          ...section,
+          questions: questions.filter((q) => q.sectionId === section.id),
+        })),
+        // Questions not filed under any (existing) section.
+        questions: questions.filter(
+          (q) => !q.sectionId || !sectionIds.has(q.sectionId),
+        ),
+      };
+      return successResponse({ data });
+    });
+  }
+
+  /**
+   * Grades one attempt at a course quiz and returns the score with each
+   * question's correct answer and explanation. Submitting counts as finishing
+   * it, so the quiz is marked complete; attempts themselves aren't stored.
+   */
+  async submitQuiz(
+    id: string,
+    userId: string,
+    answers: Record<string, string | string[]>,
+  ) {
+    return withErrorHandling(async () => {
+      await this.assertQuizAccess(id, userId);
+
+      const questions = await this.findQuizQuestions(id);
+      // Only the quiz's own questions are graded; unknown ids are ignored.
+      const results = questions.map((q) => ({
+        questionId: q.id,
+        explanation: q.explanation,
+        ...gradeAnswer(
+          { type: q.type, data: asQuestionData(q.data) },
+          answers[q.id],
+        ),
+      }));
+      // Scored per sub question (matching row / multiple-choice block).
+      const subs = results.flatMap((r) => r.subs);
+      const data: TQuizSubmitResult = {
+        score: subs.filter((s) => s.isCorrect).length,
+        total: subs.length,
+        results,
+      };
+
+      await this.markComplete(userId, ProgressEntityType.QUIZ, id);
+      return successResponse({ data });
     });
   }
 
@@ -197,6 +324,8 @@ export class ClientLearningProgressService {
       throw new NotFoundException('Quiz not found');
     }
     await assertCourseAccess(this.prisma, userId, courseId);
+    /** Attached to the course itself rather than a lesson or sub lesson. */
+    return { isFinalAssessment: !!quiz.courseQuiz };
   }
 
   // ---------- shared ----------

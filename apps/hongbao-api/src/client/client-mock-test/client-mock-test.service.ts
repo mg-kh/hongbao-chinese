@@ -6,16 +6,15 @@ import {
 import {
   gradeAnswer,
   toPlayableQuestion,
-  type TQuestionData,
   type TQuizSubmitResult,
 } from '@repo/shared';
-import { type Prisma } from '@prisma/client';
 import { sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
   enrollmentUniqueWhere,
   isEnrollmentActive,
 } from '../../utils/enrollment';
+import { asQuestionData } from '../../utils/question-data';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
@@ -23,10 +22,6 @@ import { withErrorHandling } from '../../utils/withErrorHandling';
 /** Sent in `errors.code` of the 403 from learn/mock-test-detail. */
 export type MockTestAccessErrorCode =
   'ENROLLMENT_EXPIRED' | 'ENROLLMENT_PENDING' | 'NOT_ENROLLED';
-
-/** Question `data` is free-form JSON; anything but an object reads as empty. */
-const asQuestionData = (data: Prisma.JsonValue): TQuestionData =>
-  data && typeof data === 'object' && !Array.isArray(data) ? data : {};
 
 const accessDenied = (
   code: MockTestAccessErrorCode,

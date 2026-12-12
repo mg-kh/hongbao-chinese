@@ -23,6 +23,10 @@ export const useEditDrawer = () => {
   return ctx;
 };
 
+/** Like useEditDrawer, but null outside the provider - for components used
+ * both inside and outside an edit drawer page. */
+export const useOptionalEditDrawer = () => useContext(DrawerContext);
+
 const EditDrawerProvider: React.FC<Props> = ({ children }) => {
   const [opened, { open: openDrawer, close: closeDrawer, toggle }] =
     useDisclosure(false);

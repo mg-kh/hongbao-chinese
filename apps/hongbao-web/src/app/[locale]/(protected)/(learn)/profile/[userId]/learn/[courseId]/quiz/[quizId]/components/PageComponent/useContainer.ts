@@ -13,7 +13,11 @@ import {
   gradeQuestion,
   isAnswerGiven,
   normalizeQuestion,
+  subQuestionsAnswered,
 } from "@/utils/quizGrading";
+import { TMockTestQuiz } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
+import { notifications } from "@mantine/notifications";
+import { SubmitQuizAnswersRequest, TQuizSubmitResult } from "@repo/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
@@ -57,6 +61,21 @@ const QUIZ_STALE_TIME = 5 * 60 * 1000;
 const selectQuestions = (data: { data: TQuiz }) =>
   data?.data?.questions?.map(normalizeQuestion);
 
+/** A final assessment without sections, flattened into one list. Its
+ * questions come without answers - the API grades. */
+const selectFinalAssessmentQuestions = (data: { data: TMockTestQuiz }) => {
+  const quiz = data?.data;
+  if (!quiz) return EMPTY_QUESTIONS;
+  return [
+    ...quiz.sections.flatMap((s) => s.questions),
+    ...quiz.questions,
+  ].map(normalizeQuestion);
+};
+
+/** `learning-progress/quiz/:id/play` - shared with PlayableQuizPage, which
+ * loads it first to pick the UI. */
+export const playableQuizKey = (quizId: string) => ["learn-quiz-play", quizId];
+
 /** A short, actionable tip per question on the review screen - returns the
  * `Learn.Quiz.suggestion.<key>` message key. */
 const suggestionKeyFor = (g: TGradedQuestion) => {
@@ -77,8 +96,14 @@ const suggestionKeyFor = (g: TGradedQuestion) => {
   }
 };
 
-const useContainer = () => {
+/**
+ * `finalAssessment`: the course's final assessment when it has no sections.
+ * Same one-question-at-a-time UI, but loaded without answers and graded by
+ * the API, which also marks it complete.
+ */
+const useContainer = ({ finalAssessment = false } = {}) => {
   const t = useTranslations("Learn.Quiz");
+  const tp = useTranslations("MockTestPlay");
   const { quizId, courseId, userId } = useParams<{
     quizId: string;
     courseId: string;
@@ -86,13 +111,19 @@ const useContainer = () => {
   }>();
 
   const { data: apiQuestions, isLoading } = useApiQuery<
-    { data: TQuiz },
+    { data: TQuiz | TMockTestQuiz },
     TQuizQuestion[]
   >({
-    url: `learning-progress/quiz/${quizId}`,
+    url: finalAssessment
+      ? `learning-progress/quiz/${quizId}/play`
+      : `learning-progress/quiz/${quizId}`,
+    ...(finalAssessment && { key: playableQuizKey(quizId) }),
     enabled: !!quizId,
     retry: false,
-    select: selectQuestions,
+    select: (res) =>
+      (finalAssessment
+        ? selectFinalAssessmentQuestions(res as { data: TMockTestQuiz })
+        : selectQuestions(res as { data: TQuiz })) ?? EMPTY_QUESTIONS,
     staleTime: QUIZ_STALE_TIME,
   });
 
@@ -143,6 +174,38 @@ const useContainer = () => {
     markQuizComplete({});
   };
 
+  // ---------- server grading (final assessment) ----------
+  const [result, setResult] = useState<TQuizSubmitResult | null>(null);
+  const { mutateAsync: submitAnswers, isPending: isSubmitting } =
+    useMutationQuery<{ data: TQuizSubmitResult }, SubmitQuizAnswersRequest>({
+      url: `learning-progress/quiz/${quizId}/submit`,
+    });
+
+  /** Sends the answers for grading; false (learner stays on the quiz) when
+   * it fails. */
+  const gradeOnServer = async (values: QuizAnswersFormField) => {
+    // JSON drops undefined anyway; keep only real answers.
+    const payload: SubmitQuizAnswersRequest["answers"] = {};
+    Object.entries(values.answers ?? {}).forEach(([id, value]) => {
+      if (value !== undefined) payload[id] = value;
+    });
+    try {
+      const res = await submitAnswers({ answers: payload });
+      setResult(res.data);
+    } catch {
+      notifications.show({
+        title: tp("Exam.submit_failed_title"),
+        message: tp("Exam.submit_failed_body"),
+        color: "hongbao-red",
+      });
+      return false;
+    }
+    // The API marked it complete; mirror that locally.
+    addCompletedToCache(queryClient, completedQuizzesKey(userId), quizId);
+    queryClient.invalidateQueries({ queryKey: learningActivityKey(userId) });
+    return true;
+  };
+
   // ---------- next item ----------
   const { courseDetail } = useLearnCourseDetail();
   const { nextItem, quizTitle } = useMemo(() => {
@@ -185,37 +248,59 @@ const useContainer = () => {
     }),
   });
 
-  const onValid = (values: QuizAnswersFormField) => {
+  const onValid = async (values: QuizAnswersFormField) => {
+    // Timed at the click, not after the grading round trip.
+    const started = startedAt.current ?? Date.now();
+    const took = Math.round((Date.now() - started) / 1000);
+    if (finalAssessment && !(await gradeOnServer(values))) return;
+    setElapsed(took);
     setSubmission(buildSubmission(values));
     setSubmitted(true);
     // submitting a quiz counts as finishing it - no-op if already completed
-    handleMarkComplete();
+    if (!finalAssessment) handleMarkComplete();
   };
 
-  const submit = (e?: BaseSyntheticEvent) => {
-    const started = startedAt.current ?? Date.now();
-    setElapsed(Math.round((Date.now() - started) / 1000));
-    return handleSubmit(onValid)(e);
-  };
+  const submit = (e?: BaseSyntheticEvent) => handleSubmit(onValid)(e);
 
   const retake = () => {
     reset({ answers: {} });
     setIndex(0);
     setSubmitted(false);
     setSubmission(null);
+    setResult(null);
     startedAt.current = Date.now();
     setElapsed(0);
   };
 
   // Only needed on the results screen - skip grading on every answer change
   // while the quiz is still being taken.
-  const graded = useMemo<TGradedQuestion[]>(
-    () =>
-      !submitted
-        ? EMPTY_GRADED
-        : questions.map((q) => gradeQuestion(q, answers[q.id])),
-    [submitted, questions, answers],
-  );
+  const graded = useMemo<TGradedQuestion[]>(() => {
+    if (!submitted) return EMPTY_GRADED;
+    if (!finalAssessment) {
+      return questions.map((q) => gradeQuestion(q, answers[q.id]));
+    }
+    // Graded by the API: the questions we hold carry no answers.
+    const byId = new Map(result?.results.map((r) => [r.questionId, r]));
+    return questions.map((q) => {
+      const given = answers[q.id];
+      const r = byId.get(q.id);
+      return {
+        question: { ...q, explanation: r?.explanation ?? null },
+        given,
+        givenLabel: answerLabelOf(q, given),
+        correct: r?.correct ?? "",
+        isAnswered: r?.isAnswered ?? isAnswerGiven(given),
+        isCorrect: r?.isCorrect ?? false,
+        // Ungraded (shouldn't happen): every sub question counts as wrong.
+        subs:
+          r?.subs ??
+          subQuestionsAnswered(q, given).map((answered) => ({
+            isAnswered: answered,
+            isCorrect: false,
+          })),
+      };
+    });
+  }, [submitted, finalAssessment, questions, answers, result]);
 
   const score = graded.filter((g) => g.isCorrect).length;
   const percent = total ? Math.round((score / total) * 100) : 0;
@@ -243,6 +328,7 @@ const useContainer = () => {
     goNext,
     goTo,
     submit,
+    isSubmitting,
     retake,
     submitted,
     submission,

@@ -1,7 +1,7 @@
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
 import useCheckIsvalidSubmitButton from "@/hooks/useCheckIsvalidSubmitButton";
 import useDisclosureAtom from "@/hooks/useDisclosureAtom";
-import { useEditDrawer } from "@/providers/EditDrawerProvider";
+import { useOptionalEditDrawer } from "@/providers/EditDrawerProvider";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,9 +16,17 @@ const schema = z.object({
 });
 type FormField = z.infer<typeof schema>;
 
-const useContainer = () => {
+const useContainer = ({
+  quizId: quizIdProp,
+  invalidateKeys,
+}: {
+  quizId?: string;
+  invalidateKeys?: (string | unknown[])[];
+}) => {
   const { opened, close } = useDisclosureAtom(SectionDialogAtom);
-  const { currentId: quizId } = useEditDrawer();
+  // The course quiz questions page has no edit drawer and passes quizId.
+  const drawer = useOptionalEditDrawer();
+  const quizId = quizIdProp ?? drawer?.currentId;
   const { mockTestId } = useParams();
 
   const form = useForm<FormField>({
@@ -32,7 +40,7 @@ const useContainer = () => {
 
   const { mutate, isPending } = useMutationQuery({
     url: `dashboard/quiz-section`,
-    invalidateKeys: [
+    invalidateKeys: invalidateKeys ?? [
       `dashboard/mock-test/${mockTestId}/quiz/${quizId}`,
       `dashboard/mock-test/${mockTestId}/quiz`,
     ],

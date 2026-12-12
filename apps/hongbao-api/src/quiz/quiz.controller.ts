@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
@@ -31,8 +32,8 @@ export class QuizController {
   }
 
   @Get()
-  findAll() {
-    return this.quizService.findAll();
+  findAll(@Query('search') search?: string) {
+    return this.quizService.findAll(search);
   }
 
   @Get('find-all-quiz-for-attach')

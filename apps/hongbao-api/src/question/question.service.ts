@@ -36,7 +36,9 @@ export class QuestionService {
             { quizId: query.quizzId },
             { section: { quizId: query.quizzId } },
           ],
-          ...(query.sectionId && { sectionId: query.sectionId }),
+          ...(query.sectionId && {
+            sectionId: query.sectionId === 'none' ? null : query.sectionId,
+          }),
         },
         orderBy: { createdAt: 'asc' },
         // select: {

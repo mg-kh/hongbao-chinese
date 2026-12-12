@@ -1,7 +1,17 @@
 import { TPartResult } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import { useMemo, useState } from "react";
 
-export type TReviewFilter = "all" | "wrong";
+/** "missed": left unanswered; "wrong": answered but incorrect. */
+export type TReviewFilter = "all" | "missed" | "wrong";
+
+const matchesFilter = (
+  g: { isCorrect: boolean; isAnswered: boolean },
+  filter: TReviewFilter,
+) => {
+  if (filter === "missed") return !g.isAnswered;
+  if (filter === "wrong") return g.isAnswered && !g.isCorrect;
+  return true;
+};
 
 const useContainer = (partResults: TPartResult[], elapsed: number) => {
   const [filter, setFilter] = useState<TReviewFilter>("all");
@@ -24,7 +34,7 @@ const useContainer = (partResults: TPartResult[], elapsed: number) => {
           result: r,
           items: r.graded
             .map((g, qi) => ({ graded: g, number: r.part.startNumber + qi }))
-            .filter((it) => filter === "all" || !it.graded.isCorrect),
+            .filter((it) => matchesFilter(it.graded, filter)),
         }))
         .filter((p) => p.items.length > 0),
     [partResults, filter],

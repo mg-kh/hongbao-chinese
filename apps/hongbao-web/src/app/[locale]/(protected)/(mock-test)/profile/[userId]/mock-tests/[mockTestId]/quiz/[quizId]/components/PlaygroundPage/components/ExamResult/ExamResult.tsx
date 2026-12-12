@@ -34,6 +34,7 @@ interface Props {
   elapsed: number;
   onRetake: () => void;
   backHref: string;
+  backLabel: string;
 }
 
 const toneStyles = {
@@ -58,6 +59,7 @@ const ExamResult: React.FC<Props> = ({
   elapsed,
   onRetake,
   backHref,
+  backLabel,
 }) => {
   const t = useTranslations("MockTestPlay.Result");
   const tp = useTranslations("MockTestPlay");
@@ -160,7 +162,7 @@ const ExamResult: React.FC<Props> = ({
             radius="md"
             leftSection={<ArrowLeftIcon size={15} weight="bold" />}
           >
-            {tp("back_to_sets")}
+            {backLabel}
           </Button>
           <Button
             onClick={onRetake}
@@ -192,7 +194,8 @@ const ExamResult: React.FC<Props> = ({
             onChange={setFilter}
             data={[
               { value: "all", label: t("filter_all") },
-              { value: "wrong", label: t("filter_missed") },
+              { value: "missed", label: t("filter_missed") },
+              { value: "wrong", label: t("filter_wrong") },
             ]}
           />
         </div>
@@ -204,7 +207,7 @@ const ExamResult: React.FC<Props> = ({
             className="border-dashed! border-gray-300! bg-gray-50/60! p-6!"
           >
             <Text ta="center" size="sm" c="gray.6">
-              {t("nothing_missed")}
+              {filter === "wrong" ? t("nothing_wrong") : t("nothing_missed")}
             </Text>
           </Paper>
         ) : (

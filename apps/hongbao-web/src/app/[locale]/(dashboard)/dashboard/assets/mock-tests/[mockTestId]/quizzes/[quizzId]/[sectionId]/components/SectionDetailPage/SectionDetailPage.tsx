@@ -3,7 +3,6 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DeleteDialog from "@/components/Modals/DeleteDialog/DeleteDialog";
-import { DASHBOARD, MOCK_TEST_LIST } from "@/constants/DashboardRoutes";
 import {
   ActionIcon,
   Badge,
@@ -15,7 +14,8 @@ import {
   Text,
 } from "@mantine/core";
 import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import React from "react";
 import EditSectionDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/[quizzId]/[sectionId]/components/EditSectionDrawer/EditSectionDrawer";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
 import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
@@ -25,10 +25,17 @@ import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-test
 import Link from "next/link";
 import { pluralize } from "@/utils/pluralize";
 
-const SectionDetailPage = () => {
-  const { mockTestId, quizzId, sectionId } = useParams();
+interface Props {
+  /** The section's question editor route. */
+  editorPath: string;
+  /** Breadcrumb links leading up to the section title. */
+  breadcrumbs: { label: string; href: string }[];
+}
+
+/** A quiz section's questions - used by mock test quizzes and by course
+ * quizzes (final assessments). */
+const SectionDetailPage: React.FC<Props> = ({ editorPath, breadcrumbs }) => {
   const router = useRouter();
-  const editorPath = `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/${sectionId}/editor`;
   const {
     section,
     questions,
@@ -48,13 +55,7 @@ const SectionDetailPage = () => {
         <CustomBreadCrumb
           title={section.title}
           links={[
-            { label: "Dashboard", href: DASHBOARD, isActive: true },
-            { label: "Mock Test", href: MOCK_TEST_LIST, isActive: true },
-            {
-              label: "Quizzes",
-              href: `/dashboard/assets/mock-tests/${mockTestId}/quizzes`,
-              isActive: true,
-            },
+            ...breadcrumbs.map((c) => ({ ...c, isActive: true })),
             { label: section.title, href: "", isActive: false },
           ]}
         />

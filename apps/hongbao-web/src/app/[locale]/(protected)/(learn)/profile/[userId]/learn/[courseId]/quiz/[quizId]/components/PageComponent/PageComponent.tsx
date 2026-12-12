@@ -23,7 +23,12 @@ import { useTranslations } from "next-intl";
 import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/useContainer";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 
-const PageComponent = () => {
+interface Props {
+  /** The course's final assessment without sections: graded by the API. */
+  finalAssessment?: boolean;
+}
+
+const PageComponent = ({ finalAssessment = false }: Props) => {
   const {
     form,
     isLoading,
@@ -38,6 +43,7 @@ const PageComponent = () => {
     goNext,
     goTo,
     submit,
+    isSubmitting,
     retake,
     submitted,
     graded,
@@ -54,7 +60,7 @@ const PageComponent = () => {
     courseTitle,
     quizTitle,
     nextHref,
-  } = useContainer();
+  } = useContainer({ finalAssessment });
   const t = useTranslations("Learn.Quiz");
   const tc = useTranslations("Learn.Common");
 
@@ -195,6 +201,7 @@ const PageComponent = () => {
                     type="submit"
                     size="md"
                     color="hongbao-red"
+                    loading={isSubmitting}
                     rightSection={
                       <PaperPlaneTiltIcon size={16} weight="fill" />
                     }

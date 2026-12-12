@@ -14,6 +14,8 @@ export type UpdateQuestionRequest = Partial<CreateQuestionRequest>;
 
 export const FilterQuestionSchema = z.object({
   quizzId: z.string(),
+  /** A section id for that section's questions, or "none" for only the
+   * questions filed under no section. Omitted: every question of the quiz. */
   sectionId: z.string().nullish(),
 });
 export type FilterQuestionQuery = z.input<typeof FilterQuestionSchema>;

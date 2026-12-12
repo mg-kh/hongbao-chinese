@@ -12,6 +12,7 @@ import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionType
 import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
 import QuestionOverviewButton from "@/components/MiscellaneousComponents/QuestionOverviewButton/QuestionOverviewButton";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/[quizzId]/questions/useContainer";
+import QuizSectionsPanel from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/[quizzId]/questions/components/QuizSectionsPanel/QuizSectionsPanel";
 
 const Questions = () => {
   const {
@@ -55,6 +56,8 @@ const Questions = () => {
             Create New Question
           </Button>
         </Group>
+
+        <QuizSectionsPanel />
 
         <Box pt={10}>
           {isLoading ? (

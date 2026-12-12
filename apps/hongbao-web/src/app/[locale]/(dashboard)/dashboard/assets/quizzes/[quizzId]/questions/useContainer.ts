@@ -20,6 +20,8 @@ const useContainer = () => {
     url: `dashboard/question`,
     params: {
       quizzId: quizzId,
+      // Section questions are managed on each section's own page.
+      sectionId: "none",
     },
     select: (data) => data?.data,
     key: "questions",
