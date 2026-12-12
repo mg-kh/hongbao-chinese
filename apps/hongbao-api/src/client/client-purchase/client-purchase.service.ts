@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { R2Service } from '../../r2/r2.service';
 import { type EnrollmentStatus, type OrderStatus } from '@repo/shared';
 import {
   activeEnrollmentWhere,
@@ -83,11 +84,22 @@ const couponDiscountFor = (
 
 @Injectable()
 export class ClientPurchaseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly r2: R2Service,
+  ) {}
 
-  async createPurchase(data: CreateClientPurchaseDto, userId: string) {
+  async createPurchase(
+    data: CreateClientPurchaseDto,
+    paymentScreenshot: Express.Multer.File | undefined,
+    userId: string,
+  ) {
     return withErrorHandling(async () => {
       const { items, bankAccountId, transactionNo, totalAmount } = data;
+
+      if (!paymentScreenshot) {
+        throw new BadRequestException('Payment screenshot is required');
+      }
 
       // Only accounts shown at checkout (active) can be paid to.
       const bankAccount = await this.prisma.bankAccount.findFirst({
@@ -138,38 +150,49 @@ export class ClientPurchaseService {
           }),
         });
       }
+      // Uploaded once the order has passed validation, so rejected orders
+      // don't leave slips behind; removed again if the order isn't created.
+      const paymentScreenshotUrl =
+        await this.r2.uploadPaymentScreenshot(paymentScreenshot);
+
       // Access is only granted once an admin confirms the payment
       // (PurchasesService.confirmPurchase).
-      const res = await this.prisma.$transaction(async (tx) => {
-        // Serialize checkouts per user so two concurrent orders (double
-        // submit, web + API) can't both pass the lifetime duplicate check.
-        await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
-        await this.assertNoLifetimeDuplicate(tx, userId, purchaseItems);
+      const res = await this.prisma
+        .$transaction(async (tx) => {
+          // Serialize checkouts per user so two concurrent orders (double
+          // submit, web + API) can't both pass the lifetime duplicate check.
+          await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+          await this.assertNoLifetimeDuplicate(tx, userId, purchaseItems);
 
-        const purchase = await tx.purchase.create({
-          data: {
+          const purchase = await tx.purchase.create({
+            data: {
+              userId,
+              orderNo: generateOrderNo(),
+              totalAmount,
+              bankAccountId: bankAccount.id,
+              paymentType: bankAccount.bankName,
+              transactionNo,
+              paymentScreenshotUrl,
+            },
+          });
+
+          await this.addPurchaseItems(tx, purchase.id, purchaseItems);
+          await this.addPendingEnrollments(
+            tx,
             userId,
-            orderNo: generateOrderNo(),
-            totalAmount,
-            bankAccountId: bankAccount.id,
-            paymentType: bankAccount.bankName,
-            transactionNo,
-          },
-        });
+            purchase.orderNo,
+            purchaseItems,
+          );
 
-        await this.addPurchaseItems(tx, purchase.id, purchaseItems);
-        await this.addPendingEnrollments(
-          tx,
-          userId,
-          purchase.orderNo,
-          purchaseItems,
-        );
-
-        return tx.purchase.findUniqueOrThrow({
-          where: { id: purchase.id },
-          include: purchaseInclude,
+          return tx.purchase.findUniqueOrThrow({
+            where: { id: purchase.id },
+            include: purchaseInclude,
+          });
+        })
+        .catch(async (error: unknown) => {
+          await this.r2.deleteByPublicUrl(paymentScreenshotUrl);
+          throw error;
         });
-      });
 
       return successResponse({ data: res });
     });

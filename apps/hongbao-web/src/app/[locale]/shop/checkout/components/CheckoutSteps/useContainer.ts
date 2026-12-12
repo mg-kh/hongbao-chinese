@@ -60,7 +60,11 @@ const useContainer = (onSubmitted: () => void) => {
       transactionNo: v.transaction_no,
       contact: { name: v.full_name, email: v.email, phone: v.phone },
     };
-    mutate(payload, {
+    // Multipart: the order travels as one JSON field next to the slip image.
+    const formData = new FormData();
+    formData.append("data", JSON.stringify(payload));
+    formData.append("paymentScreenshot", v.payment_screenshot);
+    mutate(formData, {
       onSuccess: () => {
         showSuccessNoti(t("order_received"));
         clearCart();

@@ -11,6 +11,9 @@ model Purchase {
   // survives account renames / deletion. Filter on bankAccountId, not this.
   paymentType   String?
   transactionNo String?        @unique
+  // Public R2 URL of the payment slip uploaded at checkout. Required for new
+  // orders; nullable only because older orders predate it.
+  paymentScreenshotUrl String?
   createdAt     DateTime       @default(now())
   paidAt        DateTime?
   // Set when an admin rejects a PENDING order (status -> CANCELLED).

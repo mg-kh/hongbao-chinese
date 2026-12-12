@@ -28,7 +28,7 @@ const ALLOWED_PDF_MIME_TYPES = ['application/pdf'];
 
 // Every key this service creates lives under one of these folders; deletes
 // are limited to them so a caller can't remove arbitrary bucket objects.
-const DELETABLE_KEY = /^(images|pdfs|audios)\/[\w./-]+$/;
+const DELETABLE_KEY = /^(images|pdfs|audios|payment-screenshots)\/[\w./-]+$/;
 
 const ALLOWED_AUDIO_MIME_TYPES = [
   'audio/mpeg',
@@ -89,6 +89,33 @@ export class R2Service {
         data: { id: key, url: `${this.publicUrl}/${key}` },
       });
     });
+  }
+
+  /**
+   * Stores a checkout payment slip under `payment-screenshots/` and returns
+   * its public URL. Throws on a missing or non-image file; callers run it
+   * inside their own error handling.
+   */
+  async uploadPaymentScreenshot(file: Express.Multer.File) {
+    if (!file) {
+      throw new BadRequestException('Payment screenshot is required');
+    }
+    if (!ALLOWED_IMAGE_MIME_TYPES.includes(file.mimetype)) {
+      throw new BadRequestException('Payment screenshot must be an image');
+    }
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const { buffer, mimetype } = await this.compressImage(
+      file.buffer,
+      file.mimetype,
+    );
+    const ext = mimetype.split('/')[1];
+    const key = `payment-screenshots/${year}/${month}/${randomUUID()}.${ext}`;
+
+    await this.uploadFile(key, buffer, mimetype);
+    return `${this.publicUrl}/${key}`;
   }
 
   async uploadPdf(file: Express.Multer.File) {

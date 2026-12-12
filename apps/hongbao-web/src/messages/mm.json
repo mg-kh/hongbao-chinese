@@ -632,7 +632,10 @@
       "name_required": "အမည် ထည့်သွင်းပါ",
       "email_invalid": "မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်သွင်းပါ",
       "phone_invalid": "မှန်ကန်သော ဖုန်းနံပါတ် ထည့်သွင်းပါ",
-      "transaction_digits": "နောက်ဆုံး ဂဏန်း ၆ လုံးကို ထည့်သွင်းပါ"
+      "transaction_digits": "နောက်ဆုံး ဂဏန်း ၆ လုံးကို ထည့်သွင်းပါ",
+      "screenshot_required": "ငွေလွှဲပြေစာ screenshot ကို တင်ပေးပါ",
+      "screenshot_too_large": "Screenshot သည် 5 MB ထက် မကျော်ရပါ",
+      "screenshot_invalid_type": "ပုံဖိုင် (PNG သို့မဟုတ် JPG) ကိုသာ တင်ပေးပါ"
     },
     "ContactDetails": {
       "title": "သင့်အချက်အလက်များ",
@@ -1038,7 +1041,7 @@
       "Timeline": {
         "order_placed": "အော်ဒါ တင်ပြီး",
         "verifying": "ငွေလွှဲမှုကို စစ်ဆေးနေသည်",
-        "verifying_detail": "ပုံမှန်အားဖြင့် နာရီအနည်းငယ်အတွင်း အတည်ပြုပေးပါသည်",
+        "verifying_detail": "ခေတ္တစောင့်ဆိုင်းပေးပါ။ ပုံမှန်အားဖြင့် နာရီအနည်းငယ်အတွင်း အတည်ပြုပေးပါသည်။",
         "access_activated": "အသုံးပြုခွင့် ဖွင့်ပေးပြီး",
         "access_activated_detail": "ငွေပေးချေမှု အတည်ပြုပြီးနောက်",
         "payment_reviewed": "ငွေပေးချေမှု စစ်ဆေးပြီး",

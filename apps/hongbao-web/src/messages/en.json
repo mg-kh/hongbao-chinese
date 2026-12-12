@@ -632,7 +632,10 @@
       "name_required": "Please enter your name",
       "email_invalid": "Please enter a valid email",
       "phone_invalid": "Please enter a valid phone number",
-      "transaction_digits": "Enter the last 6 digits"
+      "transaction_digits": "Enter the last 6 digits",
+      "screenshot_required": "Please upload a screenshot of your payment",
+      "screenshot_too_large": "The screenshot must be 5 MB or smaller",
+      "screenshot_invalid_type": "Please upload an image file (PNG or JPG)"
     },
     "ContactDetails": {
       "title": "Your details",
@@ -1038,7 +1041,7 @@
       "Timeline": {
         "order_placed": "Order placed",
         "verifying": "Verifying your transfer",
-        "verifying_detail": "Usually confirmed within a few hours",
+        "verifying_detail": "Please wait. Usually confirmed within a few hours.",
         "access_activated": "Access activated",
         "access_activated_detail": "After your payment is confirmed",
         "payment_reviewed": "Payment reviewed",

@@ -256,7 +256,7 @@ const PageComponent = () => {
                 )}
               </InfoRow>
               <InfoRow label="Transaction image">
-                <TransactionImage />
+                <TransactionImage src={purchase.paymentScreenshotUrl} />
               </InfoRow>
             </div>
           </DetailSection>

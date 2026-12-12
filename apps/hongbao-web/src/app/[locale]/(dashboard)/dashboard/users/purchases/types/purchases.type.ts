@@ -34,6 +34,8 @@ export type TPurchase = {
   /** Bank name snapshot taken at checkout - display only. */
   paymentType: string | null;
   transactionNo: string | null;
+  /** Payment slip uploaded at checkout; `null` for orders placed before it was required. */
+  paymentScreenshotUrl: string | null;
   createdAt: string;
   paidAt: string | null;
   /** Set when an admin rejected the order (status CANCELLED). */

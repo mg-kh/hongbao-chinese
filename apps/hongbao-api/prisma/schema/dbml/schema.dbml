@@ -375,6 +375,7 @@ Table Purchase {
   bankAccountId String
   paymentType String
   transactionNo String [unique]
+  paymentScreenshotUrl String
   createdAt DateTime [default: `now()`, not null]
   paidAt DateTime
   rejectReason String
