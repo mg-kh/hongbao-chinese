@@ -71,7 +71,14 @@ export class ClientCourseService {
     id: string,
     { withLessonVideoUrls }: { withLessonVideoUrls: boolean },
   ) {
+    // Postgres returns rows in no fixed order without an ORDER BY: list
+    // content oldest first, title breaking same-millisecond ties (seeds).
+    const byCreated = [
+      { createdAt: 'asc' as const },
+      { title: 'asc' as const },
+    ];
     const quizSelect = {
+      orderBy: { quiz: { createdAt: 'asc' as const } },
       select: {
         quiz: {
           select: selectFromResponse(['id', 'title']),
@@ -99,9 +106,11 @@ export class ClientCourseService {
           select: { id: true, name: true },
         },
         lessons: {
+          orderBy: byCreated,
           select: {
             ...selectFromResponse(['id', 'title', 'description']),
             subLessons: {
+              orderBy: byCreated,
               select: {
                 ...selectFromResponse(['id', 'title', 'description']),
                 quizzes: quizSelect,
@@ -109,6 +118,7 @@ export class ClientCourseService {
                   where: {
                     isIntroVideo: false,
                   },
+                  orderBy: byCreated,
                   select: {
                     ...selectFromResponse(['id', 'title', 'description']),
                     url: withLessonVideoUrls,
@@ -122,6 +132,7 @@ export class ClientCourseService {
         quizzes: quizSelect,
         videos: {
           where: { isIntroVideo: true },
+          orderBy: byCreated,
           select: selectFromResponse([
             'id',
             'title',

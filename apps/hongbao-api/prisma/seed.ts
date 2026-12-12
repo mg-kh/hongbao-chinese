@@ -1,16 +1,26 @@
 import 'dotenv/config';
 import { createClerkClient } from '@clerk/backend';
 import { pool, prisma } from './seed/client';
-import { seedAdminUser } from './seed/user';
+import { seedUsers } from './seed/user';
+import { seedCategories } from './seed/category';
 import { seedCourses } from './seed/course';
+import { seedFlashcards } from './seed/flashcard';
+import { seedMockTests } from './seed/mock_test';
+import { seedQuizzes } from './seed/quiz';
+import { seedBankAccounts } from './seed/bank_account';
 
 async function main() {
   const secretKey = process.env.CLERK_SECRET_KEY;
   if (!secretKey) throw new Error('Missing CLERK_SECRET_KEY');
   const clerk = createClerkClient({ secretKey });
 
-  const userId = await seedAdminUser(prisma, clerk);
-  await seedCourses(prisma, userId);
+  const adminId = await seedUsers(prisma, clerk);
+  const categoryIds = await seedCategories(prisma);
+  await seedCourses(prisma, adminId, categoryIds);
+  await seedFlashcards(prisma, categoryIds);
+  await seedMockTests(prisma, categoryIds);
+  await seedQuizzes(prisma, adminId);
+  await seedBankAccounts(prisma);
 }
 
 main()

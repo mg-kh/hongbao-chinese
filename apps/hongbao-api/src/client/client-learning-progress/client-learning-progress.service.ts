@@ -113,23 +113,25 @@ export class ClientLearningProgressService {
       await this.assertQuizAccess(id, userId);
       const quiz = await this.prisma.quiz.findUniqueOrThrow({
         where: { id },
-        select: {
-          ...selectFromResponse(['id', 'title', 'description']),
-          questions: {
-            orderBy: { createdAt: 'asc' },
-            select: selectFromResponse([
-              'id',
-              'title',
-              'explanation',
-              'order',
-              'type',
-              'data',
-              'sectionId',
-            ]),
-          },
-        },
+        select: selectFromResponse(['id', 'title', 'description']),
       });
-      return successResponse({ data: quiz });
+      // A question belongs to a quiz either directly (quizId) or through one
+      // of its sections (sectionId only, quizId null) - the dashboard and the
+      // seed create the latter, so `quiz.questions` alone misses them.
+      const questions = await this.prisma.question.findMany({
+        where: { OR: [{ quizId: id }, { section: { quizId: id } }] },
+        orderBy: [{ createdAt: 'asc' }, { order: 'asc' }],
+        select: selectFromResponse([
+          'id',
+          'title',
+          'explanation',
+          'order',
+          'type',
+          'data',
+          'sectionId',
+        ]),
+      });
+      return successResponse({ data: { ...quiz, questions } });
     });
   }
 
