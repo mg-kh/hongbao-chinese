@@ -43,7 +43,7 @@ export default function AuthLayout({
       {/* Brand panel - dark in both schemes */}
       <Box
         component="aside"
-        className="relative! hidden! lg:flex! flex-col! justify-between! overflow-hidden! p-12! xl:p-16! bg-[linear-gradient(120deg,#23192c,#3a1a2e,#4a1620,#2b1424,#23192c)]! bg-[length:300%_300%]! motion-safe:animate-[journey-gradient-pan_16s_ease-in-out_infinite]!"
+        className="relative! hidden! lg:flex! flex-col! justify-between! overflow-clip! p-12! xl:p-16! bg-[linear-gradient(120deg,#23192c,#3a1a2e,#4a1620,#2b1424,#23192c)]! bg-[length:300%_300%]! motion-safe:animate-[journey-gradient-pan_16s_ease-in-out_infinite]!"
       >
         <Box className="pointer-events-none absolute inset-0 opacity-60! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)]! bg-[length:26px_26px]!" />
         <Box className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-hongbao-red-600/25 blur-3xl" />
@@ -61,10 +61,23 @@ export default function AuthLayout({
           className="relative flex w-fit items-center gap-3"
           aria-label={t("back_to_home_aria")}
         >
-          <Image src="/assets/logo-head.svg" alt="" w={44} h={44} />
-          <Text fw={700} size="xl" c="white">
-            Hong Bao
-          </Text>
+          <Image src="/assets/logo.svg" alt="" w={48} h={48} />
+          <Stack gap={0}>
+            <Text
+              fw={800}
+              c="white"
+              className="text-xl! leading-tight! tracking-tight!"
+            >
+              Hong Bao
+            </Text>
+            <Text
+              fw={600}
+              c="var(--color-ondark-gold)"
+              className="text-xs! uppercase! tracking-[0.12em]!"
+            >
+              {t("tagline")}
+            </Text>
+          </Stack>
         </Link>
 
         <Stack gap={28} className="relative! max-w-md!">
@@ -110,7 +123,7 @@ export default function AuthLayout({
       </Box>
 
       {/* Form side */}
-      <Box className="relative! flex! flex-col! bg-[var(--hb-hero-bg)]! overflow-hidden!">
+      <Box className="relative! flex! flex-col! bg-[var(--hb-hero-bg)]! overflow-clip!">
         <Box className="pointer-events-none absolute -top-40 right-0 w-[420px] h-[420px] rounded-full bg-hongbao-gold-500/10 blur-3xl" />
         <Box className="pointer-events-none absolute -bottom-40 -left-20 w-[420px] h-[420px] rounded-full bg-hongbao-red-500/10 blur-3xl" />
 

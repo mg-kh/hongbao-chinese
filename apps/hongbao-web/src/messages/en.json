@@ -210,8 +210,9 @@
   },
   "Auth": {
     "AuthLayout": {
+      "tagline": "Chinese Online Class",
       "back_to_home_aria": "Back to home",
-      "eyebrow": "Learn Mandarin with Hong Bao",
+      "eyebrow": "Learn Chinese with Hong Bao",
       "headline": "Your HSK journey starts here.",
       "subtitle": "Pick up where you left off - courses, mock tests and flashcards, all in one place.",
       "feature_courses": "HSK 1–5 video courses with quizzes",
