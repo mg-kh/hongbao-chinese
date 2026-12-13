@@ -2,26 +2,31 @@ import { TDashboardStat } from "@/app/[locale]/(dashboard)/dashboard/types/commo
 
 export type TDashboardStats = {
   totalStudents: TDashboardStat;
+  /** Published courses. */
   activeCourses: TDashboardStat;
+  /** Approved order revenue in the last `periodDays`. */
   revenue: TDashboardStat;
   pendingPurchases: TDashboardStat;
 };
 
+/** Published items in one category, sorted by count (largest first). */
 export type TCategoryBreakdown = {
   category: string;
   count: number;
-  color: string;
 };
 
 export type TTopCourse = {
   id: string;
   title: string;
+  /** Students ever granted access (active or expired). */
   enrollments: number;
-  /** 0-100, enrollments relative to the top course. */
-  fillPct: number;
 };
 
+/** GET /dashboard/overview */
 export type TDashboardOverviewRes = {
+  /** Length of the window every deltaPct compares against. */
+  periodDays: number;
+  currency: string;
   stats: TDashboardStats;
   courseCategoryBreakdown: TCategoryBreakdown[];
   flashcardCategoryBreakdown: TCategoryBreakdown[];

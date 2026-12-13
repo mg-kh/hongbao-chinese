@@ -17,6 +17,7 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { PurchasesModule } from './purchases/purchases.module';
 import { RevenueModule } from './revenue/revenue.module';
+import { DashboardOverviewModule } from './dashboard-overview/dashboard-overview.module';
 import { QuestionModule } from './question/question.module';
 import { QuizSectionModule } from './quiz-section/quiz-section.module';
 import { QuizModule } from './quiz/quiz.module';
@@ -97,6 +98,7 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
     ClientCourseModule,
     PurchasesModule,
     RevenueModule,
+    DashboardOverviewModule,
     FeedbackModule,
     QuizSectionModule,
     R2Module,
