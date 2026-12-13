@@ -8,7 +8,7 @@ import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import { Box, Button, Container, Paper, Stack, Text } from "@mantine/core";
+import { Box, Button, Container, Stack, Text } from "@mantine/core";
 import {
   ArrowLeftIcon,
   ArticleIcon,
@@ -243,39 +243,6 @@ const PageComponent = () => {
           </Container>
         </section>
       )}
-
-      {/* ---------- footer CTA ---------- */}
-      <Container size={"lg"} px={{ base: 16, sm: 24 }}>
-        <Paper
-          withBorder
-          bdrs={24}
-          p={{ base: 24, sm: 40 }}
-          className="my-12! border-gray-200! bg-gradient-to-br! from-hongbao-cream-50! to-hongbao-red-50/60!"
-        >
-          <Stack align="center" gap={10}>
-            <Text
-              fw={700}
-              className="text-xl! sm:text-2xl!"
-              ta="center"
-            >
-              {t("cta_title")}
-            </Text>
-            <Text size="sm" c="gray.6" ta="center" className="max-w-[420px]!">
-              {t("cta_body")}
-            </Text>
-            <Button
-              component={Link}
-              href="/"
-              color="hongbao-red"
-              radius="md"
-              size="md"
-              className="mt-2!"
-            >
-              {t("cta_button")}
-            </Button>
-          </Stack>
-        </Paper>
-      </Container>
 
       <MobileBottomNav items={publicBottomNavItems} />
     </ClientLayout>

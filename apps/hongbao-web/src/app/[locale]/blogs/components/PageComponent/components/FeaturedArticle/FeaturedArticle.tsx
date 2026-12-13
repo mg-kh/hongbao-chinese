@@ -38,7 +38,7 @@ const FeaturedArticle: React.FC<Props> = ({ blog }) => {
             className="object-cover! transition-transform! duration-700! ease-out! group-hover:scale-[1.03]!"
           />
         ) : (
-          <CoverFallback label={blog.category.name} />
+          <CoverFallback />
         )}
         {blog.audioUrl && <AudioBadge />}
       </div>
