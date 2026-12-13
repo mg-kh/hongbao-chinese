@@ -531,6 +531,8 @@ Table User {
   role Role [not null, default: 'STUDENT']
   createdAt DateTime [default: `now()`, not null]
   imageUrl String
+  bio String [note: 'Short self-description the user writes on their settings page. Name and
+avatar live in Clerk (synced here); bio exists only in our database.']
   deletedAt DateTime [note: 'Set when the Clerk account is deleted (user.deleted webhook). The row is
 kept so purchases and enrollments stay; signing up again with the same
 verified email restores it.']

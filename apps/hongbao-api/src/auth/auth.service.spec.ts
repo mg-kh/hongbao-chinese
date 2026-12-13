@@ -1,5 +1,7 @@
 import { type ClerkClient } from '@clerk/backend';
+import { BadRequestException } from '@nestjs/common';
 import { Prisma, Role, type User } from '@prisma/client';
+import sharp from 'sharp';
 import { type PrismaService } from '../prisma/prisma.service';
 import { InvalidClerkUserError } from './auth.errors';
 import { AuthService } from './auth.service';
@@ -13,6 +15,7 @@ const dbUser: User = {
   role: Role.STUDENT,
   createdAt: new Date(),
   imageUrl: null,
+  bio: null,
   deletedAt: null,
 };
 
@@ -71,6 +74,12 @@ const setup = () => {
     users: {
       getUser: jest.fn().mockResolvedValue(clerkUser()),
       updateUserMetadata: jest.fn().mockResolvedValue({}),
+      updateUserProfileImage: jest.fn().mockResolvedValue({
+        ...clerkUser(),
+        hasImage: true,
+        imageUrl: 'https://img.clerk.com/avatar',
+      }),
+      deleteUserProfileImage: jest.fn().mockResolvedValue(clerkUser()),
     },
   };
   const service = new AuthService(
@@ -411,5 +420,101 @@ describe('AuthService role sync (M1)', () => {
 
     expect(() => service.repairRoleDrift(dbUser, undefined)).not.toThrow();
     await new Promise((resolve) => setImmediate(resolve));
+  });
+
+  it('updateMe copies the new name and avatar from Clerk and saves the bio', async () => {
+    const { prisma, clerk, service } = setup();
+    clerk.users.getUser.mockResolvedValue({
+      ...clerkUser(),
+      firstName: 'Aung',
+      lastName: null,
+      hasImage: true,
+      imageUrl: 'https://img.clerk.com/new',
+    });
+
+    const result = await service.updateMe(dbUser, { bio: 'Learning HSK 3' });
+
+    expect(prisma.user.update).toHaveBeenNthCalledWith(1, {
+      where: { id: 'u1' },
+      data: { name: 'Aung', imageUrl: 'https://img.clerk.com/new' },
+    });
+    expect(prisma.user.update).toHaveBeenLastCalledWith({
+      where: { id: 'u1' },
+      data: { bio: 'Learning HSK 3' },
+    });
+    expect(result.bio).toBe('Learning HSK 3');
+  });
+
+  it('updateMe leaves the bio alone when none is sent or it is unchanged', async () => {
+    const { prisma, service } = setup();
+
+    await service.updateMe(dbUser, {});
+    await service.updateMe({ ...dbUser, bio: 'same' }, { bio: 'same' });
+
+    // Clerk's profile matches dbUser, so nothing needs writing at all.
+    expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  it('updateMe clears the bio with null', async () => {
+    const { prisma, service } = setup();
+
+    await service.updateMe({ ...dbUser, bio: 'old' }, { bio: null });
+
+    expect(prisma.user.update).toHaveBeenCalledWith({
+      where: { id: 'u1' },
+      data: { bio: null },
+    });
+  });
+
+  describe('avatar', () => {
+    const upload = (buffer: Buffer, mimetype = 'image/png') =>
+      ({ buffer, size: buffer.length, mimetype }) as Express.Multer.File;
+    const png = () =>
+      sharp({
+        create: { width: 8, height: 8, channels: 3, background: '#c00' },
+      })
+        .png()
+        .toBuffer();
+
+    it('uploads a real image to Clerk and saves the new URL', async () => {
+      const { prisma, clerk, service } = setup();
+
+      await service.updateAvatar(dbUser, upload(await png()));
+
+      const [clerkId, { file }] = clerk.users.updateUserProfileImage.mock
+        .calls[0] as [string, { file: Blob }];
+      expect(clerkId).toBe('user_1');
+      expect(file.type).toBe('image/png');
+      expect(prisma.user.update).toHaveBeenCalledWith({
+        where: { id: 'u1' },
+        data: { imageUrl: 'https://img.clerk.com/avatar' },
+      });
+    });
+
+    it.each([
+      ['no file', undefined],
+      ['a file over 1 MB', upload(Buffer.alloc(1024 * 1024 + 1))],
+      ['a non-image named as PNG', upload(Buffer.from('not an image'))],
+    ])('rejects %s without calling Clerk', async (_, file) => {
+      const { clerk, service } = setup();
+
+      await expect(service.updateAvatar(dbUser, file)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+      expect(clerk.users.updateUserProfileImage).not.toHaveBeenCalled();
+    });
+
+    it('removes the picture in Clerk and clears it here', async () => {
+      const { prisma, clerk, service } = setup();
+      const withImage = { ...dbUser, imageUrl: 'https://img.clerk.com/old' };
+
+      await service.removeAvatar(withImage);
+
+      expect(clerk.users.deleteUserProfileImage).toHaveBeenCalledWith('user_1');
+      expect(prisma.user.update).toHaveBeenCalledWith({
+        where: { id: 'u1' },
+        data: { imageUrl: null },
+      });
+    });
   });
 });

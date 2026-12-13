@@ -6,6 +6,9 @@ model User {
   role              Role               @default(STUDENT)
   createdAt         DateTime           @default(now())
   imageUrl          String?
+  /// Short self-description the user writes on their settings page. Name and
+  /// avatar live in Clerk (synced here); bio exists only in our database.
+  bio               String?
   /// Set when the Clerk account is deleted (user.deleted webhook). The row is
   /// kept so purchases and enrollments stay; signing up again with the same
   /// verified email restores it.

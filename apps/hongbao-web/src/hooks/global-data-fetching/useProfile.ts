@@ -4,6 +4,7 @@ export type TProfileRes = {
   id: string;
   name: string;
   imageUrl: string | null;
+  bio: string | null;
   clerkId: string;
   email: string;
   role: string;

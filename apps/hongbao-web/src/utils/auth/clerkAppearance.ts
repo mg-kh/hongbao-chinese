@@ -8,6 +8,12 @@ type Appearance = NonNullable<
 const RUBY_GRADIENT =
   "linear-gradient(90deg, var(--mantine-color-hongbao-red-5), var(--mantine-color-hongbao-maroon-4))";
 
+/** Primary button on hover / focus: keep the gradient, just brighten it. */
+const BUTTON_PRIMARY_ACTIVE = {
+  background: RUBY_GRADIENT,
+  filter: "brightness(1.07)",
+};
+
 /**
  * Clerk components in the Hong Bao look. Colors point at the app's CSS
  * variables (globals.css), so they follow the light / "lamplight" dark
@@ -68,10 +74,10 @@ export const clerkAppearance: Appearance = {
       fontSize: 15,
       fontWeight: 600,
       textTransform: "none",
-      "&:hover, &:focus": {
-        background: RUBY_GRADIENT,
-        filter: "brightness(1.07)",
-      },
+      // One pseudo-class per key: Clerk flags a selector list
+      // ("&:hover, &:focus") as structural CSS that may break on updates.
+      "&:hover": BUTTON_PRIMARY_ACTIVE,
+      "&:focus": BUTTON_PRIMARY_ACTIVE,
     },
     footer: { background: "var(--hb-tint-cream)" },
     footerActionLink: {

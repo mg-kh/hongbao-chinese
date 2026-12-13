@@ -1,14 +1,40 @@
 import { type ClerkClient } from '@clerk/backend';
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  Logger,
+} from '@nestjs/common';
 import { Prisma, Role, User } from '@prisma/client';
+import { AVATAR_MIME_TYPES, MAX_AVATAR_BYTES } from '@repo/shared';
+import sharp from 'sharp';
 import { PrismaService } from '../prisma/prisma.service';
 import { InvalidClerkUserError } from './auth.errors';
 import { type ClerkProfile, profileFromClerkUser } from './clerk-profile';
+import { UpdateMeDto } from './dto/update-me.dto';
 import { ValidateUserDto, ValidateUserSchema } from './dto/validate-user.dto';
 
 const isUniqueViolation = (error: unknown) =>
   error instanceof Prisma.PrismaClientKnownRequestError &&
   error.code === 'P2002';
+
+/**
+ * The avatar's real type from its bytes, or null when it isn't an image we
+ * accept (or isn't an image at all).
+ */
+const detectImageType = async (
+  buffer: Buffer,
+): Promise<(typeof AVATAR_MIME_TYPES)[number] | null> => {
+  try {
+    const { format } = await sharp(buffer).metadata();
+    const mime = `image/${format}`;
+    return (AVATAR_MIME_TYPES as readonly string[]).includes(mime)
+      ? (mime as (typeof AVATAR_MIME_TYPES)[number])
+      : null;
+  } catch {
+    return null;
+  }
+};
 
 /** How often AuthGuard may repair one user's role in Clerk. */
 const ROLE_REPAIR_INTERVAL_MS = 60_000;
@@ -221,6 +247,58 @@ export class AuthService {
         `Could not repair role in Clerk for ${user.clerkId}`,
       ),
     );
+  }
+
+  /**
+   * `PATCH me`. The web app has just changed the name / avatar in Clerk, and
+   * the user.updated webhook may not have arrived yet: copy them from Clerk
+   * now so the profile shows the change straight away. Then save the bio,
+   * when one was sent (null clears it).
+   */
+  async updateMe(user: User, dto: UpdateMeDto): Promise<User> {
+    const clerkUser = await this.clerkClient.users.getUser(user.clerkId);
+    const synced = await this.syncProfile(
+      user,
+      profileFromClerkUser(clerkUser),
+    );
+    if (dto.bio === undefined || dto.bio === synced.bio) return synced;
+    return this.prisma.user.update({
+      where: { id: user.id },
+      data: { bio: dto.bio },
+    });
+  }
+
+  /**
+   * `POST me/avatar`: sets the user's profile picture in Clerk (where it
+   * lives) and copies the new URL to our row. Multer already caps the upload
+   * at MAX_AVATAR_BYTES; the size is checked again here, and the content
+   * must really be one of AVATAR_MIME_TYPES (the declared type alone can lie).
+   */
+  async updateAvatar(
+    user: User,
+    file: Express.Multer.File | undefined,
+  ): Promise<User> {
+    if (!file) throw new BadRequestException('avatar is required');
+    if (file.size > MAX_AVATAR_BYTES) {
+      throw new BadRequestException('avatar must be 1 MB or smaller');
+    }
+    const mimeType = await detectImageType(file.buffer);
+    if (!mimeType) {
+      throw new BadRequestException('avatar must be a JPEG, PNG, WebP or GIF');
+    }
+    const clerkUser = await this.clerkClient.users.updateUserProfileImage(
+      user.clerkId,
+      { file: new Blob([new Uint8Array(file.buffer)], { type: mimeType }) },
+    );
+    return this.syncProfile(user, profileFromClerkUser(clerkUser));
+  }
+
+  /** `DELETE me/avatar`: removes the profile picture in Clerk and here. */
+  async removeAvatar(user: User): Promise<User> {
+    const clerkUser = await this.clerkClient.users.deleteUserProfileImage(
+      user.clerkId,
+    );
+    return this.syncProfile(user, profileFromClerkUser(clerkUser));
   }
 
   /**
