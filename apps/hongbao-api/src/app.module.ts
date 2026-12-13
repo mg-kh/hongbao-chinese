@@ -39,6 +39,7 @@ import { ClientCategoryModule } from './client/client-category/client-category.m
 import { MockTestsModule } from './mock-tests/mock-tests.module';
 import { ClientMockTestModule } from './client/client-mock-test/client-mock-test.module';
 import { ShopModule } from './client/shop/shop.module';
+import { ClientSearchModule } from './client/client-search/client-search.module';
 import { ClientPurchaseModule } from './client/client-purchase/client-purchase.module';
 import { ClientFeedbackModule } from './client/client-feedback/client-feedback.module';
 import { LoggerModule } from './logger/logger.module';
@@ -113,6 +114,7 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
     MockTestsModule,
     ClientMockTestModule,
     ShopModule,
+    ClientSearchModule,
     ClientPurchaseModule,
     ClientFeedbackModule,
     BlogModule,

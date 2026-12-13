@@ -346,6 +346,26 @@
     "MemoSpaceButton": {
       "memo_space": "Memo Space",
       "aria_with_due": "Memo Space — ပြန်လှန်ရန် ကတ် {count} ခု"
+    },
+    "GlobalSearch": {
+      "open": "ရှာဖွေမည်",
+      "placeholder": "သင်တန်း၊ ဖလက်ရှ်ကတ်၊ စမ်းသပ်စာမေးပွဲ၊ ဘလော့ဂ် ရှာရန်…",
+      "aria_label": "ရှာဖွေမည်",
+      "close": "ရှာဖွေမှု ပိတ်မည်",
+      "courses": "သင်တန်းများ",
+      "mock_tests": "စမ်းသပ်စာမေးပွဲများ",
+      "flashcards": "ဖလက်ရှ်ကတ်များ",
+      "blogs": "ဘလော့ဂ်များ",
+      "quick_links": "အမြန်လင့်ခ်များ",
+      "shop": "ဆိုင်သို့ သွားမည်",
+      "reading_blogs": "ဘလော့ဂ် ဖတ်မည်",
+      "games": "ဂိမ်း ကစားမည်",
+      "no_results": "“{query}” အတွက် ရလဒ် မရှိပါ",
+      "no_results_hint": "အခြားစကားလုံး၊ ပင်ယင် သို့မဟုတ် “HSK 2” ကဲ့သို့ အဆင့်ဖြင့် ရှာကြည့်ပါ။",
+      "error": "ယခု ရှာဖွေ၍ မရနိုင်ပါ။ ထပ်မံကြိုးစားပါ။",
+      "hint_navigate": "ရွှေ့ရန်",
+      "hint_open": "ဖွင့်ရန်",
+      "hint_close": "ပိတ်ရန်"
     }
   },
   "MobileNav": {

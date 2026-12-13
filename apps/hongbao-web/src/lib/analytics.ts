@@ -5,7 +5,8 @@ export type AnalyticsEvent =
   | "hero_cta_click" // { cta: "lessons" | "how_it_works" }
   | "tools_preview_tab_select" // { tab: "stroke-style" | "lesson" }
   | "game_card_click" // { game: "word_defense" | "word_mole" | "word_shooter" }
-  | "feature_nav_click"; // { feature: "memo_space" | "flash_map", source }
+  | "feature_nav_click" // { feature: "memo_space" | "flash_map", source }
+  | "global_search_select"; // { type: "course" | "mock-test" | "flashcard" | "blog" | "link" }
 
 declare global {
   interface Window {

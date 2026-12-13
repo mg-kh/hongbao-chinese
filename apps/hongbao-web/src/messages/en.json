@@ -346,6 +346,26 @@
     "MemoSpaceButton": {
       "memo_space": "Memo Space",
       "aria_with_due": "Memo Space - {count, plural, one {# card} other {# cards}} due"
+    },
+    "GlobalSearch": {
+      "open": "Search",
+      "placeholder": "Search courses, flashcards, mock tests, blogs…",
+      "aria_label": "Search",
+      "close": "Close search",
+      "courses": "Courses",
+      "mock_tests": "Mock tests",
+      "flashcards": "Flashcards",
+      "blogs": "Blogs",
+      "quick_links": "Quick links",
+      "shop": "Browse the shop",
+      "reading_blogs": "Read blogs",
+      "games": "Play games",
+      "no_results": "No results for “{query}”",
+      "no_results_hint": "Try another word, pinyin, or an HSK level like “HSK 2”.",
+      "error": "Search is unavailable right now. Please try again.",
+      "hint_navigate": "to navigate",
+      "hint_open": "to open",
+      "hint_close": "to close"
     }
   },
   "MobileNav": {

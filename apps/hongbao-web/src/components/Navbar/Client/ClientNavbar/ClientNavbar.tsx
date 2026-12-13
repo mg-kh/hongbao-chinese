@@ -40,6 +40,8 @@ import { useTranslations } from "next-intl";
 import CartButton from "@/components/Navbar/Client/ClientNavbar/components/CartButton/CartButton";
 import MemoSpaceButton from "@/components/Navbar/Client/ClientNavbar/components/MemoSpaceButton/MemoSpaceButton";
 import GlassNavLinks from "@/components/Navbar/Client/ClientNavbar/components/GlassNavLinks/GlassNavLinks";
+import GlobalSearch from "@/components/Navbar/Client/ClientNavbar/components/GlobalSearch/GlobalSearch";
+import SearchTrigger from "@/components/Navbar/Client/ClientNavbar/components/GlobalSearch/components/SearchTrigger/SearchTrigger";
 import LiquidGlass from "@/components/LiquidGlass/LiquidGlass";
 import useContainer from "@/components/Navbar/Client/ClientNavbar/useContainer";
 
@@ -189,6 +191,7 @@ const ClientNavbar = () => {
               gap={8}
               wrap="nowrap"
             >
+              <SearchTrigger />
               <LanguageSwitch />
               <ColorSchemeToggle />
               <CartButton />
@@ -214,16 +217,16 @@ const ClientNavbar = () => {
                       gap={8}
                       wrap="nowrap"
                       pl={4}
-                      pr={10}
+                      pr={12}
                       py={4}
-                      className="hb-glass-chip cursor-pointer! rounded-full! transition-[background-color,scale]! duration-200! ease-out! active:scale-95!"
+                      className="hb-glass-chip cursor-pointer! rounded-full! border! border-gray-200! transition-[background-color,border-color,scale]! duration-200! ease-out! hover:border-hongbao-red-200! active:scale-95!"
                     >
                       <Avatar
                         src={user?.imageUrl || "/assets/logo-head.svg"}
                         name={user?.name || ""}
                         alt={user?.name || ""}
-                        size={32}
-                        p={user?.imageUrl ? 0 : 5}
+                        size={28}
+                        p={user?.imageUrl ? 0 : 4}
                         bg="hongbao-gold.3"
                       />
                       <Text
@@ -349,7 +352,7 @@ const ClientNavbar = () => {
                     radius="xl"
                     color="hongbao-red"
                     leftSection={<IconLogin2 size={18} />}
-                    className="px-6! shadow-[0_8px_20px_-8px_rgba(245,34,45,0.65)]! transition-transform! duration-200! ease-out! hover:-translate-y-0.5!"
+                    className="px-5! shadow-[0_8px_20px_-8px_rgba(245,34,45,0.65)]! transition-transform! duration-200! ease-out! hover:-translate-y-0.5!"
                     styles={{ label: { fontWeight: 700 } }}
                   >
                     {t("sign_in")}
@@ -364,6 +367,7 @@ const ClientNavbar = () => {
               wrap="nowrap"
               className="hb-nav-actions md:hidden! shrink-0!"
             >
+              <SearchTrigger />
               <LanguageSwitch />
               <ColorSchemeToggle />
               <Show when="signed-in">
@@ -379,6 +383,9 @@ const ClientNavbar = () => {
           </Group>
         </Container>
       </LiquidGlass>
+
+      {/* spotlight modal, shared by every SearchTrigger and ⌘K */}
+      <GlobalSearch />
 
       {/* ---------- mobile drawer ---------- */}
       <Drawer

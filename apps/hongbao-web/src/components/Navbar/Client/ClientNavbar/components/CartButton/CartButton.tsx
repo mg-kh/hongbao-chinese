@@ -57,7 +57,7 @@ const CartButton: React.FC<Props> = ({ variant = "icon", onNavigate }) => {
       aria-label={
         badge > 0 ? t("aria_with_count", { count: badge }) : t("cart")
       }
-      className="no-underline! flex! items-center! justify-center! w-10! h-10! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red!"
+      className="no-underline! flex! items-center! justify-center! w-9! h-9! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red!"
     >
       <Indicator
         disabled={badge === 0}
@@ -71,7 +71,7 @@ const CartButton: React.FC<Props> = ({ variant = "icon", onNavigate }) => {
           key={bumpKey}
           className="flex! motion-safe:[animation:cart-bump_0.5s_ease-in-out]"
         >
-          <IconShoppingBag size={19} />
+          <IconShoppingBag size={17} />
         </span>
       </Indicator>
     </Link>

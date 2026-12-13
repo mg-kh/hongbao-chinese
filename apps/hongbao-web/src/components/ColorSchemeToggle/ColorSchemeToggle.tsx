@@ -24,20 +24,20 @@ const ColorSchemeToggle: React.FC<Props> = ({ className }) => {
         role="switch"
         aria-checked={isDark}
         aria-label="Toggle dark mode"
-        className={`relative! flex! items-center! justify-between! shrink-0! w-[72px]! h-10! px-[11px]! rounded-full! border! border-gray-200! bg-surface! transition-colors! duration-300! ease-out! hover:border-hongbao-red-200! dark:hover:border-night-gold/50! ${className ?? ""}`}
+        className={`relative! flex! items-center! justify-between! shrink-0! w-16! h-9! px-[10px]! rounded-full! border! border-gray-200! bg-surface! transition-colors! duration-300! ease-out! hover:border-hongbao-red-200! dark:hover:border-night-gold/50! ${className ?? ""}`}
       >
         {/* track icons - the one under the thumb is hidden by it */}
-        <IconSun size={15} stroke={1.8} className="text-gray-400!" />
-        <IconMoonStars size={15} stroke={1.8} className="text-gray-400!" />
+        <IconSun size={14} stroke={1.8} className="text-gray-400!" />
+        <IconMoonStars size={14} stroke={1.8} className="text-gray-400!" />
 
         {/* sliding thumb */}
         <span
           aria-hidden
-          className="absolute! top-[3px]! left-[3px]! flex! items-center! justify-center! w-8! h-8! rounded-full! bg-hongbao-gold-100! text-hongbao-gold-800! shadow-sm! transition-all! duration-300! ease-out! dark:translate-x-8! dark:bg-hongbao-maroon-700! dark:text-night-gold!"
+          className="absolute! top-[3px]! left-[3px]! flex! items-center! justify-center! w-7! h-7! rounded-full! bg-hongbao-gold-100! text-hongbao-gold-800! shadow-sm! transition-all! duration-300! ease-out! dark:translate-x-7! dark:bg-hongbao-maroon-700! dark:text-night-gold!"
         >
-          <IconSun size={17} stroke={2} className="dark:hidden!" />
+          <IconSun size={15} stroke={2} className="dark:hidden!" />
           <IconMoonStars
-            size={17}
+            size={15}
             stroke={2}
             className="hidden! dark:block!"
           />

@@ -33,7 +33,7 @@ const MemoSpaceButton: React.FC = () => {
             source: "navbar",
           })
         }
-        className="no-underline! flex! items-center! justify-center! w-10! h-10! shrink-0! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red!"
+        className="no-underline! flex! items-center! justify-center! w-9! h-9! shrink-0! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red!"
       >
         <Indicator
           disabled={!hasDue}
@@ -43,7 +43,7 @@ const MemoSpaceButton: React.FC = () => {
           withBorder
           processing
         >
-          <IconBrain size={19} className="flex!" />
+          <IconBrain size={17} className="flex!" />
         </Indicator>
       </Link>
     </Tooltip>
