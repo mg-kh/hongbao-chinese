@@ -7,10 +7,15 @@ import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
 import FeaturedArticle from "@/app/[locale]/blogs/components/PageComponent/components/FeaturedArticle/FeaturedArticle";
 import { Container, Select, Text, TextInput } from "@mantine/core";
-import { ArticleIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import {
+  ArticleIcon,
+  BookmarkSimpleIcon,
+  MagnifyingGlassIcon,
+} from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import useContainer, {
   ALL_CATEGORIES,
+  SAVED,
 } from "@/app/[locale]/blogs/components/PageComponent/useContainer";
 
 const PageComponent = () => {
@@ -26,12 +31,19 @@ const PageComponent = () => {
     featured,
     rest,
     total,
+    isSaved,
+    savedCount,
     isLoading,
   } = useContainer();
   const t = useTranslations("Blogs.ListPage");
   const filters = [
     { id: ALL_CATEGORIES, label: t("all") },
     ...categories.map((c) => ({ id: c.id, label: c.name })),
+    {
+      id: SAVED,
+      label:
+        savedCount > 0 ? t("saved_count", { count: savedCount }) : t("saved"),
+    },
   ];
 
   return (
@@ -99,6 +111,13 @@ const PageComponent = () => {
                         : "border-transparent! bg-transparent! text-gray-600! hover:border-gray-200! hover:text-gray-900!"
                     }`}
                   >
+                    {f.id === SAVED && (
+                      <BookmarkSimpleIcon
+                        size={14}
+                        weight={active ? "fill" : "regular"}
+                        className="-mt-0.5! mr-1.5! inline-block! align-middle!"
+                      />
+                    )}
                     {f.label}
                   </button>
                 );
@@ -134,16 +153,17 @@ const PageComponent = () => {
           ) : total === 0 ? (
             <div className="flex! flex-col! items-center! gap-3! py-20! text-center!">
               <div className="flex! h-14! w-14! items-center! justify-center! rounded-2xl! border! border-hongbao-gold-200! bg-hongbao-gold-50! text-hongbao-gold-700! dark:border-night-gold/20! dark:text-night-gold!">
-                <ArticleIcon size={26} />
+                {isSaved ? (
+                  <BookmarkSimpleIcon size={26} />
+                ) : (
+                  <ArticleIcon size={26} />
+                )}
               </div>
-              <Text
-                fw={700}
-                className="text-xl! text-gray-900!"
-              >
-                {t("empty_title")}
+              <Text fw={700} className="text-xl! text-gray-900!">
+                {isSaved ? t("saved_empty_title") : t("empty_title")}
               </Text>
               <Text className="max-w-[360px]! text-sm! text-gray-600!">
-                {t("empty_body")}
+                {isSaved ? t("saved_empty_body") : t("empty_body")}
               </Text>
             </div>
           ) : (

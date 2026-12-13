@@ -21,6 +21,7 @@ Table Blog {
   category BlogCategory [not null]
   subCategory BlogSubCategory
   author User
+  bookmarks BlogBookmark [not null]
 }
 
 Table BlogCategory {
@@ -45,6 +46,18 @@ Table BlogSubCategory {
 
   indexes {
     (categoryId, name) [unique]
+  }
+}
+
+Table BlogBookmark {
+  userId String [not null]
+  blogId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  user User [not null]
+  blog Blog [not null]
+
+  indexes {
+    (userId, blogId) [pk]
   }
 }
 
@@ -547,6 +560,7 @@ verified email restores it.']
   progresses UserProgress [not null]
   cardReviews CardReview [not null]
   blogs Blog [not null]
+  blogBookmarks BlogBookmark [not null]
 }
 
 Table Video {
@@ -618,6 +632,10 @@ Ref: Blog.subCategoryId > BlogSubCategory.id [delete: Set Null]
 Ref: Blog.authorId > User.id [delete: Set Null]
 
 Ref: BlogSubCategory.categoryId > BlogCategory.id [delete: Cascade]
+
+Ref: BlogBookmark.userId > User.id [delete: Cascade]
+
+Ref: BlogBookmark.blogId > Blog.id [delete: Cascade]
 
 Ref: Card.flashcardId > Flashcard.id [delete: Set Null]
 

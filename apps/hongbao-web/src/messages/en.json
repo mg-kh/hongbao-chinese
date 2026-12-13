@@ -473,7 +473,11 @@
       "topics_aria": "Filter by topic",
       "subtopics_aria": "Filter by sub-topic",
       "all_subtopics": "All sub-topics",
-      "latest": "Latest articles"
+      "latest": "Latest articles",
+      "saved": "Saved",
+      "saved_count": "Saved ({count})",
+      "saved_empty_title": "No saved articles yet",
+      "saved_empty_body": "Tap the bookmark on any article to save it here for later."
     },
     "FeaturedArticle": {
       "featured": "Featured",
@@ -499,6 +503,11 @@
       "home": "Home",
       "blogs": "Blogs",
       "audio_available": "Audio available"
+    },
+    "Bookmark": {
+      "save": "Save for later",
+      "remove": "Remove from saved",
+      "error": "Couldn't update your saved articles. Please try again."
     }
   },
   "LanguageSwitch": {

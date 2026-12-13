@@ -9,6 +9,7 @@ import { seedMockTests } from './seed/mock_test';
 import { seedQuizzes } from './seed/quiz';
 import { seedBankAccounts } from './seed/bank_account';
 import { seedBlogCategories, seedBlogs } from './seed/blog';
+import { seedDailyLessons } from './seed/daily_lesson';
 
 async function main() {
   const secretKey = process.env.CLERK_SECRET_KEY;
@@ -24,6 +25,7 @@ async function main() {
   await seedBankAccounts(prisma);
   const blogCategoryIds = await seedBlogCategories(prisma);
   await seedBlogs(prisma, adminId, blogCategoryIds);
+  await seedDailyLessons(prisma);
 }
 
 main()

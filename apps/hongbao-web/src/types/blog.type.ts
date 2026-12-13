@@ -33,3 +33,6 @@ export type TBlogDetail = TBlog & {
   content: string;
   related: TBlog[];
 };
+
+/** A saved post: the list summary plus when it was bookmarked. */
+export type TBookmarkedBlog = TBlog & { bookmarkedAt: string };

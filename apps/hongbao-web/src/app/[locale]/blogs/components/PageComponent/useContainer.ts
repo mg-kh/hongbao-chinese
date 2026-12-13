@@ -1,11 +1,14 @@
 "use client";
 
 import useApiQuery from "@/hooks/fetching/useApiQuery";
+import useBlogBookmarks from "@/hooks/useBlogBookmarks";
 import { PUBLIC_BLOG_STALE_TIME } from "@/app/[locale]/blogs/blogs.data";
 import { TBlog, TBlogCategory, TBlogSubCategory } from "@/types/blog.type";
 import { useDeferredValue, useMemo, useState } from "react";
 
 export const ALL_CATEGORIES = "All";
+/** Topic-bar entry that shows the reader's bookmarked posts. */
+export const SAVED = "__saved__";
 
 const useContainer = () => {
   const [search, setSearch] = useState("");
@@ -23,12 +26,19 @@ const useContainer = () => {
 
   // The whole published list is small, so search/category filter client-side
   // for instant feedback instead of refetching per keystroke.
-  const { data: blogs, isLoading } = useApiQuery<{ data: TBlog[] }, TBlog[]>({
+  const { data: blogs, isLoading: isBlogsLoading } = useApiQuery<
+    { data: TBlog[] },
+    TBlog[]
+  >({
     url: "blogs",
     key: "public_blogs",
     select: (data) => data?.data,
     staleTime: PUBLIC_BLOG_STALE_TIME,
   });
+
+  const { bookmarks, isLoading: isBookmarksLoading } = useBlogBookmarks();
+  const isSaved = categoryId === SAVED;
+  const isLoading = isSaved ? isBookmarksLoading : isBlogsLoading;
 
   // Topics come from the posts themselves (every post carries its category),
   // so only categories with a published post show up - no extra request.
@@ -43,7 +53,7 @@ const useContainer = () => {
   // Same idea one level down: the selected category's sub-categories that
   // have at least one published post. Empty on "All".
   const subCategories = useMemo<TBlogSubCategory[]>(() => {
-    if (categoryId === ALL_CATEGORIES) return [];
+    if (categoryId === ALL_CATEGORIES || isSaved) return [];
     const byId = new Map<string, TBlogSubCategory>();
     for (const b of blogs ?? []) {
       if (b.categoryId === categoryId && b.subCategory) {
@@ -51,14 +61,16 @@ const useContainer = () => {
       }
     }
     return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
-  }, [blogs, categoryId]);
+  }, [blogs, categoryId, isSaved]);
 
   const results = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
+    // Saved: the bookmarks in the order they were saved, newest first.
+    const source = isSaved ? bookmarks : (blogs ?? []);
 
-    return (blogs ?? []).filter((b) => {
+    return source.filter((b) => {
       const matchesCategory =
-        categoryId === ALL_CATEGORIES || b.categoryId === categoryId;
+        isSaved || categoryId === ALL_CATEGORIES || b.categoryId === categoryId;
       const matchesSubCategory =
         subCategoryId === ALL_CATEGORIES || b.subCategoryId === subCategoryId;
       const matchesSearch =
@@ -68,7 +80,7 @@ const useContainer = () => {
 
       return matchesCategory && matchesSubCategory && matchesSearch;
     });
-  }, [blogs, deferredSearch, categoryId, subCategoryId]);
+  }, [blogs, bookmarks, isSaved, deferredSearch, categoryId, subCategoryId]);
 
   const subCategoryOptions = useMemo(
     () => subCategories.map((s) => ({ value: s.id, label: s.name })),
@@ -93,6 +105,8 @@ const useContainer = () => {
     featured,
     rest,
     total: results.length,
+    isSaved,
+    savedCount: bookmarks.length,
     isLoading,
   };
 };

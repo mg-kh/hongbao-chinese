@@ -90,3 +90,15 @@ export const FilterDashboardBlogSchema = PaginationQuerySchema.extend({
 export type FilterDashboardBlogQuery = z.input<
   typeof FilterDashboardBlogSchema
 >;
+
+/** Most bookmarks one sync request may merge in. */
+export const MAX_BLOG_BOOKMARK_SYNC = 500;
+
+/**
+ * Bookmarks a reader saved in the browser before signing in, merged into
+ * their account. Unknown or unpublished ids are skipped, not rejected.
+ */
+export const SyncBlogBookmarksSchema = z.object({
+  blogIds: z.array(z.string().min(1)).max(MAX_BLOG_BOOKMARK_SYNC),
+});
+export type SyncBlogBookmarksRequest = z.input<typeof SyncBlogBookmarksSchema>;

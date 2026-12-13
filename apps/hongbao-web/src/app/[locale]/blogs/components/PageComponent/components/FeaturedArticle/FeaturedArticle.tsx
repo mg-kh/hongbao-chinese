@@ -4,6 +4,7 @@ import { TBlog } from "@/types/blog.type";
 import { formatBlogDate } from "@/utils/formatBlogDate";
 import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
 import AudioBadge from "@/app/[locale]/blogs/components/AudioBadge/AudioBadge";
+import BookmarkButton from "@/app/[locale]/blogs/components/BookmarkButton/BookmarkButton";
 import CoverFallback from "@/app/[locale]/blogs/components/CoverFallback/CoverFallback";
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import { Text } from "@mantine/core";
@@ -41,6 +42,7 @@ const FeaturedArticle: React.FC<Props> = ({ blog }) => {
           <CoverFallback />
         )}
         {blog.audioUrl && <AudioBadge />}
+        <BookmarkButton blog={blog} variant="overlay" />
       </div>
 
       {/* text */}

@@ -20,6 +20,7 @@ import { useTranslations } from "next-intl";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
 import BlogCard from "@/app/[locale]/blogs/components/PageComponent/components/BlogCard/BlogCard";
+import BookmarkButton from "@/app/[locale]/blogs/components/BookmarkButton/BookmarkButton";
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import ArticleAudioPlayer from "@/app/[locale]/blogs/[slug]/components/ArticleAudioPlayer/ArticleAudioPlayer";
 import ArticleOutline from "@/app/[locale]/blogs/[slug]/components/ArticleOutline/ArticleOutline";
@@ -156,8 +157,13 @@ const PageComponent = () => {
                   </div>
                 </div>
               </div>
-              <div className="shrink-0!">
-                <ShareButton title={blog.title} text={blog.excerpt} variant="icon" />
+              <div className="flex! shrink-0! items-center! gap-2!">
+                <BookmarkButton blog={blog} />
+                <ShareButton
+                  title={blog.title}
+                  text={blog.excerpt}
+                  variant="icon"
+                />
               </div>
             </div>
 
