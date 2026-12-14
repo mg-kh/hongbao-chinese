@@ -3,6 +3,7 @@ import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/public
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Stack } from "@mantine/core";
 import BeginYourJourneyBanner from "@/app/[locale]/components/BeginYourJourneyBanner/BeginYourJourneyBanner";
+import FaqSection from "@/app/[locale]/components/FaqSection/FaqSection";
 import FestiveGreetingSection from "@/app/[locale]/components/FestiveGreetingSection/FestiveGreetingSection";
 import HeroSection from "@/app/[locale]/components/HeroSection/HeroSection";
 import InstallAppSection from "@/app/[locale]/components/InstallAppSection/InstallAppSection";
@@ -11,6 +12,7 @@ import StudentReview from "@/app/[locale]/components/StudentReview/StudentReview
 import UserGuideVideo from "@/app/[locale]/components/UserGuideVideo/UserGuideVideo";
 import WeOffer from "@/app/[locale]/components/WeOffer/WeOffer";
 import {
+  getHomeFaqs,
   homeJsonLd,
   homeMetadata,
   serializeJsonLd,
@@ -26,7 +28,10 @@ export async function generateMetadata({
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
-  const jsonLd = await homeJsonLd(locale);
+  const [jsonLd, faqs] = await Promise.all([
+    homeJsonLd(locale),
+    getHomeFaqs(locale),
+  ]);
 
   return (
     <>
@@ -48,6 +53,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <PlanAndPricing />
           <BeginYourJourneyBanner />
         </Stack>
+        {/* Outside the Stack so it butts against the banner with no gap. */}
+        {/* Dashboard > General > FAQs, or the built-in questions */}
+        <FaqSection items={faqs} />
 
         {/* Mirrors the header's primary nav, which collapses behind the burger
           on mobile - and keeps the Privacy link reachable now that the

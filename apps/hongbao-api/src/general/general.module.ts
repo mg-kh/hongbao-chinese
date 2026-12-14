@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { R2Module } from '../r2/r2.module';
 import { BankAccountController } from './bank-account/bank-account.controller';
 import { BankAccountService } from './bank-account/bank-account.service';
+import { FaqController } from './faq/faq.controller';
+import { FaqService } from './faq/faq.service';
 import { FestiveGreetingController } from './festive-greeting/festive-greeting.controller';
 import { FestiveGreetingService } from './festive-greeting/festive-greeting.service';
 import { HowItWorksVideoController } from './how-it-works-video/how-it-works-video.controller';
@@ -19,6 +21,7 @@ import { ReviewFormLinkService } from './review-form-link/review-form-link.servi
     HowItWorksVideoController,
     FestiveGreetingController,
     PrivacyPolicyController,
+    FaqController,
   ],
   providers: [
     BankAccountService,
@@ -26,6 +29,7 @@ import { ReviewFormLinkService } from './review-form-link/review-form-link.servi
     HowItWorksVideoService,
     FestiveGreetingService,
     PrivacyPolicyService,
+    FaqService,
   ],
   exports: [
     BankAccountService,
@@ -33,6 +37,7 @@ import { ReviewFormLinkService } from './review-form-link/review-form-link.servi
     HowItWorksVideoService,
     FestiveGreetingService,
     PrivacyPolicyService,
+    FaqService,
   ],
 })
 export class GeneralModule {}

@@ -11,6 +11,7 @@ import {
   DAILY_LESSON_LIST,
   DASHBOARD,
   ENROLLMENTS,
+  FAQS,
   FEED_BACKS,
   FESTIVE_GREETINGS,
   FLASHCARD_LIST,
@@ -147,6 +148,7 @@ export const getSidebarSections = (
       { label: "How It Works Videos", href: HOW_IT_WORKS_VIDEOS },
       { label: "Festive Greetings", href: FESTIVE_GREETINGS },
       { label: "Privacy Policy", href: PRIVACY_POLICY_EDITOR },
+      { label: "FAQs", href: FAQS },
     ],
   },
   {

@@ -1,34 +1,13 @@
 import * as React from "react";
 
 /**
- * Glowing silk ribbons + contour lines + bokeh sparks for the
- * "Begin your journey" banner. The ribbon cluster is drawn once for the
- * top-left corner and rotated 180° for the bottom-right one.
- *
- * Animation hooks (GSAP): [data-ribbon-group], [data-ribbon-sway],
- * [data-ribbon-line], [data-ribbon-glow], [data-ribbon-pulse], [data-spark].
- * Pulses are invisible until animated, so the static (reduced-motion)
- * picture is unchanged.
+ * Contour lines + bokeh sparks for the "Begin your journey" banner. The
+ * contour cluster is drawn once for the top-left corner and rotated 180°
+ * for the bottom-right one.
  */
 
 const offsets = (n: number) =>
   Array.from({ length: n }, (_, i) => i - Math.floor(n / 2));
-
-// main silk sweep: enters from the left edge, curls up out of the top
-const silk = (t: number) =>
-  `M -60 ${330 + t * 7} C 120 ${300 + t * 9}, ${200 + t * 4} ${170 + t * 6}, ${360 + t * 3} ${120 + t * 5} C ${500 + t * 2} ${75 + t * 4}, ${560 + t * 3} ${10 + t * 3}, ${640 + t * 5} -60`;
-
-// thinner wisp above it
-const wisp = (t: number) =>
-  `M -60 ${190 + t * 6} C 80 ${175 + t * 6}, 180 ${110 + t * 4}, 300 ${62 + t * 4} S 430 -20, ${470 + t * 4} -60`;
-
-// light pulses that travel along the silk: [path, core stroke width]
-const PULSES = [
-  [silk(0), 3],
-  [silk(-3), 1.8],
-  [silk(3), 1.8],
-  [wisp(0), 1.8],
-] as const;
 
 // fine topographic lines tucked into the corner
 const contour = (i: number) =>
@@ -53,7 +32,7 @@ const SPARKS = [
   { cx: 470, cy: 590, r: 6, bokeh: true },
 ] as const;
 
-const RibbonCluster = ({ id }: { id: (name: string) => string }) => (
+const RibbonCluster = () => (
   <g>
     {offsets(18).map((t) => (
       <path
@@ -62,78 +41,8 @@ const RibbonCluster = ({ id }: { id: (name: string) => string }) => (
         stroke="#ff8a6a"
         strokeOpacity={0.09}
         strokeWidth={1}
-        data-ribbon-line
       />
     ))}
-
-    <g data-ribbon-sway>
-      {/* wisp */}
-      <path
-        d={wisp(0)}
-        stroke={`url(#${id("silk")})`}
-        strokeWidth={36}
-        opacity={0.35}
-        filter={`url(#${id("blur-lg")})`}
-        data-ribbon-glow
-      />
-      {offsets(5).map((t) => (
-        <path
-          key={`w${t}`}
-          d={wisp(t)}
-          stroke={`url(#${id("silk")})`}
-          strokeWidth={t === 0 ? 1.6 : 0.8}
-          opacity={0.55 - Math.abs(t) * 0.1}
-          data-ribbon-line
-        />
-      ))}
-
-      {/* main silk: wide haze, soft body, bright core strands */}
-      <path
-        d={silk(0)}
-        stroke={`url(#${id("silk")})`}
-        strokeWidth={90}
-        opacity={0.5}
-        filter={`url(#${id("blur-lg")})`}
-        data-ribbon-glow
-      />
-      <path
-        d={silk(0)}
-        stroke={`url(#${id("silk")})`}
-        strokeWidth={20}
-        opacity={0.75}
-        filter={`url(#${id("blur-md")})`}
-        data-ribbon-glow
-      />
-      {offsets(9).map((t) => (
-        <path
-          key={`s${t}`}
-          d={silk(t)}
-          stroke={`url(#${id(t === 0 ? "core" : "silk")})`}
-          strokeWidth={t === 0 ? 2.4 : 1}
-          opacity={1 - Math.abs(t) * 0.17}
-          data-ribbon-line
-        />
-      ))}
-
-      {/* travelling light: soft halo + bright core, drawn as a short segment */}
-      {PULSES.map(([d, width], i) => (
-        <g key={`p${i}`} data-ribbon-pulse>
-          <path
-            d={d}
-            stroke={`url(#${id("core")})`}
-            strokeWidth={width * 4}
-            opacity={0}
-            filter={`url(#${id("blur-sm")})`}
-          />
-          <path
-            d={d}
-            stroke={`url(#${id("core")})`}
-            strokeWidth={width}
-            opacity={0}
-          />
-        </g>
-      ))}
-    </g>
   </g>
 );
 
@@ -152,39 +61,6 @@ const JourneyRibbonsIllustration = (props: React.SVGProps<SVGSVGElement>) => {
       {...props}
     >
       <defs>
-        <linearGradient
-          id={id("silk")}
-          gradientUnits="userSpaceOnUse"
-          x1={-60}
-          y1={330}
-          x2={640}
-          y2={-60}
-        >
-          <stop offset="0" stopColor="#ff2d6a" stopOpacity={0} />
-          <stop offset="0.22" stopColor="#ff2d6a" />
-          <stop offset="0.55" stopColor="#ff7a2f" />
-          <stop offset="0.82" stopColor="#ffc46b" />
-          <stop offset="1" stopColor="#ffc46b" stopOpacity={0} />
-        </linearGradient>
-        <linearGradient
-          id={id("core")}
-          gradientUnits="userSpaceOnUse"
-          x1={-60}
-          y1={330}
-          x2={640}
-          y2={-60}
-        >
-          <stop offset="0" stopColor="#ffd9b0" stopOpacity={0} />
-          <stop offset="0.35" stopColor="#ffb38a" />
-          <stop offset="0.65" stopColor="#fff1dc" />
-          <stop offset="1" stopColor="#fff1dc" stopOpacity={0} />
-        </linearGradient>
-        <filter id={id("blur-lg")} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation={26} />
-        </filter>
-        <filter id={id("blur-md")} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation={7} />
-        </filter>
         <filter
           id={id("blur-sm")}
           x="-100%"
@@ -196,12 +72,12 @@ const JourneyRibbonsIllustration = (props: React.SVGProps<SVGSVGElement>) => {
         </filter>
       </defs>
 
-      <g data-ribbon-group="top-left">
-        <RibbonCluster id={id} />
+      <g>
+        <RibbonCluster />
       </g>
-      <g data-ribbon-group="bottom-right">
+      <g>
         <g transform="rotate(180 720 320)">
-          <RibbonCluster id={id} />
+          <RibbonCluster />
         </g>
       </g>
 
@@ -214,7 +90,6 @@ const JourneyRibbonsIllustration = (props: React.SVGProps<SVGSVGElement>) => {
           fill={"bokeh" in rest ? "#ff9a6b" : "#ffc9a0"}
           opacity={"bokeh" in rest ? 0.35 : 0.85}
           filter={"bokeh" in rest ? `url(#${id("blur-sm")})` : undefined}
-          data-spark
         />
       ))}
     </svg>

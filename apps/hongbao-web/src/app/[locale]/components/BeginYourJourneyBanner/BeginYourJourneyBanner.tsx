@@ -15,14 +15,11 @@ import {
 } from "@mantine/core";
 import { IconArrowRight, IconFlame } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
 
 const BeginYourJourneyBanner = () => {
   const t = useTranslations("Home.BeginYourJourneyBanner");
-  const { sectionRef } = useContainer();
   return (
     <Box
-      ref={sectionRef}
       component="section"
       aria-labelledby="begin-journey-title"
       // fixed dark palette: this banner is dark in both colour schemes
@@ -45,7 +42,6 @@ const BeginYourJourneyBanner = () => {
       <Container size={"sm"} px={{ base: 20, sm: 24 }} className="relative!">
         <Stack align="center" className="text-center! gap-5! sm:gap-6!">
           <Badge
-            data-journey="badge"
             variant="outline"
             leftSection={<IconFlame size={16} />}
             size="lg"
@@ -74,7 +70,6 @@ const BeginYourJourneyBanner = () => {
 
           <Title
             id="begin-journey-title"
-            data-journey="title"
             order={2}
             c={"white"}
             className="text-[2.25rem]! sm:text-[3.25rem]! lg:text-[3.75rem]! leading-[1.12]! tracking-tight! text-balance! [text-shadow:0_0_40px_rgba(255,255,255,0.12)]"
@@ -94,7 +89,6 @@ const BeginYourJourneyBanner = () => {
           <Text
             size="lg"
             c="#d9cdd2"
-            data-journey="description"
             className="max-w-[520px]! leading-relaxed! text-pretty!"
           >
             {t("description")}
@@ -105,7 +99,7 @@ const BeginYourJourneyBanner = () => {
             wrap="nowrap"
             className="w-full! flex-col! sm:flex-row! sm:w-auto! pt-3!"
           >
-            <Box data-journey="cta" className="w-full sm:w-auto">
+            <Box className="w-full sm:w-auto">
               <RubyButtonComponent
                 component={Link}
                 href="/sign-up"
@@ -123,7 +117,7 @@ const BeginYourJourneyBanner = () => {
                 {t("start_with_basics")}
               </RubyButtonComponent>
             </Box>
-            <Box data-journey="cta" className="w-full sm:w-auto">
+            <Box className="w-full sm:w-auto">
               <Button
                 component={Link}
                 href="/shop?type=course"

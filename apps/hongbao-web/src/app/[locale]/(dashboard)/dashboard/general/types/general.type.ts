@@ -58,3 +58,18 @@ export type TPrivacyPolicyRes = {
   createdAt: string | null;
   updatedAt: string | null;
 };
+
+export type TFaqLocale = "en" | "mm";
+
+export type TFaqRes = {
+  id: string;
+  questionEn: string;
+  answerEn: string;
+  /** null when not translated: the site then shows the English text. */
+  questionMm: string | null;
+  answerMm: string | null;
+  isActive: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+};

@@ -155,3 +155,43 @@ export const UpsertPrivacyPolicySchema = z.object({
 export type UpsertPrivacyPolicyRequest = z.input<
   typeof UpsertPrivacyPolicySchema
 >;
+
+// FAQ: home page questions. Each row carries every site locale; English is
+// required, and Myanmar falls back to it when left blank.
+export const FAQ_LOCALES = ["en", "mm"] as const;
+export const FaqLocaleSchema = z.enum(FAQ_LOCALES);
+export type FaqLocale = z.infer<typeof FaqLocaleSchema>;
+
+export const FaqLocaleParamSchema = z.object({ locale: FaqLocaleSchema });
+
+const FaqBaseSchema = z.object({
+  questionEn: z.string().trim().min(1).max(300),
+  answerEn: z.string().trim().min(1).max(3000),
+  questionMm: z.string().trim().max(300).nullish(),
+  answerMm: z.string().trim().max(3000).nullish(),
+  isActive: z.boolean(),
+  sortOrder: z.number().int().min(0).max(9999),
+});
+
+// A translation is all or nothing: a question without its answer (or the
+// reverse) would show a half-English entry.
+const mmPaired = (v: { questionMm?: string | null; answerMm?: string | null }) =>
+  v.questionMm === undefined ||
+  v.answerMm === undefined ||
+  !v.questionMm === !v.answerMm;
+const mmPairedError = {
+  message: "Fill in both the Myanmar question and answer, or neither",
+  path: ["answerMm"],
+};
+
+export const CreateFaqSchema = FaqBaseSchema.extend({
+  isActive: FaqBaseSchema.shape.isActive.default(true),
+  sortOrder: FaqBaseSchema.shape.sortOrder.default(0),
+}).refine(mmPaired, mmPairedError);
+export type CreateFaqRequest = z.input<typeof CreateFaqSchema>;
+
+export const UpdateFaqSchema = FaqBaseSchema.partial().refine(
+  mmPaired,
+  mmPairedError,
+);
+export type UpdateFaqRequest = z.input<typeof UpdateFaqSchema>;

@@ -2,6 +2,8 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Public } from '../../auth/auth-public.decorator';
 import { BankAccountService } from '../../general/bank-account/bank-account.service';
+import { FaqLocaleParamDto } from '../../general/faq/dto/faq.dto';
+import { FaqService } from '../../general/faq/faq.service';
 import { FestiveGreetingService } from '../../general/festive-greeting/festive-greeting.service';
 import { FilterPublicHowItWorksVideoDto } from '../../general/how-it-works-video/dto/how-it-works-video.dto';
 import { HowItWorksVideoService } from '../../general/how-it-works-video/how-it-works-video.service';
@@ -18,6 +20,7 @@ export class ClientGeneralController {
     private readonly howItWorksVideoService: HowItWorksVideoService,
     private readonly festiveGreetingService: FestiveGreetingService,
     private readonly privacyPolicyService: PrivacyPolicyService,
+    private readonly faqService: FaqService,
   ) {}
 
   /** Active accounts shown at checkout for the transfer. */
@@ -55,5 +58,12 @@ export class ClientGeneralController {
   @Get('privacy-policy/:locale')
   findPrivacyPolicy(@Param() { locale }: PrivacyPolicyLocaleParamDto) {
     return this.privacyPolicyService.findPublished(locale);
+  }
+
+  /** Active home page FAQ for a site locale; empty when none are set. */
+  @Public()
+  @Get('faqs/:locale')
+  findFaqs(@Param() { locale }: FaqLocaleParamDto) {
+    return this.faqService.findActive(locale);
   }
 }

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { localizedAlternates, ogBase } from "@/app/[locale]/blogs/blogs.server";
+import {
+  getJson,
+  localizedAlternates,
+  ogBase,
+} from "@/app/[locale]/blogs/blogs.server";
 import {
   CONTACT_EMAIL,
   SITE_NAME,
@@ -8,6 +12,8 @@ import {
   SOCIAL_LINKS,
 } from "@/constants/site";
 import { routing } from "@/i18n/routing";
+import type { TFaqItem } from "@/app/[locale]/components/FaqSection/FaqSection";
+import { cache } from "react";
 
 /**
  * SEO for the home page: <head> metadata and schema.org JSON-LD. Copy lives
@@ -17,6 +23,16 @@ import { routing } from "@/i18n/routing";
  */
 
 export const homePath = (locale: string) => `/${locale}`;
+
+/**
+ * Home page FAQ: the active questions from Dashboard > General > FAQs for the
+ * locale; empty when none are set or the API is unreachable. Memoized per
+ * request so the section and the FAQPage JSON-LD always list the same Q&A.
+ */
+export const getHomeFaqs = cache(
+  async (locale: string): Promise<TFaqItem[]> =>
+    (await getJson<TFaqItem[]>(`faqs/${encodeURIComponent(locale)}`)) ?? [],
+);
 
 /** Generated 1200x630 share card, one per locale. */
 export const homeOgImagePath = (locale: string) =>
@@ -71,6 +87,7 @@ export const homeMetadata = async (locale: string): Promise<Metadata> => {
  */
 export const homeJsonLd = async (locale: string) => {
   const t = await getTranslations({ locale, namespace: "Home.Seo" });
+  const faqs = await getHomeFaqs(locale);
   const pageUrl = `${SITE_URL}${homePath(locale)}`;
   const orgId = `${SITE_URL}/#organization`;
   const websiteId = `${SITE_URL}/#website`;
@@ -134,6 +151,27 @@ export const homeJsonLd = async (locale: string) => {
           height: 630,
         },
       },
+      // Mirrors the FAQ section rendered on this page, question for question;
+      // left out with the section when no FAQs are set (FAQPage needs one).
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${pageUrl}#faq`,
+              url: pageUrl,
+              inLanguage: htmlLang(locale),
+              isPartOf: { "@id": `${pageUrl}#webpage` },
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 };

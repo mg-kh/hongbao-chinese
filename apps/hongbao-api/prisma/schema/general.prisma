@@ -88,3 +88,22 @@ model PrivacyPolicy {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+// Questions shown in the home page FAQ section (and its FAQPage JSON-LD).
+// One row per question holding every site locale: English is required and
+// Myanmar falls back to it when blank. When nothing is active the site shows
+// its built-in questions. Managed by ADMIN only.
+model Faq {
+  id         String   @id @default(uuid())
+  questionEn String
+  answerEn   String
+  questionMm String?
+  answerMm   String?
+  isActive   Boolean  @default(true)
+  // Lower comes first.
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}

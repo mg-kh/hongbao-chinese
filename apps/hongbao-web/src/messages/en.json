@@ -165,6 +165,14 @@
       "description": "Join thousands of learners mastering Mandarin with structured HSK courses, AI-powered tone coaching, and lessons that fit your schedule.",
       "start_with_basics": "Start with basics",
       "view_all_courses": "View all courses"
+    },
+    "Faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions about Hong Bao",
+      "subtitle": "Everything you might want to know before you start learning with us.",
+      "more_title": "Still curious?",
+      "more_body": "See step by step how courses, mock tests and flashcards work on Hong Bao.",
+      "more_link": "See how it works"
     }
   },
   "Footer": {
