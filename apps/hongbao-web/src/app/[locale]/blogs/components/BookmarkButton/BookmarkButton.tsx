@@ -45,7 +45,8 @@ const BookmarkButton: React.FC<Props> = ({ blog, variant = "icon" }) => {
           className={`absolute! top-3! right-3! z-10! flex! h-9! w-9! cursor-pointer! items-center! justify-center! rounded-full! border-0! bg-white/90! shadow-[0_4px_14px_-6px_rgba(0,0,0,0.35)]! backdrop-blur-sm! transition-[color,transform]! duration-200! hover:scale-105! dark:bg-black/60! ${
             saved
               ? "text-hongbao-red-600! dark:text-night-red!"
-              : "text-gray-700! hover:text-hongbao-red-600! dark:text-gray-200!"
+              : // gray-* is inverted in dark mode, so gray-900 reads as near-white there.
+                "text-gray-700! hover:text-hongbao-red-600! dark:text-gray-900! dark:hover:text-night-red!"
           }`}
         >
           {icon}
