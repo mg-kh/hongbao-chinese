@@ -1,6 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { FilterFlashcardQuery } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
+import {
+  PromotionPricingService,
+  toProductPromotion,
+} from '../../promotion/promotion-pricing.service';
 import { cardReviewSelect } from '../client-card-review/client-card-review.service';
 import { activeEnrollmentWhere } from '../../utils/enrollment';
 import { successResponse } from '../../utils/response';
@@ -44,7 +48,10 @@ const withReview = <T extends { reviews: R[] }, R>({
 
 @Injectable()
 export class ClientFlashcardService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly pricing: PromotionPricingService,
+  ) {}
 
   async findAll({ categoryId }: FilterFlashcardQuery = {}) {
     return withErrorHandling(async () => {
@@ -65,14 +72,22 @@ export class ClientFlashcardService {
   // come from my-flashcards once the user is enrolled.
   async findOne(id: string) {
     return withErrorHandling(async () => {
-      const res = await this.prisma.flashcard.findFirst({
-        where: { id, published: true },
-        select: flashcardSelect,
-      });
+      const [res, priceWithPromotions] = await Promise.all([
+        this.prisma.flashcard.findFirst({
+          where: { id, published: true },
+          select: flashcardSelect,
+        }),
+        this.pricing.cachedResolver(),
+      ]);
       if (!res) throw new NotFoundException('Flashcard not found');
       const { _count, ...flashcard } = res;
+      const promotion = priceWithPromotions([res]).get(res.id);
       return successResponse({
-        data: { ...flashcard, cardCount: _count.cards },
+        data: {
+          ...flashcard,
+          cardCount: _count.cards,
+          promotion: toProductPromotion(promotion),
+        },
       });
     });
   }

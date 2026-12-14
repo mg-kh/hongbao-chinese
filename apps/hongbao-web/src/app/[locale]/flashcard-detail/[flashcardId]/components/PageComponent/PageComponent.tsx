@@ -156,6 +156,7 @@ const PageComponent = () => {
               price={price}
               perTime={1}
               isFree={isFree}
+              promotion={flashcardDetail.promotion}
               lifetime
               includedItems={includedItems}
               inCart={inCart}
@@ -221,6 +222,7 @@ const PageComponent = () => {
           price={price}
           perTime={1}
           isFree={isFree}
+          promotion={flashcardDetail.promotion}
           lifetime
           onBuyNow={handleBuyNow}
         />

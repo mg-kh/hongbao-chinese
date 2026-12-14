@@ -1,11 +1,15 @@
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
+import FlashSaleCountdown from "@/components/FlashSaleCountdown/FlashSaleCountdown";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
+import useContainer from "@/components/DetailPurchaseCard/useContainer";
 import { Badge, Button, Divider, Text } from "@mantine/core";
 import {
+  IconBolt,
   IconCheck,
   IconShoppingBagCheck,
   IconShoppingBagPlus,
 } from "@tabler/icons-react";
+import { PromotionType, type ProductPromotion } from "@repo/shared";
 import { useTranslations } from "next-intl";
 import React from "react";
 
@@ -19,6 +23,8 @@ interface Props {
   lifetime?: boolean;
   /** Percentage off. */
   discount?: number;
+  /** Live promotion: its sale price replaces `price` (the list price). */
+  promotion?: ProductPromotion | null;
   includedItems?: string[];
   inCart: boolean;
   onBuyNow: () => void;
@@ -33,12 +39,21 @@ const DetailPurchaseCard: React.FC<Props> = ({
   isFree,
   lifetime,
   discount = 0,
+  promotion,
   includedItems = [],
   inCart,
   onBuyNow,
   onToggleCart,
 }) => {
   const t = useTranslations("Shared.DetailPurchaseCard");
+  const { handlePromotionEnd } = useContainer();
+  const onSale = !isFree && !!promotion && promotion.salePrice < price;
+  // "-N%" only for percent-off promotions; an amount off shows no tag.
+  const pct = onSale
+    ? promotion.discountType === PromotionType.PERCENTAGE
+      ? promotion.discountValue
+      : 0
+    : discount;
 
   return (
     <div className="overflow-hidden! rounded-[24px]! bg-surface! shadow-[0_24px_48px_-24px_rgba(122,20,30,0.35)]! ring-1! ring-gray-200!">
@@ -48,17 +63,47 @@ const DetailPurchaseCard: React.FC<Props> = ({
         className={`flex! flex-col! gap-5! px-5! pb-6! sm:px-6! ${media ? "pt-3!" : "pt-6!"}`}
       >
         <div className="flex! flex-col! gap-2!">
-          {!isFree && discount > 0 && (
+          {!isFree && pct > 0 && (
             <Badge
               size="md"
               variant="light"
               color="hongbao-red"
               className="w-fit!"
             >
-              {t("percent_off", { pct: discount })}
+              {t("percent_off", { pct })}
             </Badge>
           )}
-          <PriceText data={{ price, perTime, isFree, lifetime }} />
+          {onSale && (
+            <Text size="xs" fw={600} c="hongbao-red">
+              {promotion.name}
+            </Text>
+          )}
+          {onSale && promotion.endsAt && (
+            <div
+              role="group"
+              aria-label={t("sale_ends_in")}
+              className="flex! flex-wrap! items-center! justify-between! gap-2! rounded-xl! bg-gradient-to-r! from-hongbao-red-50! to-hongbao-gold-50! px-3! py-2.5! ring-1! ring-hongbao-red-100! dark:from-night-red/10! dark:to-night-red/5! dark:ring-night-red/25!"
+            >
+              <span className="inline-flex! items-center! gap-1.5! text-xs! font-bold! text-hongbao-red-600! dark:text-night-red!">
+                <IconBolt size={14} fill="currentColor" />
+                {t("sale_ends_in")}
+              </span>
+              <FlashSaleCountdown
+                target={promotion.endsAt}
+                onEnd={handlePromotionEnd}
+                size="md"
+              />
+            </div>
+          )}
+          <PriceText
+            data={{
+              price: onSale ? promotion.salePrice : price,
+              originalPrice: onSale ? price : undefined,
+              perTime,
+              isFree,
+              lifetime,
+            }}
+          />
         </div>
 
         <div className="flex! flex-col! gap-2.5!">

@@ -4,7 +4,7 @@ import {
 } from "@/types/purchase-order.type";
 import { durationLabel } from "@/utils/purchaseOrder";
 import { Text } from "@mantine/core";
-import { TicketIcon } from "@phosphor-icons/react";
+import { SealPercentIcon, TicketIcon } from "@phosphor-icons/react";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -22,6 +22,8 @@ interface Props {
   coupon?: { code: string };
   /** Line total after the coupon; set only when a coupon reduced it. */
   netTotal?: string;
+  /** Promotion live at checkout, with the line's list price before it. */
+  promotion?: { name: string; listTotal: string };
 }
 
 /** One order line on the purchase detail page. */
@@ -32,6 +34,7 @@ const PurchaseItemRow: React.FC<Props> = ({
   unitBreakdown,
   coupon,
   netTotal,
+  promotion,
 }) => {
   const isMock = item.type === "mock-test";
   const isFlashcard = item.type === "flashcard";
@@ -82,6 +85,15 @@ const PurchaseItemRow: React.FC<Props> = ({
               </Text>
             )}
           </div>
+          {promotion && (
+            <div className="flex items-center gap-1 text-hongbao-red-600 dark:text-night-red">
+              <SealPercentIcon size={12} weight="fill" className="shrink-0!" />
+              <Text size="xs" fw={600} c="inherit">
+                Promotion{" "}
+                <span className="font-semibold">{promotion.name}</span>
+              </Text>
+            </div>
+          )}
           {coupon && (
             <div className="flex items-center gap-1 text-[var(--hb-accent-text)]">
               <TicketIcon size={12} weight="fill" className="shrink-0!" />
@@ -94,6 +106,12 @@ const PurchaseItemRow: React.FC<Props> = ({
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end">
+        {/* What the line would have cost without the promotion. */}
+        {promotion && (
+          <Text size="xs" c="gray.5" td="line-through">
+            {promotion.listTotal}
+          </Text>
+        )}
         <Text size="sm" fw={700} c="gray.8">
           {netTotal ?? lineTotal}
         </Text>

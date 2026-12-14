@@ -4,7 +4,7 @@ import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/c
 import { TPurchase } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/types/purchases.type";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { Group, Text, Tooltip } from "@mantine/core";
-import { TicketIcon } from "@phosphor-icons/react";
+import { SealPercentIcon, TicketIcon } from "@phosphor-icons/react";
 
 interface Props {
   rows: TPurchase[];
@@ -33,6 +33,7 @@ const PurchaseOrderList: React.FC<Props> = ({
     formatOrderedAt,
     formatOrderedAgo,
     getCouponCodes,
+    getPromotionNames,
   } = useContainer();
 
   const columns = [
@@ -41,6 +42,7 @@ const PurchaseOrderList: React.FC<Props> = ({
       header: "Order No",
       element: (p: TPurchase) => {
         const couponCodes = getCouponCodes(p);
+        const promotionNames = getPromotionNames(p);
         return (
           <Group gap={6} wrap="nowrap">
             <Text
@@ -50,6 +52,20 @@ const PurchaseOrderList: React.FC<Props> = ({
             >
               {p.orderNo}
             </Text>
+            {promotionNames.length > 0 && (
+              <Tooltip
+                label={`Promotion: ${promotionNames.join(", ")}`}
+                withArrow
+                withinPortal
+              >
+                <span
+                  aria-label={`Promotion applied: ${promotionNames.join(", ")}`}
+                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-hongbao-red-50 p-1 text-hongbao-red-600 dark:text-night-red"
+                >
+                  <SealPercentIcon size={14} weight="fill" />
+                </span>
+              </Tooltip>
+            )}
             {couponCodes.length > 0 && (
               <Tooltip
                 label={`Coupon: ${couponCodes.join(", ")}`}

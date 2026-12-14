@@ -6,6 +6,7 @@ import {
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
 import useCart from "@/hooks/useCart";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { Link } from "@/i18n/navigation";
 import { Badge, Box, Divider, Image, Paper, Stack, Text } from "@mantine/core";
 import { useMounted } from "@mantine/hooks";
@@ -183,7 +184,8 @@ const PricingCard: React.FC<Props> = ({ data, accent = "red" }) => {
             {/* `price` is already per month (or the one-off lifetime price). */}
             <PriceText
               data={{
-                price: data.price,
+                price: getUnitPrice(data),
+                originalPrice: data.price,
                 perTime: 1,
                 isFree: !!data.isFree,
                 lifetime: data.lifetime,

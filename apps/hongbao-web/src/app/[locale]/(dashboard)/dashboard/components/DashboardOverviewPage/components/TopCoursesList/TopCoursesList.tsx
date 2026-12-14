@@ -88,7 +88,7 @@ const TopCoursesList: React.FC<Props> = ({ data = [], isLoading }) => {
                         {course.title}
                       </Text>
                       <Text size="sm" c="dimmed" fw={500} className="shrink-0">
-                        {course.enrollments.toLocaleString()} students
+                        {course.enrollments.toLocaleString("en-US")} students
                       </Text>
                     </Group>
                     <Progress

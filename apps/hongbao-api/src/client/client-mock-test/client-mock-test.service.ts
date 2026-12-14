@@ -11,6 +11,10 @@ import {
 import { sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
+  PromotionPricingService,
+  toProductPromotion,
+} from '../../promotion/promotion-pricing.service';
+import {
   enrollmentUniqueWhere,
   isEnrollmentActive,
 } from '../../utils/enrollment';
@@ -31,7 +35,10 @@ const accessDenied = (
 
 @Injectable()
 export class ClientMockTestService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly pricing: PromotionPricingService,
+  ) {}
 
   async getAllMockTests(categoryId?: string) {
     return withErrorHandling(async () => {
@@ -72,36 +79,44 @@ export class ClientMockTestService {
    */
   async getMockTestDetail(id: string) {
     return withErrorHandling(async () => {
-      const mockTest = await this.prisma.mockTest.findFirst({
-        where: { id, published: true },
-        select: {
-          ...selectFromResponse([
-            'id',
-            'title',
-            'description',
-            'imageUrl',
-            'price',
-            'perTime',
-          ]),
-          category: { select: { id: true, name: true } },
-          quizzes: {
-            orderBy: { quiz: { createdAt: 'asc' } },
-            select: {
-              quiz: {
-                select: {
-                  id: true,
-                  title: true,
-                  description: true,
-                  _count: { select: { questions: true } },
+      const [mockTest, priceWithPromotions] = await Promise.all([
+        this.prisma.mockTest.findFirst({
+          where: { id, published: true },
+          select: {
+            ...selectFromResponse([
+              'id',
+              'title',
+              'description',
+              'imageUrl',
+              'price',
+              'perTime',
+            ]),
+            category: { select: { id: true, name: true } },
+            quizzes: {
+              orderBy: { quiz: { createdAt: 'asc' } },
+              select: {
+                quiz: {
+                  select: {
+                    id: true,
+                    title: true,
+                    description: true,
+                    _count: { select: { questions: true } },
+                  },
                 },
               },
             },
           },
-        },
-      });
+        }),
+        this.pricing.cachedResolver(),
+      ]);
       if (!mockTest) throw new NotFoundException('Mock test not found');
 
       const { quizzes: links, ...rest } = mockTest;
+      // `selectFromResponse` erases the field types; price is selected.
+      const { price } = mockTest as { price?: number | null };
+      const promotion = priceWithPromotions([{ id, price: price ?? 0 }]).get(
+        id,
+      );
       const data = {
         ...rest,
         quizzes: links.map(({ quiz: { id, title, description } }) => ({
@@ -111,6 +126,7 @@ export class ClientMockTestService {
         })),
         // Shown as the item's test count once it's in the cart.
         questionCount: sumBy(links, ({ quiz }) => quiz._count.questions),
+        promotion: toProductPromotion(promotion),
       };
       return successResponse({ data });
     });

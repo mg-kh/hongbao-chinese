@@ -38,10 +38,10 @@ const SortMenu: React.FC<Props> = ({ sort, setSort }) => {
           className="flex! items-center! gap-1.5! rounded-full! bg-surface! px-3! py-1.5! text-xs! ring-1! ring-gray-200! transition-colors! duration-150! hover:ring-hongbao-red-200! data-expanded:ring-hongbao-red-300!"
         >
           <ArrowsDownUpIcon size={14} className="text-gray-400!" />
-          <span className="hidden! text-gray-500! sm:inline!">{t("sort_by_colon")}</span>
-          <span className="font-semibold! text-gray-900!">
-            {currentLabel}
+          <span className="hidden! text-gray-500! sm:inline!">
+            {t("sort_by_colon")}
           </span>
+          <span className="font-semibold! text-gray-900!">{currentLabel}</span>
           <CaretDownIcon size={12} weight="bold" className="text-gray-400!" />
         </UnstyledButton>
       </Menu.Target>

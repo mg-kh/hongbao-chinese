@@ -1,6 +1,7 @@
 "use client";
 
 import useCart, { LOCK_ERROR_KEY } from "@/hooks/useCart";
+import useCartPriceSync from "@/hooks/useCartPriceSync";
 import { showErrorNoti } from "@/utils/notifications-helper";
 import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "@/i18n/navigation";
@@ -10,6 +11,7 @@ import { useState } from "react";
 
 const useContainer = () => {
   const cart = useCart();
+  useCartPriceSync();
   const mounted = useMounted();
   const router = useRouter();
   const [agreedToTerms, setAgreedToTerms] = useState(false);

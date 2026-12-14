@@ -1,19 +1,20 @@
 // A flashcard deck: a sellable group of cards (Flashcard 1 -> N Card).
 model Flashcard {
-  id            String            @id @default(uuid())
-  name          String
-  description   String?
-  imageUrl      String?
-  price         Int               @default(0)
-  published     Boolean           @default(false)
-  categoryId    String
-  createdAt     DateTime          @default(now())
-  updatedAt     DateTime          @updatedAt
-  category      Category          @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  cards         Card[]
-  enrollments   Enrollment[]
-  purchaseItems PurchaseItem[]
-  coupons       CouponFlashcard[]
+  id             String            @id @default(uuid())
+  name           String
+  description    String?
+  imageUrl       String?
+  price          Int               @default(0)
+  published      Boolean           @default(false)
+  categoryId     String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  category       Category          @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  cards          Card[]
+  enrollments    Enrollment[]
+  purchaseItems  PurchaseItem[]
+  coupons        CouponFlashcard[]
+  promotionItems PromotionItem[]
 
   @@index([categoryId])
 }

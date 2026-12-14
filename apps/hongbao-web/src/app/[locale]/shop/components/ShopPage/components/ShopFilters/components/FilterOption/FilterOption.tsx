@@ -8,6 +8,8 @@ interface Props {
   /** `radio` for single-choice groups, `checkbox` for toggles. */
   shape: "radio" | "checkbox";
   icon?: React.ElementType;
+  /** Number of matching products, shown on the right. */
+  count?: number;
   children: React.ReactNode;
 }
 
@@ -17,6 +19,7 @@ const FilterOption: React.FC<Props> = ({
   onClick,
   shape,
   icon: Icon,
+  count,
   children,
 }) => {
   const Indicator = shape === "radio" ? Radio.Indicator : Checkbox.Indicator;
@@ -43,7 +46,11 @@ const FilterOption: React.FC<Props> = ({
         <Icon
           size={16}
           weight={active ? "fill" : "regular"}
-          className={active ? "text-hongbao-red-600! dark:text-night-red!" : "text-gray-400!"}
+          className={
+            active
+              ? "text-hongbao-red-600! dark:text-night-red!"
+              : "text-gray-400!"
+          }
         />
       )}
 
@@ -56,6 +63,18 @@ const FilterOption: React.FC<Props> = ({
       >
         {children}
       </span>
+
+      {count !== undefined && (
+        <span
+          className={`shrink-0! text-xs! tabular-nums! ${
+            active
+              ? "font-semibold! text-hongbao-red-600! dark:text-night-red!"
+              : "text-gray-400!"
+          }`}
+        >
+          {count}
+        </span>
+      )}
     </button>
   );
 };

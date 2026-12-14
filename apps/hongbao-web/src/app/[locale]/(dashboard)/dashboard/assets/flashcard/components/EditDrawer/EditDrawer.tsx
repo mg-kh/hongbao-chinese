@@ -59,6 +59,7 @@ const EditDrawer = () => {
             <CustomNumberInput
               control={form.control}
               name="price"
+              thousandSeparator=","
               label="Price"
               min={0}
               allowDecimal={false}

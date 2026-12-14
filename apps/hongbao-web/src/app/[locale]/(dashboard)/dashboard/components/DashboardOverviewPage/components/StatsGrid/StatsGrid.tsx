@@ -29,7 +29,7 @@ const StatsGrid: React.FC<Props> = ({ overview, isLoading }) => {
     <SimpleGrid cols={{ base: 1, xs: 2, lg: 4 }} spacing="md">
       <StatCard
         label="Total Students"
-        value={(stats?.totalStudents.value ?? 0).toLocaleString()}
+        value={(stats?.totalStudents.value ?? 0).toLocaleString("en-US")}
         deltaPct={stats?.totalStudents.deltaPct ?? 0}
         caption={`Growth over the ${period}`}
         icon={IconUsers}
@@ -39,7 +39,7 @@ const StatsGrid: React.FC<Props> = ({ overview, isLoading }) => {
       />
       <StatCard
         label="Published Courses"
-        value={(stats?.activeCourses.value ?? 0).toLocaleString()}
+        value={(stats?.activeCourses.value ?? 0).toLocaleString("en-US")}
         deltaPct={stats?.activeCourses.deltaPct ?? 0}
         caption={`Growth over the ${period}`}
         icon={IconBooks}
@@ -63,7 +63,7 @@ const StatsGrid: React.FC<Props> = ({ overview, isLoading }) => {
       />
       <StatCard
         label="Pending Purchases"
-        value={(stats?.pendingPurchases.value ?? 0).toLocaleString()}
+        value={(stats?.pendingPurchases.value ?? 0).toLocaleString("en-US")}
         deltaPct={0}
         caption={
           stats?.pendingPurchases.value

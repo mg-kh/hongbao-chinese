@@ -430,8 +430,10 @@
       "hide": "ဖျောက်မည်",
       "details": "အသေးစိတ်",
       "subtotal": "ပစ္စည်းတန်ဖိုး",
-      "discount": "လျှော့စျေး",
-      "coupon": "ကူပွန် {code}"
+      "coupon": "ကူပွန် {code}",
+      "promotion": "ပရိုမိုးရှင်း — {name}",
+      "promotion_discount": "ပရိုမိုးရှင်း လျှော့စျေး",
+      "coupon_discount": "ကူပွန် လျှော့စျေး"
     },
     "HanziPractice": {
       "mode_watch": "ကြည့်မည်",
@@ -455,7 +457,8 @@
       "add_to_cart": "ခြင်းထဲထည့်မည်",
       "in_cart": "ခြင်းထဲတွင်ရှိသည်",
       "whats_included": "ပါဝင်သည်များ",
-      "percent_off": "{pct}% လျှော့စျေး"
+      "percent_off": "{pct}% လျှော့စျေး",
+      "sale_ends_in": "လျှော့စျေး ပြီးဆုံးရန်"
     },
     "MobilePurchaseBar": {
       "buy_now": "ယခု ဝယ်ယူမည်"
@@ -546,13 +549,18 @@
       "add_aria": "{title} ကို ခြင်းထဲ ထည့်မည်",
       "remove_aria": "{title} ကို ခြင်းထဲမှ ထုတ်မည်",
       "awaiting_approval": "အတည်ပြုချက် စောင့်ဆိုင်းနေသည်",
-      "owned": "ဝယ်ယူပြီး"
+      "owned": "ဝယ်ယူပြီး",
+      "save": "{amount} ကျပ် သက်သာ",
+      "tests": "{count, plural, one {စာမေးပွဲ # ခု} other {စာမေးပွဲ # ခု}}",
+      "teaser_price": "အထူးစျေး — {price} ကျပ်",
+      "teaser_starts": "{date} တွင် စတင်မည်"
     },
     "ResultsToolbar": {
       "results": "{count, plural, one {ရလဒ် # ခု} other {ရလဒ် # ခု}}",
       "filters": "စစ်ထုတ်ရန်",
       "remove_filter": "{label} ကို ဖယ်ရှားမည်",
-      "clear_all": "အားလုံး ရှင်းမည်"
+      "clear_all": "အားလုံး ရှင်းမည်",
+      "on_sale_chip": "လျှော့စျေးရှိသော"
     },
     "SortMenu": {
       "aria": "ပစ္စည်းများကို စီရန်၊ လက်ရှိ — {current}",
@@ -562,7 +570,10 @@
         "relevance": "အကြံပြုချက်",
         "top_sales": "အရောင်းရဆုံး",
         "price_low": "စျေးနှုန်း — နည်းမှ များ",
-        "price_high": "စျေးနှုန်း — များမှ နည်း"
+        "price_high": "စျေးနှုန်း — များမှ နည်း",
+        "savings": "အသက်သာဆုံး",
+        "newest": "အသစ်ဆုံး",
+        "rating": "အဆင့်သတ်မှတ်ချက် အမြင့်ဆုံး"
       }
     },
     "Filters": {
@@ -573,7 +584,20 @@
       "product_type": "ပစ္စည်းအမျိုးအစား",
       "hsk_level": "HSK အဆင့်",
       "all_levels": "အဆင့်အားလုံး",
-      "level": "အဆင့်"
+      "level": "အဆင့်",
+      "deals": "အထူးလျှော့စျေး",
+      "on_sale": "လျှော့စျေးရှိသော"
+    },
+    "FlashSale": {
+      "title": "Flash Sale",
+      "ends_in": "ပြီးဆုံးရန်",
+      "starts_in": "စတင်ရန်",
+      "days": "{count} ရက်",
+      "shop_all_deals": "လျှော့စျေးအားလုံး ကြည့်မည်",
+      "upcoming": "မကြာမီ"
+    },
+    "LoadMore": {
+      "load_more": "နောက်ထပ် {count} ခု ပြမည်"
     }
   },
   "Cart": {
@@ -719,6 +743,7 @@
   "CourseDetail": {
     "PageComponent": {
       "home": "ပင်မစာမျက်နှာ",
+      "shop": "ဈေးဆိုင်",
       "video": "ဗီဒီယို",
       "quiz": "ဉာဏ်စမ်း",
       "lessons": "{count, plural, one {သင်ခန်းစာ # ခု} other {သင်ခန်းစာ # ခု}}",

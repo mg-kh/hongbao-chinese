@@ -86,6 +86,7 @@ const PageComponent = () => {
               price={price}
               perTime={perTime}
               isFree={isFree}
+              promotion={mockTestDetail.promotion}
               includedItems={includedItems}
               inCart={inCart}
               onBuyNow={handleBuyNow}
@@ -132,6 +133,7 @@ const PageComponent = () => {
           price={price}
           perTime={perTime}
           isFree={isFree}
+          promotion={mockTestDetail.promotion}
           onBuyNow={handleBuyNow}
         />
       </div>

@@ -7,7 +7,10 @@ import { Badge, Button, Modal, Progress, Select, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconDownload, IconFileTypeCsv, IconUpload } from "@tabler/icons-react";
 import React from "react";
-import useContainer, { TImportRow, TImportStatus } from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/ImportCsvModal/useContainer";
+import useContainer, {
+  TImportRow,
+  TImportStatus,
+} from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/ImportCsvModal/useContainer";
 
 interface Props {
   opened: boolean;

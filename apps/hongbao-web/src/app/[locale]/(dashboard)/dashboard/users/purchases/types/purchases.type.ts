@@ -16,6 +16,11 @@ export type TPurchaseItem = {
   couponCode: string | null;
   /** Amount the coupon took off `price`. */
   couponDiscount: number;
+  /** Promotion live at checkout (name snapshot); `price` is already the promo price. */
+  promotionId: string | null;
+  promotionName: string | null;
+  /** What the promotion took off the list price of this line. */
+  promotionDiscount: number;
   createdAt: string;
   course: { id?: string; title: string } | null;
   mockTest: { id?: string; title: string } | null;

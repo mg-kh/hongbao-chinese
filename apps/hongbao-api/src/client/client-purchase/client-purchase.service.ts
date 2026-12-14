@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { PromotionPricingService } from '../../promotion/promotion-pricing.service';
 import { R2Service } from '../../r2/r2.service';
 import { type EnrollmentStatus, type OrderStatus } from '@repo/shared';
 import {
@@ -87,6 +88,7 @@ export class ClientPurchaseService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly r2: R2Service,
+    private readonly pricing: PromotionPricingService,
   ) {}
 
   async createPurchase(
@@ -117,13 +119,35 @@ export class ClientPurchaseService {
 
       const purchaseItems: Prisma.PurchaseItemCreateManyPurchaseInput[] = [];
 
-      for (const { productType, productId, months, promoCode } of items) {
-        const product = await this.findPublishedProduct(productType, productId);
-        if (!product) {
-          throw new NotFoundException(
-            `${productLabel[productType]} ${productId} not found`,
+      const products = await Promise.all(
+        items.map(async ({ productType, productId }) => {
+          const product = await this.findPublishedProduct(
+            productType,
+            productId,
           );
-        }
+          if (!product) {
+            throw new NotFoundException(
+              `${productLabel[productType]} ${productId} not found`,
+            );
+          }
+          return product;
+        }),
+      );
+      // Priced from the database, not the storefront cache: the order must
+      // reflect the promotions live right now.
+      const promotions = await this.pricing.resolveFresh(
+        items.map(({ productId }, i) => ({
+          id: productId,
+          price: products[i].price,
+        })),
+      );
+
+      for (const [
+        i,
+        { productType, productId, months, promoCode },
+      ] of items.entries()) {
+        const product = products[i];
+        const promotion = promotions.get(productId);
 
         const productWhere = {
           [ProductType.COURSE]: { courseId: productId },
@@ -134,7 +158,12 @@ export class ClientPurchaseService {
         // Name/price/duration are snapshotted. The shop sells timed products
         // by the month (price covers `perTime` months), so the line reflects
         // the months the buyer chose, not the product's base period.
-        const { price, durationDays } = toLineSnapshot(product, months);
+        // A live promotion swaps in its sale price before the months are
+        // applied, so it scales with the chosen duration like the list price.
+        const listLine = toLineSnapshot(product, months);
+        const { price, durationDays } = promotion
+          ? toLineSnapshot({ ...product, price: promotion.salePrice }, months)
+          : listLine;
         const coupon = promoCode
           ? await this.findAppliedCoupon(userId, productWhere, promoCode, price)
           : null;
@@ -143,6 +172,11 @@ export class ClientPurchaseService {
           productName: product.title,
           price,
           durationDays,
+          ...(promotion && {
+            promotionId: promotion.id,
+            promotionName: promotion.name,
+            promotionDiscount: Math.max(listLine.price - price, 0),
+          }),
           ...(coupon && {
             couponCode: coupon.code,
             couponDiscount: coupon.discount,

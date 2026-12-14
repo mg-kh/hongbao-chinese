@@ -1,4 +1,5 @@
 import { TShopProduct } from "@/app/[locale]/shop/types/shop.type";
+import { promotionFields } from "@/app/[locale]/shop/utils/productPricing";
 import useFlashcardDetail from "@/hooks/global-data-fetching/useFlashcardDetail";
 import useCart from "@/hooks/useCart";
 import { useRouter } from "@/i18n/navigation";
@@ -27,7 +28,7 @@ const useContainer = () => {
       level: flashcardDetail.category?.name ?? "",
       // Decks are a one-off purchase: the full price, lifetime access.
       price,
-      discount: 0,
+      ...promotionFields(price, null, flashcardDetail.promotion),
       isFree: price === 0,
       cardCount: flashcardDetail.cardCount,
       lifetime: true,

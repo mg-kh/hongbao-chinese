@@ -43,6 +43,14 @@ export const toPurchaseCardOrder = (p: TRawPurchase): TPurchaseCardOrder => {
     durationDays: i.durationDays,
     quantity: i.quantity,
     lineTotal: i.price * i.quantity,
+    promotion:
+      i.promotionName || (i.promotionDiscount ?? 0) > 0
+        ? {
+            // The name is a snapshot, so it survives the promotion's deletion.
+            name: i.promotionName || "Promotion",
+            discount: (i.promotionDiscount ?? 0) * i.quantity,
+          }
+        : null,
     coupon: i.couponCode
       ? { code: i.couponCode, discount: i.couponDiscount ?? 0 }
       : null,

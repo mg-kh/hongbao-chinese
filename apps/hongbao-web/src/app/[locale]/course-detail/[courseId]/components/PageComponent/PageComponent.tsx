@@ -32,6 +32,7 @@ const PageComponent = () => {
           <CustomBreadCrumb
             links={[
               { label: t("home"), href: "/", isActive: true },
+              { label: t("shop"), href: "/shop?type=course", isActive: true },
               {
                 label: courseDetail?.title || "",
                 href: "",
@@ -90,6 +91,7 @@ const PageComponent = () => {
             price={courseDetail?.price || 0}
             perTime={courseDetail?.perTime || 2}
             isFree={courseDetail?.isFree || false}
+            promotion={courseDetail?.promotion}
             onBuyNow={handleBuyNow}
           />
         </div>

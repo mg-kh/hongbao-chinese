@@ -1,28 +1,28 @@
 model Purchase {
-  id            String         @id @default(cuid())
-  userId        String
-  orderNo       String         @unique
-  status        PurchaseStatus @default(PENDING)
-  totalAmount   Int
-  currency      String         @default("MMK")
+  id                   String         @id @default(cuid())
+  userId               String
+  orderNo              String         @unique
+  status               PurchaseStatus @default(PENDING)
+  totalAmount          Int
+  currency             String         @default("MMK")
   // Bank account chosen at checkout; SET NULL if the account is deleted.
-  bankAccountId String?
+  bankAccountId        String?
   // Snapshot of that account's bankName at checkout, for display only - it
   // survives account renames / deletion. Filter on bankAccountId, not this.
-  paymentType   String?
-  transactionNo String?        @unique
+  paymentType          String?
+  transactionNo        String?        @unique
   // Public R2 URL of the payment slip uploaded at checkout. Required for new
   // orders; nullable only because older orders predate it.
   paymentScreenshotUrl String?
-  createdAt     DateTime       @default(now())
-  paidAt        DateTime?
+  createdAt            DateTime       @default(now())
+  paidAt               DateTime?
   // Set when an admin rejects a PENDING order (status -> CANCELLED).
-  rejectReason  String?
-  updatedAt     DateTime       @updatedAt
+  rejectReason         String?
+  updatedAt            DateTime       @updatedAt
   // Restrict: payment history must survive user deletion attempts
-  user          User           @relation(fields: [userId], references: [id], onDelete: Restrict)
-  bankAccount   BankAccount?   @relation(fields: [bankAccountId], references: [id], onDelete: SetNull)
-  items         PurchaseItem[]
+  user                 User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  bankAccount          BankAccount?   @relation(fields: [bankAccountId], references: [id], onDelete: SetNull)
+  items                PurchaseItem[]
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
@@ -48,9 +48,16 @@ model PurchaseItem {
   couponCode         String?
   couponDiscount     Int               @default(0)
   couponRedemptionId String?           @unique
+  // Promotion live at checkout. `price` is already the promotional line price;
+  // `promotionDiscount` is what the promotion took off the list price. Name
+  // and amount are snapshots so history survives the promotion's deletion.
+  promotionId        String?
+  promotionName      String?
+  promotionDiscount  Int               @default(0)
   createdAt          DateTime          @default(now())
   purchase           Purchase          @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
   couponRedemption   CouponRedemption? @relation(fields: [couponRedemptionId], references: [id], onDelete: SetNull)
+  promotion          Promotion?        @relation(fields: [promotionId], references: [id], onDelete: SetNull)
   course             Course?           @relation(fields: [courseId], references: [id], onDelete: SetNull)
   mockTest           MockTest?         @relation(fields: [mockTestId], references: [id], onDelete: SetNull)
   flashcard          Flashcard?        @relation(fields: [flashcardId], references: [id], onDelete: SetNull)
@@ -59,6 +66,7 @@ model PurchaseItem {
   @@index([courseId])
   @@index([mockTestId])
   @@index([flashcardId])
+  @@index([promotionId])
 }
 
 // Exactly one product FK is enforced by a CHECK constraint (see migration).

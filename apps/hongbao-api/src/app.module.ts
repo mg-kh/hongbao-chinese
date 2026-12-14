@@ -28,6 +28,7 @@ import { RolesGuard } from './role/role.guard';
 import { VideoModule } from './video/video.module';
 import { ClientLearningProgressModule } from './client/client-learning-progress/client-learning-progress.module';
 import { CouponModule } from './coupon/coupon.module';
+import { PromotionModule } from './promotion/promotion.module';
 import { ClientCouponModule } from './client/client-coupon/client-coupon.module';
 import { CategoryModule } from './category/category.module';
 import { CardModule } from './card/card.module';
@@ -104,6 +105,7 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
     R2Module,
     NotificationsModule,
     CouponModule,
+    PromotionModule,
     ClientCouponModule,
     CategoryModule,
     CardModule,

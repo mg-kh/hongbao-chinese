@@ -210,6 +210,7 @@ Table Course {
   user User [not null]
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
+  promotionItems PromotionItem [not null]
   quizzes CourseQuiz [not null]
   lessons Lesson [not null]
   videos Video [not null]
@@ -259,6 +260,7 @@ Table Flashcard {
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
   coupons CouponFlashcard [not null]
+  promotionItems PromotionItem [not null]
 }
 
 Table BankAccount {
@@ -349,6 +351,7 @@ Table MockTest {
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
   coupons CouponMockTest [not null]
+  promotionItems PromotionItem [not null]
 }
 
 Table MockTestQuiz {
@@ -375,6 +378,40 @@ Table UserProgress {
 
   indexes {
     (userId, entityType, entityId) [unique]
+  }
+}
+
+Table Promotion {
+  id String [pk]
+  name String [not null]
+  description String
+  discountType PromotionType [not null, default: 'PERCENTAGE']
+  discountValue Int [not null, note: 'PERCENTAGE: percent off (1-99). AMOUNT_OFF: MMK taken off the list price.']
+  isActive Boolean [not null, default: true]
+  startsAt DateTime
+  endsAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  items PromotionItem [not null]
+  purchaseItems PurchaseItem [not null]
+}
+
+Table PromotionItem {
+  id String [pk]
+  promotionId String [not null]
+  courseId String
+  mockTestId String
+  flashcardId String
+  createdAt DateTime [default: `now()`, not null]
+  promotion Promotion [not null]
+  course Course
+  mockTest MockTest
+  flashcard Flashcard
+
+  indexes {
+    (promotionId, courseId) [unique]
+    (promotionId, mockTestId) [unique]
+    (promotionId, flashcardId) [unique]
   }
 }
 
@@ -411,9 +448,13 @@ Table PurchaseItem {
   couponCode String
   couponDiscount Int [not null, default: 0]
   couponRedemptionId String [unique]
+  promotionId String
+  promotionName String
+  promotionDiscount Int [not null, default: 0]
   createdAt DateTime [default: `now()`, not null]
   purchase Purchase [not null]
   couponRedemption CouponRedemption
+  promotion Promotion
   course Course
   mockTest MockTest
   flashcard Flashcard
@@ -598,6 +639,11 @@ Enum ProgressStatus {
   COMPLETED
 }
 
+Enum PromotionType {
+  PERCENTAGE
+  AMOUNT_OFF
+}
+
 Enum PurchaseStatus {
   PENDING
   APPROVED
@@ -681,6 +727,14 @@ Ref: MockTestQuiz.quizId - Quiz.id [delete: Cascade]
 
 Ref: UserProgress.userId > User.id [delete: Cascade]
 
+Ref: PromotionItem.promotionId > Promotion.id [delete: Cascade]
+
+Ref: PromotionItem.courseId > Course.id [delete: Cascade]
+
+Ref: PromotionItem.mockTestId > MockTest.id [delete: Cascade]
+
+Ref: PromotionItem.flashcardId > Flashcard.id [delete: Cascade]
+
 Ref: Purchase.userId > User.id [delete: Restrict]
 
 Ref: Purchase.bankAccountId > BankAccount.id [delete: Set Null]
@@ -688,6 +742,8 @@ Ref: Purchase.bankAccountId > BankAccount.id [delete: Set Null]
 Ref: PurchaseItem.purchaseId > Purchase.id [delete: Cascade]
 
 Ref: PurchaseItem.couponRedemptionId - CouponRedemption.id [delete: Set Null]
+
+Ref: PurchaseItem.promotionId > Promotion.id [delete: Set Null]
 
 Ref: PurchaseItem.courseId > Course.id [delete: Set Null]
 

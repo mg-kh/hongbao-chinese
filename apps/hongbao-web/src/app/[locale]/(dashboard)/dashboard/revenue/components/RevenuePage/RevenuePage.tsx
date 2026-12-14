@@ -52,7 +52,7 @@ const RevenuePage = () => {
         <Grid.Col span={{ base: 12, sm: 6 }}>
           <StatCard
             label="Orders"
-            value={(revenue?.orderCount.value ?? 0).toLocaleString()}
+            value={(revenue?.orderCount.value ?? 0).toLocaleString("en-US")}
             deltaPct={revenue?.orderCount.deltaPct ?? 0}
             icon={IconReceipt}
             color="blue"

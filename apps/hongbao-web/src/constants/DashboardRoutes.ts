@@ -38,6 +38,9 @@ export const ENROLLMENTS = "/dashboard/users/enrollments";
 
 // Pricing
 export const GENERATE_COUPONS = "/dashboard/promotion/generate-coupons";
+export const PROMOTIONS = "/dashboard/promotion/promotions";
+export const PROMOTION_DETAIL = (promotionId: string) =>
+  `/dashboard/promotion/promotions/${promotionId}`;
 export const PRICING_COURSE = "/dashboard/pricing/course";
 export const PRICING_FLASHCARD = "/dashboard/pricing/flash_card";
 export const PRICING_MOCK_TEST = "/dashboard/pricing/mock_test";

@@ -7,7 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import useBankAccounts from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBankAccounts";
-import { bankAccountFormSchema, TBankAccountFormField } from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/EditDrawer/schema";
+import {
+  bankAccountFormSchema,
+  TBankAccountFormField,
+} from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/EditDrawer/schema";
 
 // The checkout page reads the public list.
 const INVALIDATE_KEYS = ["bank_account", "public_bank_accounts"];

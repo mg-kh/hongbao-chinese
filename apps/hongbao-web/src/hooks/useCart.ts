@@ -22,7 +22,7 @@ import {
   TShopProduct,
 } from "@/app/[locale]/shop/types/shop.type";
 import { TErrorOptions } from "@/types/general.type";
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { showErrorNoti } from "@/utils/notifications-helper";
 import { AxiosError } from "axios";
 import { useAtom, useAtomValue } from "jotai";
@@ -99,8 +99,7 @@ const useCart = () => {
       const coupon = appliedCoupons[product.id];
       if (!coupon) return;
       const m = months ?? 1;
-      const lineSubtotal =
-        calculateDiscountPrice(product.price, product.discount) * m;
+      const lineSubtotal = getUnitPrice(product) * m;
       map[product.id] = {
         promo: coupon,
         discount: getCouponDiscount(coupon, lineSubtotal),

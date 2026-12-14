@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { map, sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
+import {
+  PromotionPricingService,
+  toProductPromotion,
+} from '../../promotion/promotion-pricing.service';
 import { assertCourseAccess } from '../../utils/course-access';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
@@ -10,7 +14,10 @@ export type { CourseAccessErrorCode } from '../../utils/course-access';
 
 @Injectable()
 export class ClientCourseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly pricing: PromotionPricingService,
+  ) {}
 
   async getAllCourses() {
     return withErrorHandling(async () => {
@@ -45,11 +52,23 @@ export class ClientCourseService {
    * (only the intro video is playable) - the learn endpoints serve content.
    */
   async getCourseDetail(id: string) {
-    return withErrorHandling(async () =>
-      successResponse({
-        data: await this.findCourseDetail(id, { withLessonVideoUrls: false }),
-      }),
-    );
+    return withErrorHandling(async () => {
+      const [course, priceWithPromotions] = await Promise.all([
+        this.findCourseDetail(id, { withLessonVideoUrls: false }),
+        this.pricing.cachedResolver(),
+      ]);
+      // `selectFromResponse` erases the field types; these two are selected.
+      const { isFree, price } = course as {
+        isFree?: boolean;
+        price?: number | null;
+      };
+      const promotion = priceWithPromotions([
+        { id, price: isFree ? 0 : (price ?? 0) },
+      ]).get(id);
+      return successResponse({
+        data: { ...course, promotion: toProductPromotion(promotion) },
+      });
+    });
   }
 
   /**

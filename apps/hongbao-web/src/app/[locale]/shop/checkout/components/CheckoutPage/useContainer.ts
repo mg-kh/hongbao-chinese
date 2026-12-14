@@ -1,12 +1,14 @@
 "use client";
 
 import useCart from "@/hooks/useCart";
+import useCartPriceSync from "@/hooks/useCartPriceSync";
 import { useRouter } from "@/i18n/navigation";
 import { useMounted } from "@mantine/hooks";
 import { useEffect, useState } from "react";
 
 const useContainer = () => {
   const { count } = useCart();
+  useCartPriceSync();
   const mounted = useMounted();
   const router = useRouter();
   const [submitted, setSubmitted] = useState(false);

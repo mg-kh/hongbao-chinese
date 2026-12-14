@@ -2,15 +2,15 @@
 
 import { Link } from "@/i18n/navigation";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
-import useCart from "@/hooks/useCart";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { Image, Text } from "@mantine/core";
-import { useMounted } from "@mantine/hooks";
+import useContainer from "@/app/[locale]/shop/components/ShopPage/components/ProductCard/useContainer";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
   MockTestTypeIcon,
 } from "@/components/icons/productTypeIcons";
-import { ImageIcon } from "@phosphor-icons/react";
+import { ClockCountdownIcon, ImageIcon } from "@phosphor-icons/react";
 import {
   IconCheck,
   IconCircleCheck,
@@ -18,17 +18,14 @@ import {
   IconShoppingBagPlus,
   IconStarFilled,
 } from "@tabler/icons-react";
+import dayjs from "dayjs";
 import { useTranslations } from "next-intl";
 import {
   SHOP_TYPE_META,
   ShopProductType,
   TShopProduct,
 } from "@/app/[locale]/shop/types/shop.type";
-import {
-  formatCompact,
-  productRating,
-  productSold,
-} from "@/app/[locale]/shop/utils/productSignals";
+import { formatCompact } from "@/app/[locale]/shop/utils/productSignals";
 
 const typeAccent: Record<
   ShopProductType,
@@ -50,22 +47,16 @@ const typeAccent: Record<
 
 interface Props {
   product: TShopProduct;
+  /** Upcoming flash sale: its unit price and when it starts (ISO; shown as day + month). */
+  teaser?: { price: number; startsAt: string };
 }
 
-const ProductCard: React.FC<Props> = ({ product }) => {
+const ProductCard: React.FC<Props> = ({ product, teaser }) => {
   const t = useTranslations("Shop.ProductCard");
   const tTypes = useTranslations("Shop.Types");
-  const { isInCart, getLifetimeLock, toggleItem } = useCart();
   const accent = typeAccent[product.type];
-  // Cart state lives in localStorage, so it's only trustworthy after mount.
-  const mounted = useMounted();
-  const inCart = mounted && isInCart(product.id);
-  // Lifetime product already owned or awaiting approval: can't add it again.
-  const lock = mounted && !inCart ? getLifetimeLock(product.id) : null;
-
-  const hasDiscount = !product.isFree && product.discount > 0;
-  const rating = productRating(product.id);
-  const sold = productSold(product.id);
+  const { inCart, lock, toggle, hasDiscount, savings, rating, sold } =
+    useContainer(product);
 
   const media = (
     <div
@@ -127,18 +118,55 @@ const ProductCard: React.FC<Props> = ({ product }) => {
       <PriceText
         size="sm"
         data={{
-          price: product.price,
+          price: getUnitPrice(product),
+          originalPrice: product.price,
           perTime: 1,
           isFree: !!product.isFree,
           lifetime: product.lifetime,
         }}
       />
 
+      {savings.amount > 0 && !teaser && (
+        <span className="w-fit! rounded! bg-hongbao-gold-50! px-1.5! py-0.5! text-[10px]! font-bold! text-hongbao-orange-700! dark:bg-hongbao-gold-500/15! dark:text-hongbao-gold-400!">
+          {t("save", { amount: savings.amount.toLocaleString("en-US") })}
+        </span>
+      )}
+
+      {/* Upcoming flash sale price, boxed and never truncated so the
+          date stays readable on narrow cards. */}
+      {teaser && (
+        <span className="flex! items-start! gap-1! rounded-md! bg-hongbao-gold-50! px-2! py-1! text-[11px]! font-bold! leading-snug! text-hongbao-gold-700! ring-1! ring-hongbao-gold-200! dark:bg-hongbao-gold-500/15! dark:text-hongbao-gold-400! dark:ring-hongbao-gold-500/30!">
+          <ClockCountdownIcon
+            size={13}
+            weight="bold"
+            className="mt-px! shrink-0!"
+          />
+          <span className="flex! flex-col!">
+            <span>
+              {t("teaser_price", {
+                price: teaser.price.toLocaleString("en-US"),
+              })}
+            </span>
+            <span className="font-semibold! opacity-80!">
+              {t("teaser_starts", {
+                date: dayjs(teaser.startsAt).format("DD MMM"),
+              })}
+            </span>
+          </span>
+        </span>
+      )}
+
       <div className="mt-0.5! flex! items-center! gap-1! text-[11px]! text-gray-500!">
         <IconStarFilled size={11} className="text-hongbao-gold-500!" />
         <span className="font-semibold!">{rating.toFixed(1)}</span>
         <span className="text-gray-300!">|</span>
         <span>{t("sold", { count: formatCompact(sold) })}</span>
+        {!!product.testCount && (
+          <>
+            <span className="text-gray-300!">|</span>
+            <span>{t("tests", { count: product.testCount })}</span>
+          </>
+        )}
         {product.cardCount !== undefined && (
           <>
             <span className="text-gray-300!">|</span>
@@ -170,7 +198,7 @@ const ProductCard: React.FC<Props> = ({ product }) => {
       <div className="p-3! pt-0!">
         <button
           type="button"
-          onClick={() => toggleItem(product)}
+          onClick={toggle}
           disabled={!!lock}
           aria-label={
             inCart

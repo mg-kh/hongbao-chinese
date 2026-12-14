@@ -2,7 +2,7 @@
 
 import useCart from "@/hooks/useCart";
 import { Link } from "@/i18n/navigation";
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import {
   Box,
@@ -66,9 +66,7 @@ const CheckoutSummary = () => {
           <Stack gap={10}>
             {items.map(({ product, months }) => {
               const m = months ?? 1;
-              const price = product.isFree
-                ? 0
-                : calculateDiscountPrice(product.price, product.discount) * m;
+              const price = product.isFree ? 0 : getUnitPrice(product) * m;
               const itemPromo = getItemPromo(product.id);
               return (
                 <Group

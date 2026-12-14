@@ -1,6 +1,6 @@
 "use client";
 
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import {
   Box,
@@ -65,9 +65,7 @@ const CartSummary: React.FC<Props> = ({
       <Stack gap={12}>
         {items.map(({ product, months }) => {
           const m = Math.max(1, months ?? 1);
-          const discountedPerMonth = product.isFree
-            ? 0
-            : calculateDiscountPrice(product.price, product.discount);
+          const discountedPerMonth = product.isFree ? 0 : getUnitPrice(product);
           const lineTotal = discountedPerMonth * m;
 
           return (

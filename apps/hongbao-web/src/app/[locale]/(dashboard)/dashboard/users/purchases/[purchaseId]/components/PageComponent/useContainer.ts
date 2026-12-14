@@ -87,6 +87,16 @@ const useContainer = () => {
             ? `${money(raw.price, order.currency)} × ${item.quantity}`
             : undefined,
         coupon: item.coupon ? { code: item.coupon.code } : undefined,
+        promotion: item.promotion
+          ? {
+              name: item.promotion.name,
+              // List price of the line, struck through above what was paid.
+              listTotal: money(
+                item.lineTotal + item.promotion.discount,
+                order.currency,
+              ),
+            }
+          : undefined,
         netTotal:
           item.coupon && item.coupon.discount > 0
             ? money(item.lineTotal - item.coupon.discount, order.currency)
@@ -95,12 +105,25 @@ const useContainer = () => {
     });
   }, [purchase, order]);
 
+  // List price - promotion - coupon = total. `subtotal` is already after
+  // promotions, so their savings are added back for the list price.
+  const promotionTotal = order
+    ? order.items.reduce((sum, i) => sum + (i.promotion?.discount ?? 0), 0)
+    : 0;
+  const couponTotal = order ? Math.max(order.subtotal - order.total, 0) : 0;
   const totals = order
     ? {
-        subtotal: money(order.subtotal, order.currency),
-        discount: `-${money(order.subtotal - order.total, order.currency)}`,
+        subtotal: money(order.subtotal + promotionTotal, order.currency),
+        promotion:
+          promotionTotal > 0
+            ? `-${money(promotionTotal, order.currency)}`
+            : undefined,
+        discount:
+          couponTotal > 0
+            ? `-${money(couponTotal, order.currency)}`
+            : undefined,
         total: money(order.total, order.currency),
-        hasDiscount: order.subtotal > order.total,
+        hasDiscount: promotionTotal > 0 || couponTotal > 0,
       }
     : null;
 

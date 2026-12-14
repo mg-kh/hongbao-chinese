@@ -23,4 +23,3 @@ export const productSold = (id: string): number =>
 
 export const formatCompact = (n: number): string =>
   n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
-

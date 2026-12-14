@@ -1,12 +1,12 @@
 import { TShopProduct } from "@/app/[locale]/shop/types/shop.type";
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import { Badge, Group, Text } from "@mantine/core";
 import { IconRosetteDiscount } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 interface Props {
-  product: Pick<TShopProduct, "price" | "discount" | "isFree">;
+  product: Pick<TShopProduct, "price" | "discount" | "salePrice" | "isFree">;
   /**
    * Access duration in months. `1` (the default) shows the per-month price;
    * anything higher shows the total for that many months.
@@ -36,14 +36,14 @@ const ProductPrice: React.FC<Props> = ({
   }
 
   const span = Math.max(1, months);
-  const hasDiscount = product.discount > 0;
-  const perMonth = calculateDiscountPrice(product.price, product.discount);
+  const perMonth = getUnitPrice(product);
+  const hasDiscount = perMonth < product.price;
   const lineTotal = perMonth * span;
   const originalTotal = product.price * span;
 
   return (
     <Group gap={8} align="center" wrap="wrap">
-      {hasDiscount && (
+      {hasDiscount && product.discount > 0 && (
         <Badge
           variant="filled"
           color="hongbao-red"

@@ -15,6 +15,7 @@ import {
   FESTIVE_GREETINGS,
   FLASHCARD_LIST,
   GENERATE_COUPONS,
+  PROMOTIONS,
   HOW_IT_WORKS_VIDEOS,
   LESSON_LIST,
   MOCK_TEST_LIST,
@@ -128,6 +129,7 @@ export const getSidebarSections = (
     icon: IconMoneybagPlus,
     segment: "promotion",
     links: [
+      { label: "Promotions", href: PROMOTIONS },
       { label: "Generate Coupons", href: GENERATE_COUPONS },
       // { label: "Pricing - Course", href: PRICING_COURSE },
       // { label: "Pricing - Flash Cards", href: PRICING_FLASHCARD },

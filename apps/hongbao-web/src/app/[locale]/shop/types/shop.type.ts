@@ -1,4 +1,4 @@
-import type { ProductType } from "@repo/shared";
+import type { ProductPromotion, ProductType } from "@repo/shared";
 
 export type ShopProductType = Exclude<ProductType, "all">;
 
@@ -12,6 +12,8 @@ type TShopProductResBase = {
   price: number;
   perTime: number;
   discount?: number;
+  /** Live promotion; `price` stays the list price. */
+  promotion?: ProductPromotion | null;
   createdAt: string;
   category: {
     id: string;
@@ -51,8 +53,18 @@ export type TShopProduct = {
   level: string;
   /** Price for a single month of access. Longer durations are `price * months`. */
   price: number;
-  /** Percent off, 0 when there's no discount. */
+  /**
+   * Percent off for the "-N%" tag, 0 when there's none. With a promotion it
+   * is the promotion's percent (0 for amount off) and is display-only.
+   */
   discount: number;
+  /**
+   * Price of one unit (month, or the whole lifetime product) under a live
+   * promotion. Wins over `discount` for every total - see `getUnitPrice`.
+   */
+  salePrice?: number;
+  /** The live promotion behind `salePrice`. */
+  promotion?: { name: string; endsAt: string | null };
   /** Cover image; cards fall back to a gradient tile without one. */
   imageUrl?: string | null;
   isFree?: boolean;
@@ -66,6 +78,8 @@ export type TShopProduct = {
    * full price and the cart keeps it at a single unit instead of months.
    */
   lifetime?: boolean;
+  /** ISO time the product was published - drives the "Newest" sort. */
+  createdAt?: string;
   /** Detail page link - `/course-detail/:id`, `/mock-test-detail/:id` or `/flashcard-detail/:id`. */
   detailHref?: string;
 };

@@ -430,8 +430,10 @@
       "hide": "Hide",
       "details": "Details",
       "subtotal": "Subtotal",
-      "discount": "Discount",
-      "coupon": "Coupon {code}"
+      "coupon": "Coupon {code}",
+      "promotion": "Promotion: {name}",
+      "promotion_discount": "Promotion",
+      "coupon_discount": "Coupon discount"
     },
     "HanziPractice": {
       "mode_watch": "Watch",
@@ -455,7 +457,8 @@
       "add_to_cart": "Add to cart",
       "in_cart": "In cart",
       "whats_included": "What's included",
-      "percent_off": "{pct}% off"
+      "percent_off": "{pct}% off",
+      "sale_ends_in": "Sale ends in"
     },
     "MobilePurchaseBar": {
       "buy_now": "Buy Now"
@@ -546,13 +549,18 @@
       "add_aria": "Add {title} to cart",
       "remove_aria": "Remove {title} from cart",
       "awaiting_approval": "Awaiting approval",
-      "owned": "Owned"
+      "owned": "Owned",
+      "save": "Save {amount} MMK",
+      "tests": "{count, plural, one {# test} other {# tests}}",
+      "teaser_price": "Special price: {price} MMK",
+      "teaser_starts": "Starts {date}"
     },
     "ResultsToolbar": {
       "results": "{count, plural, one {# result} other {# results}}",
       "filters": "Filters",
       "remove_filter": "Remove {label}",
-      "clear_all": "Clear all"
+      "clear_all": "Clear all",
+      "on_sale_chip": "On sale"
     },
     "SortMenu": {
       "aria": "Sort products, currently {current}",
@@ -562,7 +570,10 @@
         "relevance": "Recommended",
         "top_sales": "Best selling",
         "price_low": "Price: low to high",
-        "price_high": "Price: high to low"
+        "price_high": "Price: high to low",
+        "savings": "Biggest savings",
+        "newest": "Newest",
+        "rating": "Top rated"
       }
     },
     "Filters": {
@@ -573,7 +584,20 @@
       "product_type": "Product type",
       "hsk_level": "HSK level",
       "all_levels": "All levels",
-      "level": "Level"
+      "level": "Level",
+      "deals": "Deals",
+      "on_sale": "On sale"
+    },
+    "FlashSale": {
+      "title": "Flash Sale",
+      "ends_in": "Ends in",
+      "starts_in": "Starts in",
+      "days": "{count}d",
+      "shop_all_deals": "Shop all deals",
+      "upcoming": "Coming soon"
+    },
+    "LoadMore": {
+      "load_more": "Load {count} more"
     }
   },
   "Cart": {
@@ -719,6 +743,7 @@
   "CourseDetail": {
     "PageComponent": {
       "home": "Home",
+      "shop": "Shop",
       "video": "Video",
       "quiz": "Quiz",
       "lessons": "{count, plural, one {# Lesson} other {# Lessons}}",

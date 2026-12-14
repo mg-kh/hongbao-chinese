@@ -20,7 +20,7 @@ const BarTooltip: React.FC<Props> = ({ bar }) => {
       </Text>
       <Text size="sm">{currencyFormatter({ value: bar.revenue })}</Text>
       <Text size="xs" c="dimmed">
-        {bar.quantity.toLocaleString()} sold
+        {bar.quantity.toLocaleString("en-US")} sold
       </Text>
     </Paper>
   );

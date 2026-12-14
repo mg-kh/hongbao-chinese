@@ -1,3 +1,4 @@
+import type { ProductPromotion } from "@repo/shared";
 import { useParams } from "next/navigation";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 
@@ -12,6 +13,8 @@ export type TFlashcardDetail = {
   imageUrl: string | null;
   /** One-off price for lifetime access. */
   price: number;
+  /** Live promotion; `price` stays the list price. */
+  promotion?: ProductPromotion | null;
   createdAt: string;
   category: { id: string; name: string } | null;
   cardCount: number;

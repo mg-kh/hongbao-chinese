@@ -84,7 +84,7 @@ const CategoryBreakdownChart: React.FC<Props> = ({
               <Skeleton height={10} width={90} mt={6} />
             ) : (
               <Text size="xs" c="dimmed">
-                {total.toLocaleString()} {unitLabel}
+                {total.toLocaleString("en-US")} {unitLabel}
               </Text>
             )}
           </div>
@@ -135,7 +135,7 @@ const CategoryBreakdownChart: React.FC<Props> = ({
                   </Group>
                   <Group gap={6} wrap="nowrap">
                     <Text size="sm" fw={600}>
-                      {d.value.toLocaleString()}
+                      {d.value.toLocaleString("en-US")}
                     </Text>
                     <Text size="xs" c="dimmed" w={34} ta="right">
                       {Math.round((d.value / total) * 100)}%

@@ -13,6 +13,7 @@ export * from "./schemas/flashcard.js";
 export * from "./schemas/lesson.js";
 export * from "./schemas/mock-test.js";
 export * from "./schemas/notification.js";
+export * from "./schemas/promotion.js";
 export * from "./schemas/purchase.js";
 export * from "./schemas/question.js";
 export * from "./schemas/quiz.js";

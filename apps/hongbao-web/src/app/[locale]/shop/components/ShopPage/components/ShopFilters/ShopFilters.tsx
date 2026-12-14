@@ -8,6 +8,7 @@ import {
 } from "@/components/icons/productTypeIcons";
 import {
   MagnifyingGlassIcon,
+  SealPercentIcon,
   SquaresFourIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -35,10 +36,18 @@ interface Props {
   setType: (t: ShopTypeFilter) => void;
   categoryId: string | null;
   toggleCategory: (id: string) => void;
+  onSale: boolean;
+  toggleOnSale: () => void;
+  /** Products on sale in the current type/level. */
+  saleCount: number;
+  /** Catalogue size per type, across every level. */
+  typeCounts: Record<ShopTypeFilter, number>;
   activeFilterCount: number;
   clearFilters: () => void;
   /** HSK levels (categories) to filter by. */
   categoryOptions: { label: string; value: string }[];
+  /** Off in the mobile drawer, where the toolbar already has a search box. */
+  showSearch?: boolean;
 }
 
 const ShopFilters: React.FC<Props> = ({
@@ -48,9 +57,14 @@ const ShopFilters: React.FC<Props> = ({
   setType,
   categoryId,
   toggleCategory,
+  onSale,
+  toggleOnSale,
+  saleCount,
+  typeCounts,
   activeFilterCount,
   clearFilters,
   categoryOptions,
+  showSearch = true,
 }) => {
   const t = useTranslations("Shop.Filters");
   const tTypes = useTranslations("Shop.Types");
@@ -86,28 +100,48 @@ const ShopFilters: React.FC<Props> = ({
       </div>
 
       {/* search within results */}
-      <div className="pb-3.5!">
-        <TextInput
-          value={search}
-          onChange={(e) => setSearch(e.currentTarget.value)}
-          placeholder={t("search_placeholder")}
-          aria-label={t("search_placeholder")}
-          radius="md"
-          size="sm"
-          leftSection={<MagnifyingGlassIcon size={15} />}
-          rightSection={
-            search ? (
-              <UnstyledButton
-                onClick={() => setSearch("")}
-                aria-label={t("clear_search")}
-                className="flex! text-gray-400! hover:text-gray-700!"
-              >
-                <XIcon size={14} weight="bold" />
-              </UnstyledButton>
-            ) : null
-          }
-        />
-      </div>
+      {showSearch && (
+        <div className="pb-3.5!">
+          <TextInput
+            value={search}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            placeholder={t("search_placeholder")}
+            aria-label={t("search_placeholder")}
+            radius="md"
+            size="sm"
+            leftSection={<MagnifyingGlassIcon size={15} />}
+            rightSection={
+              search ? (
+                <UnstyledButton
+                  onClick={() => setSearch("")}
+                  aria-label={t("clear_search")}
+                  className="flex! text-gray-400! hover:text-gray-700!"
+                >
+                  <XIcon size={14} weight="bold" />
+                </UnstyledButton>
+              ) : null
+            }
+          />
+        </div>
+      )}
+
+      {/* deals first: the quickest way to the live promotions */}
+      {(saleCount > 0 || onSale) && (
+        <FilterSection
+          title={t("deals")}
+          summary={onSale ? t("on_sale") : undefined}
+        >
+          <FilterOption
+            shape="checkbox"
+            icon={SealPercentIcon}
+            active={onSale}
+            onClick={toggleOnSale}
+            count={saleCount}
+          >
+            {t("on_sale")}
+          </FilterOption>
+        </FilterSection>
+      )}
 
       <FilterSection title={t("product_type")} summary={typeLabel}>
         <div role="radiogroup" className="flex! flex-col! gap-0.5!">
@@ -118,6 +152,12 @@ const ShopFilters: React.FC<Props> = ({
               icon={opt.icon}
               active={type === opt.value}
               onClick={() => setType(opt.value)}
+              // Counts span every level, so hide them once a level narrows the list.
+              count={
+                !categoryId && typeCounts[opt.value]
+                  ? typeCounts[opt.value]
+                  : undefined
+              }
             >
               {tTypes(opt.labelKey)}
             </FilterOption>

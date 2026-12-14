@@ -61,7 +61,7 @@ const FlashcardPage = () => {
                 header: "Price",
                 element: (v) => {
                   return v?.price ? (
-                    <>{v.price.toLocaleString()} MMK</>
+                    <>{v.price.toLocaleString("en-US")} MMK</>
                   ) : (
                     <InfoChip tone="success" icon={GiftIcon}>
                       Free

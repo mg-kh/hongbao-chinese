@@ -25,8 +25,8 @@ const RevenueTrendChart: React.FC<Props> = ({ data, isLoading }) => {
         <div>
           <Text fw={700}>Revenue Trend</Text>
           <Text size="xs" c="dimmed">
-            {totalOrders.toLocaleString()} orders ·{" "}
-            {totalEnrollments.toLocaleString()} items sold in this period
+            {totalOrders.toLocaleString("en-US")} orders ·{" "}
+            {totalEnrollments.toLocaleString("en-US")} items sold in this period
           </Text>
         </div>
 

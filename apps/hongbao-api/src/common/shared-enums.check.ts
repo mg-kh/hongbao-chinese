@@ -20,4 +20,5 @@ export type SharedEnumsMatchPrisma = [
   Assert<Equals<Shared.ProgressEntityType, Prisma.ProgressEntityType>>,
   Assert<Equals<Shared.ProgressStatus, Prisma.ProgressStatus>>,
   Assert<Equals<Shared.DiscountType, Prisma.DiscountType>>,
+  Assert<Equals<Shared.PromotionType, Prisma.PromotionType>>,
 ];

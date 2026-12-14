@@ -104,6 +104,7 @@ const EditDrawer = () => {
             <CustomNumberInput
               control={form.control}
               name="discountValue"
+              thousandSeparator=","
               label="Discount Value"
               min={0}
             />
@@ -172,7 +173,10 @@ const EditDrawer = () => {
             <Controller
               control={form.control}
               name="dateRange"
-              render={({ field: { value, onChange, ...field }, fieldState }) => (
+              render={({
+                field: { value, onChange, ...field },
+                fieldState,
+              }) => (
                 <DatePickerInput
                   {...field}
                   type="range"

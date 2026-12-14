@@ -1,4 +1,8 @@
 import { TShopProduct } from "@/app/[locale]/shop/types/shop.type";
+import {
+  promotionFields,
+  toMonthlyPrice,
+} from "@/app/[locale]/shop/utils/productPricing";
 import useCourseDetail from "@/hooks/global-data-fetching/useCourseDetail";
 import useCart from "@/hooks/useCart";
 import { useRouter } from "@/i18n/navigation";
@@ -24,8 +28,14 @@ const useContainer = () => {
       description: courseDetail.description ?? "",
       level: courseDetail.level ?? "",
       // The API price covers `perTime` months; the store sells by the month.
-      price: perTime > 1 ? Math.round(price / perTime) : price,
+      price: toMonthlyPrice(price, perTime),
       discount: courseDetail.discount ?? 0,
+      ...(courseDetail.promotion &&
+        promotionFields(
+          courseDetail.isFree ? 0 : price,
+          perTime,
+          courseDetail.promotion,
+        )),
       isFree: courseDetail.isFree,
       includedAssets: courseDetail.includedAssets ?? [],
       detailHref: `/course-detail/${courseDetail.id}`,

@@ -21,6 +21,7 @@ import {
   CopyIcon,
   CreditCardIcon,
   InfoIcon,
+  SealPercentIcon,
   TicketIcon,
 } from "@phosphor-icons/react";
 import { format } from "date-fns";
@@ -102,7 +103,15 @@ const PurchaseOrderCard: React.FC<Props> = ({
   children,
   surfaceClassName = "border-gray-200! bg-surface!",
 }) => {
-  const { expanded, toggle, payment, hasDiscount } = useContainer(order);
+  const {
+    expanded,
+    toggle,
+    payment,
+    listTotal,
+    promotionTotal,
+    couponTotal,
+    hasDiscount,
+  } = useContainer(order);
   const t = useTranslations("Shared.PurchaseOrderCard");
   const money = (value: number, currency = "MMK") =>
     value <= 0
@@ -151,7 +160,11 @@ const PurchaseOrderCard: React.FC<Props> = ({
                       aria-label={t("copy_order_no")}
                       className="shrink-0!"
                     >
-                      {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                      {copied ? (
+                        <CheckIcon size={14} />
+                      ) : (
+                        <CopyIcon size={14} />
+                      )}
                     </ActionIcon>
                   </Tooltip>
                 )}
@@ -201,9 +214,25 @@ const PurchaseOrderCard: React.FC<Props> = ({
                       {lineMeta(t, item)}
                     </Text>
                   </div>
+                  {item.promotion && (
+                    <div className="mt-1 flex min-w-0 items-center gap-1 text-hongbao-red-600 dark:text-night-red">
+                      <SealPercentIcon
+                        size={12}
+                        weight="fill"
+                        className="shrink-0!"
+                      />
+                      <Text size="11px" fw={600} c="inherit" lineClamp={1}>
+                        {t("promotion", { name: item.promotion.name })}
+                      </Text>
+                    </div>
+                  )}
                   {item.coupon && (
                     <div className="mt-1 flex min-w-0 items-center gap-1 text-[var(--hb-accent-text)]">
-                      <TicketIcon size={12} weight="fill" className="shrink-0!" />
+                      <TicketIcon
+                        size={12}
+                        weight="fill"
+                        className="shrink-0!"
+                      />
                       <Text size="11px" fw={600} c="inherit" lineClamp={1}>
                         {t("coupon", { code: item.coupon.code })}
                       </Text>
@@ -212,6 +241,15 @@ const PurchaseOrderCard: React.FC<Props> = ({
                 </Box>
               </div>
               <div className="flex shrink-0 flex-col items-end">
+                {/* What the line would have cost without the promotion. */}
+                {item.promotion && item.promotion.discount > 0 && (
+                  <Text size="11px" c="gray.5" td="line-through">
+                    {money(
+                      item.lineTotal + item.promotion.discount,
+                      order.currency,
+                    )}
+                  </Text>
+                )}
                 <Text size="sm" fw={600} className="text-gray-700!">
                   {money(
                     item.lineTotal - (item.coupon?.discount ?? 0),
@@ -292,17 +330,33 @@ const PurchaseOrderCard: React.FC<Props> = ({
                   {t("subtotal")}
                 </Text>
                 <Text size="xs" fw={600} c="gray.7">
-                  {money(order.subtotal, order.currency)}
+                  {money(listTotal, order.currency)}
                 </Text>
               </div>
-              <div className="flex justify-between">
-                <Text size="xs" c="gray.6">
-                  {t("discount")}
-                </Text>
-                <Text size="xs" fw={600} c="var(--hb-accent-text)">
-                  -{money(order.subtotal - order.total, order.currency)}
-                </Text>
-              </div>
+              {promotionTotal > 0 && (
+                <div className="flex justify-between">
+                  <Text size="xs" c="gray.6">
+                    {t("promotion_discount")}
+                  </Text>
+                  <Text
+                    size="xs"
+                    fw={600}
+                    className="text-hongbao-red-600! dark:text-night-red!"
+                  >
+                    -{money(promotionTotal, order.currency)}
+                  </Text>
+                </div>
+              )}
+              {couponTotal > 0 && (
+                <div className="flex justify-between">
+                  <Text size="xs" c="gray.6">
+                    {t("coupon_discount")}
+                  </Text>
+                  <Text size="xs" fw={600} c="var(--hb-accent-text)">
+                    -{money(couponTotal, order.currency)}
+                  </Text>
+                </div>
+              )}
             </div>
           )}
           {children}

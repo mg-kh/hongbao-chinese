@@ -1,4 +1,8 @@
 import { TShopProduct } from "@/app/[locale]/shop/types/shop.type";
+import {
+  promotionFields,
+  toMonthlyPrice,
+} from "@/app/[locale]/shop/utils/productPricing";
 import useMockTestDetail from "@/hooks/global-data-fetching/useMockTestDetail";
 import useCart from "@/hooks/useCart";
 import { useRouter } from "@/i18n/navigation";
@@ -27,8 +31,8 @@ const useContainer = () => {
       imageUrl: mockTestDetail.imageUrl ?? null,
       level: mockTestDetail.category?.name ?? "",
       // The API price covers `perTime` months; the store sells by the month.
-      price: perTime > 1 ? Math.round(price / perTime) : price,
-      discount: 0,
+      price: toMonthlyPrice(price, perTime),
+      ...promotionFields(price, perTime, mockTestDetail.promotion),
       isFree: price === 0,
       testCount: mockTestDetail.questionCount,
       detailHref: `/mock-test-detail/${mockTestDetail.id}`,

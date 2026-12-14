@@ -13,7 +13,11 @@ const useContainer = () => {
     reset: resetSearch,
   } = useEnterSearch();
 
-  const { data: quizzes, isLoading, isFetching } = useApiQuery<{ data: TQuiz[] }, TQuiz[]>({
+  const {
+    data: quizzes,
+    isLoading,
+    isFetching,
+  } = useApiQuery<{ data: TQuiz[] }, TQuiz[]>({
     url: `dashboard/quiz`,
     key: "quiz",
     // Empty values are dropped so they don't reach the API as `?search=`.

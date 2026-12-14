@@ -4,7 +4,14 @@ import React from "react";
 
 interface Props {
   /** `lifetime`: one-off price, no per-month caption. */
-  data: { price: number; perTime: number; isFree: boolean; lifetime?: boolean };
+  data: {
+    price: number;
+    perTime: number;
+    isFree: boolean;
+    lifetime?: boolean;
+    /** Struck-through list price, shown when above `price` (a promotion). */
+    originalPrice?: number;
+  };
   size?: "lg" | "md" | "sm";
 }
 
@@ -35,8 +42,28 @@ const PriceText: React.FC<Props> = ({ data, size = "lg" }) => {
     );
   }
 
+  // Struck-through list price: large enough to read next to the sale price.
+  const originalSize = { lg: "text-xl!", md: "text-base!", sm: "text-[13px]!" }[
+    size
+  ];
+  const showOriginal =
+    data?.originalPrice !== undefined &&
+    data.originalPrice > (data?.price || 0);
+
   return (
     <div className="flex! flex-wrap! items-baseline! gap-x-2! gap-y-1!">
+      {showOriginal && (
+        <Text
+          component="span"
+          fw={600}
+          lh={1}
+          td="line-through"
+          c="gray.5"
+          className={`${originalSize} basis-full!`}
+        >
+          {data.originalPrice?.toLocaleString("en-US")} MMK
+        </Text>
+      )}
       <Text component="span" fw={800} lh={1} className={priceClassName}>
         {(data?.price || 0).toLocaleString("en-US")}
       </Text>

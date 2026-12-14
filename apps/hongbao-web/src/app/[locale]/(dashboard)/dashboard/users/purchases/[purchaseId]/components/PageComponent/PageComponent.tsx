@@ -9,9 +9,11 @@ import TransactionImage from "@/app/[locale]/(dashboard)/dashboard/users/purchas
 import PurchaseStatusBadge from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseStatusBadge/PurchaseStatusBadge";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
-import { DASHBOARD } from "@/constants/DashboardRoutes";
+import { DASHBOARD, USER_DETAIL } from "@/constants/DashboardRoutes";
+import { Link } from "@/i18n/navigation";
 import { Avatar, Badge, Button, Divider, Paper, Text } from "@mantine/core";
 import {
+  CaretRightIcon,
   CheckCircleIcon,
   ClockIcon,
   CreditCardIcon,
@@ -147,14 +149,30 @@ const PageComponent = () => {
                       {totals.subtotal}
                     </Text>
                   </div>
-                  <div className="flex justify-between">
-                    <Text size="sm" c="gray.6">
-                      Discount
-                    </Text>
-                    <Text size="sm" fw={600} c="var(--hb-accent-text)">
-                      {totals.discount}
-                    </Text>
-                  </div>
+                  {totals.promotion && (
+                    <div className="flex justify-between">
+                      <Text size="sm" c="gray.6">
+                        Promotion
+                      </Text>
+                      <Text
+                        size="sm"
+                        fw={600}
+                        className="text-hongbao-red-600! dark:text-night-red!"
+                      >
+                        {totals.promotion}
+                      </Text>
+                    </div>
+                  )}
+                  {totals.discount && (
+                    <div className="flex justify-between">
+                      <Text size="sm" c="gray.6">
+                        Coupon discount
+                      </Text>
+                      <Text size="sm" fw={600} c="var(--hb-accent-text)">
+                        {totals.discount}
+                      </Text>
+                    </div>
+                  )}
                 </>
               )}
               <div className="flex justify-between">
@@ -221,7 +239,12 @@ const PageComponent = () => {
         <div className="flex flex-col gap-3">
           <DetailSection title="Customer" icon={<UserIcon size={14} />}>
             <div className="flex flex-col gap-3">
-              <div className="flex min-w-0 items-center gap-2.5">
+              {/* Opens the student's profile in the dashboard. */}
+              <Link
+                href={USER_DETAIL(purchase.userId)}
+                aria-label={`View ${purchase.user?.name || "student"}'s profile`}
+                className="group -mx-2 flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 no-underline transition-colors hover:bg-gray-50"
+              >
                 <Avatar
                   src={purchase.user?.imageUrl}
                   name={purchase.user?.name}
@@ -229,14 +252,25 @@ const PageComponent = () => {
                   radius="xl"
                 />
                 <div className="min-w-0">
-                  <Text size="sm" fw={600} c="gray.9" lineClamp={1}>
+                  <Text
+                    size="sm"
+                    fw={600}
+                    c="gray.9"
+                    lineClamp={1}
+                    className="group-hover:text-hongbao-red-600! dark:group-hover:text-night-red!"
+                  >
                     {purchase.user?.name || "-"}
                   </Text>
                   <Text size="xs" c="gray.5" className="break-all!">
                     {purchase.user?.email || "-"}
                   </Text>
                 </div>
-              </div>
+                <CaretRightIcon
+                  size={14}
+                  weight="bold"
+                  className="ml-auto shrink-0 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-hongbao-red-600 dark:group-hover:text-night-red"
+                />
+              </Link>
               <InfoRow label="User ID">
                 <CopyableText value={purchase.userId} />
               </InfoRow>

@@ -1,6 +1,6 @@
 "use client";
 
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import {
   Box,
@@ -62,11 +62,9 @@ const CartLine: React.FC<Props> = ({
   } = useContainer(product.id);
 
   const span = Math.max(1, months);
-  const perMonth = product.isFree
-    ? 0
-    : calculateDiscountPrice(product.price, product.discount);
+  const perMonth = product.isFree ? 0 : getUnitPrice(product);
   const lineTotal = perMonth * span - (itemPromo?.discount ?? 0);
-  const hasDiscount = !product.isFree && product.discount > 0;
+  const hasDiscount = !product.isFree && perMonth < product.price;
 
   return (
     <div className="flex! gap-3! py-4! sm:gap-4!">
@@ -120,7 +118,8 @@ const CartLine: React.FC<Props> = ({
 
         {!product.isFree && !product.lifetime && (
           <Text size="11px" c="gray.5" className="mt-1.5!">
-            {money(perMonth)} <span className="text-gray-400!">{t("per_month")}</span>
+            {money(perMonth)}{" "}
+            <span className="text-gray-400!">{t("per_month")}</span>
           </Text>
         )}
 
@@ -167,7 +166,12 @@ const CartLine: React.FC<Props> = ({
                     size={13}
                     className="text-hongbao-red-600! dark:text-night-red! shrink-0!"
                   />
-                  <Text size="xs" fw={700} c="var(--hb-accent-strong)" lineClamp={1}>
+                  <Text
+                    size="xs"
+                    fw={700}
+                    c="var(--hb-accent-strong)"
+                    lineClamp={1}
+                  >
                     {itemPromo.promo.code}
                   </Text>
                   <Text size="11px" c="gray.6" lineClamp={1}>

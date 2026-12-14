@@ -220,11 +220,11 @@ const GamesHubPage: React.FC = () => {
           </Link>
 
           {/* coming soon */}
-          <div className="flex! min-h-[300px]! flex-col! items-center! justify-center! gap-3! rounded-[28px]! border-2! border-dashed! border-gray-300! p-6! text-center!">
-            <span className="flex! h-12! w-12! items-center! justify-center! rounded-2xl! bg-hongbao-gold-50! text-hongbao-gold-700!">
+          <div className="flex! min-h-[300px]! flex-col! items-center! justify-center! gap-3! rounded-[28px]! border-2! border-dashed! border-gray-300! p-6! dark:border-white/15! text-center!">
+            <span className="flex! h-12! w-12! items-center! justify-center! rounded-2xl! bg-hongbao-gold-50! text-hongbao-gold-700! dark:bg-night-gold/10! dark:text-night-gold!">
               <HourglassIcon size={24} weight="fill" />
             </span>
-            <Text fw={700} className="text-lg! text-gray-800!">
+            <Text fw={700} className="text-lg! text-gray-800! dark:text-[#ece4da]!">
               {t("coming_soon_title")}
             </Text>
           </div>

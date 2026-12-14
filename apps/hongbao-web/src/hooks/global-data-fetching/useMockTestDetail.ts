@@ -1,3 +1,4 @@
+import type { ProductPromotion } from "@repo/shared";
 import { useParams } from "next/navigation";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 
@@ -19,6 +20,8 @@ export type TMockTestDetail = {
   imageUrl: string | null;
   /** Price for `perTime` months of access. */
   price: number | null;
+  /** Live promotion; `price` stays the list price. */
+  promotion?: ProductPromotion | null;
   perTime: number | null;
   category: { id: string; name: string } | null;
   /** Old question sets in the test, in creation order. */

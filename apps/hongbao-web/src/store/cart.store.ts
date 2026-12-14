@@ -1,4 +1,4 @@
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { TCartItem } from "@/app/[locale]/shop/types/shop.type";
@@ -21,12 +21,9 @@ export const cartAtom = atomWithStorage<TCartItem[]>(
  * `coupon/apply` endpoint response (see `useCart`) so the discount can be
  * recalculated locally (e.g. when months change) without re-hitting it.
  */
-export const appliedCouponsAtom = atomWithStorage<Record<string, TAppliedCoupon>>(
-  "hongbao-applied-coupons",
-  {},
-  undefined,
-  { getOnInit: true },
-);
+export const appliedCouponsAtom = atomWithStorage<
+  Record<string, TAppliedCoupon>
+>("hongbao-applied-coupons", {}, undefined, { getOnInit: true });
 
 export const cartCountAtom = atom((get) => get(cartAtom).length);
 
@@ -41,7 +38,7 @@ export const cartSubtotalAtom = atom((get) =>
   get(cartAtom).reduce((sum, { product, months }) => {
     if (product.isFree) return sum;
     const m = months ?? 1;
-    return sum + calculateDiscountPrice(product.price, product.discount) * m;
+    return sum + getUnitPrice(product) * m;
   }, 0),
 );
 
@@ -50,8 +47,7 @@ export const cartDiscountTotalAtom = atom((get) =>
   get(cartAtom).reduce((sum, { product, months }) => {
     if (product.isFree) return sum;
     const m = months ?? 1;
-    const perMonthSaving =
-      product.price - calculateDiscountPrice(product.price, product.discount);
+    const perMonthSaving = product.price - getUnitPrice(product);
     return sum + perMonthSaving * m;
   }, 0),
 );
