@@ -1,6 +1,7 @@
 "use client";
 
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
+import JourneyRibbonsIllustration from "@/components/icons/JourneyRibbonsIllustration";
 import { Link } from "@/i18n/navigation";
 import {
   Badge,
@@ -14,48 +15,52 @@ import {
 } from "@mantine/core";
 import { IconArrowRight, IconFlame } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import useContainer from "./useContainer";
 
 const BeginYourJourneyBanner = () => {
   const t = useTranslations("Home.BeginYourJourneyBanner");
+  const { sectionRef } = useContainer();
   return (
     <Box
+      ref={sectionRef}
       component="section"
       aria-labelledby="begin-journey-title"
-      bg={"#23192c"}
-      className="relative! overflow-hidden! py-16! md:py-24! lg:py-28! bg-[linear-gradient(120deg,#23192c,#3a1a2e,#4a1620,#2b1424,#23192c)]! bg-[length:300%_300%]! motion-safe:animate-[journey-gradient-pan_16s_ease-in-out_infinite]!"
+      // fixed dark palette: this banner is dark in both colour schemes
+      bg={"#150910"}
+      className="relative! overflow-hidden! py-20! md:py-28! lg:py-32! bg-[radial-gradient(ellipse_70%_80%_at_0%_0%,#4a1424_0%,transparent_60%),radial-gradient(ellipse_70%_80%_at_100%_100%,#4a1620_0%,transparent_60%),radial-gradient(ellipse_60%_60%_at_50%_45%,#24101b_0%,#150910_100%)]!"
     >
       {/* Decorative layers */}
-      <Box className="pointer-events-none absolute inset-0 opacity-60! bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)]! bg-[length:26px_26px]!" />
-      <Box className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-hongbao-red-600/25 blur-3xl" />
-      <Box className="pointer-events-none absolute -bottom-24 -right-24 w-[320px] h-[320px] rounded-full bg-hongbao-gold-500/15 blur-3xl" />
-      <Text
-        aria-hidden
-        component="span"
-        className="pointer-events-none select-none absolute! -left-6! top-1/2! -translate-y-1/2! hidden! md:block! text-[220px]! lg:text-[280px]! leading-none! font-bold! text-white/[0.04]!"
-      >
-        学
-      </Text>
-      <Text
-        aria-hidden
-        component="span"
-        className="pointer-events-none select-none absolute! -right-4! top-6! hidden! md:block! text-[140px]! lg:text-[180px]! leading-none! font-bold! text-hongbao-gold-500/[0.07]!"
-      >
-        中文
-      </Text>
-
+      {/* Ribbons sit in opposite corners. Phones are too narrow for one
+          centred crop, so they get two copies pinned to each corner. */}
+      <JourneyRibbonsIllustration className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" />
+      <JourneyRibbonsIllustration
+        preserveAspectRatio="xMinYMin slice"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-60 md:hidden"
+      />
+      <JourneyRibbonsIllustration
+        preserveAspectRatio="xMaxYMax slice"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-60 md:hidden"
+      />
+      <Box className="pointer-events-none absolute inset-0 m-auto h-[520px] w-[520px] rounded-full bg-[#ff3d6e]/10 blur-3xl" />
       <Container size={"sm"} px={{ base: 20, sm: 24 }} className="relative!">
         <Stack align="center" className="text-center! gap-5! sm:gap-6!">
           <Badge
-            variant="filled"
-            // scheme-aware tint + ink: a fixed pastel fill turned the
-            // (lightened) dark-mode red ink unreadable
-            color="var(--hb-tint-red)"
-            c="var(--hb-accent-text)"
+            data-journey="badge"
+            variant="outline"
             leftSection={<IconFlame size={16} />}
-            size="md"
-            className="shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)]! max-w-full!"
+            size="lg"
+            className="max-w-full! shadow-[0_0_22px_-4px_rgba(255,106,61,0.55)]!"
             styles={{
-              root: { height: "auto", paddingTop: 8, paddingBottom: 8 },
+              root: {
+                height: "auto",
+                paddingTop: 8,
+                paddingBottom: 8,
+                color: "#ffbf7a",
+                // gradient hairline border over a dark fill
+                border: "1.5px solid transparent",
+                background:
+                  "linear-gradient(#1f0d16, #1f0d16) padding-box, linear-gradient(90deg, #ffb04a, #ff4a6b) border-box",
+              },
               label: {
                 whiteSpace: "normal",
                 overflow: "visible",
@@ -69,15 +74,16 @@ const BeginYourJourneyBanner = () => {
 
           <Title
             id="begin-journey-title"
+            data-journey="title"
             order={2}
             c={"white"}
-            className="text-[2.25rem]! sm:text-[3.25rem]! lg:text-[3.75rem]! leading-[1.12]! tracking-tight! text-balance!"
+            className="text-[2.25rem]! sm:text-[3.25rem]! lg:text-[3.75rem]! leading-[1.12]! tracking-tight! text-balance! [text-shadow:0_0_40px_rgba(255,255,255,0.12)]"
           >
             {t.rich("title", {
               highlight: (chunks) => (
                 <Box
                   component="span"
-                  className="bg-linear-to-r from-hongbao-gold-400 to-hongbao-red-400 bg-clip-text text-transparent"
+                  className="bg-linear-to-r from-[#ffd23f] via-[#ff8a3d] to-[#ff3d6e] bg-clip-text text-transparent drop-shadow-[0_0_22px_rgba(255,106,61,0.35)]"
                 >
                   {chunks}
                 </Box>
@@ -87,45 +93,50 @@ const BeginYourJourneyBanner = () => {
 
           <Text
             size="lg"
-            // fixed ink: this banner is dark in both schemes, and the gray
-            // ramp inverts in dark mode
-            c="#cbc0b4"
+            c="#d9cdd2"
+            data-journey="description"
             className="max-w-[520px]! leading-relaxed! text-pretty!"
           >
             {t("description")}
           </Text>
 
           <Group
-            gap={12}
+            gap={14}
             wrap="nowrap"
             className="w-full! flex-col! sm:flex-row! sm:w-auto! pt-3!"
           >
-            <RubyButtonComponent
-              component={Link}
-              href="/sign-up"
-              size="xl"
-              className="group w-full! sm:w-auto! shadow-[0_12px_30px_-10px_rgba(220,38,38,0.65)]! transition-transform! duration-200! hover:-translate-y-0.5! focus-visible:outline-white!"
-              rightSection={
-                <IconArrowRight
-                  size={18}
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
-              }
-            >
-              {t("start_with_basics")}
-            </RubyButtonComponent>
-            <Button
-              component={Link}
-              href="/shop?type=course"
-              size="xl"
-              variant="outline"
-              color="white"
-              className="w-full! sm:w-auto! border-white/40! transition-colors! duration-200! hover:bg-white/10! hover:border-white/70!"
-            >
-              {t("view_all_courses")}
-            </Button>
+            <Box data-journey="cta" className="w-full sm:w-auto">
+              <RubyButtonComponent
+                component={Link}
+                href="/sign-up"
+                size="lg"
+                radius="md"
+                gradient={{ from: "#ff7a2f", to: "#ff2d6a", deg: 90 }}
+                className="group w-full! sm:w-auto! shadow-[0_0_28px_-2px_rgba(255,77,90,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]! transition-[translate,box-shadow]! duration-200! hover:-translate-y-0.5! hover:shadow-[0_0_40px_0_rgba(255,77,90,0.75),inset_0_1px_0_rgba(255,255,255,0.25)]! focus-visible:outline-white!"
+                rightSection={
+                  <IconArrowRight
+                    size={18}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                }
+              >
+                {t("start_with_basics")}
+              </RubyButtonComponent>
+            </Box>
+            <Box data-journey="cta" className="w-full sm:w-auto">
+              <Button
+                component={Link}
+                href="/shop?type=course"
+                size="lg"
+                radius="md"
+                variant="outline"
+                color="white"
+                className="w-full! sm:w-auto! border-white/20! bg-white/[0.07]! backdrop-blur-md! shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]! transition-colors! duration-200! hover:bg-white/[0.14]! hover:border-white/40!"
+              >
+                {t("view_all_courses")}
+              </Button>
+            </Box>
           </Group>
-
         </Stack>
       </Container>
     </Box>
