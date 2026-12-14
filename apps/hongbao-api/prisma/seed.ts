@@ -10,6 +10,7 @@ import { seedQuizzes } from './seed/quiz';
 import { seedBankAccounts } from './seed/bank_account';
 import { seedBlogCategories, seedBlogs } from './seed/blog';
 import { seedDailyLessons } from './seed/daily_lesson';
+import { seedFestiveGreetings, seedHowItWorksVideos } from './seed/general';
 
 async function main() {
   const secretKey = process.env.CLERK_SECRET_KEY;
@@ -26,6 +27,8 @@ async function main() {
   const blogCategoryIds = await seedBlogCategories(prisma);
   await seedBlogs(prisma, adminId, blogCategoryIds);
   await seedDailyLessons(prisma);
+  await seedHowItWorksVideos(prisma);
+  await seedFestiveGreetings(prisma);
 }
 
 main()
