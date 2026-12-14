@@ -19,11 +19,11 @@ describe("locale-aware redirects (L3)", () => {
   });
 
   it("sends signed-out English users to the English sign-in and back", () => {
-    const url = signInRedirect(at("/en/profile/u1?tab=coupons"));
+    const url = signInRedirect(at("/en/profile/u1?tab=promo-codes"));
 
     expect(url.pathname).toBe("/en/sign-in");
     expect(url.searchParams.get("redirect_url")).toBe(
-      "https://hongbao.test/en/profile/u1?tab=coupons",
+      "https://hongbao.test/en/profile/u1?tab=promo-codes",
     );
   });
 

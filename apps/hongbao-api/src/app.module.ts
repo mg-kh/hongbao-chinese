@@ -27,9 +27,9 @@ import { CustomThrottlerGuard } from './throttler/custom-throttler.guard';
 import { RolesGuard } from './role/role.guard';
 import { VideoModule } from './video/video.module';
 import { ClientLearningProgressModule } from './client/client-learning-progress/client-learning-progress.module';
-import { CouponModule } from './coupon/coupon.module';
+import { PromoCodeModule } from './promo-code/promo-code.module';
 import { PromotionModule } from './promotion/promotion.module';
-import { ClientCouponModule } from './client/client-coupon/client-coupon.module';
+import { ClientPromoCodeModule } from './client/client-promo-code/client-promo-code.module';
 import { CategoryModule } from './category/category.module';
 import { CardModule } from './card/card.module';
 import { FlashcardModule } from './flashcard/flashcard.module';
@@ -104,9 +104,9 @@ import { DailyLessonModule } from './daily-lesson/daily-lesson.module';
     QuizSectionModule,
     R2Module,
     NotificationsModule,
-    CouponModule,
+    PromoCodeModule,
     PromotionModule,
-    ClientCouponModule,
+    ClientPromoCodeModule,
     CategoryModule,
     CardModule,
     ClientCardModule,

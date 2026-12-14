@@ -14,7 +14,7 @@ import {
   FEED_BACKS,
   FESTIVE_GREETINGS,
   FLASHCARD_LIST,
-  GENERATE_COUPONS,
+  GENERATE_PROMO_CODES,
   PROMOTIONS,
   HOW_IT_WORKS_VIDEOS,
   LESSON_LIST,
@@ -130,7 +130,7 @@ export const getSidebarSections = (
     segment: "promotion",
     links: [
       { label: "Promotions", href: PROMOTIONS },
-      { label: "Generate Coupons", href: GENERATE_COUPONS },
+      { label: "Generate Promo Codes", href: GENERATE_PROMO_CODES },
       // { label: "Pricing - Course", href: PRICING_COURSE },
       // { label: "Pricing - Flash Cards", href: PRICING_FLASHCARD },
       // { label: "Mock Tests", href: PRICING_MOCK_TEST },

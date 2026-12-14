@@ -53,9 +53,9 @@ const SideBarNavigation = () => {
       icon: <ReceiptIcon size={17} weight="fill" />,
     },
     {
-      label: t("coupons"),
-      href: `/profile/${userId}/coupons`,
-      match: "coupons",
+      label: t("promoCodes"),
+      href: `/profile/${userId}/promo-codes`,
+      match: "promo-codes",
       icon: <TicketIcon size={17} weight="fill" />,
     },
     {

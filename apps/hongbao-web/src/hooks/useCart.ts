@@ -5,16 +5,16 @@ import useLifetimeLockedProducts, {
   TLifetimeLock,
 } from "@/hooks/global-data-fetching/useLifetimeLockedProducts";
 import {
-  appliedCouponsAtom,
+  appliedPromoCodesAtom,
   cartAtom,
   cartBumpAtom,
   cartDiscountTotalAtom,
   cartSubtotalAtom,
 } from "@/store/cart.store";
 import {
-  getCouponDiscount,
-  TAppliedCoupon,
-} from "@/app/[locale]/shop/types/coupon.type";
+  getPromoCodeDiscount,
+  TAppliedPromoCode,
+} from "@/app/[locale]/shop/types/promo-code.type";
 import {
   clampMonths,
   SHOP_DEFAULT_MONTHS,
@@ -42,17 +42,17 @@ export const LOCK_ERROR_KEY: Record<
   owned: "already_owned_error",
 };
 
-export type TItemPromo = { promo: TAppliedCoupon; discount: number };
+export type TItemPromo = { promo: TAppliedPromoCode; discount: number };
 
-type TApplyCouponPayload = {
+type TApplyPromoCodePayload = {
   code: string;
   courseId?: string;
   mockTestId?: string;
   flashcardId?: string;
 };
 
-/** Which `coupon/apply` field carries the product id for each product type. */
-const COUPON_PRODUCT_KEY: Record<
+/** Which `promo-code/apply` field carries the product id for each product type. */
+const PROMO_CODE_PRODUCT_KEY: Record<
   ShopProductType,
   "courseId" | "mockTestId" | "flashcardId"
 > = {
@@ -60,7 +60,7 @@ const COUPON_PRODUCT_KEY: Record<
   "mock-test": "mockTestId",
   flashcard: "flashcardId",
 };
-type TApplyCouponResponse = { data: TAppliedCoupon };
+type TApplyPromoCodeResponse = { data: TAppliedPromoCode };
 
 /**
  * The single entry point for cart reads and writes. Wraps the jotai atoms in
@@ -71,42 +71,42 @@ const useCart = () => {
   const tCart = useTranslations("Cart");
   const { getLifetimeLock } = useLifetimeLockedProducts();
   const [items, setItems] = useAtom(cartAtom);
-  const [appliedCoupons, setAppliedCoupons] = useAtom(appliedCouponsAtom);
+  const [appliedPromoCodes, setAppliedPromoCodes] = useAtom(
+    appliedPromoCodesAtom,
+  );
   const subtotal = useAtomValue(cartSubtotalAtom);
   const discountTotal = useAtomValue(cartDiscountTotalAtom);
   const [bump, setBump] = useAtom(cartBumpAtom);
 
-  const { mutateAsync: applyCoupon, isPending: isApplyingPromo } =
-    useMutationQuery<TApplyCouponResponse, TApplyCouponPayload>({
-      url: "coupon/apply",
+  const { mutateAsync: applyPromoCode, isPending: isApplyingPromo } =
+    useMutationQuery<TApplyPromoCodeResponse, TApplyPromoCodePayload>({
+      url: "promo-code/apply",
     });
 
-  const { mutate: removeCoupon, isPending: isRemovingPromo } = useMutationQuery<
-    unknown,
-    TApplyCouponPayload
-  >({
-    url: "coupon/apply",
-    method: "delete",
-  });
+  const { mutate: removePromoCode, isPending: isRemovingPromo } =
+    useMutationQuery<unknown, TApplyPromoCodePayload>({
+      url: "promo-code/apply",
+      method: "delete",
+    });
 
   const bumpCart = useCallback(() => setBump((n) => n + 1), [setBump]);
 
-  /** Applied coupon + resulting discount for each item that has one, keyed by product id. */
+  /** Applied promo code + resulting discount for each item that has one, keyed by product id. */
   const itemPromos = useMemo(() => {
     const map: Record<string, TItemPromo> = {};
     items.forEach(({ product, months }) => {
       if (product.isFree) return;
-      const coupon = appliedCoupons[product.id];
-      if (!coupon) return;
+      const promoCode = appliedPromoCodes[product.id];
+      if (!promoCode) return;
       const m = months ?? 1;
       const lineSubtotal = getUnitPrice(product) * m;
       map[product.id] = {
-        promo: coupon,
-        discount: getCouponDiscount(coupon, lineSubtotal),
+        promo: promoCode,
+        discount: getPromoCodeDiscount(promoCode, lineSubtotal),
       };
     });
     return map;
-  }, [items, appliedCoupons]);
+  }, [items, appliedPromoCodes]);
 
   const promoTotal = useMemo(
     () => Object.values(itemPromos).reduce((sum, p) => sum + p.discount, 0),
@@ -153,14 +153,14 @@ const useCart = () => {
   const removeItem = useCallback(
     (id: string) => {
       setItems((prev) => prev.filter((i) => i.product.id !== id));
-      setAppliedCoupons((prev) => {
+      setAppliedPromoCodes((prev) => {
         if (!(id in prev)) return prev;
         const next = { ...prev };
         delete next[id];
         return next;
       });
     },
-    [setItems, setAppliedCoupons],
+    [setItems, setAppliedPromoCodes],
   );
 
   const toggleItem = useCallback(
@@ -192,8 +192,8 @@ const useCart = () => {
   );
 
   /**
-   * Validates `input` against the `coupon/apply` endpoint for a single cart
-   * line (`id` is the product id; its type picks the payload field). Stores the returned coupon and
+   * Validates `input` against the `promo-code/apply` endpoint for a single cart
+   * line (`id` is the product id; its type picks the payload field). Stores the returned promo code and
    * returns `{ ok: true }` on success, `{ ok: false, error }` otherwise.
    */
   const applyItemPromo = useCallback(
@@ -204,11 +204,11 @@ const useCart = () => {
       }
       const type = items.find((i) => i.product.id === id)?.product.type;
       try {
-        const res = await applyCoupon({
+        const res = await applyPromoCode({
           code,
-          [COUPON_PRODUCT_KEY[type ?? "course"]]: id,
+          [PROMO_CODE_PRODUCT_KEY[type ?? "course"]]: id,
         });
-        setAppliedCoupons((prev) => ({ ...prev, [id]: res.data }));
+        setAppliedPromoCodes((prev) => ({ ...prev, [id]: res.data }));
         return { ok: true as const, promo: res.data };
       } catch (e) {
         const apiError = e as AxiosError<TErrorOptions>;
@@ -218,24 +218,27 @@ const useCart = () => {
         };
       }
     },
-    [applyCoupon, items, setAppliedCoupons, t],
+    [applyPromoCode, items, setAppliedPromoCodes, t],
   );
 
   /**
-   * Releases the coupon applied to a cart line via the `coupon/apply`
+   * Releases the promo code applied to a cart line via the `promo-code/apply`
    * endpoint (same payload as applying, called with DELETE) and clears it
    * from state once the backend confirms.
    */
   const removeItemPromo = useCallback(
     (id: string) => {
-      const coupon = appliedCoupons[id];
-      if (!coupon) return;
+      const promoCode = appliedPromoCodes[id];
+      if (!promoCode) return;
       const type = items.find((i) => i.product.id === id)?.product.type;
-      removeCoupon(
-        { code: coupon.code, [COUPON_PRODUCT_KEY[type ?? "course"]]: id },
+      removePromoCode(
+        {
+          code: promoCode.code,
+          [PROMO_CODE_PRODUCT_KEY[type ?? "course"]]: id,
+        },
         {
           onSuccess: () => {
-            setAppliedCoupons((prev) => {
+            setAppliedPromoCodes((prev) => {
               if (!(id in prev)) return prev;
               const next = { ...prev };
               delete next[id];
@@ -249,7 +252,7 @@ const useCart = () => {
         },
       );
     },
-    [appliedCoupons, items, removeCoupon, setAppliedCoupons],
+    [appliedPromoCodes, items, removePromoCode, setAppliedPromoCodes],
   );
 
   const getItemPromo = useCallback(
@@ -259,8 +262,8 @@ const useCart = () => {
 
   const clearCart = useCallback(() => {
     setItems([]);
-    setAppliedCoupons({});
-  }, [setItems, setAppliedCoupons]);
+    setAppliedPromoCodes({});
+  }, [setItems, setAppliedPromoCodes]);
 
   return {
     items,

@@ -37,7 +37,7 @@ export const FEED_BACKS = "/dashboard/users/feedbacks";
 export const ENROLLMENTS = "/dashboard/users/enrollments";
 
 // Pricing
-export const GENERATE_COUPONS = "/dashboard/promotion/generate-coupons";
+export const GENERATE_PROMO_CODES = "/dashboard/promotion/generate-promo-codes";
 export const PROMOTIONS = "/dashboard/promotion/promotions";
 export const PROMOTION_DETAIL = (promotionId: string) =>
   `/dashboard/promotion/promotions/${promotionId}`;

@@ -15,10 +15,10 @@ export type TRawPurchaseItem = {
   /** `null` means lifetime access. */
   durationDays: number | null;
   quantity: number;
-  /** Coupon used on this line at checkout, if any. */
-  couponCode?: string | null;
-  /** Amount the coupon took off `price`. */
-  couponDiscount?: number;
+  /** Promo code used on this line at checkout, if any. */
+  promoCodeCode?: string | null;
+  /** Amount the promo code took off `price`. */
+  promoCodeDiscount?: number;
   /** Promotion live at checkout (name snapshot); `price` is already the promo price. */
   promotionId?: string | null;
   promotionName?: string | null;
@@ -63,12 +63,12 @@ export type TPurchaseCardItem = {
   /** Access length per unit; `null` means lifetime. */
   durationDays: number | null;
   quantity: number;
-  /** Line total (price × quantity) - after any promotion, before any coupon. */
+  /** Line total (price × quantity) - after any promotion, before any promo code. */
   lineTotal: number;
   /** Promotion live at checkout; `discount` is off the whole line. */
   promotion: { name: string; discount: number } | null;
-  /** Coupon applied to this line at checkout. */
-  coupon: { code: string; discount: number } | null;
+  /** Promo code applied to this line at checkout. */
+  promoCode: { code: string; discount: number } | null;
 };
 
 /** What the card renders - normalised from a raw purchase. */

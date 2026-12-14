@@ -430,10 +430,10 @@
       "hide": "Hide",
       "details": "Details",
       "subtotal": "Subtotal",
-      "coupon": "Coupon {code}",
+      "promoCode": "Promo code {code}",
       "promotion": "Promotion: {name}",
       "promotion_discount": "Promotion",
-      "coupon_discount": "Coupon discount"
+      "promo_code_discount": "Promo code discount"
     },
     "HanziPractice": {
       "mode_watch": "Watch",
@@ -834,7 +834,7 @@
       "settings": "Settings",
       "menu": "Menu",
       "aria_profile": "Profile",
-      "coupons": "My coupons",
+      "promoCodes": "My promo codes",
       "flash_map": "Flash Map"
     },
     "Overview": {
@@ -863,8 +863,8 @@
       "settings": "Settings",
       "settings_caption": "Profile and account preferences",
       "aria_account": "Account",
-      "coupons": "My coupons",
-      "coupons_caption": "Discount codes given to you"
+      "promoCodes": "My promo codes",
+      "promo_codes_caption": "Discount codes given to you"
     },
     "CourseCard": {
       "renew": "Renew",
@@ -1176,14 +1176,14 @@
         "payment_confirmed": "Payment confirmed"
       }
     },
-    "Coupons": {
-      "title": "My coupons",
+    "PromoCodes": {
+      "title": "My promo codes",
       "breadcrumb_profile": "Profile",
       "use_in_shop": "Use in shop",
-      "empty": "You don't have any coupons yet. Coupons given to you will show up here.",
+      "empty": "You don't have any promo codes yet. Promo codes given to you will show up here.",
       "usable_title": "Ready to use",
       "past_title": "Used & expired",
-      "no_usable": "No coupons available to use right now.",
+      "no_usable": "No promo codes available to use right now.",
       "off": "off",
       "copy": "Copy code",
       "copied": "Copied",

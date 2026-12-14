@@ -32,7 +32,7 @@ const PurchaseOrderList: React.FC<Props> = ({
     formatTotal,
     formatOrderedAt,
     formatOrderedAgo,
-    getCouponCodes,
+    getUsedPromoCodes,
     getPromotionNames,
   } = useContainer();
 
@@ -41,7 +41,7 @@ const PurchaseOrderList: React.FC<Props> = ({
       id: "orderNo",
       header: "Order No",
       element: (p: TPurchase) => {
-        const couponCodes = getCouponCodes(p);
+        const usedPromoCodes = getUsedPromoCodes(p);
         const promotionNames = getPromotionNames(p);
         return (
           <Group gap={6} wrap="nowrap">
@@ -66,14 +66,14 @@ const PurchaseOrderList: React.FC<Props> = ({
                 </span>
               </Tooltip>
             )}
-            {couponCodes.length > 0 && (
+            {usedPromoCodes.length > 0 && (
               <Tooltip
-                label={`Coupon: ${couponCodes.join(", ")}`}
+                label={`Promo code: ${usedPromoCodes.join(", ")}`}
                 withArrow
                 withinPortal
               >
                 <span
-                  aria-label={`Coupon used: ${couponCodes.join(", ")}`}
+                  aria-label={`Promo code used: ${usedPromoCodes.join(", ")}`}
                   className="inline-flex shrink-0 items-center justify-center rounded-full bg-hongbao-gold-50 p-1 text-hongbao-gold-700"
                 >
                   <TicketIcon size={14} weight="fill" />

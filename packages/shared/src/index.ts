@@ -5,7 +5,7 @@ export * from "./schemas/blog.js";
 export * from "./schemas/card.js";
 export * from "./schemas/card-review.js";
 export * from "./schemas/category.js";
-export * from "./schemas/coupon.js";
+export * from "./schemas/promo-code.js";
 export * from "./schemas/course.js";
 export * from "./schemas/daily-lesson.js";
 export * from "./schemas/feedback.js";

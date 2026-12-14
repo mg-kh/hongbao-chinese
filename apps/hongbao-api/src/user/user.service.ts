@@ -22,7 +22,7 @@ import {
   grantEnrollment,
 } from '../utils/enrollment';
 import { perTimeToDurationDays } from '../utils/purchase';
-import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { AssignUserPromoCodesDto } from './dto/assign-user-promo-codes.dto';
 import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
 import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
@@ -76,11 +76,11 @@ const userDetailSelect = {
       items: { select: { productName: true } },
     },
   },
-  userCoupons: {
+  userPromoCodes: {
     orderBy: { assignedAt: 'asc' },
     select: {
       assignedAt: true,
-      coupon: {
+      promoCode: {
         select: {
           id: true,
           code: true,
@@ -287,15 +287,15 @@ export class UserService {
 
   async findOne(id: string) {
     return withErrorHandling(async () => {
-      // Both run at once: redemptions are counted per coupon for all of the
-      // user's coupons, which also gives the total without a separate count.
+      // Both run at once: redemptions are counted per promo code for all of the
+      // user's promo codes, which also gives the total without a separate count.
       const [user, redemptions] = await Promise.all([
         this.prisma.user.findUnique({
           where: { id },
           select: userDetailSelect,
         }),
-        this.prisma.couponRedemption.groupBy({
-          by: ['couponId'],
+        this.prisma.promoCodeRedemption.groupBy({
+          by: ['promoCodeId'],
           where: { userId: id },
           _count: { _all: true },
         }),
@@ -303,63 +303,66 @@ export class UserService {
       if (!user) throw new NotFoundException('User not found');
 
       const usedBy = new Map(
-        redemptions.map((r) => [r.couponId, r._count._all]),
+        redemptions.map((r) => [r.promoCodeId, r._count._all]),
       );
       const redeemedCount = redemptions.reduce(
         (sum, r) => sum + r._count._all,
         0,
       );
 
-      const { userCoupons, ...rest } = user;
+      const { userPromoCodes, ...rest } = user;
       return successResponse({
         data: {
           ...rest,
           redeemedCount,
-          coupons: userCoupons.map(({ assignedAt, coupon }) => ({
-            ...coupon,
+          promoCodes: userPromoCodes.map(({ assignedAt, promoCode }) => ({
+            ...promoCode,
             assignedAt,
-            usedCount: usedBy.get(coupon.id) ?? 0,
+            usedCount: usedBy.get(promoCode.id) ?? 0,
           })),
         },
       });
     });
   }
 
-  async assignCoupons(userId: string, { couponIds }: AssignUserCouponsDto) {
+  async assignPromoCodes(
+    userId: string,
+    { promoCodeIds }: AssignUserPromoCodesDto,
+  ) {
     return withErrorHandling(async () => {
-      const ids = [...new Set(couponIds)];
+      const ids = [...new Set(promoCodeIds)];
       const [user, found] = await Promise.all([
         this.prisma.user.findUnique({
           where: { id: userId },
           select: { id: true },
         }),
-        this.prisma.coupon.count({ where: { id: { in: ids } } }),
+        this.prisma.promoCode.count({ where: { id: { in: ids } } }),
       ]);
       if (!user) throw new NotFoundException('User not found');
       if (found !== ids.length) {
-        throw new BadRequestException('One or more coupons do not exist');
+        throw new BadRequestException('One or more promo codes do not exist');
       }
 
-      const { count } = await this.prisma.userCoupon.createMany({
-        data: ids.map((couponId) => ({ userId, couponId })),
+      const { count } = await this.prisma.userPromoCode.createMany({
+        data: ids.map((promoCodeId) => ({ userId, promoCodeId })),
         skipDuplicates: true,
       });
       return successResponse({
         data: { assigned: count },
-        message: `${count} coupon(s) assigned`,
+        message: `${count} promo code(s) assigned`,
       });
     });
   }
 
-  async removeCoupon(userId: string, couponId: string) {
+  async removePromoCode(userId: string, promoCodeId: string) {
     return withErrorHandling(async () => {
-      const { count } = await this.prisma.userCoupon.deleteMany({
-        where: { userId, couponId },
+      const { count } = await this.prisma.userPromoCode.deleteMany({
+        where: { userId, promoCodeId },
       });
       if (count === 0) {
-        throw new NotFoundException('This user does not have that coupon');
+        throw new NotFoundException('This user does not have that promo code');
       }
-      return successResponse({ data: null, message: 'Coupon removed' });
+      return successResponse({ data: null, message: 'Promo code removed' });
     });
   }
 

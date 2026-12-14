@@ -12,10 +12,10 @@ export type TPurchaseItem = {
   /** `null` means lifetime access. */
   durationDays: number | null;
   quantity: number;
-  /** Coupon used on this line at checkout, if any. */
-  couponCode: string | null;
-  /** Amount the coupon took off `price`. */
-  couponDiscount: number;
+  /** Promo code used on this line at checkout, if any. */
+  promoCodeCode: string | null;
+  /** Amount the promo code took off `price`. */
+  promoCodeDiscount: number;
   /** Promotion live at checkout (name snapshot); `price` is already the promo price. */
   promotionId: string | null;
   promotionName: string | null;

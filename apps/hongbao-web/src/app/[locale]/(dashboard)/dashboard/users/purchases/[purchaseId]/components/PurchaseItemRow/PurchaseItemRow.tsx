@@ -18,9 +18,9 @@ interface Props {
   lineTotal: string;
   /** "5,000 MMK × 2" - only for quantity > 1. */
   unitBreakdown?: string;
-  /** Coupon used on this line. */
-  coupon?: { code: string };
-  /** Line total after the coupon; set only when a coupon reduced it. */
+  /** Promo code used on this line. */
+  promoCode?: { code: string };
+  /** Line total after the promo code; set only when a promo code reduced it. */
   netTotal?: string;
   /** Promotion live at checkout, with the line's list price before it. */
   promotion?: { name: string; listTotal: string };
@@ -32,7 +32,7 @@ const PurchaseItemRow: React.FC<Props> = ({
   checkoutName,
   lineTotal,
   unitBreakdown,
-  coupon,
+  promoCode,
   netTotal,
   promotion,
 }) => {
@@ -94,12 +94,12 @@ const PurchaseItemRow: React.FC<Props> = ({
               </Text>
             </div>
           )}
-          {coupon && (
+          {promoCode && (
             <div className="flex items-center gap-1 text-[var(--hb-accent-text)]">
               <TicketIcon size={12} weight="fill" className="shrink-0!" />
               <Text size="xs" fw={600} c="inherit">
-                Coupon{" "}
-                <span className="font-mono select-all">{coupon.code}</span>
+                Promo code{" "}
+                <span className="font-mono select-all">{promoCode.code}</span>
               </Text>
             </div>
           )}

@@ -67,7 +67,7 @@ export class RevenueService {
    * preceding period of the same length.
    *
    * Product revenue uses the list price snapshotted on each PurchaseItem, so
-   * it excludes coupon discounts and won't sum to totalRevenue when coupons
+   * it excludes promo code discounts and won't sum to totalRevenue when promo codes
    * were used (redemptions aren't linked to orders).
    */
   async getRevenue(query: RevenueQueryDto) {

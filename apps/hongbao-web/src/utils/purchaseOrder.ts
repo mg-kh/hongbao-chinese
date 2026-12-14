@@ -51,8 +51,8 @@ export const toPurchaseCardOrder = (p: TRawPurchase): TPurchaseCardOrder => {
             discount: (i.promotionDiscount ?? 0) * i.quantity,
           }
         : null,
-    coupon: i.couponCode
-      ? { code: i.couponCode, discount: i.couponDiscount ?? 0 }
+    promoCode: i.promoCodeCode
+      ? { code: i.promoCodeCode, discount: i.promoCodeDiscount ?? 0 }
       : null,
   }));
 

@@ -12,7 +12,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '@/decorators/current-user.decorator';
 import { Role, type User } from '@prisma/client';
 import { Roles } from '../role/role.decorator';
-import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { AssignUserPromoCodesDto } from './dto/assign-user-promo-codes.dto';
 import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
 import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
@@ -58,14 +58,20 @@ export class UserController {
     return this.userService.updateRole(actor, id, data);
   }
 
-  @Post(':id/coupons')
-  assignCoupons(@Param('id') id: string, @Body() data: AssignUserCouponsDto) {
-    return this.userService.assignCoupons(id, data);
+  @Post(':id/promo-codes')
+  assignPromoCodes(
+    @Param('id') id: string,
+    @Body() data: AssignUserPromoCodesDto,
+  ) {
+    return this.userService.assignPromoCodes(id, data);
   }
 
-  @Delete(':id/coupons/:couponId')
-  removeCoupon(@Param('id') id: string, @Param('couponId') couponId: string) {
-    return this.userService.removeCoupon(id, couponId);
+  @Delete(':id/promo-codes/:promoCodeId')
+  removePromoCode(
+    @Param('id') id: string,
+    @Param('promoCodeId') promoCodeId: string,
+  ) {
+    return this.userService.removePromoCode(id, promoCodeId);
   }
 
   @Post(':id/enrollments')

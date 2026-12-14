@@ -48,11 +48,13 @@ export type FilterDashboardEnrollmentQuery = z.input<
   typeof FilterDashboardEnrollmentSchema
 >;
 
-/** Dashboard: give one or more coupons to a user. Already-held ones are skipped. */
-export const AssignUserCouponsSchema = z.object({
-  couponIds: z.array(z.string().min(1)).min(1),
+/** Dashboard: give one or more promo codes to a user. Already-held ones are skipped. */
+export const AssignUserPromoCodesSchema = z.object({
+  promoCodeIds: z.array(z.string().min(1)).min(1),
 });
-export type AssignUserCouponsRequest = z.input<typeof AssignUserCouponsSchema>;
+export type AssignUserPromoCodesRequest = z.input<
+  typeof AssignUserPromoCodesSchema
+>;
 
 /** Prefix of the `orderNo` written on enrollments an admin grants by hand. */
 export const ADMIN_GRANT_PREFIX = "ADMIN-";

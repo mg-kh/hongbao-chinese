@@ -3,7 +3,7 @@
 import AccessSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/AccessSection/AccessSection";
 import AssignAccessModal from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/AssignAccessModal/AssignAccessModal";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/PageComponent/useContainer";
-import UserCouponsSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserCouponsSection/UserCouponsSection";
+import UserPromoCodesSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserPromoCodesSection/UserPromoCodesSection";
 import UserHeader from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserHeader/UserHeader";
 import UserPurchaseRow from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserPurchaseRow/UserPurchaseRow";
 import CopyableText from "@/components/CopyableText/CopyableText";
@@ -131,7 +131,10 @@ const PageComponent = () => {
             </div>
           </DetailSection>
 
-          <UserCouponsSection userId={user.id} coupons={user.coupons} />
+          <UserPromoCodesSection
+            userId={user.id}
+            promoCodes={user.promoCodes}
+          />
         </div>
       </div>
 

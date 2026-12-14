@@ -109,7 +109,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
     payment,
     listTotal,
     promotionTotal,
-    couponTotal,
+    promoCodeTotal,
     hasDiscount,
   } = useContainer(order);
   const t = useTranslations("Shared.PurchaseOrderCard");
@@ -226,7 +226,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
                       </Text>
                     </div>
                   )}
-                  {item.coupon && (
+                  {item.promoCode && (
                     <div className="mt-1 flex min-w-0 items-center gap-1 text-[var(--hb-accent-text)]">
                       <TicketIcon
                         size={12}
@@ -234,7 +234,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
                         className="shrink-0!"
                       />
                       <Text size="11px" fw={600} c="inherit" lineClamp={1}>
-                        {t("coupon", { code: item.coupon.code })}
+                        {t("promoCode", { code: item.promoCode.code })}
                       </Text>
                     </div>
                   )}
@@ -252,7 +252,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
                 )}
                 <Text size="sm" fw={600} className="text-gray-700!">
                   {money(
-                    item.lineTotal - (item.coupon?.discount ?? 0),
+                    item.lineTotal - (item.promoCode?.discount ?? 0),
                     order.currency,
                   )}
                 </Text>
@@ -347,13 +347,13 @@ const PurchaseOrderCard: React.FC<Props> = ({
                   </Text>
                 </div>
               )}
-              {couponTotal > 0 && (
+              {promoCodeTotal > 0 && (
                 <div className="flex justify-between">
                   <Text size="xs" c="gray.6">
-                    {t("coupon_discount")}
+                    {t("promo_code_discount")}
                   </Text>
                   <Text size="xs" fw={600} c="var(--hb-accent-text)">
-                    -{money(couponTotal, order.currency)}
+                    -{money(promoCodeTotal, order.currency)}
                   </Text>
                 </div>
               )}

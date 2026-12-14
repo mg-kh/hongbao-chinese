@@ -1,4 +1,4 @@
-import { TDiscountType } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-coupons/types/coupon.type";
+import { TDiscountType } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-promo-codes/types/promo-code.type";
 import { TPurchaseStatus } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/types/purchases.type";
 import { EnrollmentStatus, Role } from "@repo/shared";
 
@@ -44,8 +44,8 @@ export type TUserPurchase = {
   items: { productName: string }[];
 };
 
-/** A coupon given to the user, with how often they have redeemed it. */
-export type TUserCoupon = {
+/** A promo code given to the user, with how often they have redeemed it. */
+export type TUserPromoCode = {
   id: string;
   code: string;
   discountType: TDiscountType;
@@ -62,7 +62,7 @@ export type TDashboardUserDetail = Omit<TDashboardUserRes, "_count"> & {
   clerkId: string;
   enrollments: TUserEnrollment[];
   purchases: TUserPurchase[];
-  coupons: TUserCoupon[];
-  /** Times the user has redeemed any coupon. */
+  promoCodes: TUserPromoCode[];
+  /** Times the user has redeemed any promo code. */
   redeemedCount: number;
 };

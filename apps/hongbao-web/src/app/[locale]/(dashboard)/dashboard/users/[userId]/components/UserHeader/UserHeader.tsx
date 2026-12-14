@@ -122,8 +122,8 @@ const UserHeader: React.FC<Props> = ({
       />
       <Stat
         icon={<TicketIcon size={16} />}
-        label="Coupons"
-        value={user.coupons.length}
+        label="Promo Codes"
+        value={user.promoCodes.length}
         hint={`${user.redeemedCount} used`}
       />
     </div>

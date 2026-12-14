@@ -25,7 +25,7 @@ export type TRevenueProductRow = {
   /** Null when the product has since been deleted. */
   productId: string | null;
   productName: string;
-  /** Sum of list prices snapshotted at checkout; excludes coupon discounts. */
+  /** Sum of list prices snapshotted at checkout; excludes promo code discounts. */
   revenue: number;
   quantity: number;
   orders: number;

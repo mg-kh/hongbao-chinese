@@ -24,11 +24,11 @@ const useContainer = () => {
           .map((item) => item.promotionName || "Promotion"),
       ),
     ],
-    /** Distinct coupon codes used across the order's items. */
-    getCouponCodes: (purchase: TPurchase) => [
+    /** Distinct promo codes used across the order's items. */
+    getUsedPromoCodes: (purchase: TPurchase) => [
       ...new Set(
         (purchase.items ?? [])
-          .map((item) => item.couponCode)
+          .map((item) => item.promoCodeCode)
           .filter((code): code is string => !!code),
       ),
     ],

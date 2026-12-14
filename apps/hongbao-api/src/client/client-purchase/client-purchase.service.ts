@@ -70,16 +70,16 @@ const toLineSnapshot = (product: ShopProduct, months: number) => {
   };
 };
 
-/** Amount `coupon` takes off a line costing `linePrice`, clamped to it. */
-const couponDiscountFor = (
-  coupon: { discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number },
+/** Amount `promoCode` takes off a line costing `linePrice`, clamped to it. */
+const promoCodeDiscountFor = (
+  promoCode: { discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number },
   linePrice: number,
 ) => {
   if (linePrice <= 0) return 0;
   const raw =
-    coupon.discountType === 'PERCENTAGE'
-      ? (linePrice * coupon.discountValue) / 100
-      : coupon.discountValue;
+    promoCode.discountType === 'PERCENTAGE'
+      ? (linePrice * promoCode.discountValue) / 100
+      : promoCode.discountValue;
   return Math.min(Math.round(raw), linePrice);
 };
 
@@ -164,8 +164,13 @@ export class ClientPurchaseService {
         const { price, durationDays } = promotion
           ? toLineSnapshot({ ...product, price: promotion.salePrice }, months)
           : listLine;
-        const coupon = promoCode
-          ? await this.findAppliedCoupon(userId, productWhere, promoCode, price)
+        const appliedPromoCode = promoCode
+          ? await this.findAppliedPromoCode(
+              userId,
+              productWhere,
+              promoCode,
+              price,
+            )
           : null;
         purchaseItems.push({
           ...productWhere,
@@ -177,10 +182,10 @@ export class ClientPurchaseService {
             promotionName: promotion.name,
             promotionDiscount: Math.max(listLine.price - price, 0),
           }),
-          ...(coupon && {
-            couponCode: coupon.code,
-            couponDiscount: coupon.discount,
-            couponRedemptionId: coupon.redemptionId,
+          ...(appliedPromoCode && {
+            promoCodeCode: appliedPromoCode.code,
+            promoCodeDiscount: appliedPromoCode.discount,
+            promoCodeRedemptionId: appliedPromoCode.redemptionId,
           }),
         });
       }
@@ -315,40 +320,40 @@ export class ClientPurchaseService {
   }
 
   /**
-   * The redemption `coupon/apply` created when the buyer applied `code` to
+   * The redemption `promo-code/apply` created when the buyer applied `code` to
    * this product in the cart, not yet used by another order. Its discount is
-   * recomputed from the coupon so the order records what was actually taken
+   * recomputed from the promo code so the order records what was actually taken
    * off the line.
    */
-  private async findAppliedCoupon(
+  private async findAppliedPromoCode(
     userId: string,
-    productWhere: Prisma.CouponRedemptionWhereInput,
+    productWhere: Prisma.PromoCodeRedemptionWhereInput,
     code: string,
     linePrice: number,
   ) {
-    const redemption = await this.prisma.couponRedemption.findFirst({
+    const redemption = await this.prisma.promoCodeRedemption.findFirst({
       where: {
         userId,
         ...productWhere,
-        coupon: { code },
+        promoCode: { code },
         purchaseItem: null,
       },
       orderBy: { createdAt: 'desc' },
       include: {
-        coupon: {
+        promoCode: {
           select: { code: true, discountType: true, discountValue: true },
         },
       },
     });
     if (!redemption) {
       throw new BadRequestException(
-        `Coupon ${code} has not been applied to this item. Please apply it again.`,
+        `Promo code ${code} has not been applied to this item. Please apply it again.`,
       );
     }
     return {
       redemptionId: redemption.id,
-      code: redemption.coupon.code,
-      discount: couponDiscountFor(redemption.coupon, linePrice),
+      code: redemption.promoCode.code,
+      discount: promoCodeDiscountFor(redemption.promoCode, linePrice),
     };
   }
 

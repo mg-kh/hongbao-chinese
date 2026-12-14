@@ -166,7 +166,7 @@ const PageComponent = () => {
                   {totals.discount && (
                     <div className="flex justify-between">
                       <Text size="sm" c="gray.6">
-                        Coupon discount
+                        PromoCode discount
                       </Text>
                       <Text size="sm" fw={600} c="var(--hb-accent-text)">
                         {totals.discount}

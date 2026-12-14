@@ -33,34 +33,34 @@ model Purchase {
 // Product FKs are SET NULL on product delete so history survives, which is why
 // the DB check (see migration) is "at most one" product; the app sets exactly one.
 model PurchaseItem {
-  id                 String            @id @default(cuid())
-  purchaseId         String
-  courseId           String?
-  mockTestId         String?
-  flashcardId        String?
-  productName        String
-  price              Int
-  durationDays       Int?
-  quantity           Int               @default(1)
-  // Coupon used on this line at checkout. Code + amount are snapshots so the
-  // order still shows them if the coupon or its redemption is later deleted.
-  // `price` stays the pre-coupon line price; `couponDiscount` is taken off it.
-  couponCode         String?
-  couponDiscount     Int               @default(0)
-  couponRedemptionId String?           @unique
+  id                    String               @id @default(cuid())
+  purchaseId            String
+  courseId              String?
+  mockTestId            String?
+  flashcardId           String?
+  productName           String
+  price                 Int
+  durationDays          Int?
+  quantity              Int                  @default(1)
+  // Promo code used on this line at checkout. Code + amount are snapshots so the
+  // order still shows them if the promo code or its redemption is later deleted.
+  // `price` stays the pre-promo-code line price; `promoCodeDiscount` is taken off it.
+  promoCodeCode         String?
+  promoCodeDiscount     Int                  @default(0)
+  promoCodeRedemptionId String?              @unique
   // Promotion live at checkout. `price` is already the promotional line price;
   // `promotionDiscount` is what the promotion took off the list price. Name
   // and amount are snapshots so history survives the promotion's deletion.
-  promotionId        String?
-  promotionName      String?
-  promotionDiscount  Int               @default(0)
-  createdAt          DateTime          @default(now())
-  purchase           Purchase          @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
-  couponRedemption   CouponRedemption? @relation(fields: [couponRedemptionId], references: [id], onDelete: SetNull)
-  promotion          Promotion?        @relation(fields: [promotionId], references: [id], onDelete: SetNull)
-  course             Course?           @relation(fields: [courseId], references: [id], onDelete: SetNull)
-  mockTest           MockTest?         @relation(fields: [mockTestId], references: [id], onDelete: SetNull)
-  flashcard          Flashcard?        @relation(fields: [flashcardId], references: [id], onDelete: SetNull)
+  promotionId           String?
+  promotionName         String?
+  promotionDiscount     Int                  @default(0)
+  createdAt             DateTime             @default(now())
+  purchase              Purchase             @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  promoCodeRedemption   PromoCodeRedemption? @relation(fields: [promoCodeRedemptionId], references: [id], onDelete: SetNull)
+  promotion             Promotion?           @relation(fields: [promotionId], references: [id], onDelete: SetNull)
+  course                Course?              @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  mockTest              MockTest?            @relation(fields: [mockTestId], references: [id], onDelete: SetNull)
+  flashcard             Flashcard?           @relation(fields: [flashcardId], references: [id], onDelete: SetNull)
 
   @@index([purchaseId])
   @@index([courseId])

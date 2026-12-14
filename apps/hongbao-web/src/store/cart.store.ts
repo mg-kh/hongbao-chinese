@@ -2,7 +2,7 @@ import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { TCartItem } from "@/app/[locale]/shop/types/shop.type";
-import { TAppliedCoupon } from "@/app/[locale]/shop/types/coupon.type";
+import { TAppliedPromoCode } from "@/app/[locale]/shop/types/promo-code.type";
 
 /**
  * Client-side cart. There's no cart API yet, so it lives in `localStorage`
@@ -17,13 +17,13 @@ export const cartAtom = atomWithStorage<TCartItem[]>(
 );
 
 /**
- * Coupon applied to each cart item, keyed by product id. Populated from the
- * `coupon/apply` endpoint response (see `useCart`) so the discount can be
+ * Promo code applied to each cart item, keyed by product id. Populated from the
+ * `promo-code/apply` endpoint response (see `useCart`) so the discount can be
  * recalculated locally (e.g. when months change) without re-hitting it.
  */
-export const appliedCouponsAtom = atomWithStorage<
-  Record<string, TAppliedCoupon>
->("hongbao-applied-coupons", {}, undefined, { getOnInit: true });
+export const appliedPromoCodesAtom = atomWithStorage<
+  Record<string, TAppliedPromoCode>
+>("hongbao-applied-promo-codes", {}, undefined, { getOnInit: true });
 
 export const cartCountAtom = atom((get) => get(cartAtom).length);
 

@@ -24,7 +24,7 @@ const ProductRevenueChart: React.FC<Props> = ({ rows, isLoading }) => {
         <div>
           <Text fw={700}>Revenue by Product</Text>
           <Text size="xs" c="dimmed">
-            At list price when purchased. Coupon discounts aren&apos;t
+            At list price when purchased. PromoCode discounts aren&apos;t
             subtracted, so this can be higher than Total Revenue.
           </Text>
         </div>
