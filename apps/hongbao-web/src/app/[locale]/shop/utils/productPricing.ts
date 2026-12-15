@@ -1,4 +1,8 @@
-import { PromotionType, type ProductPromotion } from "@repo/shared";
+import {
+  promotionPrice,
+  PromotionType,
+  type ProductPromotion,
+} from "@repo/shared";
 import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
 import type { TShopProduct } from "@/app/[locale]/shop/types/shop.type";
 
@@ -8,15 +12,19 @@ export const toMonthlyPrice = (periodPrice: number, perTime?: number | null) =>
 
 /**
  * Promotion fields for a `TShopProduct`, from the API's list price and live
- * promotion. Rounded the same way as the API's checkout, so the cart total
- * matches what the order is charged.
+ * promotion. The promotion applies to every month bought (1,000 off saves
+ * 1,000 a month), so it is taken off the monthly price, not the API's
+ * `perTime` period price. Rounded the same way as the API's checkout, so the
+ * cart total matches what the order is charged.
  */
 export const promotionFields = (
   periodPrice: number,
   perTime: number | null | undefined,
   promotion: ProductPromotion | null | undefined,
 ): Pick<TShopProduct, "discount" | "salePrice" | "promotion"> => {
-  if (!promotion || periodPrice <= 0 || promotion.salePrice >= periodPrice) {
+  const unitPrice = toMonthlyPrice(periodPrice, perTime);
+  const salePrice = promotion ? promotionPrice(unitPrice, promotion) : unitPrice;
+  if (!promotion || unitPrice <= 0 || salePrice >= unitPrice) {
     return { discount: 0, salePrice: undefined, promotion: undefined };
   }
   return {
@@ -26,7 +34,7 @@ export const promotionFields = (
       promotion.discountType === PromotionType.PERCENTAGE
         ? promotion.discountValue
         : 0,
-    salePrice: toMonthlyPrice(promotion.salePrice, perTime),
+    salePrice,
     promotion: { name: promotion.name, endsAt: promotion.endsAt },
   };
 };

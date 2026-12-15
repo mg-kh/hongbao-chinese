@@ -24,10 +24,21 @@ const PlanAndPricing = () => {
   return (
     <Container size={"xl"} px={{ base: 16, sm: 24 }}>
       <Box py={20} id="pricing" className="scroll-mt-24!">
-        <SectionTitle
-          title={t("title")}
-          subtitle={t("subtitle")}
-        />
+        <Group justify="space-between" align="flex-end" gap={20}>
+          <SectionTitle
+            title={t("title")}
+            subtitle={t("subtitle")}
+          />
+          <RubyButtonComponent
+            component={Link}
+            href="/shop"
+            size="md"
+            radius="xl"
+            rightSection={<IconArrowRight size={18} />}
+          >
+            {t("see_all_products")}
+          </RubyButtonComponent>
+        </Group>
 
         <Space h={30} />
         <div className="grid grid-cols-1! sm:grid-cols-2! lg:grid-cols-3! gap-6! lg:gap-8!">
@@ -42,18 +53,6 @@ const PlanAndPricing = () => {
             );
           })}
         </div>
-
-        <Group justify="center" mt={40}>
-          <RubyButtonComponent
-            component={Link}
-            href="/shop"
-            size="lg"
-            radius="xl"
-            rightSection={<IconArrowRight size={18} />}
-          >
-            {t("see_all_products")}
-          </RubyButtonComponent>
-        </Group>
       </Box>
     </Container>
   );

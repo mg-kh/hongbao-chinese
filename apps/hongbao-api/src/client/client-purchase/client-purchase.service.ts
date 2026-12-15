@@ -8,7 +8,12 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { PromotionPricingService } from '../../promotion/promotion-pricing.service';
 import { R2Service } from '../../r2/r2.service';
-import { type EnrollmentStatus, type OrderStatus } from '@repo/shared';
+import {
+  promotionPrice,
+  type EnrollmentStatus,
+  type OrderStatus,
+  type PromotionDiscount,
+} from '@repo/shared';
 import {
   activeEnrollmentWhere,
   isEnrollmentActive,
@@ -54,16 +59,33 @@ const productLabel: Record<CheckoutProductType, string> = {
 type CheckoutProductType =
   CreateClientPurchaseDto['items'][number]['productType'];
 
-const toLineSnapshot = (product: ShopProduct, months: number) => {
+/**
+ * Price and duration of a cart line. A live `promotion` comes off each unit
+ * bought - every month of a timed product (1,000 off saves 1,000 a month),
+ * or the single unit of a lifetime one - not off the `perTime` period price.
+ */
+const toLineSnapshot = (
+  product: ShopProduct,
+  months: number,
+  promotion?: PromotionDiscount,
+) => {
   const basePrice = product.price ?? 0;
   const baseDays = perTimeToDurationDays(product.perTime);
   // Lifetime products have no period to multiply.
-  if (baseDays === null) return { price: basePrice, durationDays: null };
+  if (baseDays === null) {
+    return {
+      price: promotion ? promotionPrice(basePrice, promotion) : basePrice,
+      durationDays: null,
+    };
+  }
 
   const chosenMonths = Math.max(months, 1);
   const perTime = product.perTime ?? 1;
-  const monthlyPrice =
+  const listMonthlyPrice =
     perTime > 1 ? Math.round(basePrice / perTime) : basePrice;
+  const monthlyPrice = promotion
+    ? promotionPrice(listMonthlyPrice, promotion)
+    : listMonthlyPrice;
   return {
     price: monthlyPrice * chosenMonths,
     durationDays: perTimeToDurationDays(chosenMonths),
@@ -158,11 +180,11 @@ export class ClientPurchaseService {
         // Name/price/duration are snapshotted. The shop sells timed products
         // by the month (price covers `perTime` months), so the line reflects
         // the months the buyer chose, not the product's base period.
-        // A live promotion swaps in its sale price before the months are
-        // applied, so it scales with the chosen duration like the list price.
+        // A live promotion comes off every month bought, so it scales with
+        // the chosen duration; a promo code comes off the line total once.
         const listLine = toLineSnapshot(product, months);
         const { price, durationDays } = promotion
-          ? toLineSnapshot({ ...product, price: promotion.salePrice }, months)
+          ? toLineSnapshot(product, months, promotion)
           : listLine;
         const appliedPromoCode = promoCode
           ? await this.findAppliedPromoCode(
