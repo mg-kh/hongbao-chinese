@@ -63,9 +63,10 @@
       "eyebrow": "See It In Action",
       "title": "Watch How Hong Bao Works",
       "subtitle": "A quick walkthrough of lessons, quizzes, and the tools that help you master Chinese faster.",
-      "video_title": "Product Walkthrough",
-      "video_coming_soon": "Video coming soon",
-      "see_all_videos": "See all how-to videos"
+      "see_all_videos": "See all how-to videos",
+      "previous_video": "Previous video",
+      "next_video": "Next video",
+      "go_to_video": "Go to video {number}"
     },
     "InstallAppSection": {
       "pwa_badge": "Progressive Web App",
