@@ -4,6 +4,10 @@ model Course {
   description       String
   /// Shown only to enrolled users on the learn page.
   descriptionDetail String?
+  /// Notice shown to enrolled users above the poster on the learn page.
+  announcement      String?
+  /// Hides the announcement without deleting its text.
+  showAnnouncement  Boolean           @default(false)
   imageUrl          String?
   includedAssets    String[]
   isFree            Boolean           @default(false)
@@ -23,7 +27,23 @@ model Course {
   quizzes           CourseQuiz[]
   lessons           Lesson[]
   videos            Video[]
+  resources         CourseResource[]
 
   @@index([userId])
   @@index([categoryId])
+}
+
+/// Downloadable file attached to a course (worksheet, PDF, slides, ...).
+model CourseResource {
+  id        String   @id @default(uuid())
+  courseId  String
+  title     String
+  fileUrl   String
+  fileName  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId, sortOrder])
 }

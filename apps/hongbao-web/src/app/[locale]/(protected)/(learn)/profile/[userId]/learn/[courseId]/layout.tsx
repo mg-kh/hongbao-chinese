@@ -14,7 +14,8 @@ const LearnLayout: React.FC<Props> = ({ children }) => {
       <CourseAccessGate>
         <Flex
           gap={{ base: 14, lg: 20 }}
-          py={10}
+          pt={10}
+          pb={{ base: 32, lg: 48 }}
           align="start"
           direction={{ base: "column", lg: "row" }}
         >

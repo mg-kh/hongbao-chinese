@@ -1261,7 +1261,12 @@
     },
     "CoursePage": {
       "lesson_count": "{count, plural, one {သင်ခန်းစာ # ခု} other {သင်ခန်းစာ # ခု}}",
-      "video_count": "{count, plural, one {ဗီဒီယို # ခု} other {ဗီဒီယို # ခု}}"
+      "video_count": "{count, plural, one {ဗီဒီယို # ခု} other {ဗီဒီယို # ခု}}",
+      "announcement": "ကြေညာချက်",
+      "overview_tab": "အကျဉ်းချုပ်",
+      "resources_tab": "အရင်းအမြစ်များ",
+      "resources_empty": "ဤသင်တန်းအတွက် အရင်းအမြစ်များ မရှိသေးပါ။",
+      "open_resource": "ဖွင့်မည်"
     },
     "AccessGate": {
       "expired_title": "အသုံးပြုခွင့် သက်တမ်းကုန်သွားပါပြီ",

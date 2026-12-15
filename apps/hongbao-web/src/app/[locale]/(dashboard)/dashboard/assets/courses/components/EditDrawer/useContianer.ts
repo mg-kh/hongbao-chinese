@@ -7,41 +7,28 @@ import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { map } from "lodash";
 import { useEffect } from "react";
+import { htmlToPlainText } from "@/utils/questionPreview";
 import { useFieldArray, useForm } from "react-hook-form";
-import { z } from "zod";
 import useCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCategories";
 import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
+import {
+  CourseFormField,
+  courseFormSchema,
+} from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/course-form-schema";
 
-const schema = z.object({
-  title: z.string().min(1),
-  description: z.string().min(1),
-  descriptionDetail: z.string(),
-  imageUrl: z.string().nullable(),
-  includedAssets: z
-    .array(
-      z.object({
-        text: z.string().min(1),
-      }),
-    )
-    .min(1),
-  categoryId: z.string().min(1),
-  isFree: z.boolean(),
-  published: z.boolean(),
-  createdAt: z.date(),
-  price: z.number().min(0),
-  perTime: z.number().min(1),
-});
-type FormField = z.infer<typeof schema>;
+type FormField = CourseFormField;
 
 const useContainer = () => {
   const { close, currentId } = useEditDrawer();
   const form = useForm<FormField>({
     mode: "onChange",
-    resolver: zodResolver(schema),
+    resolver: zodResolver(courseFormSchema),
     defaultValues: {
       title: "",
       description: "",
       descriptionDetail: "",
+      announcement: "",
+      showAnnouncement: false,
       imageUrl: null,
       categoryId: "",
 
@@ -50,6 +37,7 @@ const useContainer = () => {
           text: "",
         },
       ],
+      resources: [],
 
       isFree: false,
       published: false,
@@ -64,6 +52,14 @@ const useContainer = () => {
   const { fields, append, remove } = useFieldArray({
     control,
     name: "includedAssets",
+  });
+  const {
+    fields: resourceFields,
+    append: appendResource,
+    remove: removeResource,
+  } = useFieldArray({
+    control,
+    name: "resources",
   });
 
   const { categoryDropdownData, isLoading: categoryDropdownDataLoading } =
@@ -92,7 +88,16 @@ const useContainer = () => {
     save(
       {
         ...data,
+        // A cleared editor leaves empty markup like "<p></p>": save it as null.
+        announcement: htmlToPlainText(data.announcement)
+          ? data.announcement
+          : null,
         includedAssets: data?.includedAssets?.map((a) => a.text),
+        resources: data?.resources?.map((r) => ({
+          title: r.title.trim(),
+          fileUrl: r.fileUrl,
+          fileName: r.fileName,
+        })),
       },
       {
         onSuccess: () => {
@@ -127,10 +132,17 @@ const useContainer = () => {
         title: courseResDetail?.title || "",
         description: courseResDetail?.description || "",
         descriptionDetail: courseResDetail?.descriptionDetail || "",
+        announcement: courseResDetail?.announcement || "",
+        showAnnouncement: courseResDetail?.showAnnouncement ?? false,
         imageUrl: courseResDetail?.imageUrl ?? null,
         includedAssets: courseResDetail?.includedAssets?.length
           ? map(courseResDetail.includedAssets, (ass) => ({ text: ass || "" }))
           : [{ text: "" }],
+        resources: map(courseResDetail?.resources, (r) => ({
+          title: r.title || "",
+          fileUrl: r.fileUrl || "",
+          fileName: r.fileName ?? null,
+        })),
         categoryId: courseResDetail?.categoryId || "",
         isFree: courseResDetail?.isFree || false,
         published: courseResDetail?.published || false,
@@ -152,6 +164,9 @@ const useContainer = () => {
     fields,
     append,
     remove,
+    resourceFields,
+    appendResource,
+    removeResource,
     categoryDropdownData,
     categoryDropdownDataLoading,
     isFetching,

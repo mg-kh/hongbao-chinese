@@ -8,6 +8,8 @@ export type TCourseDetail = {
   description: string;
   /** Only returned by the learn endpoint (enrolled users). */
   descriptionDetail?: string | null;
+  /** Only returned by the learn endpoint (enrolled users). */
+  announcement?: string | null;
   imageUrl: string | null;
   includedAssets: string[];
   level: string;
@@ -22,6 +24,15 @@ export type TCourseDetail = {
   videos: TCourseVideos[];
   videoCount: number;
   lessonCount: number;
+  /** Only returned by the learn endpoint (enrolled users). */
+  resources?: TCourseResource[];
+};
+
+export type TCourseResource = {
+  id: string;
+  title: string;
+  fileUrl: string;
+  fileName: string | null;
 };
 
 export type TCourseVideos = {

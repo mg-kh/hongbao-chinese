@@ -121,6 +121,13 @@ export class ClientCourseService {
         ]),
         // Enrolled-only content: never sent with the public preview.
         descriptionDetail: withLessonVideoUrls,
+        announcement: withLessonVideoUrls,
+        showAnnouncement: withLessonVideoUrls,
+        // Downloadable files: enrolled-only, like descriptionDetail.
+        resources: withLessonVideoUrls && {
+          orderBy: { sortOrder: 'asc' as const },
+          select: selectFromResponse(['id', 'title', 'fileUrl', 'fileName']),
+        },
         category: {
           select: { id: true, name: true },
         },
@@ -173,8 +180,13 @@ export class ClientCourseService {
         sumBy(lesson.subLessons, (subLesson) => subLesson.videos.length),
       );
     const lessonCount = course?._count.lessons ?? 0;
+    const { showAnnouncement, ...courseFields } = course ?? {};
     const data = {
-      ...course,
+      ...courseFields,
+      // A hidden announcement is not sent at all.
+      ...(withLessonVideoUrls && {
+        announcement: showAnnouncement ? course?.announcement : null,
+      }),
       quizzes: map(course?.quizzes, 'quiz'),
       lessons: map(course?.lessons, (lesson) => ({
         ...lesson,

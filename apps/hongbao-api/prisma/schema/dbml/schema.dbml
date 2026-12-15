@@ -115,6 +115,8 @@ Table Course {
   title String [not null]
   description String [not null]
   descriptionDetail String [note: 'Shown only to enrolled users on the learn page.']
+  announcement String [note: 'Notice shown to enrolled users above the poster on the learn page.']
+  showAnnouncement Boolean [not null, default: false, note: 'Hides the announcement without deleting its text.']
   imageUrl String
   includedAssets String[] [not null]
   isFree Boolean [not null, default: false]
@@ -134,6 +136,21 @@ Table Course {
   quizzes CourseQuiz [not null]
   lessons Lesson [not null]
   videos Video [not null]
+  resources CourseResource [not null]
+}
+
+Table CourseResource {
+  id String [pk]
+  courseId String [not null]
+  title String [not null]
+  fileUrl String [not null]
+  fileName String
+  sortOrder Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  course Course [not null]
+
+  Note: 'Downloadable file attached to a course (worksheet, PDF, slides, ...).'
 }
 
 Table DailyLesson {
@@ -704,6 +721,8 @@ Ref: CardReview.cardId > Card.id [delete: Cascade]
 Ref: Course.categoryId > Category.id
 
 Ref: Course.userId > User.id
+
+Ref: CourseResource.courseId > Course.id [delete: Cascade]
 
 Ref: FcmToken.userId > User.id [delete: Cascade]
 

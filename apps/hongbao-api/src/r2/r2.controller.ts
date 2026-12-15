@@ -14,11 +14,13 @@ import { R2Service } from './r2.service';
 
 const MB = 1024 * 1024;
 // Server-side caps, above the dashboard's own limits (images 5 MB, PDFs 8 MB,
-// audio up to 50 MB) so they only stop oversized or abusive uploads. Multer
-// buffers files in memory, so an unbounded upload could exhaust it.
+// audio up to 50 MB, course resources 25 MB) so they only stop oversized or
+// abusive uploads. Multer buffers files in memory, so an unbounded upload
+// could exhaust it.
 const MAX_IMAGE_BYTES = 10 * MB;
 const MAX_PDF_BYTES = 20 * MB;
 const MAX_AUDIO_BYTES = 60 * MB;
+const MAX_RESOURCE_BYTES = 30 * MB;
 
 @ApiTags('Dashboard - R2')
 @ApiBearerAuth('access-token')
@@ -52,6 +54,15 @@ export class R2Controller {
   )
   uploadAudio(@UploadedFile() file: Express.Multer.File) {
     return this.r2Service.uploadAudio(file);
+  }
+
+  @Post('upload-resource')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: MAX_RESOURCE_BYTES } }),
+  )
+  uploadResource(@UploadedFile() file: Express.Multer.File) {
+    return this.r2Service.uploadResource(file);
   }
 
   @Delete('delete-file')

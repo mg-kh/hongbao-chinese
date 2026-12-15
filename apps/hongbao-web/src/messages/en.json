@@ -1261,7 +1261,12 @@
     },
     "CoursePage": {
       "lesson_count": "{count, plural, one {# Lesson} other {# Lessons}}",
-      "video_count": "{count, plural, one {# Video} other {# Videos}}"
+      "video_count": "{count, plural, one {# Video} other {# Videos}}",
+      "announcement": "Announcement",
+      "overview_tab": "Overview",
+      "resources_tab": "Resources",
+      "resources_empty": "No resources for this course yet.",
+      "open_resource": "Open"
     },
     "AccessGate": {
       "expired_title": "Your access has expired",
