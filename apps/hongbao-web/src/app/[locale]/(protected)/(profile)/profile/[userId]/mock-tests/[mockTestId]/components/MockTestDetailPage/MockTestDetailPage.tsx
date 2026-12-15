@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { MockTestTypeIcon } from "@/components/icons/productTypeIcons";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
@@ -53,7 +54,9 @@ const MockTestDetailPage: React.FC = () => {
       {/* summary */}
       <Paper withBorder bdrs={20} className="border-gray-200! p-5! sm:p-6!">
         <div className="flex! items-start! gap-4!">
-          <div className="flex! h-12! w-12! shrink-0! items-center! justify-center! rounded-2xl! bg-hongbao-gold-50! text-hongbao-gold-700!">
+          <div
+            className={`flex! h-12! w-12! shrink-0! items-center! justify-center! rounded-2xl! ${PRODUCT_TYPE_COLORS["mock-test"].tile}`}
+          >
             <MockTestTypeIcon size={24} weight="fill" />
           </div>
           <div className="flex! min-w-0! flex-1! flex-col! gap-2!">

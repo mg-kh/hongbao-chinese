@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import {
   ActionIcon,
   Box,
@@ -44,17 +45,17 @@ const typeMeta: Record<
 > = {
   course: {
     labelKey: "type_course",
-    tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
+    tile: PRODUCT_TYPE_COLORS.course.tile,
     icon: <CourseTypeIcon size={14} weight="fill" />,
   },
   "mock-test": {
     labelKey: "type_mock_test",
-    tile: "bg-hongbao-orange-50! text-hongbao-orange-600! dark:text-night-orange!",
+    tile: PRODUCT_TYPE_COLORS["mock-test"].tile,
     icon: <MockTestTypeIcon size={14} weight="fill" />,
   },
   flashcard: {
     labelKey: "type_flashcard",
-    tile: "bg-hongbao-gold-50! text-hongbao-gold-700! dark:text-night-gold!",
+    tile: PRODUCT_TYPE_COLORS.flashcard.tile,
     icon: <FlashcardTypeIcon size={14} weight="fill" />,
   },
 };

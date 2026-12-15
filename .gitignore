@@ -37,3 +37,6 @@ yarn-error.log*
 .DS_Store
 *.pem
 /docs/*
+
+# Generated poster images
+/generated_image/

@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -8,6 +9,15 @@ import {
 import type { TSearchItem } from "@/components/Navbar/Client/ClientNavbar/components/GlobalSearch/types/globalSearch.type";
 import { Badge, Box, Highlight, Image, Stack, Text } from "@mantine/core";
 import { IconArrowRight, IconArticle } from "@tabler/icons-react";
+
+/** Icon tile tint per result type; blog/links keep the brand red. */
+const TYPE_TILE: Record<TSearchItem["type"], string> = {
+  course: PRODUCT_TYPE_COLORS.course.tile,
+  "mock-test": PRODUCT_TYPE_COLORS["mock-test"].tile,
+  flashcard: PRODUCT_TYPE_COLORS.flashcard.tile,
+  blog: PRODUCT_TYPE_COLORS.course.tile,
+  link: PRODUCT_TYPE_COLORS.course.tile,
+};
 
 const TYPE_ICON = {
   course: CourseTypeIcon,
@@ -56,7 +66,9 @@ const SearchResultItem: React.FC<Props> = ({
       onMouseMove={onHover}
       className="flex! items-center! gap-3! px-3! py-2.5! rounded-xl! cursor-pointer! transition-colors! duration-100! data-active:bg-hongbao-cream-50! dark:data-active:bg-white/5!"
     >
-      <Box className="relative! flex! items-center! justify-center! w-11! h-11! shrink-0! overflow-hidden! rounded-lg! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!">
+      <Box
+        className={`relative! flex! items-center! justify-center! w-11! h-11! shrink-0! overflow-hidden! rounded-lg! ${TYPE_TILE[item.type]}`}
+      >
         {item.imageUrl ? (
           <Image
             src={item.imageUrl}

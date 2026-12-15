@@ -1,3 +1,4 @@
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import {
   TEnrollmentStatus,
   TMyCourse,
@@ -17,18 +18,18 @@ const typeConfig: Record<
 > = {
   course: {
     label: "types.course",
-    color: "hongbao-red",
-    tile: "bg-hongbao-red-50! text-hongbao-red-600!",
+    color: PRODUCT_TYPE_COLORS.course.mantine,
+    tile: PRODUCT_TYPE_COLORS.course.tile,
   },
   "mock-test": {
     label: "types.mock_test",
-    color: "hongbao-gold",
-    tile: "bg-hongbao-gold-50! text-hongbao-gold-700!",
+    color: PRODUCT_TYPE_COLORS["mock-test"].mantine,
+    tile: PRODUCT_TYPE_COLORS["mock-test"].tile,
   },
   flashcard: {
     label: "types.flashcard",
-    color: "hongbao-orange",
-    tile: "bg-hongbao-orange-50! text-hongbao-orange-600!",
+    color: PRODUCT_TYPE_COLORS.flashcard.mantine,
+    tile: PRODUCT_TYPE_COLORS.flashcard.tile,
   },
 };
 

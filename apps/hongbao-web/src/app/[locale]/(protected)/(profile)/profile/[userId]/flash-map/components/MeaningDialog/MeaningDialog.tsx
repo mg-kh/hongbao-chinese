@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import RatingButtons from "@/app/[locale]/(protected)/(profile)/profile/[userId]/memo-space/components/RatingButtons/RatingButtons";
 import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flash-map/components/MeaningDialog/useContainer";
 import CardBack from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/components/CardBack/CardBack";
@@ -60,7 +61,9 @@ const MeaningDialog: React.FC<Props> = ({ card, onClose, onOpenMap }) => {
       <Modal.Overlay />
       <Modal.Content>
         <Modal.Header className="flex! min-h-0! items-center! gap-3! border-b! border-gray-100! bg-surface! px-4! py-3! sm:px-5!">
-          <span className="flex! h-10! w-10! shrink-0! items-center! justify-center! rounded-xl! bg-hongbao-orange-50! text-hongbao-orange-600! dark:text-night-orange!">
+          <span
+            className={`flex! h-10! w-10! shrink-0! items-center! justify-center! rounded-xl! ${PRODUCT_TYPE_COLORS.flashcard.tile}`}
+          >
             <FlashcardTypeIcon size={20} weight="duotone" />
           </span>
           <Modal.Title className="min-w-0! flex-1!">

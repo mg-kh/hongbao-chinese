@@ -30,7 +30,6 @@ const PurchaseCard: React.FC<Props> = ({
     price={courseDetail?.price || 0}
     perTime={courseDetail?.perTime || 2}
     isFree={courseDetail?.isFree || false}
-    discount={courseDetail?.discount || 0}
     promotion={courseDetail?.promotion}
     includedItems={courseDetail?.includedAssets ?? []}
     inCart={inCart}

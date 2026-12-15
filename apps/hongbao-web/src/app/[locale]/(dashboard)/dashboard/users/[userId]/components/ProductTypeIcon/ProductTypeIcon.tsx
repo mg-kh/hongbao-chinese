@@ -1,3 +1,4 @@
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import { TGrantableType } from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/utils/access";
 import { ProductType } from "@repo/shared";
 import {
@@ -13,16 +14,15 @@ const STYLE: Record<
 > = {
   [ProductType.COURSE]: {
     icon: BookOpenIcon,
-    className: "bg-hongbao-red-50 text-hongbao-red-600 dark:text-night-red",
+    className: PRODUCT_TYPE_COLORS.course.tile,
   },
   [ProductType.MOCK_TEST]: {
     icon: ExamIcon,
-    className:
-      "bg-hongbao-orange-50 text-hongbao-orange-600 dark:text-night-orange",
+    className: PRODUCT_TYPE_COLORS["mock-test"].tile,
   },
   [ProductType.FLASHCARD]: {
     icon: CardsIcon,
-    className: "bg-hongbao-gold-50 text-hongbao-gold-700 dark:text-night-gold",
+    className: PRODUCT_TYPE_COLORS.flashcard.tile,
   },
 };
 

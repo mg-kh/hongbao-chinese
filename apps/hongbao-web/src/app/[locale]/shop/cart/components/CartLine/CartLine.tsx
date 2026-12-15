@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
 import { currencyFormatter } from "@/utils/currencyFormatter";
 import {
@@ -24,9 +25,9 @@ import MonthStepper from "@/app/[locale]/shop/cart/components/MonthStepper/Month
 import useContainer from "@/app/[locale]/shop/cart/components/CartLine/useContainer";
 
 const gradientByType: Record<ShopProductType, string> = {
-  course: "from-hongbao-red-500! to-hongbao-maroon-600!",
-  "mock-test": "from-hongbao-gold-500! to-hongbao-orange-600!",
-  flashcard: "from-hongbao-orange-500! to-hongbao-red-600!",
+  course: PRODUCT_TYPE_COLORS.course.gradient,
+  "mock-test": PRODUCT_TYPE_COLORS["mock-test"].gradient,
+  flashcard: PRODUCT_TYPE_COLORS.flashcard.gradient,
 };
 
 const money = (value: number) =>

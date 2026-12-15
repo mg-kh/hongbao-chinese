@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import { Link } from "@/i18n/navigation";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
 import { getUnitPrice } from "@/app/[locale]/shop/utils/productPricing";
@@ -32,15 +33,15 @@ const typeAccent: Record<
   { gradient: string; icon: React.ReactNode }
 > = {
   course: {
-    gradient: "from-hongbao-red-500! to-hongbao-maroon-600!",
+    gradient: PRODUCT_TYPE_COLORS.course.gradient,
     icon: <CourseTypeIcon size={12} weight="fill" />,
   },
   "mock-test": {
-    gradient: "from-hongbao-gold-500! to-hongbao-orange-600!",
+    gradient: PRODUCT_TYPE_COLORS["mock-test"].gradient,
     icon: <MockTestTypeIcon size={12} weight="fill" />,
   },
   flashcard: {
-    gradient: "from-hongbao-orange-500! to-hongbao-red-600!",
+    gradient: PRODUCT_TYPE_COLORS.flashcard.gradient,
     icon: <FlashcardTypeIcon size={12} weight="fill" />,
   },
 };
@@ -60,7 +61,7 @@ const ProductCard: React.FC<Props> = ({ product, teaser }) => {
 
   const media = (
     <div
-      className={`relative! aspect-[4/3]! w-full! bg-gradient-to-br! ${accent.gradient}`}
+      className={`relative! aspect-video! w-full! bg-gradient-to-br! ${accent.gradient}`}
     >
       {product.imageUrl ? (
         <Image
@@ -79,7 +80,9 @@ const ProductCard: React.FC<Props> = ({ product, teaser }) => {
         </>
       )}
 
-      <span className="absolute! left-2! top-2! inline-flex! items-center! gap-1! rounded-md! bg-surface/95! px-1.5! py-0.5! text-[10px]! font-bold! text-gray-700!">
+      <span
+        className={`absolute! left-2! top-2! inline-flex! items-center! gap-1! rounded-md! px-1.5! py-0.5! text-[10px]! font-bold! shadow-sm! ${PRODUCT_TYPE_COLORS[product.type].solid}`}
+      >
         {accent.icon}
         {tTypes(SHOP_TYPE_META[product.type].labelKey)}
       </span>
@@ -108,12 +111,6 @@ const ProductCard: React.FC<Props> = ({ product, teaser }) => {
       >
         {product.title}
       </Text>
-
-      {product.level && (
-        <span className="w-fit! rounded! bg-hongbao-red-50! px-1.5! py-0.5! text-[10px]! font-bold! text-hongbao-red-700! dark:bg-night-red/15! dark:text-night-red! dark:ring-1! dark:ring-night-red/35!">
-          {product.level}
-        </span>
-      )}
 
       <PriceText
         size="sm"

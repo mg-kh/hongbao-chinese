@@ -2,14 +2,14 @@ import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyBu
 import FlashSaleCountdown from "@/components/FlashSaleCountdown/FlashSaleCountdown";
 import PriceText from "@/components/MiscellaneousComponents/PriceText/PriceText";
 import useContainer from "@/components/DetailPurchaseCard/useContainer";
-import { Badge, Button, Divider, Text } from "@mantine/core";
+import { Button, Divider, Text } from "@mantine/core";
 import {
   IconBolt,
   IconCheck,
   IconShoppingBagCheck,
   IconShoppingBagPlus,
 } from "@tabler/icons-react";
-import { PromotionType, type ProductPromotion } from "@repo/shared";
+import { type ProductPromotion } from "@repo/shared";
 import { useTranslations } from "next-intl";
 import React from "react";
 
@@ -21,8 +21,6 @@ interface Props {
   isFree: boolean;
   /** One-off price with lifetime access (flashcard decks). */
   lifetime?: boolean;
-  /** Percentage off. */
-  discount?: number;
   /** Live promotion: its sale price replaces `price` (the list price). */
   promotion?: ProductPromotion | null;
   includedItems?: string[];
@@ -38,7 +36,6 @@ const DetailPurchaseCard: React.FC<Props> = ({
   perTime,
   isFree,
   lifetime,
-  discount = 0,
   promotion,
   includedItems = [],
   inCart,
@@ -48,12 +45,6 @@ const DetailPurchaseCard: React.FC<Props> = ({
   const t = useTranslations("Shared.DetailPurchaseCard");
   const { handlePromotionEnd } = useContainer();
   const onSale = !isFree && !!promotion && promotion.salePrice < price;
-  // "-N%" only for percent-off promotions; an amount off shows no tag.
-  const pct = onSale
-    ? promotion.discountType === PromotionType.PERCENTAGE
-      ? promotion.discountValue
-      : 0
-    : discount;
 
   return (
     <div className="overflow-hidden! rounded-[24px]! bg-surface! shadow-[0_24px_48px_-24px_rgba(122,20,30,0.35)]! ring-1! ring-gray-200!">
@@ -63,16 +54,6 @@ const DetailPurchaseCard: React.FC<Props> = ({
         className={`flex! flex-col! gap-5! px-5! pb-6! sm:px-6! ${media ? "pt-3!" : "pt-6!"}`}
       >
         <div className="flex! flex-col! gap-2!">
-          {!isFree && pct > 0 && (
-            <Badge
-              size="md"
-              variant="light"
-              color="hongbao-red"
-              className="w-fit!"
-            >
-              {t("percent_off", { pct })}
-            </Badge>
-          )}
           {onSale && (
             <Text size="xs" fw={600} c="hongbao-red">
               {promotion.name}

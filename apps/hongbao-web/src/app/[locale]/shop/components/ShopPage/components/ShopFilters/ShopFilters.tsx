@@ -1,6 +1,6 @@
 "use client";
 
-import { TextInput, Text, UnstyledButton } from "@mantine/core";
+import { Select, TextInput, Text, UnstyledButton } from "@mantine/core";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -16,6 +16,9 @@ import { useTranslations } from "next-intl";
 import type { ShopTypeFilter } from "@/app/[locale]/shop/components/ShopPage/useContainer";
 import FilterOption from "@/app/[locale]/shop/components/ShopPage/components/ShopFilters/components/FilterOption/FilterOption";
 import FilterSection from "@/app/[locale]/shop/components/ShopPage/components/ShopFilters/components/FilterSection/FilterSection";
+
+/** Select value standing in for "no level filter" (Mantine needs a string). */
+const ALL_LEVELS = "__all__";
 
 const TYPE_OPTIONS: {
   value: ShopTypeFilter;
@@ -143,6 +146,31 @@ const ShopFilters: React.FC<Props> = ({
         </FilterSection>
       )}
 
+      {categoryOptions.length > 0 && (
+        <FilterSection title={t("hsk_level")} summary={levelLabel}>
+          <Select
+            aria-label={t("hsk_level")}
+            data={[
+              { value: ALL_LEVELS, label: t("all_levels") },
+              ...categoryOptions,
+            ]}
+            value={categoryId ?? ALL_LEVELS}
+            onChange={(v) => {
+              const next = v && v !== ALL_LEVELS ? v : null;
+              if (next === categoryId) return;
+              // toggleCategory clears when given the active id, sets otherwise.
+              toggleCategory(next ?? (categoryId as string));
+            }}
+            allowDeselect={false}
+            checkIconPosition="right"
+            radius="md"
+            size="sm"
+            comboboxProps={{ withinPortal: true }}
+            classNames={{ input: "font-medium!" }}
+          />
+        </FilterSection>
+      )}
+
       <FilterSection title={t("product_type")} summary={typeLabel}>
         <div role="radiogroup" className="flex! flex-col! gap-0.5!">
           {TYPE_OPTIONS.map((opt) => (
@@ -164,30 +192,6 @@ const ShopFilters: React.FC<Props> = ({
           ))}
         </div>
       </FilterSection>
-
-      {categoryOptions.length > 0 && (
-        <FilterSection title={t("hsk_level")} summary={levelLabel}>
-          <div role="radiogroup" className="flex! flex-col! gap-0.5!">
-            <FilterOption
-              shape="radio"
-              active={!categoryId}
-              onClick={() => categoryId && toggleCategory(categoryId)}
-            >
-              {t("all_levels")}
-            </FilterOption>
-            {categoryOptions.map((opt) => (
-              <FilterOption
-                key={opt.value}
-                shape="radio"
-                active={categoryId === opt.value}
-                onClick={() => toggleCategory(opt.value)}
-              >
-                {opt.label}
-              </FilterOption>
-            ))}
-          </div>
-        </FilterSection>
-      )}
     </div>
   );
 };
