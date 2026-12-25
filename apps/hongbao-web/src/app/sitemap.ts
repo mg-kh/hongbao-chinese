@@ -9,6 +9,7 @@ type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequenc
 /** Public, indexable pages without per-item data. Cart, checkout and auth are noindex. */
 const STATIC_PAGES: { path: string; changeFrequency: ChangeFrequency; priority: number }[] = [
   { path: "/shop", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/reels", changeFrequency: "daily", priority: 0.7 },
   { path: "/games", changeFrequency: "monthly", priority: 0.7 },
   { path: "/games/word-defense", changeFrequency: "monthly", priority: 0.6 },
   { path: "/games/word-mole", changeFrequency: "monthly", priority: 0.6 },

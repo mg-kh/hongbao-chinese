@@ -1,8 +1,8 @@
 import {
   ArticleIcon,
+  FilmReelIcon,
   GameControllerIcon,
   HouseSimpleIcon,
-  ShieldCheckIcon,
   StorefrontIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { TBottomNavItem } from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
@@ -34,15 +34,15 @@ export const publicBottomNavItems: TBottomNavItem[] = [
     icon: <ArticleIcon size={20} weight="fill" />,
   },
   {
+    labelKey: "reels",
+    href: "/reels",
+    match: "reels",
+    icon: <FilmReelIcon size={20} weight="fill" />,
+  },
+  {
     labelKey: "games",
     href: "/games",
     match: "games",
     icon: <GameControllerIcon size={20} weight="fill" />,
-  },
-  {
-    labelKey: "privacy",
-    href: "/privacy-policy",
-    match: "privacy-policy",
-    icon: <ShieldCheckIcon size={20} weight="fill" />,
   },
 ];

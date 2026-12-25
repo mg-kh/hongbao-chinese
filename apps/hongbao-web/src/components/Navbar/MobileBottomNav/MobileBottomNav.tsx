@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { useTranslations } from "next-intl";
 
 export type TPublicNavLabelKey =
-  "home" | "shop" | "blogs" | "games" | "privacy";
+  "home" | "shop" | "blogs" | "reels" | "games" | "privacy";
 
 export interface TBottomNavItem {
   /** Already-translated label. Ignored when `labelKey` is set. */

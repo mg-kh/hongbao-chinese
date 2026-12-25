@@ -23,6 +23,8 @@ import {
   PRIVACY_POLICY_EDITOR,
   PURCHASES_APPROVED,
   QUIZZES_LIST,
+  REEL_CATEGORY_LIST,
+  REEL_LIST,
   REVENUE,
   REVIEW_FORM_LINKS,
   SUB_LESSON_LIST,
@@ -120,6 +122,13 @@ export const getSidebarSections = (
             href: BLOG_SUB_CATEGORY_LIST,
           },
           { label: "Blogs", href: BLOG_LIST, segment: "blogs" },
+        ],
+      },
+      {
+        group: "Reels",
+        links: [
+          { label: "Reel Categories", href: REEL_CATEGORY_LIST },
+          { label: "Reels", href: REEL_LIST, segment: "reels" },
         ],
       },
     ],

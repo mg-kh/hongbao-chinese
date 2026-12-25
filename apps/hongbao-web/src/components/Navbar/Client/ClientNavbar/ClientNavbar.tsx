@@ -20,6 +20,7 @@ import {
 } from "@mantine/core";
 import {
   IconArticle,
+  IconMovie,
   IconBuildingStore,
   IconCaretDownFilled,
   IconChevronRight,
@@ -113,6 +114,7 @@ const navItems = [
     match: ["shop", "course-detail", "flashcard-detail", "mock-test-detail"],
   },
   { labelKey: "reading_blogs", href: "/blogs", match: "blogs" },
+  { labelKey: "reels", href: "/reels", match: "reels" },
   { labelKey: "games", href: "/games", match: "games" },
 ] as const;
 
@@ -580,6 +582,12 @@ const ClientNavbar = () => {
               icon={<IconArticle size={18} />}
               label={t("reading_blogs")}
               href="/blogs"
+              onClick={closeMenu}
+            />
+            <DrawerRow
+              icon={<IconMovie size={18} />}
+              label={t("reels")}
+              href="/reels"
               onClick={closeMenu}
             />
             <DrawerRow

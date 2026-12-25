@@ -24,6 +24,10 @@ export const BLOG_EDITOR = (blogId?: string) =>
   blogId
     ? `/dashboard/assets/blogs/editor/${blogId}`
     : "/dashboard/assets/blogs/editor";
+export const REEL_LIST = "/dashboard/assets/reels";
+export const REEL_CATEGORY_LIST = "/dashboard/assets/reel-category";
+export const REEL_DETAIL = (reelId: string) =>
+  `/dashboard/assets/reels/${reelId}`;
 
 // Users
 export const USERS = "/dashboard/users";

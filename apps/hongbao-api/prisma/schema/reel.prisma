@@ -1,0 +1,72 @@
+// Reels: short vertical videos for learners, organised as
+// category > reel (a series) > season > episode.
+
+// Managed from the dashboard; separate from `Category` and `BlogCategory`.
+model ReelCategory {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  // Lower first in the reels page's category bar.
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  reels       Reel[]
+}
+
+// A series of short videos, e.g. "Street Chinese in Beijing".
+model Reel {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  // R2 public URL; falls back to the first episode's thumbnail.
+  coverImage  String?
+  categoryId  String
+  published   Boolean      @default(false)
+  // Set the first time the reel is published; kept if it is unpublished later.
+  publishedAt DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  // Restrict: a category can't be deleted while reels still use it.
+  category    ReelCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  seasons     ReelSeason[]
+
+  @@index([categoryId])
+  @@index([published, publishedAt])
+}
+
+// Season numbers are unique within a reel.
+model ReelSeason {
+  id        String        @id @default(uuid())
+  reelId    String
+  number    Int
+  title     String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  reel      Reel          @relation(fields: [reelId], references: [id], onDelete: Cascade)
+  episodes  ReelEpisode[]
+
+  @@unique([reelId, number])
+}
+
+// One short video. Episode numbers are unique within a season.
+model ReelEpisode {
+  id           String     @id @default(uuid())
+  seasonId     String
+  number       Int
+  title        String
+  description  String?
+  // R2 public URL (uploaded via `dashboard/upload-video`) or a direct link.
+  videoUrl     String
+  thumbnailUrl String?
+  // Seconds; optional, shown on the episode list.
+  duration     Int?
+  // Only published episodes of published reels appear on the reels page.
+  published    Boolean    @default(true)
+  viewCount    Int        @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  season       ReelSeason @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+
+  @@unique([seasonId, number])
+  @@index([published, createdAt])
+}

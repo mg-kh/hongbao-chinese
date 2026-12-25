@@ -29,7 +29,7 @@ const ALLOWED_PDF_MIME_TYPES = ['application/pdf'];
 // Every key this service creates lives under one of these folders; deletes
 // are limited to them so a caller can't remove arbitrary bucket objects.
 const DELETABLE_KEY =
-  /^(images|pdfs|audios|resources|payment-screenshots)\/[\w./-]+$/;
+  /^(images|pdfs|audios|videos|resources|payment-screenshots)\/[\w./-]+$/;
 
 const ALLOWED_AUDIO_MIME_TYPES = [
   'audio/mpeg',
@@ -41,6 +41,13 @@ const ALLOWED_AUDIO_MIME_TYPES = [
   'audio/mp4',
   'audio/x-m4a',
 ];
+
+// Reel episodes: short vertical clips. Mapped to the stored key's extension.
+const ALLOWED_VIDEO_MIME_TYPES: Record<string, string> = {
+  'video/mp4': 'mp4',
+  'video/webm': 'webm',
+  'video/quicktime': 'mov',
+};
 
 // Course resources: downloadable documents, slides, sheets, archives, images
 // and audio. Mapped to the extension the stored key gets.
@@ -182,6 +189,33 @@ export class R2Service {
       const month = String(now.getMonth() + 1).padStart(2, '0');
       const ext = file.mimetype.split('/')[1];
       const key = `audios/${year}/${month}/${randomUUID()}.${ext}`;
+
+      await this.uploadFile(key, file.buffer, file.mimetype);
+
+      return successResponse({
+        data: { id: key, url: `${this.publicUrl}/${key}` },
+      });
+    });
+  }
+
+  /** Stores a reel video as-is under `videos/`. */
+  async uploadVideo(file: Express.Multer.File) {
+    return withErrorHandling(async () => {
+      if (!file) {
+        throw new BadRequestException('Video file is required');
+      }
+
+      const ext = ALLOWED_VIDEO_MIME_TYPES[file.mimetype];
+      if (!ext) {
+        throw new BadRequestException(
+          'Only MP4, WebM or MOV videos are allowed',
+        );
+      }
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const key = `videos/${year}/${month}/${randomUUID()}.${ext}`;
 
       await this.uploadFile(key, file.buffer, file.mimetype);
 

@@ -594,6 +594,65 @@ Table QuizSection {
   quiz Quiz [not null]
 }
 
+Table ReelCategory {
+  id String [pk]
+  name String [unique, not null]
+  description String
+  sortOrder Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  reels Reel [not null]
+}
+
+Table Reel {
+  id String [pk]
+  title String [not null]
+  description String
+  coverImage String
+  categoryId String [not null]
+  published Boolean [not null, default: false]
+  publishedAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  category ReelCategory [not null]
+  seasons ReelSeason [not null]
+}
+
+Table ReelSeason {
+  id String [pk]
+  reelId String [not null]
+  number Int [not null]
+  title String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  reel Reel [not null]
+  episodes ReelEpisode [not null]
+
+  indexes {
+    (reelId, number) [unique]
+  }
+}
+
+Table ReelEpisode {
+  id String [pk]
+  seasonId String [not null]
+  number Int [not null]
+  title String [not null]
+  description String
+  videoUrl String [not null]
+  thumbnailUrl String
+  duration Int
+  published Boolean [not null, default: true]
+  viewCount Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  season ReelSeason [not null]
+
+  indexes {
+    (seasonId, number) [unique]
+  }
+}
+
 Table SubLesson {
   id String [pk]
   lessonId String [not null]
@@ -811,6 +870,12 @@ Ref: SubLessonQuiz.quizId - Quiz.id [delete: Cascade]
 Ref: SubLessonQuiz.subLessonId > SubLesson.id [delete: Cascade]
 
 Ref: QuizSection.quizId > Quiz.id [delete: Cascade]
+
+Ref: Reel.categoryId > ReelCategory.id [delete: Restrict]
+
+Ref: ReelSeason.reelId > Reel.id [delete: Cascade]
+
+Ref: ReelEpisode.seasonId > ReelSeason.id [delete: Cascade]
 
 Ref: SubLesson.lessonId > Lesson.id [delete: Cascade]
 

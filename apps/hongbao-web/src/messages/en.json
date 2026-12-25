@@ -346,7 +346,8 @@
       "welcome_body": "Sign in to track your progress and pick up where you left off.",
       "trusted_by": "Trusted by 248,000+ learners worldwide",
       "browse": "Browse",
-      "games": "Games"
+      "games": "Games",
+      "reels": "Reels"
     },
     "CartButton": {
       "cart": "Cart",
@@ -384,7 +385,8 @@
       "shop": "Shop",
       "blogs": "Blogs",
       "privacy": "Privacy",
-      "games": "Games"
+      "games": "Games",
+      "reels": "Reels"
     }
   },
   "Shared": {
@@ -1666,5 +1668,56 @@
     "flashcard_description": "{name}: {count, plural, one {# Chinese flashcard} other {# Chinese flashcards}} with pinyin, meanings and example usage, plus spaced-repetition reviews on Hong Bao.",
     "sign_in_title": "Sign in",
     "sign_up_title": "Create your account"
+  },
+  "Reels": {
+    "meta_title": "Chinese Reels – Learn Mandarin in short videos",
+    "meta_description": "Swipe through bite-sized Chinese lessons: everyday phrases, culture and HSK vocabulary in short vertical videos.",
+    "for_you": "All",
+    "categories_aria": "Reel categories",
+    "home": "Home",
+    "back_to_feed": "All reels",
+    "back_to_top": "Back to top",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "tap_to_unmute": "Tap to unmute",
+    "mute": "Mute",
+    "unmute": "Sound",
+    "episodes": "Episodes",
+    "share": "Share",
+    "watch_series": "Watch the series",
+    "season": "Season {number}",
+    "episode": "Episode {number}",
+    "now_playing": "Now playing",
+    "views": "{count, plural, one {{formatted} view} other {{formatted} views}}",
+    "link_copied": "Link copied",
+    "previous": "Previous video",
+    "next": "Next video",
+    "error": "Couldn't load reels.",
+    "retry": "Try again",
+    "empty_title": "No reels yet",
+    "empty_body": "New short videos are on the way. Check back soon.",
+    "caught_up_title": "You're all caught up",
+    "caught_up_body": "You've watched every reel here. New ones are added regularly.",
+    "series_end_title": "End of the series",
+    "series_end_body": "You've finished every episode. Find something new in the feed.",
+    "video_error": "This video can't play here.",
+    "watch_on_youtube": "Watch on YouTube",
+    "eyebrow": "Hong Bao Reels",
+    "page_title": "Chinese in a minute",
+    "page_subtitle": "Bite-sized videos on everyday phrases, culture and HSK words. Swipe, listen, repeat.",
+    "episodes_count": "{count, plural, one {# episode} other {# episodes}}",
+    "seasons_count": "{count, plural, one {# season} other {# seasons}}",
+    "play_from_start": "Play",
+    "featured": "Featured",
+    "watch_now": "Watch now",
+    "start_watching": "Start watching",
+    "trending": "Trending now",
+    "all_series": "All series",
+    "series_count": "{count, plural, one {# series} other {# series}}",
+    "reels": "Reels",
+    "search_categories": "Search categories",
+    "no_categories_found": "No categories found",
+    "filter_by_category": "Filter by category"
   }
 }
