@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { PaginationQuerySchema } from "../common.js";
-import { EnrollmentStatus, ProductType } from "../enums.js";
 
 export const PurchaseApproveSchema = z.object({
   purchaseId: z.string().min(1),
@@ -28,23 +27,13 @@ export const CreateClientPurchaseSchema = z.object({
     email: z.string().email(),
     phone: z.string().trim().min(1),
   }),
-  items: z
-    .array(
-      z.object({
-        productId: z.string().min(1),
-        months: z.number().int().nonnegative(),
-        promoCode: z.string().trim().optional(),
-        productType: z.enum([
-          ProductType.COURSE,
-          ProductType.MOCK_TEST,
-          ProductType.FLASHCARD,
-        ]),
-      }),
-    )
-    .min(1),
+  planId: z.string().min(1),
+  /** Already applied to this plan through `promo-code/apply`. */
+  promoCode: z.string().trim().min(1).optional(),
   /** Active bank account paid to; its bankName is snapshotted on the order. */
   bankAccountId: z.string().min(1),
   transactionNo: z.string().trim().min(6).max(6),
+  /** What the buyer was shown; refused if it differs from the current price. */
   totalAmount: z.number().int().nonnegative(),
 });
 export type CreateClientPurchaseRequest = z.input<
@@ -72,18 +61,4 @@ export const FilterClientPurchaseSchema = z.object({
 });
 export type FilterClientPurchaseQuery = z.input<
   typeof FilterClientPurchaseSchema
->;
-
-export const FilterClientEnrollmentSchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(10),
-  type: z.enum(ProductType).default(ProductType.ALL),
-  /**
-   * Omitted = all enrollments. APPROVED = currently has access; EXPIRED also
-   * covers APPROVED enrollments whose expiredAt has passed.
-   */
-  status: z.enum(EnrollmentStatus).nullish(),
-});
-export type FilterClientEnrollmentQuery = z.input<
-  typeof FilterClientEnrollmentSchema
 >;

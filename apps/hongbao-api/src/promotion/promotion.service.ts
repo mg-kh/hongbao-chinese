@@ -7,13 +7,11 @@ import {
 import { Prisma } from '@prisma/client';
 import { omit } from 'lodash';
 import {
-  ProductType,
   PromotionStatus,
   promotionFieldIssues,
   promotionPrice,
   promotionStatus,
-  type PromotableProduct,
-  type PromotableProductType,
+  type PromotablePlan,
   type PromotionDetail,
   type PromotionItemRow,
   type PromotionListItem,
@@ -25,12 +23,10 @@ import { withErrorHandling } from '../utils/withErrorHandling';
 import { AssignPromotionItemsDto } from './dto/assign-promotion-items.dto';
 import { CreatePromotionDto } from './dto/create-promotion.dto';
 import { FilterPromotionDto } from './dto/filter-promotion.dto';
-import { PromotableProductQueryDto } from './dto/promotable-product-query.dto';
 import { RemovePromotionItemsDto } from './dto/remove-promotion-items.dto';
 import { UpdatePromotionDto } from './dto/update-promotion.dto';
 import { PromotionPricingService } from './promotion-pricing.service';
 
-type ProductRef = { productType: PromotableProductType; productId: string };
 type Db = Prisma.TransactionClient | PrismaService;
 
 /** A promotion's on-off state and window, as stored. */
@@ -39,12 +35,6 @@ type PromotionWindow = {
   startsAt: Date | null;
   endsAt: Date | null;
 };
-
-const PRODUCT_FIELD = {
-  [ProductType.COURSE]: 'courseId',
-  [ProductType.MOCK_TEST]: 'mockTestId',
-  [ProductType.FLASHCARD]: 'flashcardId',
-} as const satisfies Record<PromotableProductType, string>;
 
 /** Most conflicts listed in one overlap error. */
 const MAX_CONFLICTS_SHOWN = 3;
@@ -58,85 +48,29 @@ const listSelect = {
   startsAt: true,
   endsAt: true,
   createdAt: true,
-  _count: { select: { items: true } },
+  _count: { select: { items: { where: { planId: { not: null } } } } },
 } satisfies Prisma.PromotionSelect;
-
-const timedProductSelect = {
-  id: true,
-  title: true,
-  price: true,
-  perTime: true,
-  published: true,
-} as const;
 
 const itemDetailSelect = {
   id: true,
-  course: { select: timedProductSelect },
-  mockTest: { select: timedProductSelect },
-  flashcard: { select: { id: true, name: true, price: true, published: true } },
+  plan: {
+    select: {
+      id: true,
+      name: true,
+      months: true,
+      price: true,
+      isActive: true,
+    },
+  },
 } satisfies Prisma.PromotionItemSelect;
 
 const toDate = (iso: string | null | undefined) => (iso ? new Date(iso) : null);
-
-const groupIds = (refs: ProductRef[]) => {
-  const ids: Record<PromotableProductType, string[]> = {
-    [ProductType.COURSE]: [],
-    [ProductType.MOCK_TEST]: [],
-    [ProductType.FLASHCARD]: [],
-  };
-  for (const { productType, productId } of refs)
-    ids[productType].push(productId);
-  return ids;
-};
-
-/** Prisma filter matching promotion items for any of `refs`. */
-const itemsForProducts = (
-  refs: ProductRef[],
-): Prisma.PromotionItemWhereInput[] =>
-  Object.entries(groupIds(refs))
-    .filter(([, ids]) => ids.length > 0)
-    .map(([type, ids]) => ({
-      [PRODUCT_FIELD[type as PromotableProductType]]: { in: ids },
-    }));
 
 /** Active and not yet ended: live now, or starting later. */
 const notEndedWhere = (now: Date): Prisma.PromotionWhereInput => ({
   isActive: true,
   OR: [{ endsAt: null }, { endsAt: { gt: now } }],
 });
-
-/** Products for the picker, with the live/upcoming promotions holding them. */
-const promotableSelect = (now: Date) => {
-  const shared = {
-    id: true,
-    price: true,
-    published: true,
-    category: { select: { name: true } },
-    promotionItems: {
-      where: { promotion: notEndedWhere(now) },
-      select: { promotion: { select: { id: true, name: true } } },
-    },
-  } as const;
-  return {
-    course: { ...shared, title: true, perTime: true },
-    mockTest: { ...shared, title: true, perTime: true },
-    flashcard: { ...shared, name: true },
-  } satisfies {
-    course: Prisma.CourseSelect;
-    mockTest: Prisma.MockTestSelect;
-    flashcard: Prisma.FlashcardSelect;
-  };
-};
-type PromotableSelect = ReturnType<typeof promotableSelect>;
-type PromotableCourse = Prisma.CourseGetPayload<{
-  select: PromotableSelect['course'];
-}>;
-type PromotableMockTest = Prisma.MockTestGetPayload<{
-  select: PromotableSelect['mockTest'];
-}>;
-type PromotableFlashcard = Prisma.FlashcardGetPayload<{
-  select: PromotableSelect['flashcard'];
-}>;
 
 const statusWhere = (
   status: PromotionStatus,
@@ -232,7 +166,7 @@ export class PromotionService {
     });
   }
 
-  async create({ items, startsAt, endsAt, ...data }: CreatePromotionDto) {
+  async create({ planIds, startsAt, endsAt, ...data }: CreatePromotionDto) {
     return withErrorHandling(async () => {
       const window: PromotionWindow = {
         isActive: data.isActive,
@@ -240,14 +174,16 @@ export class PromotionService {
         endsAt: toDate(endsAt),
       };
       const res = await this.prisma.$transaction(async (tx) => {
-        await this.assertProductsExist(tx, items);
-        await this.assertNoOverlap(tx, null, window, items);
+        await this.assertPlansExist(tx, planIds);
+        await this.assertNoOverlap(tx, null, window, planIds);
         return tx.promotion.create({
           data: {
             ...data,
             startsAt: window.startsAt,
             endsAt: window.endsAt,
-            items: { createMany: { data: items.map(this.toItemData) } },
+            items: {
+              createMany: { data: planIds.map((planId) => ({ planId })) },
+            },
           },
           select: { id: true },
         });
@@ -296,8 +232,8 @@ export class PromotionService {
           dto.startsAt !== undefined ||
           dto.endsAt !== undefined;
         if (windowChanged) {
-          const refs = await this.itemRefs(tx, id);
-          await this.assertNoOverlap(tx, id, merged, refs);
+          const planIds = await this.planIdsOf(tx, id);
+          await this.assertNoOverlap(tx, id, merged, planIds);
         }
 
         return tx.promotion.update({
@@ -327,10 +263,10 @@ export class PromotionService {
   }
 
   /**
-   * Puts products on this promotion in one go. Products already in it are
-   * skipped (the per-product uniques make that a no-op, not an error).
+   * Puts plans on this promotion in one go. Plans already in it are
+   * skipped (the promotion + plan unique makes that a no-op, not an error).
    */
-  async assignItems(id: string, { items }: AssignPromotionItemsDto) {
+  async assignItems(id: string, { planIds }: AssignPromotionItemsDto) {
     return withErrorHandling(async () => {
       const assigned = await this.prisma.$transaction(async (tx) => {
         const window = await tx.promotion.findUnique({
@@ -339,14 +275,11 @@ export class PromotionService {
         });
         if (!window) throw new NotFoundException('Promotion not found');
 
-        await this.assertProductsExist(tx, items);
-        await this.assertNoOverlap(tx, id, window, items);
+        await this.assertPlansExist(tx, planIds);
+        await this.assertNoOverlap(tx, id, window, planIds);
 
         const { count } = await tx.promotionItem.createMany({
-          data: items.map((item) => ({
-            ...this.toItemData(item),
-            promotionId: id,
-          })),
+          data: planIds.map((planId) => ({ planId, promotionId: id })),
           skipDuplicates: true,
         });
         return count;
@@ -367,66 +300,32 @@ export class PromotionService {
   }
 
   /**
-   * Every product an admin can put on promotion, with the live or upcoming
+   * Every plan an admin can put on promotion, with the live or upcoming
    * promotions already holding it so the picker can flag clashes.
    */
-  async findPromotableProducts({ type }: PromotableProductQueryDto) {
+  async findPromotablePlans() {
     return withErrorHandling(async () => {
-      const wants = (t: PromotableProductType) => !type || type === t;
-      const select = promotableSelect(new Date());
-      const orderBy = { createdAt: 'desc' } as const;
-
-      const [courses, mockTests, flashcards] = await Promise.all([
-        wants(ProductType.COURSE)
-          ? this.prisma.course.findMany({ select: select.course, orderBy })
-          : Promise.resolve<PromotableCourse[]>([]),
-        wants(ProductType.MOCK_TEST)
-          ? this.prisma.mockTest.findMany({ select: select.mockTest, orderBy })
-          : Promise.resolve<PromotableMockTest[]>([]),
-        wants(ProductType.FLASHCARD)
-          ? this.prisma.flashcard.findMany({
-              select: select.flashcard,
-              orderBy,
-            })
-          : Promise.resolve<PromotableFlashcard[]>([]),
-      ]);
-
-      const row = (
-        type: PromotableProductType,
-        p: {
-          id: string;
-          title: string;
-          price: number | null;
-          perTime: number | null;
-          published: boolean;
-          category: { name: string } | null;
-          promotionItems: { promotion: { id: string; name: string } }[];
+      const plans = await this.prisma.subscriptionPlan.findMany({
+        orderBy: [{ sortOrder: 'asc' }, { months: 'asc' }],
+        select: {
+          id: true,
+          name: true,
+          months: true,
+          price: true,
+          isActive: true,
+          promotionItems: {
+            where: { promotion: notEndedWhere(new Date()) },
+            select: { promotion: { select: { id: true, name: true } } },
+          },
         },
-      ): PromotableProduct => ({
-        id: p.id,
-        type,
-        title: p.title,
-        price: p.price ?? 0,
-        perTime: p.perTime,
-        published: p.published,
-        category: p.category?.name ?? null,
-        promotions: p.promotionItems.map((i) => i.promotion),
       });
-
-      const data = [
-        ...courses.map((c) => row(ProductType.COURSE, c)),
-        ...mockTests.map((m) => row(ProductType.MOCK_TEST, m)),
-        ...flashcards.map((f) =>
-          row(ProductType.FLASHCARD, { ...f, title: f.name, perTime: null }),
-        ),
-      ];
+      const data = plans.map(({ promotionItems, ...plan }): PromotablePlan => ({
+        ...plan,
+        promotions: promotionItems.map((i) => i.promotion),
+      }));
       return successResponse({ data });
     });
   }
-
-  private toItemData = ({ productType, productId }: ProductRef) => ({
-    [PRODUCT_FIELD[productType]]: productId,
-  });
 
   private toItemRow(
     item: Prisma.PromotionItemGetPayload<{ select: typeof itemDetailSelect }>,
@@ -435,92 +334,40 @@ export class PromotionService {
       discountValue: number;
     },
   ): PromotionItemRow | null {
-    const product = item.course
-      ? { type: ProductType.COURSE, ...item.course }
-      : item.mockTest
-        ? { type: ProductType.MOCK_TEST, ...item.mockTest }
-        : item.flashcard
-          ? {
-              type: ProductType.FLASHCARD,
-              id: item.flashcard.id,
-              title: item.flashcard.name,
-              price: item.flashcard.price,
-              perTime: null,
-              published: item.flashcard.published,
-            }
-          : null;
-    if (!product) return null;
-    const listPrice = product.price ?? 0;
+    // Rows from before subscriptions hold a product instead of a plan.
+    if (!item.plan) return null;
+    const { id: planId, price: listPrice, ...plan } = item.plan;
     return {
       id: item.id,
-      productType: product.type,
-      productId: product.id,
-      title: product.title,
-      published: product.published,
+      planId,
+      ...plan,
       listPrice,
-      perTime: product.perTime,
       promoPrice: promotionPrice(listPrice, promotion),
     };
   }
 
-  private async itemRefs(db: Db, promotionId: string): Promise<ProductRef[]> {
+  private async planIdsOf(db: Db, promotionId: string) {
     const rows = await db.promotionItem.findMany({
       where: { promotionId },
-      select: { courseId: true, mockTestId: true, flashcardId: true },
+      select: { planId: true },
     });
-    return rows.flatMap(
-      ({ courseId, mockTestId, flashcardId }): ProductRef[] => {
-        if (courseId)
-          return [{ productType: ProductType.COURSE, productId: courseId }];
-        if (mockTestId)
-          return [
-            { productType: ProductType.MOCK_TEST, productId: mockTestId },
-          ];
-        if (flashcardId)
-          return [
-            { productType: ProductType.FLASHCARD, productId: flashcardId },
-          ];
-        return [];
-      },
-    );
+    return rows.flatMap(({ planId }) => (planId ? [planId] : []));
   }
 
-  /**
-   * One query per product type present. Sequential on purpose: `db` is a
-   * transaction here, and one connection can't run queries in parallel.
-   */
-  private async assertProductsExist(db: Db, refs: ProductRef[]) {
-    if (refs.length === 0) return;
-    const ids = groupIds(refs);
-    const select = { id: true } as const;
-    const courses = ids.course.length
-      ? await db.course.findMany({ where: { id: { in: ids.course } }, select })
-      : [];
-    const mockTests = ids['mock-test'].length
-      ? await db.mockTest.findMany({
-          where: { id: { in: ids['mock-test'] } },
-          select,
-        })
-      : [];
-    const flashcards = ids.flashcard.length
-      ? await db.flashcard.findMany({
-          where: { id: { in: ids.flashcard } },
-          select,
-        })
-      : [];
-    const found = new Set(
-      [...courses, ...mockTests, ...flashcards].map((p) => p.id),
-    );
-    const missing = refs.filter((r) => !found.has(r.productId));
-    if (missing.length > 0) {
+  private async assertPlansExist(db: Db, planIds: string[]) {
+    if (planIds.length === 0) return;
+    const found = await db.subscriptionPlan.count({
+      where: { id: { in: planIds } },
+    });
+    if (found !== planIds.length) {
       throw new BadRequestException(
-        `${missing.length} product(s) no longer exist. Refresh and try again.`,
+        `${planIds.length - found} plan(s) no longer exist. Refresh and try again.`,
       );
     }
   }
 
   /**
-   * A product may sit in only one promotion at a time: refuses `refs` that
+   * A plan may sit in only one promotion at a time: refuses `planIds` that
    * another active promotion holds for a period overlapping `window`. Past
    * time never counts, so ended promotions don't block new ones.
    */
@@ -528,9 +375,9 @@ export class PromotionService {
     db: Db,
     promotionId: string | null,
     window: PromotionWindow,
-    refs: ProductRef[],
+    planIds: string[],
   ) {
-    if (!window.isActive || refs.length === 0) return;
+    if (!window.isActive || planIds.length === 0) return;
     const now = new Date();
     if (window.endsAt && window.endsAt <= now) return;
     const from =
@@ -538,7 +385,7 @@ export class PromotionService {
 
     const clashes = await db.promotionItem.findMany({
       where: {
-        OR: itemsForProducts(refs),
+        planId: { in: planIds },
         promotion: {
           ...(promotionId && { id: { not: promotionId } }),
           isActive: true,
@@ -559,19 +406,14 @@ export class PromotionService {
       },
       take: MAX_CONFLICTS_SHOWN,
       select: {
-        course: { select: { title: true } },
-        mockTest: { select: { title: true } },
-        flashcard: { select: { name: true } },
+        plan: { select: { name: true } },
         promotion: { select: { name: true } },
       },
     });
     if (clashes.length === 0) return;
 
     const list = clashes
-      .map((c) => {
-        const title = c.course?.title ?? c.mockTest?.title ?? c.flashcard?.name;
-        return `"${title}" (in "${c.promotion.name}")`;
-      })
+      .map((c) => `"${c.plan?.name}" (in "${c.promotion.name}")`)
       .join(', ');
     throw new ConflictException(
       `Already on another promotion for an overlapping period: ${list}`,

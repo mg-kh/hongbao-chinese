@@ -75,7 +75,7 @@ const PurchaseHistoryPage = () => {
         />
         <Button
           component={Link}
-          href="/shop"
+          href="/plans"
           color="hongbao-red"
           radius="md"
           size="sm"
@@ -166,7 +166,7 @@ const PurchaseHistoryPage = () => {
             ) : filter === "ALL" ? (
               <Button
                 component={Link}
-                href="/shop"
+                href="/plans"
                 color="hongbao-red"
                 rightSection={<ArrowRightIcon size={15} />}
                 className="w-full! sm:w-auto!"

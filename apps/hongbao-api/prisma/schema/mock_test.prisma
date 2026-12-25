@@ -3,6 +3,7 @@ model MockTest {
   title          String
   description    String?
   imageUrl       String?
+  /// Legacy: mock tests are no longer sold on their own.
   price          Int?                @default(0)
   perTime        Int?                @default(0)
   published      Boolean             @default(false)

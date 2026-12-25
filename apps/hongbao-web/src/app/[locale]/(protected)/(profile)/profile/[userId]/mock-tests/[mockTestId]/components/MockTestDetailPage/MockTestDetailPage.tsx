@@ -96,9 +96,7 @@ const MockTestDetailPage: React.FC = () => {
                 className="flex! items-center! gap-1.5!"
               >
                 <CalendarDotIcon size={14} />
-                {accessUntil
-                  ? t("access_until", { date: accessUntil })
-                  : t("lifetime")}
+                {accessUntil && t("access_until", { date: accessUntil })}
               </Text>
             </div>
           </div>

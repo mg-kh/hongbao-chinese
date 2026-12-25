@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { promotionPrice, type ProductPromotion } from '@repo/shared';
+import { promotionPrice, type PlanPromotion } from '@repo/shared';
 import { PrismaService } from '../prisma/prisma.service';
 
 /**
@@ -11,9 +11,7 @@ import { PrismaService } from '../prisma/prisma.service';
 export const PROMOTION_CACHE_TTL_MS = 30_000;
 
 const itemSelect = {
-  courseId: true,
-  mockTestId: true,
-  flashcardId: true,
+  planId: true,
   promotion: {
     select: {
       id: true,
@@ -30,18 +28,18 @@ type PromotionItemRow = Prisma.PromotionItemGetPayload<{
   select: typeof itemSelect;
 }>;
 
-/** A product's live promotion and what it saves on the list price. */
-export type ResolvedPromotion = ProductPromotion & {
-  /** List price minus `salePrice`, for the product's whole period. */
+/** A plan's live promotion and what it saves on the list price. */
+export type ResolvedPromotion = PlanPromotion & {
+  /** List price minus `salePrice`. */
   discount: number;
 };
 
-export type PricedProduct = { id: string; price: number | null };
+export type PricedPlan = { id: string; price: number };
 
 /** The public part of a resolved promotion, as storefront endpoints send it. */
-export const toProductPromotion = (
+export const toPlanPromotion = (
   promo: ResolvedPromotion | undefined,
-): ProductPromotion | null =>
+): PlanPromotion | null =>
   promo
     ? {
         id: promo.id,
@@ -53,7 +51,7 @@ export const toProductPromotion = (
       }
     : null;
 
-type EntriesByProduct = Map<string, PromotionItemRow[]>;
+type EntriesByPlan = Map<string, PromotionItemRow[]>;
 
 /** Active and not yet ended: live now, or starting later. */
 const notEndedWhere = (now: Date): Prisma.PromotionWhereInput => ({
@@ -61,13 +59,10 @@ const notEndedWhere = (now: Date): Prisma.PromotionWhereInput => ({
   OR: [{ endsAt: null }, { endsAt: { gt: now } }],
 });
 
-const productIdOf = (row: PromotionItemRow) =>
-  row.courseId ?? row.mockTestId ?? row.flashcardId;
-
-const groupByProduct = (rows: PromotionItemRow[]): EntriesByProduct => {
-  const map: EntriesByProduct = new Map();
+const groupByPlan = (rows: PromotionItemRow[]): EntriesByPlan => {
+  const map: EntriesByPlan = new Map();
   for (const row of rows) {
-    const id = productIdOf(row);
+    const id = row.planId;
     if (!id) continue;
     const list = map.get(id);
     if (list) list.push(row);
@@ -82,18 +77,13 @@ const isLiveAt = (row: PromotionItemRow, now: Date) => {
 };
 
 /**
- * The cheapest live promotion for each product. Overlaps are refused when
+ * The cheapest live promotion for each plan. Overlaps are refused when
  * promotions are edited; picking the lowest price is only the tie-break for
  * one that slipped through (e.g. two admins saving at once).
  */
-const resolve = (
-  products: PricedProduct[],
-  entries: EntriesByProduct,
-  now: Date,
-) => {
+const resolve = (plans: PricedPlan[], entries: EntriesByPlan, now: Date) => {
   const result = new Map<string, ResolvedPromotion>();
-  for (const { id, price } of products) {
-    const listPrice = price ?? 0;
+  for (const { id, price: listPrice } of plans) {
     if (listPrice <= 0) continue;
     let best: ResolvedPromotion | null = null;
     for (const row of entries.get(id) ?? []) {
@@ -118,73 +108,49 @@ const resolve = (
 
 @Injectable()
 export class PromotionPricingService {
-  private snapshot: { loadedAt: number; entries: EntriesByProduct } | null =
-    null;
+  private snapshot: { loadedAt: number; entries: EntriesByPlan } | null = null;
   /** Shared by concurrent cache misses so they cost one query. */
-  private loading: Promise<EntriesByProduct> | null = null;
+  private loading: Promise<EntriesByPlan> | null = null;
 
   constructor(private readonly prisma: PrismaService) {}
 
-  private version = 0;
-
-  /**
-   * Bumped by every admin change, so other promotion caches (e.g. the shop's
-   * flash sales) can tell theirs is stale without their own wiring.
-   */
-  get cacheVersion() {
-    return this.version;
-  }
-
   /** Drop the snapshot after an admin change to promotions. */
   invalidate() {
-    this.version += 1;
     this.snapshot = null;
     this.loading = null;
   }
 
   /**
-   * Live promotions for storefront listings, from a short-lived snapshot of
-   * every not-yet-ended promotion item. Liveness is re-checked against the
-   * clock on each call, so scheduled promotions start on time.
-   */
-  async resolveCached(products: PricedProduct[]) {
-    if (products.length === 0) return new Map<string, ResolvedPromotion>();
-    return (await this.cachedResolver())(products);
-  }
-
-  /**
-   * Loads the snapshot and returns a synchronous resolver over it, so callers
-   * can fetch it alongside their product queries instead of after them.
+   * Live promotions for the storefront, from a short-lived snapshot of every
+   * not-yet-ended promotion item. Returns a synchronous resolver, so callers can
+   * load it alongside their plan query. Liveness is checked against the clock,
+   * so scheduled promotions start on time.
    */
   async cachedResolver() {
     const entries = await this.getSnapshot();
     const now = new Date();
-    return (products: PricedProduct[]) => resolve(products, entries, now);
+    return (plans: PricedPlan[]) => resolve(plans, entries, now);
   }
 
   /** Straight from the database, for pricing an order at checkout. */
   async resolveFresh(
-    products: PricedProduct[],
+    plans: PricedPlan[],
     db: Pick<Prisma.TransactionClient, 'promotionItem'> = this.prisma,
   ) {
-    if (products.length === 0) return new Map<string, ResolvedPromotion>();
+    if (plans.length === 0) return new Map<string, ResolvedPromotion>();
     const now = new Date();
-    const ids = products.map((p) => p.id);
+    const ids = plans.map((p) => p.id);
     const rows = await db.promotionItem.findMany({
       where: {
         promotion: notEndedWhere(now),
-        OR: [
-          { courseId: { in: ids } },
-          { mockTestId: { in: ids } },
-          { flashcardId: { in: ids } },
-        ],
+        planId: { in: ids },
       },
       select: itemSelect,
     });
-    return resolve(products, groupByProduct(rows), now);
+    return resolve(plans, groupByPlan(rows), now);
   }
 
-  private async getSnapshot(): Promise<EntriesByProduct> {
+  private async getSnapshot(): Promise<EntriesByPlan> {
     const cached = this.snapshot;
     if (cached && Date.now() - cached.loadedAt < PROMOTION_CACHE_TTL_MS) {
       return cached.entries;
@@ -193,11 +159,14 @@ export class PromotionPricingService {
 
     const loading = this.prisma.promotionItem
       .findMany({
-        where: { promotion: notEndedWhere(new Date()) },
+        where: {
+          planId: { not: null },
+          promotion: notEndedWhere(new Date()),
+        },
         select: itemSelect,
       })
       .then((rows) => {
-        const entries = groupByProduct(rows);
+        const entries = groupByPlan(rows);
         // Skip storing if invalidated while this query was running.
         if (this.loading === loading) {
           this.snapshot = { loadedAt: Date.now(), entries };

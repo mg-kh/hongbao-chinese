@@ -2,26 +2,19 @@
 
 import CourseCurriculum from "@/app/[locale]/course-detail/[courseId]/components/CourseCurriculum/CourseCurriculum";
 import CourseHero from "@/app/[locale]/course-detail/[courseId]/components/CourseHero/CourseHero";
-import MobilePurchaseBar from "@/components/MobilePurchaseBar/MobilePurchaseBar";
-import PurchaseCard from "@/app/[locale]/course-detail/[courseId]/components/PurchaseCard/PurchaseCard";
+import SubscribeBar from "@/components/Subscription/SubscribeBar/SubscribeBar";
+import SubscribeCard from "@/components/Subscription/SubscribeCard/SubscribeCard";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import RichTextContent from "@/components/RichTextContent/RichTextContent";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
-import { Text } from "@mantine/core";
+import { Image, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import useContainer from "@/app/[locale]/course-detail/[courseId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const t = useTranslations("CourseDetail.PageComponent");
-  const {
-    courseDetail,
-    isFetching,
-    inCart,
-    totalQuizCount,
-    handleBuyNow,
-    handleToggleCart,
-  } = useContainer();
+  const { courseDetail, isFetching, totalQuizCount } = useContainer();
 
   return (
     <ClientLayout>
@@ -42,7 +35,7 @@ const PageComponent = () => {
           />
 
           {/*
-            Two-column course layout: content on the left, a purchase card on
+            Two-column course layout: content on the left, a subscribe card on
             the right that stays pinned while the content scrolls. On mobile
             everything stacks with the card right under the hero.
           */}
@@ -59,12 +52,24 @@ const PageComponent = () => {
             </div>
 
             <aside className="lg:sticky! lg:top-24! lg:col-start-2! lg:row-span-3! lg:row-start-1! lg:self-start!">
-              <PurchaseCard
-                courseDetail={courseDetail}
-                inCart={inCart}
-                onBuyNow={handleBuyNow}
-                onToggleCart={handleToggleCart}
-              />
+              {courseDetail && (
+                <SubscribeCard
+                  type="course"
+                  contentId={courseDetail.id}
+                  isFree={courseDetail.isFree}
+                  media={
+                    courseDetail.imageUrl ? (
+                      <Image
+                        src={courseDetail.imageUrl}
+                        alt={courseDetail.title}
+                        fit="cover"
+                        className="aspect-video! w-full! rounded-[18px]!"
+                      />
+                    ) : undefined
+                  }
+                  includedItems={courseDetail.includedAssets ?? []}
+                />
+              )}
             </aside>
 
             {courseDetail?.description && (
@@ -87,13 +92,13 @@ const PageComponent = () => {
             </div>
           </div>
 
-          <MobilePurchaseBar
-            price={courseDetail?.price || 0}
-            perTime={courseDetail?.perTime || 2}
-            isFree={courseDetail?.isFree || false}
-            promotion={courseDetail?.promotion}
-            onBuyNow={handleBuyNow}
-          />
+          {courseDetail && (
+            <SubscribeBar
+              type="course"
+              contentId={courseDetail.id}
+              isFree={courseDetail.isFree}
+            />
+          )}
         </div>
       )}
     </ClientLayout>

@@ -2,6 +2,7 @@
 
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
+import SubscriptionStatusCard from "@/components/Subscription/SubscriptionStatusCard/SubscriptionStatusCard";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import {
   Box,
@@ -14,7 +15,6 @@ import {
 } from "@mantine/core";
 import { StorefrontIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import FlashSaleSection from "@/app/[locale]/shop/components/ShopPage/components/FlashSaleSection/FlashSaleSection";
 import LoadMore from "@/app/[locale]/shop/components/ShopPage/components/LoadMore/LoadMore";
 import QuickFilters from "@/app/[locale]/shop/components/ShopPage/components/QuickFilters/QuickFilters";
 import ShopHeader from "@/app/[locale]/shop/components/ShopPage/components/ShopHeader/ShopHeader";
@@ -34,9 +34,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
   const {
     isLoading,
     isRefreshing,
-    onSale,
-    toggleOnSale,
-    saleCount,
     typeCounts,
     search,
     setSearch,
@@ -53,8 +50,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     total,
     shownCount,
     loadMore,
-    showAllDeals,
-    resultsRef,
     activeFilterCount,
     drawerOpened,
     openDrawer,
@@ -68,9 +63,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     setType,
     categoryId,
     toggleCategory,
-    onSale,
-    toggleOnSale,
-    saleCount,
     typeCounts,
     activeFilterCount,
     clearFilters,
@@ -82,14 +74,14 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
       <Container size={"xl"} px={{ base: 12, sm: 24 }}>
         <Stack gap={16} pt={{ base: 14, md: 20 }} pb={{ base: 32, md: 44 }}>
           <ShopHeader />
-          <FlashSaleSection onShopDeals={showAllDeals} />
+          <SubscriptionStatusCard />
           <div className="grid! grid-cols-1! items-start! gap-6! lg:grid-cols-[260px_1fr]! lg:gap-8!">
             {/* desktop filter sidebar */}
             <Box className="hidden! self-start! rounded-2xl! bg-surface! px-4! pt-4! pb-1! ring-1! ring-gray-200! lg:sticky! lg:top-24! lg:block! lg:max-h-[calc(100vh-7rem)]! lg:overflow-y-auto!">
               <ShopFilters {...filterProps} />
             </Box>
 
-            <div ref={resultsRef} className="scroll-mt-24!">
+            <div>
               <ResultsToolbar
                 total={total}
                 search={search}
@@ -103,9 +95,6 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
                   <QuickFilters
                     type={type}
                     setType={setType}
-                    onSale={onSale}
-                    toggleOnSale={toggleOnSale}
-                    saleCount={saleCount}
                     typeCounts={categoryId ? undefined : typeCounts}
                   />
                 }

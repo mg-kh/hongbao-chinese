@@ -4,23 +4,19 @@ import QuizIcon from "@/components/icons/QuizIcon";
 import useMyFlashcards from "@/hooks/global-data-fetching/useMyFlashcards";
 import { useCompletedQuizzes } from "@/hooks/global-data-fetching/useCompletedQuizzes";
 import { useCompletedVideos } from "@/hooks/global-data-fetching/useCompletedVideos";
-import useMyCourses from "@/hooks/global-data-fetching/useMyCourses";
+import useMyLibrary from "@/hooks/global-data-fetching/useMyLibrary";
 import { Group, Stack, Text } from "@mantine/core";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
+  MockTestTypeIcon,
 } from "@/components/icons/productTypeIcons";
-import {
-  BrainIcon,
-  CalendarXIcon,
-  CheckCircleIcon,
-  ClockIcon,
-  PlayCircleIcon,
-} from "@phosphor-icons/react";
+import { BrainIcon, CheckCircleIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import SubscriptionStatusCard from "@/components/Subscription/SubscriptionStatusCard/SubscriptionStatusCard";
 import StatTile from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/StatTile/StatTile";
 import UserInfo from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/UserInfo/UserInfo";
 import { buildReviewQueue } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/memo-space/review";
@@ -44,8 +40,8 @@ const Profile = () => {
   const { userId } = useParams();
   const { completedCount } = useCompletedVideos();
   const { completedCount: answeredQuizCount } = useCompletedQuizzes();
-  // counts only - no need to pull a page of enrollment rows
-  const { stats } = useMyCourses("all", 1);
+  // counts only - no need to pull a page of items
+  const { counts } = useMyLibrary("all", 1);
   const { cards } = useMyFlashcards();
 
   // Flashcards/Memo Space review state comes with the cards (saved on the
@@ -70,8 +66,9 @@ const Profile = () => {
       {/* identity */}
       <UserInfo />
 
-      {/* enrolment - the full course list lives on its own "My courses"
-          page; these are the headline numbers for it. */}
+      <SubscriptionStatusCard />
+
+      {/* what the user enrolled in - the full list lives on its own page */}
       <Stack gap={10}>
         <Group justify="space-between" align="center" gap={8}>
           <StatGroupLabel>{t("my_purchases")}</StatGroupLabel>
@@ -86,34 +83,27 @@ const Profile = () => {
             {t("view_all")}
           </Text>
         </Group>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           <StatTile
             layout="graphic"
             icon={<CourseTypeIcon size={18} weight="fill" />}
-            value={stats.total}
-            label={t("enrolled")}
-            tone={stats.total > 0 ? "brand" : "neutral"}
+            value={counts.course}
+            label={t("courses")}
+            tone={counts.course > 0 ? "brand" : "neutral"}
           />
           <StatTile
             layout="graphic"
-            icon={<PlayCircleIcon size={18} weight="fill" />}
-            value={stats.active}
-            label={t("in_progress")}
-            tone={stats.active > 0 ? "brand" : "neutral"}
+            icon={<MockTestTypeIcon size={18} weight="fill" />}
+            value={counts["mock-test"]}
+            label={t("mock_tests")}
+            tone={counts["mock-test"] > 0 ? "brand" : "neutral"}
           />
           <StatTile
             layout="graphic"
-            icon={<ClockIcon size={18} weight="fill" />}
-            value={stats.pending}
-            label={t("pending_approval")}
-            tone={stats.pending > 0 ? "attention" : "neutral"}
-          />
-          <StatTile
-            layout="graphic"
-            icon={<CalendarXIcon size={18} weight="fill" />}
-            value={stats.expired}
-            label={t("expired")}
-            tone={stats.expired > 0 ? "attention" : "neutral"}
+            icon={<FlashcardTypeIcon size={18} weight="fill" />}
+            value={counts.flashcard}
+            label={t("flashcards")}
+            tone={counts.flashcard > 0 ? "brand" : "neutral"}
           />
         </div>
       </Stack>

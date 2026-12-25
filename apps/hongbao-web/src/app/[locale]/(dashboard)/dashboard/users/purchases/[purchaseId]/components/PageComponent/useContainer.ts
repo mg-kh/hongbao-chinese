@@ -136,6 +136,9 @@ const useContainer = () => {
     list: listByStatus[purchase?.status ?? "PENDING"],
     timeline,
     isPending: purchase?.status === "PENDING",
+    // Orders from before subscriptions sold single products, which grant
+    // nothing any more: the API refuses to approve them.
+    canApprove: !!purchase && purchase.items.every((i) => !!i.planId),
     isBusy: !!purchase && busyId === purchase.id,
     handleApprove: () => purchase && confirmApprove(purchase),
     handleReject: () => purchase && confirmReject(purchase),

@@ -20,7 +20,6 @@ const schema = z.object({
   description: z.string().nullish(),
   categoryId: z.string().min(1),
   imageUrl: z.string().nullable(),
-  price: z.number().int().nonnegative(),
   published: z.boolean(),
 });
 type FormField = z.infer<typeof schema>;
@@ -35,7 +34,6 @@ const useContainer = () => {
       description: "",
       categoryId: "",
       imageUrl: null,
-      price: 0,
       published: false,
     },
   });
@@ -99,7 +97,6 @@ const useContainer = () => {
         description: flashcardDetail?.description || "",
         categoryId: flashcardDetail?.categoryId || "",
         imageUrl: flashcardDetail?.imageUrl ?? null,
-        price: flashcardDetail?.price || 0,
         published: flashcardDetail?.published || false,
       });
     }

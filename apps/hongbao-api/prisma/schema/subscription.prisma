@@ -1,0 +1,48 @@
+// What users buy: access to every course, mock test and flashcard deck for
+// `months` months. Managed from Dashboard > Subscription plans.
+model SubscriptionPlan {
+  id             String                @id @default(uuid())
+  name           String
+  description    String?
+  /// "What's included" lines on the plan card; empty hides the list.
+  includes       String[]              @default([])
+  /// Months of access one purchase adds; each is a fixed 30 days.
+  months         Int
+  /// Price in MMK for the whole period.
+  price          Int
+  /// Inactive plans are hidden from the storefront and can't be ordered.
+  isActive       Boolean               @default(true)
+  /// Highlighted as "Most popular" on the storefront; one plan at a time.
+  isPopular      Boolean               @default(false)
+  sortOrder      Int                   @default(0)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  purchaseItems  PurchaseItem[]
+  promotionItems PromotionItem[]
+  promoCodes     PromoCodePlan[]
+  redemptions    PromoCodeRedemption[]
+  subscriptions  Subscription[]
+
+  @@index([isActive, sortOrder])
+}
+
+// A user's access to all content: one row per user, extended on renewal.
+// Active while `expiredAt` is in the future; no job flips a status. Orders
+// waiting for approval live in Purchase only.
+model Subscription {
+  id        String            @id @default(cuid())
+  userId    String            @unique
+  // Plan last bought; null when an admin granted the time by hand.
+  planId    String?
+  // Order that last granted/renewed it (ADMIN-... for admin grants).
+  orderNo   String
+  startedAt DateTime
+  expiredAt DateTime
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan      SubscriptionPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+
+  @@index([expiredAt])
+  @@index([planId])
+}

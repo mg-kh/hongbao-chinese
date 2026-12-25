@@ -1,16 +1,23 @@
 export type TPurchaseStatus = "PENDING" | "APPROVED" | "CANCELLED";
 
+/**
+ * Every new line is a subscription plan. The product ids and `durationDays`
+ * are only set on orders from before subscriptions.
+ */
 export type TPurchaseItem = {
   id: string;
   purchaseId: string;
+  planId: string | null;
   courseId: string | null;
   mockTestId: string | null;
   flashcardId: string | null;
   /** Snapshot of the product name at checkout. */
   productName: string;
   price: number;
-  /** `null` means lifetime access. */
+  /** Older product lines only; `null` meant lifetime access. */
   durationDays: number | null;
+  /** Months of access a plan line adds. */
+  durationMonths: number | null;
   quantity: number;
   /** Promo code used on this line at checkout, if any. */
   promoCodeCode: string | null;
@@ -25,6 +32,7 @@ export type TPurchaseItem = {
   course: { id?: string; title: string } | null;
   mockTest: { id?: string; title: string } | null;
   flashcard: { id?: string; name: string } | null;
+  plan: { id?: string; name: string } | null;
 };
 
 export type TPurchase = {

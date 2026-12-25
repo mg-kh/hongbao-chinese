@@ -13,7 +13,7 @@ import {
   Text,
 } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import React from "react";
 
 const emptyClass =
@@ -24,6 +24,7 @@ const FlashMapPage: React.FC = () => {
     userId,
     isLoading,
     hasDecks,
+    isSubscribed,
     showDeckPicker,
     deck,
     deckOptions,
@@ -72,14 +73,16 @@ const FlashMapPage: React.FC = () => {
           className={emptyClass}
         >
           <Stack gap={12} align="center">
-            <Text c="gray.6">{t("empty")}</Text>
+            <Text c="gray.6">
+              {t(isSubscribed ? "empty_enrolled" : "empty")}
+            </Text>
             <Button
               component={Link}
-              href="/shop?type=flashcard"
+              href={isSubscribed ? "/shop?type=flashcard" : "/plans"}
               color="hongbao-red"
               radius="md"
             >
-              {t("browse")}
+              {t(isSubscribed ? "browse_library" : "browse")}
             </Button>
           </Stack>
         </Paper>

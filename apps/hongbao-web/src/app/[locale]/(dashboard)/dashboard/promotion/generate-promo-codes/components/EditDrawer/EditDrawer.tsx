@@ -7,14 +7,12 @@ import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
-import { Badge, Group, Stack, Text } from "@mantine/core";
+import { Badge, Group, MultiSelect, Stack } from "@mantine/core";
 import { DatePickerInput, DatesRangeValue } from "@mantine/dates";
 import "@mantine/dates/styles.css";
 import { CalendarDotsIcon } from "@phosphor-icons/react";
 import dayjs from "dayjs";
-import { map } from "lodash";
 import { Controller } from "react-hook-form";
-import AttachProductSection from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-promo-codes/components/AttachProductSection/AttachProductSection";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-promo-codes/components/EditDrawer/useContianer";
 
 const DISCOUNT_TYPE_OPTIONS = [
@@ -27,39 +25,12 @@ const EditDrawer = () => {
     handleFormSubmit,
     handleDelete,
     form,
-    courseFields,
-    appendCourse,
-    removeCourse,
-    mockTestFields,
-    appendMockTest,
-    removeMockTest,
-    flashcardFields,
-    appendFlashcard,
-    removeFlashcard,
     isFetching,
     isPending,
     isDeletePending,
     isValid,
-    attachError,
-    courseRes,
-    mockTestRes,
-    flashcardRes,
+    planOptions,
   } = useContainer();
-
-  const courseOptions = map(courseRes, (course) => ({
-    label: course?.title,
-    value: course?.id,
-  }));
-
-  const mockTestOptions = map(mockTestRes, (mockTest) => ({
-    label: mockTest?.title,
-    value: mockTest?.id,
-  }));
-
-  const flashcardOptions = map(flashcardRes, (flashcard) => ({
-    label: flashcard?.name,
-    value: flashcard?.id,
-  }));
 
   const [startsAt, expiresAt] = form.watch("dateRange") ?? [null, null];
   const today = dayjs().startOf("day");
@@ -121,48 +92,25 @@ const EditDrawer = () => {
               min={1}
             />
           </FormSectionWrapper>
-          {/* Attach Products */}
-          <AttachProductSection
-            control={form.control}
-            name="courses"
-            idKey="courseId"
-            fields={courseFields}
-            options={courseOptions}
-            sectionTitle="Attach Course"
-            label="Attach course"
-            placeholder="Select course"
-            onAppend={() => appendCourse({ courseId: "" })}
-            onRemove={removeCourse}
-          />
-          <AttachProductSection
-            control={form.control}
-            name="mockTests"
-            idKey="mockTestId"
-            fields={mockTestFields}
-            options={mockTestOptions}
-            sectionTitle="Attach Mock Test"
-            label="Attach mock test"
-            placeholder="Select mock test"
-            onAppend={() => appendMockTest({ mockTestId: "" })}
-            onRemove={removeMockTest}
-          />
-          <AttachProductSection
-            control={form.control}
-            name="flashcards"
-            idKey="flashcardId"
-            fields={flashcardFields}
-            options={flashcardOptions}
-            sectionTitle="Attach Flashcard"
-            label="Attach flashcard"
-            placeholder="Select flashcard"
-            onAppend={() => appendFlashcard({ flashcardId: "" })}
-            onRemove={removeFlashcard}
-          />
-          {attachError && (
-            <Text c="red" size="sm">
-              {attachError}
-            </Text>
-          )}
+          {/* Plans */}
+          <FormSectionWrapper sectionTitle="Plans">
+            <Controller
+              control={form.control}
+              name="planIds"
+              render={({ field: { value, onChange, ...field } }) => (
+                <MultiSelect
+                  {...field}
+                  label="Limit to plans"
+                  description="Leave empty and the code works on every plan."
+                  placeholder={value.length ? undefined : "Every plan"}
+                  data={planOptions}
+                  value={value}
+                  onChange={onChange}
+                  clearable
+                />
+              )}
+            />
+          </FormSectionWrapper>
           {/* Other */}
           <FormSectionWrapper sectionTitle="Other">
             <CustomSwitch

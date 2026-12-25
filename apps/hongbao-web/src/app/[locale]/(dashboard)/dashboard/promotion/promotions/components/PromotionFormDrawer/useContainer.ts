@@ -110,14 +110,14 @@ const useContainer = () => {
     invalidateKeys: [
       PROMOTION_KEYS.list,
       PROMOTION_KEYS.detail,
-      PROMOTION_KEYS.products,
+      PROMOTION_KEYS.plans,
     ],
   });
   const { mutate: deletePromotion, isPending: isDeletePending } =
     useMutationQuery({
       url: `dashboard/promotion/${currentId}`,
       method: "delete",
-      invalidateKeys: [PROMOTION_KEYS.list, PROMOTION_KEYS.products],
+      invalidateKeys: [PROMOTION_KEYS.list, PROMOTION_KEYS.plans],
     });
 
   const handleFormSubmit = handleSubmit((data) => {
@@ -132,7 +132,7 @@ const useContainer = () => {
         onSuccess: (res) => {
           showSuccessNoti();
           close();
-          // New promotions open on their page so products can be added.
+          // New promotions open on their page so plans can be added.
           if (!isEdit && res?.data?.id) {
             router.push(PROMOTION_DETAIL(res.data.id));
           }

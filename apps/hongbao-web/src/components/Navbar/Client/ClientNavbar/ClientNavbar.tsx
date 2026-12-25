@@ -22,6 +22,7 @@ import {
   IconArticle,
   IconMovie,
   IconBuildingStore,
+  IconCrown,
   IconCaretDownFilled,
   IconChevronRight,
   IconDashboard,
@@ -38,7 +39,6 @@ import ColorSchemeToggle from "@/components/ColorSchemeToggle/ColorSchemeToggle"
 import LanguageSwitch from "@/components/LanguageSwitch/LanguageSwitch";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import CartButton from "@/components/Navbar/Client/ClientNavbar/components/CartButton/CartButton";
 import MemoSpaceButton from "@/components/Navbar/Client/ClientNavbar/components/MemoSpaceButton/MemoSpaceButton";
 import GlassNavLinks from "@/components/Navbar/Client/ClientNavbar/components/GlassNavLinks/GlassNavLinks";
 import GlobalSearch from "@/components/Navbar/Client/ClientNavbar/components/GlobalSearch/GlobalSearch";
@@ -113,6 +113,7 @@ const navItems = [
     // product detail pages live outside /shop but belong to it
     match: ["shop", "course-detail", "flashcard-detail", "mock-test-detail"],
   },
+  { labelKey: "plans", href: "/plans", match: ["plans"] },
   { labelKey: "reading_blogs", href: "/blogs", match: "blogs" },
   { labelKey: "reels", href: "/reels", match: "reels" },
   { labelKey: "games", href: "/games", match: "games" },
@@ -196,7 +197,6 @@ const ClientNavbar = () => {
               <SearchTrigger />
               <LanguageSwitch />
               <ColorSchemeToggle />
-              <CartButton />
               <Show when="signed-in">
                 <MemoSpaceButton />
               </Show>
@@ -577,7 +577,12 @@ const ClientNavbar = () => {
               href="/shop"
               onClick={closeMenu}
             />
-            <CartButton variant="row" onNavigate={closeMenu} />
+            <DrawerRow
+              icon={<IconCrown size={18} />}
+              label={t("plans")}
+              href="/plans"
+              onClick={closeMenu}
+            />
             <DrawerRow
               icon={<IconArticle size={18} />}
               label={t("reading_blogs")}

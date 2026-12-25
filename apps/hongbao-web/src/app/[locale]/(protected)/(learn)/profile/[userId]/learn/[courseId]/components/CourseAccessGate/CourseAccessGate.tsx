@@ -18,7 +18,7 @@ interface Props {
 
 /**
  * Blocks the learn pages (navigator + content) when `learn/course-detail`
- * refuses access. Expired enrollments get a renew prompt.
+ * refuses access. Expired subscriptions get a renew prompt.
  */
 const CourseAccessGate: React.FC<Props> = ({ children }) => {
   const {
@@ -28,7 +28,7 @@ const CourseAccessGate: React.FC<Props> = ({ children }) => {
     isPending,
     expiredOn,
     myCoursesHref,
-    renewHref,
+    plansHref,
   } = useContainer();
   const t = useTranslations("Learn.AccessGate");
 
@@ -90,13 +90,13 @@ const CourseAccessGate: React.FC<Props> = ({ children }) => {
             {!isPending && (
               <Button
                 component={Link}
-                href={renewHref}
+                href={plansHref}
                 color="hongbao-red"
                 radius="md"
                 fullWidth
                 rightSection={<ArrowRightIcon size={14} />}
               >
-                {isExpired ? t("renew") : t("go_to_shop")}
+                {isExpired ? t("renew") : t("subscribe")}
               </Button>
             )}
             <Button

@@ -16,7 +16,7 @@ type Filters = {
 
 /**
  * The storefront catalogue: courses, mock tests and flashcard decks from the `shop/all-products`
- * API, normalised to `TShopProduct` so the listing, cart, and checkout only deal
+ * API, normalised to `TShopProduct` so the listing only deals
  * with one shape. Type and category are filtered server-side.
  */
 const useShopProducts = ({ type, categoryId }: Filters) => {

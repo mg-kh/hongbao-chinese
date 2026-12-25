@@ -1,3 +1,4 @@
+import PurchaseItemIcon from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseItemIcon/PurchaseItemIcon";
 import {
   PURCHASE_ITEM_TYPE_LABEL,
   TPurchaseCardItem,
@@ -5,11 +6,6 @@ import {
 import { durationLabel } from "@/utils/purchaseOrder";
 import { Text } from "@mantine/core";
 import { SealPercentIcon, TicketIcon } from "@phosphor-icons/react";
-import {
-  CourseTypeIcon,
-  FlashcardTypeIcon,
-  MockTestTypeIcon,
-} from "@/components/icons/productTypeIcons";
 
 interface Props {
   item: TPurchaseCardItem;
@@ -36,29 +32,10 @@ const PurchaseItemRow: React.FC<Props> = ({
   netTotal,
   promotion,
 }) => {
-  const isMock = item.type === "mock-test";
-  const isFlashcard = item.type === "flashcard";
-
   return (
     <div className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
       <div className="flex min-w-0 items-start gap-2.5">
-        <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-            isMock
-              ? "bg-hongbao-orange-50 text-hongbao-orange-600 dark:text-night-orange"
-              : isFlashcard
-                ? "bg-hongbao-gold-50 text-hongbao-gold-700 dark:text-night-gold"
-                : "bg-hongbao-red-50 text-hongbao-red-600 dark:text-night-red"
-          }`}
-        >
-          {isMock ? (
-            <MockTestTypeIcon size={16} weight="fill" />
-          ) : isFlashcard ? (
-            <FlashcardTypeIcon size={16} weight="fill" />
-          ) : (
-            <CourseTypeIcon size={16} weight="fill" />
-          )}
-        </div>
+        <PurchaseItemIcon type={item.type} />
         <div className="flex min-w-0 flex-col gap-1">
           <Text size="sm" fw={600} c="gray.9" lh="var(--hb-lh-tight)">
             {item.title}
@@ -73,7 +50,7 @@ const PurchaseItemRow: React.FC<Props> = ({
               {PURCHASE_ITEM_TYPE_LABEL[item.type]}
             </span>
             <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold text-gray-600">
-              {durationLabel(item.durationDays)}
+              {durationLabel(item.durationDays, item.durationMonths)}
             </span>
             {item.productId ? (
               <Text size="11px" c="gray.5" className="font-mono! select-all!">

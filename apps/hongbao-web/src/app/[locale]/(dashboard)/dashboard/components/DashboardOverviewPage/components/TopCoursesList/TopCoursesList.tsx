@@ -31,7 +31,7 @@ const RANK_COLORS = [
 
 const TopCoursesList: React.FC<Props> = ({ data = [], isLoading }) => {
   // Bars are relative to the leader so the ranking reads at a glance.
-  const max = data[0]?.enrollments ?? 0;
+  const max = data[0]?.learners ?? 0;
 
   return (
     <Paper withBorder radius="lg" p="md" h="100%">
@@ -40,7 +40,7 @@ const TopCoursesList: React.FC<Props> = ({ data = [], isLoading }) => {
           <div>
             <Text fw={700}>Top Courses</Text>
             <Text size="xs" c="dimmed">
-              Ranked by students enrolled
+              Ranked by students who finished a video
             </Text>
           </div>
           <Anchor component={Link} href={COURSE_LIST} size="xs" fw={600}>
@@ -67,7 +67,7 @@ const TopCoursesList: React.FC<Props> = ({ data = [], isLoading }) => {
                 <IconTrophy size={22} stroke={1.5} />
               </ThemeIcon>
               <Text size="sm" c="dimmed">
-                No course enrollments yet
+                No course activity yet
               </Text>
             </Stack>
           </Center>
@@ -88,15 +88,15 @@ const TopCoursesList: React.FC<Props> = ({ data = [], isLoading }) => {
                         {course.title}
                       </Text>
                       <Text size="sm" c="dimmed" fw={500} className="shrink-0">
-                        {course.enrollments.toLocaleString("en-US")} students
+                        {course.learners.toLocaleString("en-US")} students
                       </Text>
                     </Group>
                     <Progress
-                      value={max ? (course.enrollments / max) * 100 : 0}
+                      value={max ? (course.learners / max) * 100 : 0}
                       color={color}
                       size="sm"
                       radius="xl"
-                      aria-label={`${course.title}: ${course.enrollments} students`}
+                      aria-label={`${course.title}: ${course.learners} students`}
                     />
                   </Stack>
                 </Group>

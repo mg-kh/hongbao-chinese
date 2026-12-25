@@ -17,9 +17,6 @@ export type TCourseRes = {
   level: string;
   categoryId: string;
   isFree: boolean;
-  price: number;
-  perTime: number;
-  discount: number;
   published: boolean;
   createdAt: string;
   quizzes: {

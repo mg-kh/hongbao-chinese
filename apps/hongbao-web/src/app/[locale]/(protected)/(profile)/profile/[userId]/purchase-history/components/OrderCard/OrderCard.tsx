@@ -51,17 +51,17 @@ const OrderCard: React.FC<Props> = ({ order }) => {
         >
           {primaryAction.label}
         </Button>
-        {primaryAction.href !== "/shop" && (
+        {order.status === "APPROVED" && (
           <Button
             component={Link}
-            href="/shop"
+            href="/plans"
             variant="subtle"
             color="gray"
             radius="xl"
             size="sm"
             className="flex-1! sm:flex-none!"
           >
-            {t("buy_again")}
+            {t("renew")}
           </Button>
         )}
       </div>

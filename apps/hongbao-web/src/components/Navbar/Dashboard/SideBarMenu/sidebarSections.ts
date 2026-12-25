@@ -10,7 +10,6 @@ import {
   CREATE_HANZI_GRID,
   DAILY_LESSON_LIST,
   DASHBOARD,
-  ENROLLMENTS,
   FAQS,
   FEED_BACKS,
   FESTIVE_GREETINGS,
@@ -28,6 +27,8 @@ import {
   REVENUE,
   REVIEW_FORM_LINKS,
   SUB_LESSON_LIST,
+  SUBSCRIPTION_PLANS,
+  SUBSCRIPTIONS,
   USERS,
   VIDEO_LIST,
 } from "@/constants/DashboardRoutes";
@@ -61,7 +62,7 @@ export const getSidebarSections = (
     segment: "users",
     links: [
       { label: "All Users", href: USERS },
-      { label: "Enrollments", href: ENROLLMENTS, segment: "enrollments" },
+      { label: "Subscriptions", href: SUBSCRIPTIONS, segment: "subscriptions" },
       { label: "Purchases", href: PURCHASES_APPROVED, segment: "purchases" },
       { label: "Feedbacks", href: FEED_BACKS, segment: "feedbacks" },
     ],
@@ -139,11 +140,9 @@ export const getSidebarSections = (
     icon: IconMoneybagPlus,
     segment: "promotion",
     links: [
+      { label: "Subscription Plans", href: SUBSCRIPTION_PLANS },
       { label: "Promotions", href: PROMOTIONS },
       { label: "Generate Promo Codes", href: GENERATE_PROMO_CODES },
-      // { label: "Pricing - Course", href: PRICING_COURSE },
-      // { label: "Pricing - Flash Cards", href: PRICING_FLASHCARD },
-      // { label: "Mock Tests", href: PRICING_MOCK_TEST },
     ],
   },
   {

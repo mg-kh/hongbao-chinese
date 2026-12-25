@@ -5,28 +5,19 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma, type User } from '@prisma/client';
-import {
-  ADMIN_GRANT_PREFIX,
-  GrantableProduct,
-  ProductType,
-} from '@repo/shared';
+import { ADMIN_GRANT_PREFIX } from '@repo/shared';
 import { randomBytes } from 'crypto';
 import { format } from 'date-fns';
 import { AuthService } from '../auth/auth.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { paginated } from '../utils/paginated';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
-import {
-  activeEnrollmentWhere,
-  EnrollmentProduct,
-  grantEnrollment,
-} from '../utils/enrollment';
-import { perTimeToDurationDays } from '../utils/purchase';
+import { grantSubscription } from '../utils/subscription';
 import { AssignUserPromoCodesDto } from './dto/assign-user-promo-codes.dto';
-import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
-import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
+import { FilterSubscriptionDto } from './dto/filter-subscription.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
-import { GrantableProductQueryDto } from './dto/grantable-product-query.dto';
+import { GrantSubscriptionDto } from './dto/grant-subscription.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 
 const userListSelect = {
@@ -36,14 +27,17 @@ const userListSelect = {
   role: true,
   imageUrl: true,
   createdAt: true,
-  _count: { select: { enrollments: true, purchases: true } },
+  subscription: { select: { expiredAt: true } },
+  _count: { select: { purchases: true } },
 } satisfies Prisma.UserSelect;
 
-const productSelect = {
-  course: { select: { id: true, title: true } },
-  mockTest: { select: { id: true, title: true } },
-  flashcard: { select: { id: true, name: true } },
-} as const;
+const subscriptionSelect = {
+  id: true,
+  orderNo: true,
+  startedAt: true,
+  expiredAt: true,
+  plan: { select: { id: true, name: true } },
+} satisfies Prisma.SubscriptionSelect;
 
 const userDetailSelect = {
   id: true,
@@ -53,17 +47,7 @@ const userDetailSelect = {
   imageUrl: true,
   clerkId: true,
   createdAt: true,
-  enrollments: {
-    orderBy: { createdAt: 'desc' },
-    select: {
-      id: true,
-      status: true,
-      orderNo: true,
-      startedAt: true,
-      expiredAt: true,
-      ...productSelect,
-    },
-  },
+  subscription: { select: subscriptionSelect },
   purchases: {
     orderBy: { createdAt: 'desc' },
     select: {
@@ -95,28 +79,7 @@ const userDetailSelect = {
   },
 } satisfies Prisma.UserSelect;
 
-const productIdField = {
-  course: 'courseId',
-  'mock-test': 'mockTestId',
-  flashcard: 'flashcardId',
-} as const;
-
-const enrollmentStatusWhere = (
-  status: NonNullable<FilterEnrollmentDto['status']>,
-  now: Date,
-): Prisma.EnrollmentWhereInput => {
-  if (status === 'ACTIVE') return activeEnrollmentWhere(now);
-  if (status === 'PENDING') return { status: 'PENDING' };
-  // EXPIRED is not written by a job, so also catch lapsed APPROVED rows.
-  return {
-    OR: [
-      { status: 'EXPIRED' },
-      { status: 'APPROVED', expiredAt: { lte: now } },
-    ],
-  };
-};
-
-// e.g. ADMIN-20261211-9F3A1C7B: marks the enrollment as granted by an admin.
+// e.g. ADMIN-20261211-9F3A1C7B: marks the subscription as granted by an admin.
 const generateAdminGrantNo = () =>
   `${ADMIN_GRANT_PREFIX}${format(new Date(), 'yyyyMMdd')}-${randomBytes(4).toString('hex').toUpperCase()}`;
 
@@ -216,72 +179,43 @@ export class UserService {
     });
   }
 
-  async findEnrollments({
+  async findSubscriptions({
     search,
-    type,
-    productId,
     status,
     page,
     limit,
-  }: FilterEnrollmentDto) {
+  }: FilterSubscriptionDto) {
     return withErrorHandling(async () => {
       const now = new Date();
-      // Separate AND entries so the status and search ORs don't collide.
-      const and: Prisma.EnrollmentWhereInput[] = [];
-      if (status) and.push(enrollmentStatusWhere(status, now));
-      if (type) {
-        const field = productIdField[type];
-        and.push({ [field]: productId ? productId : { not: null } });
-      } else if (productId) {
-        and.push({
-          OR: [
-            { courseId: productId },
-            { mockTestId: productId },
-            { flashcardId: productId },
-          ],
-        });
-      }
-      if (search) {
-        and.push({
+      const where: Prisma.SubscriptionWhereInput = {
+        ...(status && {
+          expiredAt: status === 'ACTIVE' ? { gt: now } : { lte: now },
+        }),
+        ...(search && {
           OR: [
             { userId: search },
             { user: { name: { contains: search, mode: 'insensitive' } } },
             { user: { email: { contains: search, mode: 'insensitive' } } },
           ],
-        });
-      }
-      const where: Prisma.EnrollmentWhereInput = { AND: and };
+        }),
+      };
 
       const [items, total] = await this.prisma.$transaction([
-        this.prisma.enrollment.findMany({
+        this.prisma.subscription.findMany({
           where,
-          orderBy: { createdAt: 'desc' },
+          orderBy: { updatedAt: 'desc' },
           select: {
-            id: true,
-            status: true,
-            orderNo: true,
-            startedAt: true,
-            expiredAt: true,
-            createdAt: true,
+            ...subscriptionSelect,
             user: {
               select: { id: true, name: true, email: true, imageUrl: true },
             },
-            ...productSelect,
           },
           skip: (page - 1) * limit,
           take: limit,
         }),
-        this.prisma.enrollment.count({ where }),
+        this.prisma.subscription.count({ where }),
       ]);
-      return successResponse({
-        data: {
-          items,
-          page,
-          limit,
-          total,
-          totalPage: Math.ceil(total / limit),
-        },
-      });
+      return successResponse({ data: paginated(items, total, page, limit) });
     });
   }
 
@@ -367,25 +301,12 @@ export class UserService {
   }
 
   /**
-   * Gives a user access to one product without a purchase. Uses the same
-   * rules as an approved purchase: timed access stacks on what is left and
-   * lifetime access is never shortened.
+   * Gives a user months of access without a purchase, by the same rules as an
+   * approved order: the time stacks on whatever they have left.
    */
-  async assignEnrollment(
-    userId: string,
-    { productType, productId, months }: AssignUserEnrollmentDto,
-  ) {
+  async grantSubscription(userId: string, { months }: GrantSubscriptionDto) {
     return withErrorHandling(async () => {
-      const found = await this.findGrantableProduct(productType, productId);
-      if (!found) throw new NotFoundException('Product not found');
-
-      // Omitted months = the product's own period (flashcards are lifetime).
-      const days =
-        months === undefined
-          ? perTimeToDurationDays(found.perTime)
-          : perTimeToDurationDays(months);
-
-      const enrollment = await this.prisma.$transaction(async (tx) => {
+      const subscription = await this.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({
           where: { id: userId },
           select: { id: true },
@@ -395,103 +316,31 @@ export class UserService {
         // Serialize grants per user, as purchase approval does.
         await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
 
-        return grantEnrollment(tx, {
+        return grantSubscription(tx, {
           userId,
           orderNo: generateAdminGrantNo(),
-          product: found.product,
-          days,
+          planId: null,
+          months,
         });
       });
 
       return successResponse({
-        data: enrollment,
-        message: `Access to ${found.title} granted`,
+        data: subscription,
+        message: 'Subscription granted',
       });
     });
   }
 
-  /** Light list (id, title, published, period) for the assign dialog. */
-  async findGrantableProducts({ type }: GrantableProductQueryDto) {
+  /** Ends a user's access now. Their orders stay in the purchase history. */
+  async revokeSubscription(userId: string) {
     return withErrorHandling(async () => {
-      let data: GrantableProduct[];
-      if (type === ProductType.FLASHCARD) {
-        const rows = await this.prisma.flashcard.findMany({
-          orderBy: { name: 'asc' },
-          select: { id: true, name: true, published: true },
-        });
-        data = rows.map(({ name, ...r }) => ({
-          ...r,
-          title: name,
-          perTime: null,
-        }));
-      } else {
-        const select = {
-          id: true,
-          title: true,
-          published: true,
-          perTime: true,
-        } as const;
-        data =
-          type === ProductType.COURSE
-            ? await this.prisma.course.findMany({
-                orderBy: { title: 'asc' },
-                select,
-              })
-            : await this.prisma.mockTest.findMany({
-                orderBy: { title: 'asc' },
-                select,
-              });
-      }
-      return successResponse({ data });
-    });
-  }
-
-  /** Removes a user's access to one product (the enrollment row). */
-  async revokeEnrollment(userId: string, enrollmentId: string) {
-    return withErrorHandling(async () => {
-      const { count } = await this.prisma.enrollment.deleteMany({
-        where: { id: enrollmentId, userId },
+      const { count } = await this.prisma.subscription.deleteMany({
+        where: { userId },
       });
       if (count === 0) {
-        throw new NotFoundException('This user does not have that enrollment');
+        throw new NotFoundException('This user has no subscription');
       }
-      return successResponse({ data: null, message: 'Access revoked' });
+      return successResponse({ data: null, message: 'Subscription revoked' });
     });
-  }
-
-  /** Any course / mock test / flashcard, published or not. */
-  private async findGrantableProduct(
-    productType: AssignUserEnrollmentDto['productType'],
-    id: string,
-  ): Promise<{
-    product: EnrollmentProduct;
-    title: string;
-    perTime: number | null;
-  } | null> {
-    if (productType === ProductType.COURSE) {
-      const course = await this.prisma.course.findUnique({
-        where: { id },
-        select: { title: true, perTime: true },
-      });
-      return course && { product: { courseId: id }, ...course };
-    }
-    if (productType === ProductType.MOCK_TEST) {
-      const mockTest = await this.prisma.mockTest.findUnique({
-        where: { id },
-        select: { title: true, perTime: true },
-      });
-      return mockTest && { product: { mockTestId: id }, ...mockTest };
-    }
-    const flashcard = await this.prisma.flashcard.findUnique({
-      where: { id },
-      select: { name: true },
-    });
-    return (
-      flashcard && {
-        product: { flashcardId: id },
-        title: flashcard.name,
-        perTime: null,
-      }
-    );
   }
 }

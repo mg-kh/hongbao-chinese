@@ -116,6 +116,13 @@ const GeneratePromoCodePage = () => {
                 },
               },
               {
+                id: "plans",
+                header: "Plans",
+                element: (v) => (
+                  <>{v.plans.map((p) => p.name).join(", ") || "Every plan"}</>
+                ),
+              },
+              {
                 id: "is_active",
                 header: "Is Active",
                 element: (v) => {

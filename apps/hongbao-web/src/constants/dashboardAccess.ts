@@ -7,12 +7,7 @@ import { COURSE_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
  * so keep them in step by editing only this file.
  */
 export type DashboardSectionId =
-  | "dashboard"
-  | "users"
-  | "assets"
-  | "promotion"
-  | "general"
-  | "tools";
+  "dashboard" | "users" | "assets" | "promotion" | "general" | "tools";
 
 type SectionAccess = {
   roles: TRole[];
@@ -32,7 +27,7 @@ export const DASHBOARD_ACCESS: Record<DashboardSectionId, SectionAccess> = {
   },
   promotion: {
     roles: ["ADMIN"],
-    paths: [/^\/dashboard\/(promotion|pricing)(\/|$)/],
+    paths: [/^\/dashboard\/promotion(\/|$)/],
   },
   general: { roles: ["ADMIN"], paths: [/^\/dashboard\/general(\/|$)/] },
   tools: {

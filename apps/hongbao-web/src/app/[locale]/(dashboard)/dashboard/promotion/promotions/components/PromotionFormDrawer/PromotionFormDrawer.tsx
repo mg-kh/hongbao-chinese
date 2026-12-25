@@ -19,7 +19,7 @@ const TYPE_OPTIONS = Object.values(PromotionType).map((value) => ({
   label: PROMOTION_TYPE_LABEL[value],
 }));
 
-/** Create or edit a promotion's details (products are managed on its page). */
+/** Create or edit a promotion's details (plans are managed on its page). */
 const PromotionFormDrawer: React.FC = () => {
   const {
     form,
@@ -77,8 +77,8 @@ const PromotionFormDrawer: React.FC = () => {
             />
             <Text size="xs" c="dimmed">
               {isPercent
-                ? "Taken off each product's list price, e.g. 20% off 30,000 MMK = 24,000 MMK."
-                : "Taken off each product's list price, e.g. 2,000 MMK off 30,000 MMK = 28,000 MMK (never below 0)."}
+                ? "Taken off each plan's price, e.g. 20% off 30,000 MMK = 24,000 MMK."
+                : "Taken off each plan's price, e.g. 2,000 MMK off 30,000 MMK = 28,000 MMK (never below 0)."}
             </Text>
           </FormSectionWrapper>
 

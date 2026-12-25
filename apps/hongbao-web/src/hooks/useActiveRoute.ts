@@ -9,7 +9,7 @@ import { castArray, compact, includes, split } from "lodash";
  * - a full path    - active on that exact path, or
  * - a bare segment - active whenever the URL contains that segment, so the
  *                    item stays lit on nested routes (e.g. "shop" also covers
- *                    /shop/cart and /shop/checkout).
+ *                    /shop/checkout).
  * Pass an array to light one item for several route families, e.g. a
  * parent item that also owns detail pages living outside its own path.
  */

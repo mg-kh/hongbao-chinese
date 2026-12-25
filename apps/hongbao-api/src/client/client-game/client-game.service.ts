@@ -5,11 +5,11 @@ import { successResponse } from '../../utils/response';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
 // Most words one request returns. The game is public, so it never hands out
-// a whole paid deck in one go - just a random sample big enough to play.
+// a whole deck in one go - just a random sample big enough to play.
 const MAX_WORDS = 200;
 
 // Only what the game needs. Example usage, phrases, reviews etc. stay behind
-// enrollment (my-flashcards).
+// a subscription (my-flashcards).
 const gameWordSelect = {
   id: true,
   cnWord: true,

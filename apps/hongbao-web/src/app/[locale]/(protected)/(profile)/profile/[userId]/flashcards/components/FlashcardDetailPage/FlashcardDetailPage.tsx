@@ -65,7 +65,7 @@ const FlashcardDetailPage = () => {
             <Text c="gray.6">{t("Detail.unavailable")}</Text>
             <Button
               component={Link}
-              href="/shop?type=flashcard"
+              href="/plans"
               color="hongbao-red"
               radius="md"
             >

@@ -12,8 +12,6 @@ export type TPromoCodeRes = {
   startsAt: string | null;
   expiresAt: string | null;
   createdAt?: string;
-  courseIds?: string[];
-  courses?: { id: string; title: string }[];
-  mockTests?: { id: string; title: string }[];
-  flashcards?: { id: string; name: string }[];
+  /** Plans the code is limited to; empty = every plan. */
+  plans: { id: string; name: string }[];
 };

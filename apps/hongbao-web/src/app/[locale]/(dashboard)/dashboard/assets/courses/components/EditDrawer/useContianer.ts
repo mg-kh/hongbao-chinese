@@ -42,9 +42,6 @@ const useContainer = () => {
       isFree: false,
       published: false,
 
-      price: 0,
-      perTime: 1,
-
       createdAt: new Date(),
     },
   });
@@ -149,8 +146,6 @@ const useContainer = () => {
         createdAt: courseResDetail?.createdAt
           ? new Date(courseResDetail?.createdAt)
           : new Date(),
-        price: courseResDetail?.price || 0,
-        perTime: courseResDetail?.perTime || 1,
       });
     }
   }, [courseResDetail, reset, currentId]);

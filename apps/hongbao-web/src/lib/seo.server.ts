@@ -62,7 +62,7 @@ export const pageMetadata = ({
 };
 
 /**
- * For pages with nothing to rank (cart, checkout, auth, error screens):
+ * For pages with nothing to rank (checkout, auth, error screens):
  * keep them out of the index but let crawlers follow their links. Prefer this
  * over a robots.txt Disallow, which hides the noindex from the crawler.
  */
@@ -82,7 +82,7 @@ export const toDescription = (text: string | null | undefined, max = 160) => {
   return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length)}…`;
 };
 
-/** Every course, mock test and flashcard deck in the store, for the sitemap. */
+/** Every course, mock test and flashcard deck in the library, for the sitemap. */
 export const getShopProducts = async () =>
   (await getJson<TShopProductRes[]>("shop/all-products?type=all")) ?? [];
 

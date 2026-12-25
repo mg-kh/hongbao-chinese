@@ -1,13 +1,14 @@
 import { successResponse } from '@/utils/response';
 import selectFromResponse from '@/utils/selectFromResponse';
-import { EnrollmentProduct, grantEnrollment } from '@/utils/enrollment';
+import { grantSubscription } from '@/utils/subscription';
 import { withErrorHandling } from '@/utils/withErrorHandling';
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, PurchaseItem, PurchaseStatus } from '@prisma/client';
+import { Prisma, PurchaseStatus } from '@prisma/client';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { PurchaseApproveDto } from './dto/purchase-approve.dto';
@@ -72,6 +73,7 @@ export class PurchasesService {
               course: { select: selectFromResponse(['id', 'title']) },
               mockTest: { select: selectFromResponse(['id', 'title']) },
               flashcard: { select: selectFromResponse(['id', 'name']) },
+              plan: { select: selectFromResponse(['id', 'name']) },
             },
             orderBy: { createdAt: 'asc' },
           },
@@ -96,8 +98,8 @@ export class PurchasesService {
           const names = purchase.items.map((item) => item.productName);
           await this.notificationsService.sendToUser(
             {
-              title: 'Enrollment Approved',
-              body: `Your enrollment for "${names.join('", "')}" has been approved.`,
+              title: 'Subscription Approved',
+              body: `Your "${names.join('", "')}" subscription is active.`,
             },
             purchase.userId,
           );
@@ -113,21 +115,14 @@ export class PurchasesService {
   }
 
   /**
-   * Rejects a PENDING purchase (status -> CANCELLED), records the reason and
-   * removes the PENDING enrollment requests checkout created for it, in one
-   * transaction. Repeating a reject on an already-CANCELLED order is a no-op.
+   * Rejects a PENDING purchase (status -> CANCELLED) and records the reason.
+   * Repeating a reject on an already-CANCELLED order is a no-op.
    */
   async purchaseReject(data: PurchaseRejectDto) {
     return withErrorHandling(async () => {
-      const count = await this.prisma.$transaction(async (tx) => {
-        const { count } = await tx.purchase.updateMany({
-          where: { id: data.purchaseId, status: 'PENDING' },
-          data: { status: 'CANCELLED', rejectReason: data.reason },
-        });
-        if (count > 0) {
-          await this.removePendingEnrollments(tx, data.purchaseId);
-        }
-        return count;
+      const { count } = await this.prisma.purchase.updateMany({
+        where: { id: data.purchaseId, status: 'PENDING' },
+        data: { status: 'CANCELLED', rejectReason: data.reason },
       });
 
       const purchase = await this.prisma.purchase.findUnique({
@@ -165,65 +160,11 @@ export class PurchasesService {
   }
 
   /**
-   * Drops the PENDING enrollment requests a rejected order created at checkout.
-   *
-   * Only rows still PENDING and tagged with this order are touched, so active
-   * access (APPROVED, incl. a renewal in progress) is never removed. Because
-   * enrollments are unique per user+product, a second pending order for the
-   * same product shares this row (checkout uses skipDuplicates); in that case
-   * the request is handed over to that order instead of deleted.
-   */
-  private async removePendingEnrollments(
-    tx: Prisma.TransactionClient,
-    purchaseId: string,
-  ) {
-    const purchase = await tx.purchase.findUniqueOrThrow({
-      where: { id: purchaseId },
-      select: { userId: true, orderNo: true },
-    });
-
-    const requests = await tx.enrollment.findMany({
-      where: {
-        userId: purchase.userId,
-        orderNo: purchase.orderNo,
-        status: 'PENDING',
-      },
-      select: { id: true, courseId: true, mockTestId: true, flashcardId: true },
-    });
-
-    for (const request of requests) {
-      const product = request.courseId
-        ? { courseId: request.courseId }
-        : request.mockTestId
-          ? { mockTestId: request.mockTestId }
-          : { flashcardId: request.flashcardId };
-
-      const otherPending = await tx.purchase.findFirst({
-        where: {
-          userId: purchase.userId,
-          status: 'PENDING',
-          id: { not: purchaseId },
-          items: { some: product },
-        },
-        orderBy: { createdAt: 'desc' },
-        select: { orderNo: true },
-      });
-
-      if (otherPending) {
-        await tx.enrollment.update({
-          where: { id: request.id },
-          data: { orderNo: otherPending.orderNo },
-        });
-      } else {
-        await tx.enrollment.delete({ where: { id: request.id } });
-      }
-    }
-  }
-
-  /**
-   * Marks a purchase APPROVED and grants/extends access for each item in one
+   * Marks a purchase APPROVED and starts/extends the buyer's subscription in one
    * transaction. Idempotent: only the PENDING -> APPROVED transition grants access,
    * so repeated confirmations (double clicks, retried webhooks) are no-ops.
+   * Orders from before subscriptions sold single products, which grant nothing
+   * any more: those are refused so the admin rejects (and refunds) them.
    */
   async confirmPurchase(purchaseId: string) {
     const granted = await this.prisma.$transaction(async (tx) => {
@@ -241,18 +182,23 @@ export class PurchasesService {
         include: { items: true },
       });
 
-      // Serialize grants per user so two purchases of the same product
-      // confirmed concurrently can't both extend from the same expiry.
+      // Serialize grants per user so two purchases confirmed concurrently
+      // can't both extend from the same expiry.
       await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${purchase.userId} FOR UPDATE`;
 
-      for (const item of purchase.items) {
-        await this.grantAccess(
-          tx,
-          purchase.userId,
-          purchase.orderNo,
-          item,
-          paidAt,
-        );
+      for (const { planId, durationMonths, quantity } of purchase.items) {
+        if (!planId || !durationMonths) {
+          throw new ConflictException(
+            'This order is for a product that is no longer sold on its own. Reject it and refund the buyer.',
+          );
+        }
+        await grantSubscription(tx, {
+          userId: purchase.userId,
+          orderNo: purchase.orderNo,
+          planId,
+          months: durationMonths * quantity,
+          now: paidAt,
+        });
       }
       return true;
     });
@@ -271,35 +217,6 @@ export class PurchasesService {
     }
 
     return { purchase, granted };
-  }
-
-  private async grantAccess(
-    tx: Prisma.TransactionClient,
-    userId: string,
-    orderNo: string,
-    item: PurchaseItem,
-    now: Date,
-  ) {
-    let product: EnrollmentProduct;
-    if (item.courseId) {
-      product = { courseId: item.courseId };
-    } else if (item.mockTestId) {
-      product = { mockTestId: item.mockTestId };
-    } else if (item.flashcardId) {
-      product = { flashcardId: item.flashcardId };
-    } else {
-      // Product was deleted after checkout; nothing to grant.
-      return;
-    }
-
-    await grantEnrollment(tx, {
-      userId,
-      orderNo,
-      product,
-      days:
-        item.durationDays === null ? null : item.durationDays * item.quantity,
-      now,
-    });
   }
 
   private async getPurchasesByStatus(
@@ -329,6 +246,7 @@ export class PurchasesService {
                   { courseId: search },
                   { mockTestId: search },
                   { flashcardId: search },
+                  { planId: search },
                 ],
               },
             },
@@ -372,6 +290,9 @@ export class PurchasesService {
                 select: selectFromResponse(['title']),
               },
               flashcard: {
+                select: selectFromResponse(['name']),
+              },
+              plan: {
                 select: selectFromResponse(['name']),
               },
             },

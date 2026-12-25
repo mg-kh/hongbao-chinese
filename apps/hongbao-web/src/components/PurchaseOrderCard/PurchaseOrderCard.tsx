@@ -21,6 +21,7 @@ import {
   CheckIcon,
   CopyIcon,
   CreditCardIcon,
+  CrownIcon,
   InfoIcon,
   SealPercentIcon,
   TicketIcon,
@@ -38,11 +39,16 @@ import { useTranslations } from "next-intl";
 const typeMeta: Record<
   TPurchaseCardItemType,
   {
-    labelKey: "type_course" | "type_mock_test" | "type_flashcard";
+    labelKey: "type_plan" | "type_course" | "type_mock_test" | "type_flashcard";
     tile: string;
     icon: React.ReactNode;
   }
 > = {
+  plan: {
+    labelKey: "type_plan",
+    tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
+    icon: <CrownIcon size={14} weight="fill" />,
+  },
   course: {
     labelKey: "type_course",
     tile: PRODUCT_TYPE_COLORS.course.tile,
@@ -62,18 +68,19 @@ const typeMeta: Record<
 
 type TCardT = ReturnType<typeof useTranslations<"Shared.PurchaseOrderCard">>;
 
-/** "3 months" for whole months, otherwise "45 days"; `null` is lifetime. */
-const durationLabel = (t: TCardT, days: number | null) => {
+/** Plan months; older product lines count days, `null` being lifetime. */
+const durationLabel = (
+  t: TCardT,
+  { durationMonths, durationDays: days }: TPurchaseCardItem,
+) => {
+  if (durationMonths) return t("months", { count: durationMonths });
   if (days === null) return t("lifetime");
   if (days > 0 && days % 30 === 0) return t("months", { count: days / 30 });
   return t("days", { count: days });
 };
 
 const lineMeta = (t: TCardT, item: TPurchaseCardItem) =>
-  [
-    durationLabel(t, item.durationDays),
-    item.quantity > 1 ? `×${item.quantity}` : null,
-  ]
+  [durationLabel(t, item), item.quantity > 1 ? `×${item.quantity}` : null]
     .filter(Boolean)
     .join(" · ");
 

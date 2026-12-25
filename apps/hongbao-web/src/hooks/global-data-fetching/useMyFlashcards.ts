@@ -87,14 +87,14 @@ export const MY_FLASHCARDS_KEY = ["my-flashcards"];
 
 /**
  * Reviews are written straight into the cache (see `useReviewCard`), so the
- * data only goes out of date when enrollments or decks change. Without this,
+ * data only goes out of date when decks or the subscription change. Without this,
  * every page that mounts these hooks (navbar, Flash Map, Memo Space, decks)
  * refetched every deck with all its cards.
  */
 const STALE_TIME = 5 * 60_000;
 
 /**
- * Flashcard decks the current user is actively enrolled in
+ * The flashcard decks the user enrolled in; none without a subscription
  * (`my-flashcards`), plus their cards flattened into one list. Shared by the
  * profile flashcards page and the profile stats.
  */
@@ -125,8 +125,8 @@ const useMyFlashcards = () => {
 export default useMyFlashcards;
 
 /**
- * One enrolled deck with its cards (`my-flashcards/:id`). 404s if not
- * enrolled. Starts from the deck list when it is cached (the navbar loads it
+ * One deck with its cards (`my-flashcards/:id`). 403s without a
+ * subscription. Starts from the deck list when it is cached (the navbar loads it
  * for every signed-in user), so opening a deck usually needs no request.
  */
 export const useMyFlashcardDetail = (flashcardId: string) => {

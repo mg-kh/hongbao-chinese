@@ -10,7 +10,6 @@ import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSecti
 import { ActionIcon, Button, Flex, Stack, Text } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/useContianer";
-import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
 import ResourceItem from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/components/ResourceItem/ResourceItem";
 import { emptyCourseResource } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/course-form-schema";
 
@@ -67,7 +66,7 @@ const EditDrawer = () => {
             <CustomRichTextEditor
               control={form.control}
               name="descriptionDetail"
-              label="Description detail (enrolled students only)"
+              label="Description detail (students with access only)"
               commands={["bold", "link", "bulletList", "orderedList"]}
             />
             <DropDownInput
@@ -81,7 +80,7 @@ const EditDrawer = () => {
           {/* Announcement */}
           <FormSectionWrapper sectionTitle="Announcement">
             <Text size="xs" c="dimmed">
-              Optional. Shown to enrolled students above the course poster on
+              Optional. Shown to students with access above the course poster on
               the learn page once the switch below is on.
             </Text>
             <CustomRichTextEditor
@@ -93,20 +92,6 @@ const EditDrawer = () => {
               control={form.control}
               name="showAnnouncement"
               label="Show announcement to students"
-            />
-          </FormSectionWrapper>
-          {/* Pricing */}
-          <FormSectionWrapper sectionTitle="Pricing">
-            <CustomNumberInput
-              control={form.control}
-              name="price"
-              thousandSeparator=","
-              label="Price"
-            />
-            <CustomNumberInput
-              control={form.control}
-              name="perTime"
-              label="Per time"
             />
           </FormSectionWrapper>
           {/* Assets */}
@@ -183,7 +168,7 @@ const EditDrawer = () => {
             <CustomSwitch
               control={form.control}
               name="isFree"
-              label="Is free course?"
+              label="Free course (opens without a subscription)"
             />
             <CustomSwitch
               control={form.control}

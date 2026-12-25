@@ -67,7 +67,7 @@ export const PromotionType = {
 } as const;
 export type PromotionType = (typeof PromotionType)[keyof typeof PromotionType];
 
-/** Not a Prisma enum — shop/enrollment product filter used by the client API. */
+/** Not a Prisma enum — content type filter used by the client API. */
 export const ProductType = {
   ALL: "all",
   COURSE: "course",

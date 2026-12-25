@@ -1,9 +1,9 @@
 "use client";
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import DetailPurchaseCard from "@/components/DetailPurchaseCard/DetailPurchaseCard";
+import SubscribeCard from "@/components/Subscription/SubscribeCard/SubscribeCard";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
-import MobilePurchaseBar from "@/components/MobilePurchaseBar/MobilePurchaseBar";
+import SubscribeBar from "@/components/Subscription/SubscribeBar/SubscribeBar";
 import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Anchor, Image, Text } from "@mantine/core";
@@ -14,14 +14,7 @@ import useContainer from "@/app/[locale]/mock-test-detail/[mockTestId]/component
 
 const PageComponent = () => {
   const t = useTranslations("MockTestDetail.PageComponent");
-  const {
-    mockTestDetail,
-    isLoading,
-    inCart,
-    includedItems,
-    handleBuyNow,
-    handleToggleCart,
-  } = useContainer();
+  const { mockTestDetail, isLoading, includedItems } = useContainer();
 
   if (isLoading) {
     return (
@@ -46,10 +39,6 @@ const PageComponent = () => {
     );
   }
 
-  const price = mockTestDetail.price ?? 0;
-  const perTime = mockTestDetail.perTime || 1;
-  const isFree = !mockTestDetail.price;
-
   return (
     <ClientLayout>
       <div className="flex! flex-col! gap-6! py-5! md:py-8!">
@@ -72,7 +61,9 @@ const PageComponent = () => {
           </div>
 
           <aside className="lg:sticky! lg:top-24! lg:col-start-2! lg:row-span-3! lg:row-start-1! lg:self-start!">
-            <DetailPurchaseCard
+            <SubscribeCard
+              type="mock-test"
+              contentId={mockTestDetail.id}
               media={
                 mockTestDetail.imageUrl ? (
                   <Image
@@ -83,14 +74,7 @@ const PageComponent = () => {
                   />
                 ) : undefined
               }
-              price={price}
-              perTime={perTime}
-              isFree={isFree}
-              promotion={mockTestDetail.promotion}
               includedItems={includedItems}
-              inCart={inCart}
-              onBuyNow={handleBuyNow}
-              onToggleCart={handleToggleCart}
             />
           </aside>
 
@@ -129,13 +113,7 @@ const PageComponent = () => {
           </section>
         </div>
 
-        <MobilePurchaseBar
-          price={price}
-          perTime={perTime}
-          isFree={isFree}
-          promotion={mockTestDetail.promotion}
-          onBuyNow={handleBuyNow}
-        />
+        <SubscribeBar type="mock-test" contentId={mockTestDetail.id} />
       </div>
     </ClientLayout>
   );

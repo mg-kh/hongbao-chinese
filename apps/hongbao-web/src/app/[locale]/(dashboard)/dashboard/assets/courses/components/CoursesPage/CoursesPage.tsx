@@ -2,7 +2,6 @@ import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { COURSE_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
-import { currencyFormatter } from "@/utils/currencyFormatter";
 import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
 import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
@@ -55,20 +54,6 @@ const CoursesPage = () => {
                   return (
                     <>
                       <BooleanChip value={!!v?.isFree} />
-                    </>
-                  );
-                },
-              },
-              {
-                id: "price",
-                header: "Pricing",
-                element: (v) => {
-                  return (
-                    <>
-                      {currencyFormatter({
-                        value: v?.price,
-                      })}{" "}
-                      / {v?.perTime} Month
                     </>
                   );
                 },

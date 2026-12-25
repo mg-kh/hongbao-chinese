@@ -1,13 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { FilterFlashcardQuery } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  PromotionPricingService,
-  toProductPromotion,
-} from '../../promotion/promotion-pricing.service';
 import { cardReviewSelect } from '../client-card-review/client-card-review.service';
-import { activeEnrollmentWhere } from '../../utils/enrollment';
+import { assertSubscribed } from '../../utils/content-access';
+import { enrolledWhere } from '../../utils/enrollment';
 import { successResponse } from '../../utils/response';
+import { hasActiveSubscription } from '../../utils/subscription';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
 const flashcardSelect = {
@@ -15,7 +13,6 @@ const flashcardSelect = {
   name: true,
   description: true,
   imageUrl: true,
-  price: true,
   createdAt: true,
   category: { select: { id: true, name: true } },
   _count: { select: { cards: true } },
@@ -48,10 +45,7 @@ const withReview = <T extends { reviews: R[] }, R>({
 
 @Injectable()
 export class ClientFlashcardService {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly pricing: PromotionPricingService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async findAll({ categoryId }: FilterFlashcardQuery = {}) {
     return withErrorHandling(async () => {
@@ -68,37 +62,33 @@ export class ClientFlashcardService {
     });
   }
 
-  // Public pre-purchase preview: deck info and card count, no cards - those
-  // come from my-flashcards once the user is enrolled.
+  // Public preview: deck info and card count, no cards - those come from
+  // my-flashcards once the user has a subscription.
   async findOne(id: string) {
     return withErrorHandling(async () => {
-      const [res, priceWithPromotions] = await Promise.all([
-        this.prisma.flashcard.findFirst({
-          where: { id, published: true },
-          select: flashcardSelect,
-        }),
-        this.pricing.cachedResolver(),
-      ]);
+      const res = await this.prisma.flashcard.findFirst({
+        where: { id, published: true },
+        select: flashcardSelect,
+      });
       if (!res) throw new NotFoundException('Flashcard not found');
       const { _count, ...flashcard } = res;
-      const promotion = priceWithPromotions([res]).get(res.id);
       return successResponse({
-        data: {
-          ...flashcard,
-          cardCount: _count.cards,
-          promotion: toProductPromotion(promotion),
-        },
+        data: { ...flashcard, cardCount: _count.cards },
       });
     });
   }
 
-  // Decks the user currently has access to (active enrollment), with their
-  // cards. Unpublished decks stay visible to users who already bought them.
+  // The published decks the user enrolled in, with their cards; empty without
+  // an active subscription.
   async findMine(userId: string) {
     return withErrorHandling(async () => {
+      if (!(await hasActiveSubscription(this.prisma, userId))) {
+        return successResponse({ data: [] });
+      }
       const res = await this.prisma.flashcard.findMany({
         where: {
-          enrollments: { some: { userId, ...activeEnrollmentWhere() } },
+          published: true,
+          enrollments: { some: enrolledWhere(userId) },
         },
         orderBy: { createdAt: 'desc' },
         select: {
@@ -118,15 +108,13 @@ export class ClientFlashcardService {
     });
   }
 
-  // One deck with its cards, only if the user has an active enrollment.
-  // 404 (not 403) so it doesn't reveal which paid decks exist.
+  // One published deck with its cards. 403 with `errors.code` when the user
+  // has no active subscription.
   async findMineOne(id: string, userId: string) {
     return withErrorHandling(async () => {
+      await assertSubscribed(this.prisma, userId);
       const res = await this.prisma.flashcard.findFirst({
-        where: {
-          id,
-          enrollments: { some: { userId, ...activeEnrollmentWhere() } },
-        },
+        where: { id, published: true },
         select: {
           ...flashcardSelect,
           cards: {

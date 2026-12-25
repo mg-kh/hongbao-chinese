@@ -145,20 +145,8 @@
     },
     "PlanAndPricing": {
       "title": "Plan & Pricing",
-      "subtitle": "Pick a course, mock test or flashcard deck that fits your level and goals, and start learning today.",
-      "see_all_products": "See all products"
-    },
-    "PricingCard": {
-      "free": "Free",
-      "discount_off": "{discount}% off",
-      "we_provided": "We provided:",
-      "add_to_cart": "Add to cart",
-      "in_cart": "In cart",
-      "tests_count": "{count, plural, one {# mock test} other {# mock tests}}",
-      "cards_count": "{count, plural, one {# card} other {# cards}}",
-      "lifetime_access": "Lifetime access",
-      "flash_map": "Flash Map - see how words connect",
-      "memo_space": "Memo Space - spaced repetition reviews"
+      "subtitle": "One subscription opens every course, mock test and flashcard deck. Pick how long you want to learn.",
+      "see_all_products": "Browse the library"
     },
     "BeginYourJourneyBanner": {
       "badge": "Start today — basic lessons are free",
@@ -184,7 +172,7 @@
     "all_courses": "Browse all courses",
     "explore": "Explore",
     "home": "Home",
-    "shop": "Shop",
+    "shop": "Library",
     "blogs": "Blogs",
     "support": "Support",
     "privacy_policy": "Privacy Policy",
@@ -232,7 +220,7 @@
   },
   "HowItWorks": {
     "title": "How it works",
-    "intro": "Short videos that walk you through using Hong Bao — from signing up and buying a course to learning on the website.",
+    "intro": "Short videos that walk you through using Hong Bao — from signing up and subscribing to learning on the website.",
     "empty": "Videos are coming soon."
   },
   "PrivacyPolicy": {
@@ -243,9 +231,9 @@
     "sections": {
       "information_we_collect": {
         "title": "Information We Collect",
-        "p1": "We collect only what we need to run your account, process your course purchases, and personalize your learning experience.",
+        "p1": "We collect only what we need to run your account, process your subscription payments, and personalize your learning experience.",
         "b1": "Account information — your name, email address, and optional profile photo, managed through our authentication provider, Clerk. We never see or store your password.",
-        "b2": "Purchase verification — the course you select, the KBZ Pay transaction reference number, and the payment screenshot you upload for manual confirmation.",
+        "b2": "Purchase verification — the plan you select, the KBZ Pay transaction reference number, and the payment screenshot you upload for manual confirmation.",
         "b3": "Learning activity — course progress, lesson completion, and quiz results tied to your account.",
         "b4": "Flashcard review progress — your Again / Hard / Good / Easy ratings and the date each card is next due, saved to your account so your reviews stay the same on every device.",
         "b5": "Technical data — your language preference (English/Myanmar) and general usage logs used for troubleshooting."
@@ -253,7 +241,7 @@
       "how_we_use_it": {
         "title": "How We Use Your Information",
         "b1": "Create, secure, and manage your account.",
-        "b2": "Verify and process your course purchases.",
+        "b2": "Verify and process your subscription payments.",
         "b3": "Track your learning progress and personalize your dashboard.",
         "b4": "Send optional push notifications, such as flashcard or review reminders.",
         "b5": "Respond to your support requests.",
@@ -263,7 +251,7 @@
         "title": "Payments & Purchase Verification",
         "p1": "Hong Bao currently uses manual bank-app transfer (KBZ Pay) rather than an embedded card payment processor.",
         "p2": "We never ask for or store your banking password, PIN, or full card number. You transfer payment directly through your own banking app.",
-        "p3": "To confirm your purchase, you submit the last 6 digits of your transaction number and a screenshot as proof of payment. Our team manually reviews this to activate your course.",
+        "p3": "To confirm your purchase, you submit the last 6 digits of your transaction number and a screenshot as proof of payment. Our team manually reviews this to activate your subscription.",
         "p4": "Please double-check your transaction number before submitting — as noted during checkout, we can't be responsible for issues caused by an incorrect number."
       },
       "notifications": {
@@ -329,13 +317,13 @@
       "tagline": "Chinese Online Class",
       "primary_nav_aria": "Primary",
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "reading_blogs": "Blogs",
       "privacy_policy": "Privacy Policy",
       "how_it_works": "How it works",
       "account": "Account",
       "profile": "Profile",
-      "my_purchases": "My purchases",
+      "my_purchases": "My learning",
       "dashboard": "Dashboard",
       "danger_zone": "Danger zone",
       "sign_out": "Sign out",
@@ -347,11 +335,8 @@
       "trusted_by": "Trusted by 248,000+ learners worldwide",
       "browse": "Browse",
       "games": "Games",
-      "reels": "Reels"
-    },
-    "CartButton": {
-      "cart": "Cart",
-      "aria_with_count": "Cart, {count, plural, one {# item} other {# items}}"
+      "reels": "Reels",
+      "plans": "Plans"
     },
     "MemoSpaceButton": {
       "memo_space": "Memo Space",
@@ -367,7 +352,7 @@
       "flashcards": "Flashcards",
       "blogs": "Blogs",
       "quick_links": "Quick links",
-      "shop": "Browse the shop",
+      "shop": "Browse the library",
       "reading_blogs": "Read blogs",
       "games": "Play games",
       "no_results": "No results for “{query}”",
@@ -382,7 +367,7 @@
     "primary_nav_aria": "Primary",
     "items": {
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "blogs": "Blogs",
       "privacy": "Privacy",
       "games": "Games",
@@ -410,18 +395,6 @@
       "title": "Advertisement",
       "placeholder": "Google AdSense will appear here"
     },
-    "PriceText": {
-      "free": "Free",
-      "no_payment_required": "No payment required",
-      "lifetime": "lifetime",
-      "per_months": "/ {count, plural, one {# month} other {# months}}"
-    },
-    "ProductPrice": {
-      "free": "Free",
-      "percent_off": "{discount}% off",
-      "per_month": "/ month",
-      "for_months": "for {count} months"
-    },
     "PurchaseOrderCard": {
       "copy_order_no": "Copy order no",
       "order_no_copied": "Copied",
@@ -444,7 +417,8 @@
       "promoCode": "Promo code {code}",
       "promotion": "Promotion: {name}",
       "promotion_discount": "Promotion",
-      "promo_code_discount": "Promo code discount"
+      "promo_code_discount": "Promo code discount",
+      "type_plan": "Subscription"
     },
     "HanziPractice": {
       "mode_watch": "Watch",
@@ -462,17 +436,6 @@
       "back": "Back 15 seconds",
       "forward": "Forward 15 seconds",
       "close": "Close player"
-    },
-    "DetailPurchaseCard": {
-      "buy_now": "Buy Now",
-      "add_to_cart": "Add to cart",
-      "in_cart": "In cart",
-      "whats_included": "What's included",
-      "percent_off": "{pct}% off",
-      "sale_ends_in": "Sale ends in"
-    },
-    "MobilePurchaseBar": {
-      "buy_now": "Buy Now"
     }
   },
   "Blogs": {
@@ -535,15 +498,12 @@
       "mock_tests": "Mock Tests",
       "flashcard": "Flashcard",
       "flashcards": "Flashcards",
-      "all_products": "All products"
-    },
-    "MonthSelect": {
-      "months": "{count, plural, one {# month} other {# months}}"
+      "all_products": "All"
     },
     "ShopPage": {
-      "title": "Shop",
+      "title": "Library",
       "home": "Home",
-      "empty_title": "No products match your filters",
+      "empty_title": "Nothing matches your filters",
       "empty_body": "Try removing a filter or clearing your search.",
       "clear_all_filters": "Clear all filters",
       "filters": "Filters",
@@ -551,38 +511,21 @@
     },
     "ProductCard": {
       "free": "FREE",
-      "sold": "{count} sold",
       "cards": "{count, plural, one {# card} other {# cards}}",
-      "claimed": "{pct}% claimed",
-      "in_cart": "In cart",
-      "add": "Add",
-      "add_to_cart": "Add to cart",
-      "add_aria": "Add {title} to cart",
-      "remove_aria": "Remove {title} from cart",
-      "awaiting_approval": "Awaiting approval",
-      "owned": "Owned",
-      "save": "Save {amount} MMK",
-      "tests": "{count, plural, one {# test} other {# tests}}",
-      "teaser_price": "Special price: {price} MMK",
-      "teaser_starts": "Starts {date}"
+      "tests": "{count, plural, one {# test} other {# tests}}"
     },
     "ResultsToolbar": {
       "results": "{count, plural, one {# result} other {# results}}",
       "filters": "Filters",
       "remove_filter": "Remove {label}",
-      "clear_all": "Clear all",
-      "on_sale_chip": "On sale"
+      "clear_all": "Clear all"
     },
     "SortMenu": {
-      "aria": "Sort products, currently {current}",
+      "aria": "Sort the library, currently {current}",
       "sort_by_colon": "Sort by:",
       "sort_by": "Sort by",
       "options": {
         "relevance": "Recommended",
-        "top_sales": "Best selling",
-        "price_low": "Price: low to high",
-        "price_high": "Price: high to low",
-        "savings": "Biggest savings",
         "newest": "Newest",
         "rating": "Top rated"
       }
@@ -590,105 +533,41 @@
     "Filters": {
       "title": "Filters",
       "clear_all": "Clear all",
-      "search_placeholder": "Search products",
+      "search_placeholder": "Search the library",
       "clear_search": "Clear search",
-      "product_type": "Product type",
+      "product_type": "Type",
       "hsk_level": "HSK level",
       "all_levels": "All levels",
-      "level": "Level",
-      "deals": "Deals",
-      "on_sale": "On sale"
+      "level": "Level"
     },
     "FlashSale": {
-      "title": "Flash Sale",
-      "ends_in": "Ends in",
-      "starts_in": "Starts in",
-      "days": "{count}d",
-      "shop_all_deals": "Shop all deals",
-      "upcoming": "Coming soon"
+      "days": "{count}d"
     },
     "LoadMore": {
       "load_more": "Load {count} more"
     }
   },
-  "Cart": {
-    "Promo": {
-      "enter_code": "Enter a promo code.",
-      "invalid_code": "That code isn't valid."
-    },
-    "MonthStepper": {
-      "fewer": "Fewer months",
-      "more": "More months",
-      "months_short": "{count} mo"
-    },
-    "CartPage": {
-      "title": "Shopping Cart",
-      "shop": "Shop",
-      "cart": "Cart",
-      "items": "{count, plural, one {# item} other {# items}}",
-      "clear_cart": "Clear cart",
-      "empty_title": "Your cart is empty",
-      "empty_body": "Browse courses, flashcards, and mock tests to get started.",
-      "browse_shop": "Browse the shop",
-      "agree_terms": "I agree to the <link>Terms and Conditions and Privacy Policy</link>",
-      "total_count": "Total ({count})",
-      "checkout": "Checkout",
-      "sign_in_to_checkout": "Sign in to checkout"
-    },
-    "CartLine": {
-      "remove_aria": "Remove {title}",
-      "per_month": "/ month",
-      "free_badge": "FREE",
-      "free": "Free",
-      "lifetime_access": "Lifetime access",
-      "remove_promo": "Remove promo code",
-      "promo_code": "Promo code",
-      "apply": "Apply",
-      "use_promo": "Use promo code",
-      "awaiting_approval": "Awaiting approval",
-      "owned": "Owned"
-    },
-    "CartSummary": {
-      "title": "Order summary",
-      "free": "Free",
-      "free_access": "Free access",
-      "lifetime_access": "Lifetime access",
-      "per_month_price": "{price} / mo",
-      "months": "{count, plural, one {# month} other {# months}}",
-      "items_count": "Items ({count})",
-      "discounts": "Discounts",
-      "promo_codes": "Promo codes",
-      "total": "Total",
-      "saving": "You're saving {amount}",
-      "agree_terms": "I agree to the <link>Terms and Conditions and Privacy Policy</link>",
-      "proceed": "Proceed to checkout",
-      "payment_note": "Payment is by bank transfer and reviewed by our team before your purchase is activated.",
-      "sign_in_to_checkout": "Sign in to checkout"
-    },
-    "awaiting_approval_error": "\"{title}\" is already ordered and waiting for approval. You can order it again once that order is reviewed.",
-    "already_owned_error": "\"{title}\" is already yours with lifetime access, so there's no need to buy it again."
-  },
   "Checkout": {
     "CheckoutPage": {
       "order_received": "Order received",
-      "order_received_body": "Our team will verify your transfer and activate your purchase. You'll get an email once it's ready - this usually takes a few hours.",
-      "keep_shopping": "Keep shopping",
+      "order_received_body": "Our team will verify your transfer and activate your subscription. This usually takes a few hours.",
       "back_home": "Back to home",
       "title": "Checkout",
-      "shop": "Shop",
-      "cart": "Cart"
+      "plans": "Plans",
+      "see_plans": "See plans",
+      "browse_library": "Browse the library",
+      "pending_title": "Your order is waiting for approval",
+      "pending_body": "We're checking your last payment. You can order again once it's reviewed.",
+      "no_plan_title": "Choose a plan first",
+      "no_plan_body": "This plan isn't available. Pick one to continue."
     },
     "CheckoutSummary": {
-      "order": "Order",
-      "items": "{count, plural, one {# item} other {# items}}",
-      "lifetime": "Lifetime",
-      "months": "{count, plural, one {# month} other {# months}}",
-      "promo_line": "Promo {code} · -{amount}",
-      "free": "Free",
+      "access": "{count, plural, one {# month} other {# months}} of access to everything",
       "discounts": "Discounts",
-      "promo_codes": "Promo codes",
+      "promo_code": "Promo code",
       "total": "Total",
-      "edit_cart": "Edit cart"
+      "renewal_note": "This adds to the time you have left, giving you access until {date}.",
+      "change_plan": "Change plan"
     },
     "CheckoutSteps": {
       "steps": {
@@ -697,13 +576,14 @@
         "confirm": "Confirm"
       },
       "confirm_title": "Submit your order?",
-      "confirm_body": "Double-check your 6-digit transaction number and payment screenshot. We can't activate a purchase from an incorrect reference.",
+      "confirm_body": "Double-check your 6-digit transaction number and payment screenshot. We can't activate a subscription from an incorrect reference.",
       "cancel": "Cancel",
       "confirm_order": "Confirm order",
       "back": "Back",
       "submit_order": "Submit order",
       "continue": "Continue",
-      "order_received": "Order received"
+      "order_received": "Order received",
+      "agree_terms": "I agree to the <link>Terms and Conditions and Privacy Policy</link>"
     },
     "Validation": {
       "name_required": "Please enter your name",
@@ -716,7 +596,7 @@
     },
     "ContactDetails": {
       "title": "Your details",
-      "subtitle": "We'll use these to confirm your purchase and send access details.",
+      "subtitle": "We'll use these to confirm your order and contact you about it.",
       "full_name": "Full name",
       "full_name_placeholder": "Your name",
       "email": "Email",
@@ -749,12 +629,20 @@
       "remove_screenshot": "Remove screenshot",
       "tap_upload": "Tap to upload a screenshot",
       "file_hint": "PNG or JPG, up to 5 MB"
+    },
+    "PromoCode": {
+      "placeholder": "Promo code",
+      "apply": "Apply",
+      "remove": "Remove",
+      "remove_failed": "Couldn't remove the code. Please try again.",
+      "enter_code": "Enter a promo code.",
+      "invalid_code": "That code isn't valid."
     }
   },
   "CourseDetail": {
     "PageComponent": {
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "video": "Video",
       "quiz": "Quiz",
       "lessons": "{count, plural, one {# Lesson} other {# Lessons}}",
@@ -771,11 +659,6 @@
       "final_assessment": "Final Assessment",
       "preview_this_course": "Preview this course",
       "free": "Free",
-      "percent_off": "{pct}% off",
-      "buy_now": "Buy Now",
-      "add_to_cart": "Add to cart",
-      "in_cart": "In cart",
-      "whats_included": "What's included",
       "share_course": "Share this course",
       "about_course": "About this course",
       "expand_all": "Expand all",
@@ -785,13 +668,10 @@
   "MockTestDetail": {
     "PageComponent": {
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "not_found": "This mock test isn't available.",
       "back_to_shop": "Back to mock tests",
       "outline_coming_soon": "Past papers will be added soon.",
-      "buy_now": "Buy Now",
-      "add_to_cart": "Add to cart",
-      "in_cart": "In cart",
       "included_papers": "Old questions",
       "level": "Level",
       "about_test": "About this test",
@@ -802,12 +682,10 @@
   "FlashcardDetail": {
     "PageComponent": {
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "not_found": "This flashcard deck isn't available.",
       "back_to_shop": "Back to flashcards",
       "cards_count": "{count, plural, one {# card} other {# cards}}",
-      "lifetime_access": "Lifetime access",
-      "included_lifetime": "Lifetime access - buy once, keep forever",
       "included_memo_space": "Memo Space - spaced repetition reviews",
       "whats_inside": "What's inside",
       "feature_pinyin_title": "Pinyin & meanings",
@@ -838,8 +716,8 @@
     "Nav": {
       "home": "Home",
       "home_page": "Home",
-      "my_purchases": "My purchases",
-      "my_purchases_short": "Purchases",
+      "my_purchases": "My learning",
+      "my_purchases_short": "Learning",
       "purchase_history": "Purchase history",
       "memo_space": "Memo Space",
       "settings": "Settings",
@@ -849,12 +727,8 @@
       "flash_map": "Flash Map"
     },
     "Overview": {
-      "my_purchases": "My purchases",
+      "my_purchases": "My learning",
       "view_all": "View all",
-      "enrolled": "Enrolled",
-      "in_progress": "In progress",
-      "pending_approval": "Pending approval",
-      "expired": "Expired",
       "learning_activity": "Learning activity",
       "videos_completed": "Videos completed",
       "videos_caption": "Lessons finished across your courses",
@@ -866,7 +740,10 @@
       "flashcards_caption": "{pct}% of the deck reviewed",
       "due_for_review": "Due for review",
       "due_caption": "Ready to review now",
-      "due_caption_empty": "All caught up!"
+      "due_caption_empty": "All caught up!",
+      "courses": "Courses",
+      "mock_tests": "Mock tests",
+      "flashcards": "Flashcards"
     },
     "AccountLinks": {
       "purchase_history": "Purchase history",
@@ -878,24 +755,16 @@
       "promo_codes_caption": "Discount codes given to you"
     },
     "CourseCard": {
-      "renew": "Renew",
+      "subscribe": "Subscribe to open",
       "types": {
         "course": "Course",
         "mock_test": "Mock Test",
         "flashcard": "Flashcard"
       },
       "status": {
-        "approved": "In progress",
-        "pending": "Pending approval",
-        "expired": "Expired",
-        "rejected": "Rejected"
-      },
-      "meta": {
-        "access_until": "Access until {date}",
-        "lifetime": "Lifetime access",
-        "months_access": "{months, plural, one {# month access} other {# months access}}",
-        "pending": "Requested {date} · waiting for admin approval",
-        "rejected": "This purchase was not approved"
+        "open": "Open",
+        "free": "Free",
+        "locked": "Locked"
       }
     },
     "LearningStreak": {
@@ -944,11 +813,11 @@
       "breadcrumb_profile": "Profile",
       "breadcrumb_flashcards": "Flashcards",
       "breadcrumb_cards": "Cards",
-      "browse": "Browse flashcards",
+      "browse": "See plans",
       "play_pronunciation": "Play pronunciation",
       "show_pinyin": "Show pinyin",
       "Detail": {
-        "unavailable": "This flashcard isn't available. You may not be enrolled, or your access has expired.",
+        "unavailable": "This flashcard isn't available. You need an active subscription to open it.",
         "no_cards": "No cards in this flashcard yet.",
         "review_due": "{count, plural, one {# card is} other {# cards are}} ready to review.",
         "review_none": "No cards due right now.",
@@ -1034,18 +903,11 @@
       "continue_review": "Continue review"
     },
     "MyPurchases": {
-      "title": "My purchases",
+      "title": "My learning",
       "breadcrumb_profile": "Profile",
-      "breadcrumb_my_purchases": "My purchases",
-      "buy": "Browse shop",
+      "breadcrumb_my_purchases": "My learning",
       "showing_count": "Showing <b>{count}</b> {count, plural, one {item} other {items}}",
-      "empty": {
-        "all": "You haven't purchased anything yet.",
-        "course": "You haven't purchased any courses yet.",
-        "flashcard": "You haven't purchased any flashcards yet.",
-        "mock_test": "You haven't purchased any mock tests yet."
-      },
-      "show_all": "Show all purchases",
+      "empty": "You haven't enrolled in anything here yet. Pick something from the library to start.",
       "types": {
         "all": "All",
         "course": "Courses",
@@ -1057,28 +919,28 @@
         "label": "Layout",
         "grid": "Grid view",
         "list": "List view"
-      }
+      },
+      "browse_library": "Browse the library"
     },
     "MockTestDetail": {
       "breadcrumb_profile": "Profile",
       "breadcrumb_mock_tests": "My mock tests",
       "summary": "{sets, plural, one {# question set} other {# question sets}} · {questions, plural, one {# question} other {# questions}}",
       "access_until": "Access until {date}",
-      "lifetime": "Lifetime access",
       "question_sets": "Old question sets",
       "empty": "No question sets in this mock test yet.",
       "question_count": "{count, plural, one {# question} other {# questions}}",
       "access": {
-        "expired_title": "Your access has expired",
+        "expired_title": "Your subscription has expired",
         "pending_title": "Waiting for admin approval",
-        "no_access_title": "You don't have access to this mock test",
-        "expired_description_on": "Your access ended on {date}. Renew to keep practicing.",
-        "expired_description": "Your access has ended. Renew to keep practicing.",
-        "pending_description": "Your purchase is being reviewed. You can start once it's approved.",
-        "no_access_description": "Purchase this mock test to see its question sets.",
+        "no_access_title": "You need a subscription",
+        "expired_description_on": "Your subscription ended on {date}. Renew to keep practicing.",
+        "expired_description": "Your subscription has ended. Renew to keep practicing.",
+        "pending_description": "We're checking your payment. Everything opens once it's approved.",
+        "no_access_description": "One plan opens every course, mock test and flashcard deck.",
         "renew": "Renew",
-        "go_to_shop": "Go to shop",
-        "back": "Back to my mock tests"
+        "back": "Back to my mock tests",
+        "subscribe": "See plans"
       }
     },
     "Settings": {
@@ -1148,31 +1010,32 @@
       "status_filter_label": "Order status",
       "title": "Purchase history",
       "breadcrumb_profile": "Profile",
-      "go_to_shop": "Go to shop",
+      "go_to_shop": "See plans",
       "showing_count": "Showing <b>{count}</b> {count, plural, one {order} other {orders}}",
       "date_range_applied": "Date range applied",
       "empty": {
         "all": "You haven't placed any orders yet.",
         "pending": "Nothing is waiting for review.",
-        "approved": "No active purchases right now.",
+        "approved": "No approved orders yet.",
         "cancelled": "No declined orders.",
         "date_range": "No orders in this date range."
       },
       "clear_date_range": "Clear date range",
-      "browse_shop": "Browse the shop",
+      "browse_shop": "See plans",
       "show_all": "Show all orders",
       "per_page": "Per page",
       "orders_per_page": "Orders per page",
       "filter_all": "All",
       "status": {
         "pending": "Under review",
-        "approved": "Active",
+        "approved": "Approved",
         "cancelled": "Declined"
       },
       "OrderCard": {
-        "buy_again": "Buy again",
         "start_learning": "Start learning",
-        "try_again": "Try again"
+        "try_again": "Try again",
+        "renew": "Renew",
+        "browse_library": "Browse the library"
       },
       "Timeline": {
         "order_placed": "Order placed",
@@ -1190,7 +1053,6 @@
     "PromoCodes": {
       "title": "My promo codes",
       "breadcrumb_profile": "Profile",
-      "use_in_shop": "Use in shop",
       "empty": "You don't have any promo codes yet. Promo codes given to you will show up here.",
       "usable_title": "Ready to use",
       "past_title": "Used & expired",
@@ -1199,7 +1061,6 @@
       "copy": "Copy code",
       "copied": "Copied",
       "applies_to": "Applies to",
-      "all_products": "All products",
       "valid_until": "Valid until {date}",
       "starts_on": "Starts {date}",
       "no_expiry": "No expiry",
@@ -1211,7 +1072,9 @@
         "EXPIRED": "Expired",
         "INACTIVE": "Inactive",
         "SOLD_OUT": "Sold out"
-      }
+      },
+      "see_plans": "See plans",
+      "all_plans": "All plans"
     },
     "FlashMap": {
       "title": "Flash Map",
@@ -1219,9 +1082,9 @@
       "deck_label": "Flashcard",
       "all_decks": "All flashcards",
       "card_count": "{count, plural, one {# card} other {# cards}}",
-      "empty": "You haven't purchased any flashcards yet.",
+      "empty": "Subscribe to see how your flashcard words connect.",
       "no_cards": "This flashcard has no cards yet.",
-      "browse": "Browse flashcards",
+      "browse": "See plans",
       "Detail": {
         "breadcrumb_card": "Card",
         "unavailable": "This card isn't in your flashcards.",
@@ -1245,7 +1108,9 @@
         "open_map": "See its connections",
         "rated": "{word} saved to Memo Space - back in {when}",
         "rated_now": "{word} saved to Memo Space - due again now"
-      }
+      },
+      "empty_enrolled": "Enroll in a flashcard deck to see how its words connect.",
+      "browse_library": "Browse the library"
     }
   },
   "Learn": {
@@ -1271,16 +1136,16 @@
       "open_resource": "Open"
     },
     "AccessGate": {
-      "expired_title": "Your access has expired",
+      "expired_title": "Your subscription has expired",
       "pending_title": "Waiting for admin approval",
-      "no_access_title": "You don't have access to this course",
-      "expired_description_on": "Your access ended on {date}. Renew to keep learning - your progress is saved.",
-      "expired_description": "Your access has ended. Renew to keep learning - your progress is saved.",
-      "pending_description": "Your purchase is being reviewed. You can start learning once it's approved.",
-      "no_access_description": "Purchase this course to start learning.",
+      "no_access_title": "You need a subscription",
+      "expired_description_on": "Your subscription ended on {date}. Renew to keep learning - your progress is saved.",
+      "expired_description": "Your subscription has ended. Renew to keep learning - your progress is saved.",
+      "pending_description": "We're checking your payment. Everything opens once it's approved.",
+      "no_access_description": "One plan opens every course, mock test and flashcard deck.",
       "renew": "Renew",
-      "go_to_shop": "Go to shop",
-      "back_to_my_courses": "Back to my courses"
+      "back_to_my_courses": "Back to my courses",
+      "subscribe": "See plans"
     },
     "Navigator": {
       "course": "Course",
@@ -1658,8 +1523,8 @@
     }
   },
   "Seo": {
-    "shop_title": "Shop Chinese Courses, HSK Mock Tests & Flashcards",
-    "shop_description": "Browse Hong Bao's HSK 1–5 Chinese courses, timed HSK mock tests and flashcard decks. Buy by the month or for life and start learning today.",
+    "shop_title": "Chinese Courses, HSK Mock Tests & Flashcards",
+    "shop_description": "Browse Hong Bao's HSK 1–5 Chinese courses, timed HSK mock tests and flashcard decks. One subscription opens them all.",
     "course_fallback_title": "Chinese Course",
     "course_fallback_description": "An HSK Chinese course on Hong Bao with video lessons, quizzes and a final assessment.",
     "mock_test_fallback_title": "HSK Mock Test",
@@ -1667,7 +1532,9 @@
     "flashcard_fallback_title": "Chinese Flashcards",
     "flashcard_description": "{name}: {count, plural, one {# Chinese flashcard} other {# Chinese flashcards}} with pinyin, meanings and example usage, plus spaced-repetition reviews on Hong Bao.",
     "sign_in_title": "Sign in",
-    "sign_up_title": "Create your account"
+    "sign_up_title": "Create your account",
+    "plans_title": "Subscription Plans",
+    "plans_description": "Subscribe to Hong Bao and open every HSK course, mock test and flashcard deck with one plan."
   },
   "Reels": {
     "meta_title": "Chinese Reels – Learn Mandarin in short videos",
@@ -1719,5 +1586,65 @@
     "search_categories": "Search categories",
     "no_categories_found": "No categories found",
     "filter_by_category": "Filter by category"
+  },
+  "Subscription": {
+    "PlanGrid": {
+      "empty": "Subscription plans will be available soon.",
+      "load_error": "Couldn't load the plans. Please refresh the page."
+    },
+    "PlanCard": {
+      "most_popular": "Most popular",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "per_month": "About {price} MMK a month",
+      "subscribe": "Subscribe",
+      "renew": "Renew",
+      "awaiting_approval": "Awaiting approval"
+    },
+    "SubscribeCard": {
+      "title": "Included in every plan",
+      "body": "One subscription opens all courses, mock tests and flashcards.",
+      "free_title": "Free course",
+      "free_body": "No subscription needed. Sign in and start learning.",
+      "whats_included": "What's included"
+    },
+    "Action": {
+      "start": "Start learning",
+      "sign_in": "Sign in to start",
+      "awaiting_approval": "Awaiting approval",
+      "subscribe": "See plans",
+      "enroll": "Enroll",
+      "enrolled": "Added to My learning",
+      "enroll_error": "Couldn't enroll. Please try again."
+    },
+    "StatusCard": {
+      "current_plan": "Your plan",
+      "active": "Active",
+      "ending_soon": "Ending soon",
+      "full_access": "Full access",
+      "days_left": "{count, plural, one {# day left} other {# days left}}",
+      "started": "Started",
+      "ends": "Ends",
+      "renew": "Renew",
+      "see_plans": "See plans",
+      "view_order": "View order",
+      "renewal_pending": "Your renewal ({plan}, order {orderNo}) is waiting for approval.",
+      "plan": "Plan",
+      "order_no": "Order number",
+      "ordered_on": "Ordered on",
+      "expired": "Expired",
+      "ended_ago": "{count, plural, =0 {Ended today} one {Ended # day ago} other {Ended # days ago}}",
+      "ended": "Ended",
+      "progress_saved": "Your progress is saved. Renew to pick up where you left off.",
+      "notice": {
+        "NONE": {
+          "title": "You don't have a plan yet",
+          "body": "Subscribe to open all courses, mock tests and flashcards."
+        },
+        "PENDING": {
+          "title": "Your order is waiting for approval",
+          "body": "Everything opens as soon as your payment is approved."
+        }
+      }
+    }
   }
 }

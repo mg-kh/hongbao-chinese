@@ -150,10 +150,10 @@ export const SEED_FAQS: SeedFaq[] = [
   {
     questionEn: 'Is Hong Bao really free?',
     answerEn:
-      'Yes. Basic courses, lessons, videos, quizzes and games are free. Some courses, HSK mock tests and flashcard decks are paid. Once you buy one, you keep lifetime access.',
+      'Yes. Basic courses, lessons, videos, quizzes and games are free. The rest, including HSK mock tests and flashcard decks, comes with a subscription: one plan opens everything until it ends.',
     questionMm: 'Hong Bao က တကယ် အခမဲ့လား။',
     answerMm:
-      'ဟုတ်ကဲ့။ အခြေခံ သင်တန်းများ၊ သင်ခန်းစာများ၊ ဗီဒီယိုများ၊ ဉာဏ်စမ်းများနှင့် ဂိမ်းများကို အခမဲ့ အသုံးပြုနိုင်ပါသည်။ သင်တန်းအချို့၊ HSK အစမ်းစာမေးပွဲများနှင့် Flashcard အစုံများမှာ ငွေပေးချေရပြီး ဝယ်ယူပြီးပါက တစ်သက်တာ အသုံးပြုခွင့် ရပါသည်။',
+      'ဟုတ်ကဲ့။ အခြေခံ သင်တန်းများ၊ သင်ခန်းစာများ၊ ဗီဒီယိုများ၊ ဉာဏ်စမ်းများနှင့် ဂိမ်းများကို အခမဲ့ အသုံးပြုနိုင်ပါသည်။ ကျန်သင်တန်းများ၊ HSK အစမ်းစာမေးပွဲများနှင့် Flashcard အစုံများကို Subscription ဖြင့် အသုံးပြုနိုင်ပါသည်။ Plan တစ်ခုတည်းဖြင့် သက်တမ်းကုန်သည်အထိ အားလုံးကို အသုံးပြုနိုင်ပါသည်။',
   },
   {
     questionEn: 'Which HSK levels do you cover?',

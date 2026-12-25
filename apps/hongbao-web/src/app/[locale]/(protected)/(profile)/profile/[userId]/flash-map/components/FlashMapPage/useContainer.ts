@@ -2,6 +2,7 @@
 
 import { buildReviewQueue } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/memo-space/review";
 import useMyFlashcards from "@/hooks/global-data-fetching/useMyFlashcards";
+import useMySubscription from "@/hooks/global-data-fetching/useMySubscription";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -9,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 export const ALL_DECKS = "all";
 
 /**
- * Flash Map: every card of every purchased flashcard deck at a glance,
+ * Flash Map: every card of every enrolled flashcard deck at a glance,
  * narrowed to one deck with the dropdown. Tapping a card opens its connection map.
  */
 const useContainer = () => {
@@ -17,6 +18,8 @@ const useContainer = () => {
   const { userId } = useParams();
 
   const { flashcards, cards, isLoading } = useMyFlashcards();
+  const { isActive: isSubscribed, isLoading: isLoadingSubscription } =
+    useMySubscription();
 
   const [deck, setDeck] = useState(ALL_DECKS);
   const changeDeck = (value: string | null) => setDeck(value ?? ALL_DECKS);
@@ -50,8 +53,9 @@ const useContainer = () => {
 
   return {
     userId: String(userId),
-    isLoading,
+    isLoading: isLoading || isLoadingSubscription,
     hasDecks: flashcards.length > 0,
+    isSubscribed,
     showDeckPicker: flashcards.length > 1,
     deck,
     deckOptions,

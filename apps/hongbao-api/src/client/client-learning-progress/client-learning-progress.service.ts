@@ -6,7 +6,7 @@ import {
   type TQuizSubmitResult,
 } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
-import { assertCourseAccess } from '../../utils/course-access';
+import { assertCourseAccess } from '../../utils/content-access';
 import { asQuestionData } from '../../utils/question-data';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
@@ -296,7 +296,7 @@ export class ClientLearningProgressService {
   /**
    * Throws unless the user may open the quiz: it must be attached to a course,
    * lesson or sub lesson of a course the user can access. Mock-test question
-   * sets are not served here (404) - they have their own enrollment-checked
+   * sets are not served here (404) - they have their own subscription-checked
    * endpoint that strips the answers.
    */
   private async assertQuizAccess(quizId: string, userId: string) {

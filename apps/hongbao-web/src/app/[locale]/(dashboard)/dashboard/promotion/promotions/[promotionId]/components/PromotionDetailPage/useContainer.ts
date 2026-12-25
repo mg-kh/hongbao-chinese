@@ -39,7 +39,7 @@ const useContainer = () => {
     invalidateKeys: [
       [PROMOTION_KEYS.detail, promotionId],
       PROMOTION_KEYS.list,
-      PROMOTION_KEYS.products,
+      PROMOTION_KEYS.plans,
     ],
   });
 
@@ -67,7 +67,7 @@ const useContainer = () => {
       { itemIds: pendingRemoval },
       {
         onSuccess: (res) => {
-          showSuccessNoti(`${res?.data?.removed ?? 0} product(s) removed`);
+          showSuccessNoti(`${res?.data?.removed ?? 0} plan(s) removed`);
           setSelected((prev) => {
             const next = new Set(prev);
             pendingRemoval.forEach((id) => next.delete(id));

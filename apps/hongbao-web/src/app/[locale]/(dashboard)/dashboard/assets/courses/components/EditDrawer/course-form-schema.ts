@@ -25,8 +25,6 @@ export const courseFormSchema = z.object({
   isFree: z.boolean(),
   published: z.boolean(),
   createdAt: z.date(),
-  price: z.number().min(0),
-  perTime: z.number().min(1),
 });
 export type CourseFormField = z.infer<typeof courseFormSchema>;
 

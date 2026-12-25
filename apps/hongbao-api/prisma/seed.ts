@@ -8,6 +8,7 @@ import { seedFlashcards } from './seed/flashcard';
 import { seedMockTests } from './seed/mock_test';
 import { seedQuizzes } from './seed/quiz';
 import { seedBankAccounts } from './seed/bank_account';
+import { seedSubscriptionPlans } from './seed/subscription_plan';
 import { seedBlogCategories, seedBlogs } from './seed/blog';
 import { seedDailyLessons } from './seed/daily_lesson';
 import {
@@ -28,6 +29,7 @@ async function main() {
   await seedMockTests(prisma, categoryIds);
   await seedQuizzes(prisma, adminId);
   await seedBankAccounts(prisma);
+  await seedSubscriptionPlans(prisma);
   const blogCategoryIds = await seedBlogCategories(prisma);
   await seedBlogs(prisma, adminId, blogCategoryIds);
   await seedDailyLessons(prisma);

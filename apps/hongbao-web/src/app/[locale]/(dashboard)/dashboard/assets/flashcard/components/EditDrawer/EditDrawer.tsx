@@ -2,7 +2,6 @@
 
 import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
 import CustomImageUpload from "@/components/Inputs/CustomImageUpload/CustomImageUpload";
-import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
 import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
@@ -55,15 +54,7 @@ const EditDrawer = () => {
               label="Category"
             />
           </FormSectionWrapper>
-          <FormSectionWrapper sectionTitle="Pricing">
-            <CustomNumberInput
-              control={form.control}
-              name="price"
-              thousandSeparator=","
-              label="Price"
-              min={0}
-              allowDecimal={false}
-            />
+          <FormSectionWrapper sectionTitle="Others">
             <CustomSwitch
               control={form.control}
               name="published"

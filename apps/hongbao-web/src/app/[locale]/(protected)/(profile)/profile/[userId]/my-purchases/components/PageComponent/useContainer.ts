@@ -1,46 +1,30 @@
-import useMyCourses, {
-  TEnrollmentTypeFilter,
-} from "@/hooks/global-data-fetching/useMyCourses";
+import useMyLibrary from "@/hooks/global-data-fetching/useMyLibrary";
 import { useLocalStorage } from "@mantine/hooks";
+import type { ProductType } from "@repo/shared";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
-const TYPE_VALUES: TEnrollmentTypeFilter[] = [
-  "all",
-  "course",
-  "flashcard",
-  "mock-test",
-];
+const TYPE_VALUES: ProductType[] = ["all", "course", "flashcard", "mock-test"];
 
 /** `?type=course` etc. preselects a product type (used by the learn pages). */
-const parseType = (value: string | null): TEnrollmentTypeFilter =>
-  TYPE_VALUES.includes(value as TEnrollmentTypeFilter)
-    ? (value as TEnrollmentTypeFilter)
-    : "all";
-
-/** Where the "buy" button sends the user for each product type. */
-const shopHrefByType: Record<TEnrollmentTypeFilter, string> = {
-  all: "/shop",
-  course: "/shop?type=course",
-  flashcard: "/shop?type=flashcard",
-  "mock-test": "/shop?type=mock-test",
-};
+const parseType = (value: string | null): ProductType =>
+  TYPE_VALUES.includes(value as ProductType) ? (value as ProductType) : "all";
 
 export type TPurchaseLayout = "grid" | "list";
 
 const useContainer = () => {
   const searchParams = useSearchParams();
   const {
-    coursesRes,
+    items,
     isLoading,
     isFetching,
-    stats,
+    total,
     page,
     setPage,
     totalPages,
     type,
     setType,
-  } = useMyCourses(parseType(searchParams.get("type")));
+  } = useMyLibrary(parseType(searchParams.get("type")));
   const tType = useTranslations("Profile.MyPurchases.types");
   // remembered per browser so the chosen view sticks between visits
   const [layout, setLayout] = useLocalStorage<TPurchaseLayout>({
@@ -48,7 +32,7 @@ const useContainer = () => {
     defaultValue: "grid",
   });
 
-  const typeFilters: { value: TEnrollmentTypeFilter; label: string }[] = [
+  const typeFilters: { value: ProductType; label: string }[] = [
     { value: "all", label: tType("all") },
     { value: "course", label: tType("course") },
     { value: "flashcard", label: tType("flashcard") },
@@ -58,15 +42,14 @@ const useContainer = () => {
   return {
     isLoading,
     isFetching,
-    stats,
+    total,
+    items,
     page,
     setPage,
     totalPages,
     type,
     setType,
     typeFilters,
-    shopHref: shopHrefByType[type],
-    filteredCourses: coursesRes,
     layout,
     setLayout,
   };

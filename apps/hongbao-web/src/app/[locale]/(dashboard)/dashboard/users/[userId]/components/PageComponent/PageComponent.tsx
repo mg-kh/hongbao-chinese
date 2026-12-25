@@ -1,7 +1,7 @@
 "use client";
 
-import AccessSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/AccessSection/AccessSection";
-import AssignAccessModal from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/AssignAccessModal/AssignAccessModal";
+import SubscriptionSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/SubscriptionSection/SubscriptionSection";
+import GrantSubscriptionModal from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/GrantSubscriptionModal/GrantSubscriptionModal";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/PageComponent/useContainer";
 import UserPromoCodesSection from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserPromoCodesSection/UserPromoCodesSection";
 import UserHeader from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/components/UserHeader/UserHeader";
@@ -22,12 +22,10 @@ const PageComponent = () => {
     isError,
     joinedAt,
     joinedAgo,
-    accesses,
     stats,
-    assign,
-    openAssign,
-    openExtend,
-    closeAssign,
+    grantOpened,
+    openGrant,
+    closeGrant,
   } = useContainer();
 
   const breadcrumb = (
@@ -76,17 +74,16 @@ const PageComponent = () => {
         joinedAt={joinedAt}
         joinedAgo={joinedAgo}
         stats={stats}
-        onAssign={openAssign}
+        onGrant={openGrant}
       />
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-        {/* ---------- left: access + purchases ---------- */}
+        {/* ---------- left: subscription + purchases ---------- */}
         <div className="flex flex-col gap-3 lg:col-span-2">
-          <AccessSection
+          <SubscriptionSection
             userId={user.id}
-            accesses={accesses}
-            onAssign={openAssign}
-            onExtend={openExtend}
+            subscription={user.subscription}
+            onGrant={openGrant}
           />
 
           <DetailSection
@@ -138,13 +135,12 @@ const PageComponent = () => {
         </div>
       </div>
 
-      <AssignAccessModal
+      <GrantSubscriptionModal
         userId={user.id}
         userName={user.name}
-        opened={assign.opened}
-        onClose={closeAssign}
-        preset={assign.preset}
-        accesses={accesses}
+        subscription={user.subscription}
+        opened={grantOpened}
+        onClose={closeGrant}
       />
     </div>
   );

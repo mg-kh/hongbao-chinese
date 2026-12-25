@@ -1,12 +1,10 @@
 import { PrismaClient } from '@prisma/client';
-import { seedPrice } from './price';
 
 export type SeedFlashcard = {
   name: string;
   description?: string;
   /** Name of the category (see seed/category.ts). */
   category: string;
-  price: number;
 };
 
 export const SEED_FLASHCARDS: SeedFlashcard[] = [
@@ -14,19 +12,16 @@ export const SEED_FLASHCARDS: SeedFlashcard[] = [
     name: 'HSK 1',
     description: 'Vocabulary flashcards for HSK Level 1.',
     category: 'HSK 1',
-    price: 3000,
   },
   {
     name: 'HSK 2',
     description: 'Vocabulary flashcards for HSK Level 2.',
     category: 'HSK 2',
-    price: 6000,
   },
   {
     name: 'HSK 3',
     description: 'Vocabulary flashcards for HSK Level 3.',
     category: 'HSK 3',
-    price: 9000,
   },
 ];
 
@@ -35,8 +30,7 @@ export const SEED_FLASHCARDS: SeedFlashcard[] = [
  * Seed flashcards
  * -----------------------
  * One flashcard deck per entry, linked to its category. Matches an existing
- * deck by name + category, so it is safe to run again. Flashcards have no
- * perTime: a purchase gives lifetime access.
+ * deck by name + category, so it is safe to run again.
  */
 export async function seedFlashcards(
   prisma: PrismaClient,
@@ -50,7 +44,6 @@ export async function seedFlashcards(
     const data = {
       name: seed.name,
       description: seed.description,
-      price: seedPrice(seed.price, `Flashcard "${seed.name}"`),
       published: true,
       categoryId,
     };

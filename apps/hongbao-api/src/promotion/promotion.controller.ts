@@ -15,7 +15,6 @@ import { Roles } from '../role/role.decorator';
 import { AssignPromotionItemsDto } from './dto/assign-promotion-items.dto';
 import { CreatePromotionDto } from './dto/create-promotion.dto';
 import { FilterPromotionDto } from './dto/filter-promotion.dto';
-import { PromotableProductQueryDto } from './dto/promotable-product-query.dto';
 import { RemovePromotionItemsDto } from './dto/remove-promotion-items.dto';
 import { UpdatePromotionDto } from './dto/update-promotion.dto';
 import { PromotionService } from './promotion.service';
@@ -32,10 +31,10 @@ export class PromotionController {
     return this.promotionService.findAll(query);
   }
 
-  /** Products that can be put on promotion (declared before `:id`). */
-  @Get('products')
-  findPromotableProducts(@Query() query: PromotableProductQueryDto) {
-    return this.promotionService.findPromotableProducts(query);
+  /** Plans that can be put on promotion (declared before `:id`). */
+  @Get('plans')
+  findPromotablePlans() {
+    return this.promotionService.findPromotablePlans();
   }
 
   @Get(':id')
@@ -61,7 +60,7 @@ export class PromotionController {
     return this.promotionService.remove(id);
   }
 
-  /** Bulk: put one or many products on this promotion. */
+  /** Bulk: put one or many plans on this promotion. */
   @Post(':id/items')
   assignItems(
     @Param('id', ParseUUIDPipe) id: string,
@@ -70,7 +69,7 @@ export class PromotionController {
     return this.promotionService.assignItems(id, dto);
   }
 
-  /** Bulk: take products off this promotion. */
+  /** Bulk: take plans off this promotion. */
   @Delete(':id/items')
   removeItems(
     @Param('id', ParseUUIDPipe) id: string,

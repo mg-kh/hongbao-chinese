@@ -9,10 +9,14 @@ export type TRawPurchaseItem = {
   courseId: string | null;
   mockTestId: string | null;
   flashcardId?: string | null;
+  /** Set on subscription orders; older orders carry a product id instead. */
+  planId?: string | null;
   /** Snapshot of the product name at checkout. */
   productName: string;
   price: number;
-  /** `null` means lifetime access. */
+  /** Months of a subscription line, 30 days each. */
+  durationMonths?: number | null;
+  /** Older product lines only; `null` meant lifetime access. */
   durationDays: number | null;
   quantity: number;
   /** Promo code used on this line at checkout, if any. */
@@ -27,6 +31,7 @@ export type TRawPurchaseItem = {
   course: { title: string } | null;
   mockTest: { title: string } | null;
   flashcard?: { name: string } | null;
+  plan?: { name: string } | null;
 };
 
 /** Purchase fields both endpoints return. */
@@ -45,9 +50,11 @@ export type TRawPurchase = {
   items: TRawPurchaseItem[];
 };
 
-export type TPurchaseCardItemType = "course" | "mock-test" | "flashcard";
+export type TPurchaseCardItemType =
+  "plan" | "course" | "mock-test" | "flashcard";
 
 export const PURCHASE_ITEM_TYPE_LABEL: Record<TPurchaseCardItemType, string> = {
+  plan: "Subscription",
   course: "Course",
   "mock-test": "Mock Test",
   flashcard: "Flashcard",
@@ -56,11 +63,13 @@ export const PURCHASE_ITEM_TYPE_LABEL: Record<TPurchaseCardItemType, string> = {
 export type TPurchaseCardItem = {
   /** Order line id - unique within the order. */
   id: string;
-  /** The course / mock test / flashcard deck the line grants access to. */
+  /** The plan (or, on older orders, the product) the line is for. */
   productId: string | null;
   type: TPurchaseCardItemType;
   title: string;
-  /** Access length per unit; `null` means lifetime. */
+  /** Months of a subscription line; `null` on older product lines. */
+  durationMonths: number | null;
+  /** Access length of older product lines; `null` means lifetime. */
   durationDays: number | null;
   quantity: number;
   /** Line total (price × quantity) - after any promotion, before any promo code. */

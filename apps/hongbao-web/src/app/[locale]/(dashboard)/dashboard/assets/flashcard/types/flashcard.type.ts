@@ -5,7 +5,6 @@ export type TFlashcardRes = {
   name: string;
   description?: string | null;
   imageUrl?: string | null;
-  price: number;
   published: boolean;
   categoryId: string;
   category?: {

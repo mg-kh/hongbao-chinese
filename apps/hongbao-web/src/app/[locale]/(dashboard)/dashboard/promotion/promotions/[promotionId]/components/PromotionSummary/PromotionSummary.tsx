@@ -18,7 +18,7 @@ const PromotionSummary: React.FC<Props> = ({ promotion }) => {
     { label: "Type", value: PROMOTION_TYPE_LABEL[promotion.discountType] },
     { label: "Discount", value: discountLabel(promotion) },
     { label: "Schedule", value: windowLabel(promotion) },
-    { label: "Products", value: String(promotion.items.length) },
+    { label: "Plans", value: String(promotion.items.length) },
   ];
   return (
     <div className="rounded-lg border border-gray-200 bg-surface p-4 shadow-sm">

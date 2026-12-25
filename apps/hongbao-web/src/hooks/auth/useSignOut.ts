@@ -1,6 +1,6 @@
 import useBaseRequest from "@/hooks/fetching/useBaseRequest";
 import { deleteFCMToken } from "@/lib/firebase/messaging";
-import { appliedPromoCodesAtom, cartAtom } from "@/store/cart.store";
+import { appliedPromoCodesAtom } from "@/store/promoCode.store";
 import { forgetFcmToken, readFcmToken } from "@/utils/auth/fcmTokenStore";
 import { authUrls } from "@/utils/auth/locale";
 import { signOutAndClear } from "@/utils/auth/signOut";
@@ -20,7 +20,6 @@ const useSignOut = () => {
   const { request } = useBaseRequest();
   const queryClient = useQueryClient();
   const locale = useLocale();
-  const setCart = useSetAtom(cartAtom);
   const setAppliedPromoCodes = useSetAtom(appliedPromoCodesAtom);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
@@ -41,17 +40,14 @@ const useSignOut = () => {
         },
         signOutOfClerk: () => signOut(),
         clearQueryCache: () => queryClient.clear(),
-        clearLocalUserData: () => {
-          setCart([]);
-          setAppliedPromoCodes({});
-        },
+        clearLocalUserData: () => setAppliedPromoCodes({}),
         goTo: (url) => window.location.assign(url),
         afterSignOutUrl: authUrls(locale).home,
       });
     } finally {
       setIsSigningOut(false);
     }
-  }, [signOut, request, queryClient, locale, setCart, setAppliedPromoCodes]);
+  }, [signOut, request, queryClient, locale, setAppliedPromoCodes]);
 
   return { handleSignOut, isSigningOut };
 };

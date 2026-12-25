@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Signed-in areas: nothing for search engines there. Auth, cart and
+      // Signed-in areas: nothing for search engines there. Auth and
       // checkout stay crawlable on purpose: they carry a noindex tag, which
       // a crawler can only see if robots.txt lets it fetch the page.
       disallow: ["/*/dashboard", "/*/profile"],

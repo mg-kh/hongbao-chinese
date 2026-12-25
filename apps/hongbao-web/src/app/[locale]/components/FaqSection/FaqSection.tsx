@@ -22,7 +22,7 @@ const FaqSection = ({ items }: { items: TFaqItem[] }) => {
       className="relative! overflow-hidden! bg-surface!"
     >
       <Box className="pointer-events-none absolute -top-24 right-[6%] h-[360px] w-[360px] rounded-full bg-hongbao-gold-200/20 blur-[110px]!" />
-      <Container size={"lg"} px={{ base: 16, sm: 24 }} className="relative!">
+      <Container size={"xl"} px={{ base: 16, sm: 24 }} className="relative!">
         <Box className="grid! grid-cols-1! gap-10! py-14! sm:py-20! md:py-24! lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]! lg:gap-16!">
           <Box className="flex! flex-col! gap-8! lg:sticky! lg:top-28! lg:self-start!">
             <SectionTitle

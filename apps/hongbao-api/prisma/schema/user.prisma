@@ -16,7 +16,9 @@ model User {
   promoCodeRedemptions PromoCodeRedemption[]
   userPromoCodes       UserPromoCode[]
   courses              Course[]
+  /// What the user added to My learning. Lists only; access is `subscription`.
   enrollments          Enrollment[]
+  subscription         Subscription?
   purchases            Purchase[]
   fcmTokens            FcmToken[]
   questions            Question[]

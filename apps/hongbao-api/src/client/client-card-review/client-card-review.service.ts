@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { scheduleCardReview, type TReviewCard } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
-import { activeEnrollmentWhere } from '../../utils/enrollment';
+import { assertSubscribed } from '../../utils/content-access';
 import { successResponse } from '../../utils/response';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
@@ -22,14 +22,11 @@ export class ClientCardReviewService {
 
   async review(userId: string, { cardId, rating }: TReviewCard) {
     return withErrorHandling(async () => {
-      // Only cards from a deck the user is actively enrolled in. 404 (not
-      // 403) so it doesn't reveal cards of paid decks.
+      await assertSubscribed(this.prisma, userId);
       const card = await this.prisma.card.findFirst({
         where: {
           id: cardId,
-          flashcard: {
-            enrollments: { some: { userId, ...activeEnrollmentWhere() } },
-          },
+          flashcard: { published: true },
         },
         select: {
           id: true,

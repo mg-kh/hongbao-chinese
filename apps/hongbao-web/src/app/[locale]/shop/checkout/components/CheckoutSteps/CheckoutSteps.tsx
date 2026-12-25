@@ -1,6 +1,15 @@
 "use client";
 
-import { Box, Button, Group, Modal, Stack, Text } from "@mantine/core";
+import { Link } from "@/i18n/navigation";
+import {
+  Box,
+  Button,
+  Checkbox,
+  Group,
+  Modal,
+  Stack,
+  Text,
+} from "@mantine/core";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -36,6 +45,8 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
     handleConfirm,
     isPending,
     turnstile,
+    agreedToTerms,
+    setAgreedToTerms,
   } = useContainer(onSubmitted);
 
   return (
@@ -59,6 +70,26 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
               {t("confirm_body")}
             </Text>
           </Stack>
+          <Checkbox
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.currentTarget.checked)}
+            color="hongbao-red"
+            label={
+              <Text size="xs" c="gray.6">
+                {t.rich("agree_terms", {
+                  link: (chunks) => (
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      className="font-semibold! text-hongbao-red-600! dark:text-night-red! underline! underline-offset-2!"
+                    >
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </Text>
+            }
+          />
           <TurnstileWidget
             action="purchase"
             {...turnstile.widgetProps}
@@ -85,7 +116,7 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
               radius="xl"
               color="hongbao-red"
               loading={isPending}
-              disabled={!turnstile.isVerified}
+              disabled={!turnstile.isVerified || !agreedToTerms}
               className="w-full! sm:w-auto!"
             >
               {t("confirm_order")}

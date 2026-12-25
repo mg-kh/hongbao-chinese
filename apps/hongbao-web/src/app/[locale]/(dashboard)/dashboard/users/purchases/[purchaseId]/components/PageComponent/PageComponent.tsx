@@ -11,7 +11,7 @@ import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { DASHBOARD, USER_DETAIL } from "@/constants/DashboardRoutes";
 import { Link } from "@/i18n/navigation";
-import { Avatar, Badge, Button, Divider, Paper, Text } from "@mantine/core";
+import { Alert, Avatar, Badge, Button, Divider, Paper, Text } from "@mantine/core";
 import {
   CaretRightIcon,
   CheckCircleIcon,
@@ -19,6 +19,7 @@ import {
   CreditCardIcon,
   PackageIcon,
   UserIcon,
+  WarningIcon,
   XCircleIcon,
 } from "@phosphor-icons/react";
 
@@ -32,6 +33,7 @@ const PageComponent = () => {
     list,
     timeline,
     isPending,
+    canApprove,
     isBusy,
     handleApprove,
     handleReject,
@@ -166,7 +168,7 @@ const PageComponent = () => {
                   {totals.discount && (
                     <div className="flex justify-between">
                       <Text size="sm" c="gray.6">
-                        PromoCode discount
+                        Promo code discount
                       </Text>
                       <Text size="sm" fw={600} c="var(--hb-accent-text)">
                         {totals.discount}
@@ -197,6 +199,17 @@ const PageComponent = () => {
           </DetailSection>
 
           {/* ---------- approve / reject (pending only) ---------- */}
+          {isPending && !canApprove && (
+            <Alert
+              color="orange"
+              variant="light"
+              icon={<WarningIcon size={18} weight="fill" />}
+              title="This order can only be rejected"
+            >
+              It is for a course, mock test or flashcard, which are no longer
+              sold on their own. Reject it and refund the buyer.
+            </Alert>
+          )}
           {isPending && (
             <Paper
               withBorder
@@ -226,6 +239,7 @@ const PageComponent = () => {
                   color="green"
                   leftSection={<CheckCircleIcon size={16} weight="fill" />}
                   loading={isBusy}
+                  disabled={!canApprove}
                   onClick={handleApprove}
                 >
                   Approve

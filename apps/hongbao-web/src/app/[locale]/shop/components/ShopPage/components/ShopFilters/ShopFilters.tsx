@@ -8,7 +8,6 @@ import {
 } from "@/components/icons/productTypeIcons";
 import {
   MagnifyingGlassIcon,
-  SealPercentIcon,
   SquaresFourIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -39,10 +38,6 @@ interface Props {
   setType: (t: ShopTypeFilter) => void;
   categoryId: string | null;
   toggleCategory: (id: string) => void;
-  onSale: boolean;
-  toggleOnSale: () => void;
-  /** Products on sale in the current type/level. */
-  saleCount: number;
   /** Catalogue size per type, across every level. */
   typeCounts: Record<ShopTypeFilter, number>;
   activeFilterCount: number;
@@ -60,9 +55,6 @@ const ShopFilters: React.FC<Props> = ({
   setType,
   categoryId,
   toggleCategory,
-  onSale,
-  toggleOnSale,
-  saleCount,
   typeCounts,
   activeFilterCount,
   clearFilters,
@@ -126,24 +118,6 @@ const ShopFilters: React.FC<Props> = ({
             }
           />
         </div>
-      )}
-
-      {/* deals first: the quickest way to the live promotions */}
-      {(saleCount > 0 || onSale) && (
-        <FilterSection
-          title={t("deals")}
-          summary={onSale ? t("on_sale") : undefined}
-        >
-          <FilterOption
-            shape="checkbox"
-            icon={SealPercentIcon}
-            active={onSale}
-            onClick={toggleOnSale}
-            count={saleCount}
-          >
-            {t("on_sale")}
-          </FilterOption>
-        </FilterSection>
       )}
 
       {categoryOptions.length > 0 && (

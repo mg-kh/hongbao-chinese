@@ -1,4 +1,4 @@
-import { TDiscountType } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-promo-codes/types/promo-code.type";
+import type { DiscountType } from "@repo/shared";
 
 export type TMyPromoCodeStatus =
   "AVAILABLE" | "UPCOMING" | "USED" | "EXPIRED" | "INACTIVE" | "SOLD_OUT";
@@ -8,7 +8,7 @@ export type TMyPromoCode = {
   id: string;
   code: string;
   description: string | null;
-  discountType: TDiscountType;
+  discountType: DiscountType;
   discountValue: number;
   perUserLimit: number | null;
   timesUsed: number;
@@ -16,7 +16,6 @@ export type TMyPromoCode = {
   expiresAt: string | null;
   assignedAt: string;
   status: TMyPromoCodeStatus;
-  courses: { id: string; title: string }[];
-  mockTests: { id: string; title: string }[];
-  flashcards: { id: string; name: string }[];
+  /** Plans it is limited to; empty = every plan. */
+  plans: { id: string; name: string }[];
 };

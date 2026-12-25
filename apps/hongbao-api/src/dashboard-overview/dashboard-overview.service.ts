@@ -76,7 +76,7 @@ export class DashboardOverviewService {
           topCourses: top.map((c) => ({
             id: c.id,
             title: c.title,
-            enrollments: Number(c.enrollments),
+            learners: Number(c.learners),
           })),
         },
       });
@@ -150,17 +150,23 @@ export class DashboardOverviewService {
     `;
   }
 
-  /** Courses ranked by students ever granted access (active or expired). */
+  /**
+   * Courses ranked by how many users finished at least one of their videos.
+   * A subscription opens every course, so access says nothing about interest.
+   */
   private topCourses() {
     return this.prisma.$queryRaw<
-      { id: string; title: string; enrollments: bigint }[]
+      { id: string; title: string; learners: bigint }[]
     >`
-      SELECT co."id", co."title", COUNT(*) AS enrollments
-      FROM "Enrollment" e
-      JOIN "Course" co ON co."id" = e."courseId"
-      WHERE e."status" <> 'PENDING'
+      SELECT co."id", co."title", COUNT(DISTINCT up."userId") AS learners
+      FROM "UserProgress" up
+      JOIN "Video" v ON v."id" = up."entityId"
+      LEFT JOIN "SubLesson" sl ON sl."id" = v."subLessonId"
+      LEFT JOIN "Lesson" l ON l."id" = sl."lessonId"
+      JOIN "Course" co ON co."id" = COALESCE(v."courseId", l."courseId")
+      WHERE up."entityType" = 'VIDEO' AND up."status" = 'COMPLETED'
       GROUP BY co."id", co."title"
-      ORDER BY enrollments DESC, co."title"
+      ORDER BY learners DESC, co."title"
       LIMIT ${TOP_COURSES_LIMIT}
     `;
   }

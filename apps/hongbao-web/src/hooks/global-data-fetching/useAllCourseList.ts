@@ -7,9 +7,6 @@ export type TCourseRes = {
   imageUrl: string | null;
   includedAssets: string[];
   isFree: boolean;
-  price: number;
-  perTime: number;
-  discount: number;
   category: {
     id: string;
     name: string;

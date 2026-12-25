@@ -12,32 +12,6 @@ import { UseClientPromoCodeDto } from './dto/use-client-promo-code.dto';
 type MyPromoCodeStatus =
   'AVAILABLE' | 'UPCOMING' | 'USED' | 'EXPIRED' | 'INACTIVE' | 'SOLD_OUT';
 
-type ProductKind = 'course' | 'mockTest' | 'flashcard';
-type ProductTarget = {
-  kind: ProductKind;
-  field: 'courseId' | 'mockTestId' | 'flashcardId';
-  id: string;
-};
-
-const PRODUCT_LABEL: Record<ProductKind, string> = {
-  course: 'Course',
-  mockTest: 'Mock test',
-  flashcard: 'Flashcard',
-};
-
-/** The DTO guarantees exactly one product id is set. */
-const productTarget = ({
-  courseId,
-  mockTestId,
-  flashcardId,
-}: UseClientPromoCodeDto): ProductTarget => {
-  if (mockTestId)
-    return { kind: 'mockTest', field: 'mockTestId', id: mockTestId };
-  if (flashcardId)
-    return { kind: 'flashcard', field: 'flashcardId', id: flashcardId };
-  return { kind: 'course', field: 'courseId', id: courseId! };
-};
-
 @Injectable()
 export class ClientPromoCodeService {
   constructor(private readonly prisma: PrismaService) {}
@@ -63,15 +37,7 @@ export class ClientPromoCodeService {
               isActive: true,
               startsAt: true,
               expiresAt: true,
-              courses: {
-                select: { course: { select: { id: true, title: true } } },
-              },
-              mockTests: {
-                select: { mockTest: { select: { id: true, title: true } } },
-              },
-              flashcards: {
-                select: { flashcard: { select: { id: true, name: true } } },
-              },
+              plans: { select: { plan: { select: { id: true, name: true } } } },
               _count: { select: { redemptions: { where: { userId } } } },
             },
           },
@@ -110,9 +76,7 @@ export class ClientPromoCodeService {
           expiresAt: promoCode.expiresAt,
           assignedAt,
           status,
-          courses: promoCode.courses.map((c) => c.course),
-          mockTests: promoCode.mockTests.map((m) => m.mockTest),
-          flashcards: promoCode.flashcards.map((f) => f.flashcard),
+          plans: promoCode.plans.map((p) => p.plan),
         };
       });
 
@@ -122,28 +86,23 @@ export class ClientPromoCodeService {
 
   async applyPromoCode(data: UseClientPromoCodeDto, userId: string) {
     return withErrorHandling(async () => {
-      const { code } = data;
-      const target = productTarget(data);
+      const { code, planId } = data;
 
-      const exists = await this.productExists(target);
-      if (!exists) {
-        throw new BadRequestException(
-          `${PRODUCT_LABEL[target.kind]} not found`,
-        );
-      }
+      const plan = await this.prisma.subscriptionPlan.findFirst({
+        where: { id: planId, isActive: true },
+        select: { id: true },
+      });
+      if (!plan) throw new BadRequestException('Plan not found');
 
       const redemption = await this.prisma.$transaction(async (tx) => {
         const promoCode = await tx.promoCode.findUnique({
           where: { code },
           include: {
-            courses: { select: { courseId: true } },
-            mockTests: { select: { mockTestId: true } },
-            flashcards: { select: { flashcardId: true } },
+            plans: { select: { planId: true } },
             _count: { select: { redemptions: { where: { userId } } } },
           },
         });
-        if (!promoCode)
-          throw new BadRequestException('Invalid promo code code');
+        if (!promoCode) throw new BadRequestException('Invalid promo code');
 
         const now = new Date();
         if (!promoCode.isActive) {
@@ -155,21 +114,13 @@ export class ClientPromoCodeService {
         if (promoCode.expiresAt && promoCode.expiresAt < now) {
           throw new BadRequestException('This promo code has expired');
         }
-        // A promo code with no attached products applies to everything; otherwise
-        // the product must be in the attached list for its type.
-        const attached = {
-          course: promoCode.courses.map((c) => c.courseId),
-          mockTest: promoCode.mockTests.map((m) => m.mockTestId),
-          flashcard: promoCode.flashcards.map((f) => f.flashcardId),
-        };
-        const hasRestrictions =
-          attached.course.length +
-            attached.mockTest.length +
-            attached.flashcard.length >
-          0;
-        if (hasRestrictions && !attached[target.kind].includes(target.id)) {
+        // A promo code with no attached plans applies to all of them.
+        if (
+          promoCode.plans.length > 0 &&
+          !promoCode.plans.some((p) => p.planId === planId)
+        ) {
           throw new BadRequestException(
-            `This promo code is not applicable to this ${PRODUCT_LABEL[target.kind].toLowerCase()}`,
+            'This promo code is not applicable to this plan',
           );
         }
         if (
@@ -201,7 +152,7 @@ export class ClientPromoCodeService {
           data: {
             promoCodeId: promoCode.id,
             userId,
-            [target.field]: target.id,
+            planId,
             discount: promoCode.discountValue,
           },
         });
@@ -223,8 +174,7 @@ export class ClientPromoCodeService {
 
   async removePromoCode(data: UseClientPromoCodeDto, userId: string) {
     return withErrorHandling(async () => {
-      const { code } = data;
-      const target = productTarget(data);
+      const { code, planId } = data;
 
       await this.prisma.$transaction(async (tx) => {
         // Only redemptions not yet tied to a placed order can be removed;
@@ -232,7 +182,7 @@ export class ClientPromoCodeService {
         const redemption = await tx.promoCodeRedemption.findFirst({
           where: {
             userId,
-            [target.field]: target.id,
+            planId,
             promoCode: { code },
             purchaseItem: null,
           },
@@ -240,7 +190,7 @@ export class ClientPromoCodeService {
         });
         if (!redemption) {
           throw new NotFoundException(
-            `No applied promo code found for this ${PRODUCT_LABEL[target.kind].toLowerCase()}`,
+            'No applied promo code found for this plan',
           );
         }
 
@@ -254,17 +204,5 @@ export class ClientPromoCodeService {
 
       return successResponse({ data: null, message: 'Promo code removed' });
     });
-  }
-
-  private async productExists({ kind, id }: ProductTarget) {
-    const where = { where: { id }, select: { id: true } };
-    switch (kind) {
-      case 'course':
-        return !!(await this.prisma.course.findUnique(where));
-      case 'mockTest':
-        return !!(await this.prisma.mockTest.findUnique(where));
-      case 'flashcard':
-        return !!(await this.prisma.flashcard.findUnique(where));
-    }
   }
 }

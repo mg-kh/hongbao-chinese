@@ -10,18 +10,16 @@ const FlashcardBaseSchema = z.object({
   description: z.string().nullish(),
   categoryId: z.string().min(1),
   imageUrl: z.string().trim().url().max(2048).nullish(),
-  price: z.number().int().nonnegative(),
   published: z.boolean(),
 });
 
 export const CreateFlashcardSchema = FlashcardBaseSchema.extend({
-  price: FlashcardBaseSchema.shape.price.default(0),
   published: FlashcardBaseSchema.shape.published.default(false),
 });
 export type CreateFlashcardRequest = z.input<typeof CreateFlashcardSchema>;
 
 // Built from the base (no defaults): in zod v4 `.partial()` still applies
-// defaults, which would reset price/published on every PATCH.
+// defaults, which would reset published on every PATCH.
 export const UpdateFlashcardSchema = FlashcardBaseSchema.partial();
 export type UpdateFlashcardRequest = z.input<typeof UpdateFlashcardSchema>;
 

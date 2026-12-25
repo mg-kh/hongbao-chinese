@@ -29,18 +29,21 @@ model Purchase {
   @@index([bankAccountId])
 }
 
-// productName / price / durationDays are snapshots taken at checkout.
-// Product FKs are SET NULL on product delete so history survives, which is why
-// the DB check (see migration) is "at most one" product; the app sets exactly one.
+// productName / price / durationMonths are snapshots taken at checkout.
+// Every new line is a subscription plan (Restrict: a plan with orders can only
+// be deactivated). The product FKs and durationDays are only on orders from
+// before subscriptions.
 model PurchaseItem {
   id                    String               @id @default(cuid())
   purchaseId            String
   courseId              String?
   mockTestId            String?
   flashcardId           String?
+  planId                String?
   productName           String
   price                 Int
   durationDays          Int?
+  durationMonths        Int?
   quantity              Int                  @default(1)
   // Promo code used on this line at checkout. Code + amount are snapshots so the
   // order still shows them if the promo code or its redemption is later deleted.
@@ -61,14 +64,19 @@ model PurchaseItem {
   course                Course?              @relation(fields: [courseId], references: [id], onDelete: SetNull)
   mockTest              MockTest?            @relation(fields: [mockTestId], references: [id], onDelete: SetNull)
   flashcard             Flashcard?           @relation(fields: [flashcardId], references: [id], onDelete: SetNull)
+  plan                  SubscriptionPlan?    @relation(fields: [planId], references: [id], onDelete: Restrict)
 
   @@index([purchaseId])
   @@index([courseId])
   @@index([mockTestId])
   @@index([flashcardId])
+  @@index([planId])
   @@index([promotionId])
 }
 
+// What a user added to My learning (and, for decks, Flash Map): APPROVED rows
+// are listed. It doesn't open anything - see Subscription for access. Rows from
+// before subscriptions came from product orders; `expiredAt` only matters there.
 // Exactly one product FK is enforced by a CHECK constraint (see migration).
 // Per-product composite uniques are safe with nullable columns: rows whose
 // product column is NULL never collide, and rows for that product do.
@@ -78,8 +86,8 @@ model Enrollment {
   courseId    String?
   mockTestId  String?
   flashcardId String?
-  // Order that last granted/renewed this enrollment; not unique since one
-  // order can cover several products and renewals overwrite it.
+  // 'SELF' when the user enrolled themselves; older rows hold the order that
+  // granted them (not unique: one order can cover several products).
   orderNo     String
   status      EnrollmentStatus @default(PENDING)
   startedAt   DateTime?

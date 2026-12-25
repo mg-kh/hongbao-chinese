@@ -28,6 +28,8 @@ import { RolesGuard } from './role/role.guard';
 import { VideoModule } from './video/video.module';
 import { ClientLearningProgressModule } from './client/client-learning-progress/client-learning-progress.module';
 import { PromoCodeModule } from './promo-code/promo-code.module';
+import { SubscriptionPlanModule } from './subscription-plan/subscription-plan.module';
+import { ClientSubscriptionModule } from './client/client-subscription/client-subscription.module';
 import { PromotionModule } from './promotion/promotion.module';
 import { ClientPromoCodeModule } from './client/client-promo-code/client-promo-code.module';
 import { CategoryModule } from './category/category.module';
@@ -108,6 +110,8 @@ import { ClientReelModule } from './client/client-reel/client-reel.module';
     NotificationsModule,
     PromoCodeModule,
     PromotionModule,
+    SubscriptionPlanModule,
+    ClientSubscriptionModule,
     ClientPromoCodeModule,
     CategoryModule,
     CardModule,

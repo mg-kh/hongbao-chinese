@@ -149,7 +149,7 @@ const PromotionListPage: React.FC = () => {
             },
             {
               id: "items",
-              header: "Products",
+              header: "Plans",
               element: (v) => <Text size="sm">{v.itemCount}</Text>,
             },
             {
@@ -206,7 +206,7 @@ const PromotionListPage: React.FC = () => {
         title="Delete promotion"
         description={
           pendingDelete
-            ? `Delete "${pendingDelete.name}"? Its ${pendingDelete.itemCount} product(s) go back to their list price. Past orders keep the discount they got. This cannot be undone.`
+            ? `Delete "${pendingDelete.name}"? Its ${pendingDelete.itemCount} plan(s) go back to their normal price. Past orders keep the discount they got. This cannot be undone.`
             : ""
         }
         isLoading={isDeleting}

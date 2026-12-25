@@ -94,6 +94,23 @@ const PurchaseOrderList: React.FC<Props> = ({
       ),
     },
     {
+      id: "items",
+      header: "Plan",
+      element: (p: TPurchase) => (
+        <div>
+          <Text size="sm" c="gray.8" lineClamp={1}>
+            {p.items.map((i) => i.productName).join(", ") || "-"}
+          </Text>
+          {/* Orders from before subscriptions sold products one by one. */}
+          {p.items.some((i) => !i.planId) && (
+            <Text size="xs" c="gray.5">
+              Old product order
+            </Text>
+          )}
+        </div>
+      ),
+    },
+    {
       id: "paymentType",
       header: "Payment Type",
       element: (p: TPurchase) => (

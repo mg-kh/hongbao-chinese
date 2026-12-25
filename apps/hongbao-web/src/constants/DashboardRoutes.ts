@@ -38,16 +38,14 @@ export const PURCHASES_REJECTED = "/dashboard/users/purchases/rejected";
 export const PURCHASE_DETAIL = (purchaseId: string) =>
   `/dashboard/users/purchases/${purchaseId}`;
 export const FEED_BACKS = "/dashboard/users/feedbacks";
-export const ENROLLMENTS = "/dashboard/users/enrollments";
+export const SUBSCRIPTIONS = "/dashboard/users/subscriptions";
 
-// Pricing
+// Promotion
+export const SUBSCRIPTION_PLANS = "/dashboard/promotion/subscription-plans";
 export const GENERATE_PROMO_CODES = "/dashboard/promotion/generate-promo-codes";
 export const PROMOTIONS = "/dashboard/promotion/promotions";
 export const PROMOTION_DETAIL = (promotionId: string) =>
   `/dashboard/promotion/promotions/${promotionId}`;
-export const PRICING_COURSE = "/dashboard/pricing/course";
-export const PRICING_FLASHCARD = "/dashboard/pricing/flash_card";
-export const PRICING_MOCK_TEST = "/dashboard/pricing/mock_test";
 
 // General (ADMIN only)
 export const BANK_ACCOUNTS = "/dashboard/general/bank-accounts";

@@ -77,13 +77,13 @@ const useContainer = () => {
   const listKey = [PROMOTION_KEYS.list, params];
   const refreshAll = () =>
     Promise.all(
-      [PROMOTION_KEYS.list, PROMOTION_KEYS.detail, PROMOTION_KEYS.products].map(
+      [PROMOTION_KEYS.list, PROMOTION_KEYS.detail, PROMOTION_KEYS.plans].map(
         (key) => queryClient.invalidateQueries({ queryKey: [key] }),
       ),
     );
 
   // Flips the switch at once; rolls back if the API refuses (e.g. turning it
-  // on would overlap another promotion holding the same product).
+  // on would overlap another promotion holding the same plan).
   const {
     mutate: setActive,
     variables: toggling,

@@ -1,9 +1,9 @@
 "use client";
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import DetailPurchaseCard from "@/components/DetailPurchaseCard/DetailPurchaseCard";
+import SubscribeCard from "@/components/Subscription/SubscribeCard/SubscribeCard";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
-import MobilePurchaseBar from "@/components/MobilePurchaseBar/MobilePurchaseBar";
+import SubscribeBar from "@/components/Subscription/SubscribeBar/SubscribeBar";
 import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Anchor, Badge, Image, Text } from "@mantine/core";
@@ -27,14 +27,7 @@ import useContainer from "@/app/[locale]/flashcard-detail/[flashcardId]/componen
 
 const PageComponent = () => {
   const t = useTranslations("FlashcardDetail.PageComponent");
-  const {
-    flashcardDetail,
-    isLoading,
-    inCart,
-    includedItems,
-    handleBuyNow,
-    handleToggleCart,
-  } = useContainer();
+  const { flashcardDetail, isLoading, includedItems } = useContainer();
 
   if (isLoading) {
     return (
@@ -58,9 +51,6 @@ const PageComponent = () => {
       </ClientLayout>
     );
   }
-
-  const price = flashcardDetail.price ?? 0;
-  const isFree = !price;
 
   /** What every deck gives the learner, each with a live sample on demo words. */
   const features: {
@@ -142,7 +132,9 @@ const PageComponent = () => {
           </div>
 
           <aside className="lg:sticky! lg:top-24! lg:col-start-2! lg:row-span-2! lg:row-start-1! lg:self-start!">
-            <DetailPurchaseCard
+            <SubscribeCard
+              type="flashcard"
+              contentId={flashcardDetail.id}
               media={
                 flashcardDetail.imageUrl ? (
                   <Image
@@ -153,15 +145,7 @@ const PageComponent = () => {
                   />
                 ) : undefined
               }
-              price={price}
-              perTime={1}
-              isFree={isFree}
-              promotion={flashcardDetail.promotion}
-              lifetime
               includedItems={includedItems}
-              inCart={inCart}
-              onBuyNow={handleBuyNow}
-              onToggleCart={handleToggleCart}
             />
           </aside>
 
@@ -218,14 +202,7 @@ const PageComponent = () => {
           </section>
         </div>
 
-        <MobilePurchaseBar
-          price={price}
-          perTime={1}
-          isFree={isFree}
-          promotion={flashcardDetail.promotion}
-          lifetime
-          onBuyNow={handleBuyNow}
-        />
+        <SubscribeBar type="flashcard" contentId={flashcardDetail.id} />
       </div>
     </ClientLayout>
   );

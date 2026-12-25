@@ -9,6 +9,7 @@ export const BAR_ROW_HEIGHT = 40;
 const MAX_NAME_LENGTH = 26;
 
 const TYPE_LABEL: Record<TRevenueProductType, string> = {
+  PLAN: "Subscription plan",
   COURSE: "Course",
   MOCK_TEST: "Mock Test",
   FLASHCARD: "Flashcard",

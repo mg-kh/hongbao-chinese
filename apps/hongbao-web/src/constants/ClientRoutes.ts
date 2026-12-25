@@ -5,5 +5,5 @@ export const REGISTER = "/auth/register";
 
 // Shop
 export const SHOP = "/shop";
-export const SHOP_CART = "/shop/cart";
+export const PLANS = "/plans";
 export const SHOP_CHECKOUT = "/shop/checkout";

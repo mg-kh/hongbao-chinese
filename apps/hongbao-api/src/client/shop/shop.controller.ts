@@ -16,13 +16,6 @@ export class ShopController {
     return this.shopService.getAllProducts(query);
   }
 
-  /** Live (with an end date) and upcoming promotions, with their products. */
-  @Public()
-  @Get('flash-sales')
-  getFlashSales() {
-    return this.shopService.getFlashSales();
-  }
-
   @Public()
   @Get('product-overview')
   getProductOverview() {

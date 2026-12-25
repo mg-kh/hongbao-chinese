@@ -15,53 +15,44 @@ export const CreatePromoCodeSchema = z.object({
   isActive: z.boolean().default(true),
   startsAt: z.iso.datetime({ offset: true }).nullish(),
   expiresAt: z.iso.datetime({ offset: true }).nullish(),
-  courseIds: z.array(z.string().min(1)).default([]),
-  mockTestIds: z.array(z.string().min(1)).default([]),
-  flashcardIds: z.array(z.string().min(1)).default([]),
+  /** Plans the code is limited to; empty = every plan. */
+  planIds: z.array(z.string().min(1)).default([]),
 });
 export type CreatePromoCodeRequest = z.input<typeof CreatePromoCodeSchema>;
 
-export const UpdatePromoCodeSchema = CreatePromoCodeSchema.partial();
+// `.partial()` still applies defaults, so omitted fields must stay omitted:
+// otherwise switching a code on or off would also clear its plans.
+export const UpdatePromoCodeSchema = z
+  .object({
+    ...CreatePromoCodeSchema.shape,
+    discountType: z.enum(DiscountType),
+    perUserLimit: z.number().int().positive().nullish(),
+    isActive: z.boolean(),
+    planIds: z.array(z.string().min(1)),
+  })
+  .partial();
 export type UpdatePromoCodeRequest = z.input<typeof UpdatePromoCodeSchema>;
 
-export const PromoCodeToCourseSchema = z.object({
-  promoCodeId: z.string().min(1),
-  courseId: z.string().min(1),
+export const UseClientPromoCodeSchema = z.object({
+  code: z
+    .string()
+    .min(1)
+    .transform((v) => v.trim().toUpperCase()),
+  planId: z.string().min(1),
 });
-export type PromoCodeToCourseRequest = z.input<typeof PromoCodeToCourseSchema>;
-
-export const PromoCodeToMockTestSchema = z.object({
-  promoCodeId: z.string().min(1),
-  mockTestId: z.string().min(1),
-});
-export type PromoCodeToMockTestRequest = z.input<
-  typeof PromoCodeToMockTestSchema
->;
-
-export const PromoCodeToFlashcardSchema = z.object({
-  promoCodeId: z.string().min(1),
-  flashcardId: z.string().min(1),
-});
-export type PromoCodeToFlashcardRequest = z.input<
-  typeof PromoCodeToFlashcardSchema
->;
-
-/** Exactly one of courseId / mockTestId / flashcardId identifies the product. */
-export const UseClientPromoCodeSchema = z
-  .object({
-    code: z
-      .string()
-      .min(1)
-      .transform((v) => v.trim().toUpperCase()),
-    courseId: z.string().min(1).optional(),
-    mockTestId: z.string().min(1).optional(),
-    flashcardId: z.string().min(1).optional(),
-  })
-  .refine(
-    (v) =>
-      [v.courseId, v.mockTestId, v.flashcardId].filter(Boolean).length === 1,
-    { message: "Provide exactly one of courseId, mockTestId or flashcardId" },
-  );
 export type UseClientPromoCodeRequest = z.input<
   typeof UseClientPromoCodeSchema
 >;
+
+/** Amount a promo code takes off `price`, in whole MMK, never more than it. */
+export const promoCodeDiscount = (
+  promoCode: { discountType: DiscountType; discountValue: number },
+  price: number,
+): number => {
+  if (price <= 0) return 0;
+  const raw =
+    promoCode.discountType === DiscountType.PERCENTAGE
+      ? (price * promoCode.discountValue) / 100
+      : promoCode.discountValue;
+  return Math.min(Math.round(raw), price);
+};

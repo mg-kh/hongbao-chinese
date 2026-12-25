@@ -1,6 +1,6 @@
 import { TDiscountType } from "@/app/[locale]/(dashboard)/dashboard/promotion/generate-promo-codes/types/promo-code.type";
 import { TPurchaseStatus } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/types/purchases.type";
-import { EnrollmentStatus, Role } from "@repo/shared";
+import { Role } from "@repo/shared";
 
 export type TDashboardUserRes = {
   id: string;
@@ -9,7 +9,8 @@ export type TDashboardUserRes = {
   role: Role;
   imageUrl: string | null;
   createdAt: string;
-  _count: { enrollments: number; purchases: number };
+  subscription: { expiredAt: string } | null;
+  _count: { purchases: number };
 };
 
 /** `GET dashboard/users` - one page of the filtered list. */
@@ -21,17 +22,13 @@ export type TDashboardUserPage = {
   totalPage: number;
 };
 
-type TProductRef = { id: string; title: string } | null;
-
-export type TUserEnrollment = {
+export type TUserSubscription = {
   id: string;
-  status: EnrollmentStatus;
+  /** Order that last extended it; `ADMIN-...` when an admin granted it. */
   orderNo: string;
-  startedAt: string | null;
-  expiredAt: string | null;
-  course: TProductRef;
-  mockTest: TProductRef;
-  flashcard: { id: string; name: string } | null;
+  startedAt: string;
+  expiredAt: string;
+  plan: { id: string; name: string } | null;
 };
 
 export type TUserPurchase = {
@@ -58,9 +55,12 @@ export type TUserPromoCode = {
 };
 
 /** `GET dashboard/users/:id` */
-export type TDashboardUserDetail = Omit<TDashboardUserRes, "_count"> & {
+export type TDashboardUserDetail = Omit<
+  TDashboardUserRes,
+  "_count" | "subscription"
+> & {
   clerkId: string;
-  enrollments: TUserEnrollment[];
+  subscription: TUserSubscription | null;
   purchases: TUserPurchase[];
   promoCodes: TUserPromoCode[];
   /** Times the user has redeemed any promo code. */

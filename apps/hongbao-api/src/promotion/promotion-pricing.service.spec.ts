@@ -30,7 +30,7 @@ describe('promotionPrice', () => {
     expect(promotionPrice(1500, off(2000))).toBe(0);
   });
 
-  it('keeps free products free', () => {
+  it('never prices below 0', () => {
     expect(promotionPrice(0, pct(50))).toBe(0);
   });
 });
@@ -53,7 +53,7 @@ describe('promotionStatus', () => {
 
 describe('PromotionPricingService', () => {
   const row = (
-    productId: string,
+    planId: string,
     promotion: Partial<{
       id: string;
       discountType: PromotionType;
@@ -62,9 +62,7 @@ describe('PromotionPricingService', () => {
       endsAt: Date | null;
     }>,
   ) => ({
-    courseId: productId,
-    mockTestId: null,
-    flashcardId: null,
+    planId,
     promotion: {
       id: 'promo-1',
       name: 'Sale',
@@ -82,7 +80,7 @@ describe('PromotionPricingService', () => {
     return { service: new PromotionPricingService(prisma), findMany };
   };
 
-  it('prices live promotions and skips free or unpromoted products', async () => {
+  it('prices live promotions and skips free or unpromoted plans', async () => {
     const { service } = setup([row('a', {}), row('free', {})]);
     const res = await service.resolveFresh([
       { id: 'a', price: 10000 },
@@ -114,21 +112,19 @@ describe('PromotionPricingService', () => {
     jest.useFakeTimers();
     try {
       const { service, findMany } = setup([row('a', {})]);
-      const products = [{ id: 'a', price: 10000 }];
+      const cached = async (s: PromotionPricingService) =>
+        (await s.cachedResolver())([{ id: 'a', price: 10000 }]);
 
       // Concurrent misses share one query.
-      await Promise.all([
-        service.resolveCached(products),
-        service.resolveCached(products),
-      ]);
+      await Promise.all([cached(service), cached(service)]);
       expect(findMany).toHaveBeenCalledTimes(1);
 
       service.invalidate();
-      await service.resolveCached(products);
+      await cached(service);
       expect(findMany).toHaveBeenCalledTimes(2);
 
       jest.advanceTimersByTime(PROMOTION_CACHE_TTL_MS + 1);
-      await service.resolveCached(products);
+      await cached(service);
       expect(findMany).toHaveBeenCalledTimes(3);
     } finally {
       jest.useRealTimers();

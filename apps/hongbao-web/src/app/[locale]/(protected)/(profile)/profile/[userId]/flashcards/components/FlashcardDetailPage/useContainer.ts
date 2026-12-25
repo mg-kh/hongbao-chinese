@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 const useContainer = () => {
   const { userId, flashcardId } = useParams();
 
-  // the API only returns the deck when the user has an active enrollment.
+  // the API only returns the deck when the user has an active subscription.
   const { flashcard, cards, isLoading, isError } = useMyFlashcardDetail(
     String(flashcardId),
   );

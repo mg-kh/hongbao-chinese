@@ -1,8 +1,9 @@
 import { ROLE_COLOR } from "@/app/[locale]/(dashboard)/dashboard/users/constants/user.constants";
 import { TDashboardUserDetail } from "@/app/[locale]/(dashboard)/dashboard/users/types/user.type";
+import { isSubscriptionActive } from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/utils/subscription";
 import { Avatar, Badge, Button, Paper, Text } from "@mantine/core";
 import {
-  GraduationCapIcon,
+  CrownIcon,
   PlusIcon,
   ReceiptIcon,
   TicketIcon,
@@ -15,12 +16,11 @@ interface Props {
   joinedAt: string;
   joinedAgo: string;
   stats: {
-    activeAccess: number;
     totalSpent: string;
     approvedOrders: number;
     pendingOrders: number;
   };
-  onAssign: () => void;
+  onGrant: () => void;
 }
 
 const Stat = ({
@@ -55,13 +55,13 @@ const Stat = ({
   </div>
 );
 
-/** Who the user is, a few key numbers, and the main "assign access" action. */
+/** Who the user is, a few key numbers, and the main "grant subscription" action. */
 const UserHeader: React.FC<Props> = ({
   user,
   joinedAt,
   joinedAgo,
   stats,
-  onAssign,
+  onGrant,
 }) => (
   <Paper
     withBorder
@@ -95,17 +95,22 @@ const UserHeader: React.FC<Props> = ({
           </Text>
         </div>
       </div>
-      <Button leftSection={<PlusIcon size={14} />} onClick={onAssign}>
-        Assign access
+      <Button leftSection={<PlusIcon size={14} />} onClick={onGrant}>
+        Grant subscription
       </Button>
     </div>
 
     <div className="grid grid-cols-2 divide-gray-100 border-t border-gray-100 md:grid-cols-4 md:divide-x [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(-n+2)]:border-gray-100 md:[&>*:nth-child(-n+2)]:border-b-0">
       <Stat
-        icon={<GraduationCapIcon size={16} />}
-        label="Active access"
-        value={stats.activeAccess}
-        hint={`of ${user.enrollments.length}`}
+        icon={<CrownIcon size={16} />}
+        label="Subscription"
+        value={
+          isSubscriptionActive(user.subscription)
+            ? "Active"
+            : user.subscription
+              ? "Expired"
+              : "None"
+        }
       />
       <Stat
         icon={<WalletIcon size={16} />}
@@ -130,5 +135,5 @@ const UserHeader: React.FC<Props> = ({
   </Paper>
 );
 
-// Memoized: the page re-renders when the assign dialog opens or closes.
+// Memoized: the page re-renders when the grant dialog opens or closes.
 export default memo(UserHeader);

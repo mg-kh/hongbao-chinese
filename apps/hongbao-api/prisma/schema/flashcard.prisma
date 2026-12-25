@@ -1,9 +1,10 @@
-// A flashcard deck: a sellable group of cards (Flashcard 1 -> N Card).
+// A flashcard deck: a group of cards (Flashcard 1 -> N Card).
 model Flashcard {
   id             String               @id @default(uuid())
   name           String
   description    String?
   imageUrl       String?
+  /// Legacy: decks are no longer sold on their own.
   price          Int                  @default(0)
   published      Boolean              @default(false)
   categoryId     String

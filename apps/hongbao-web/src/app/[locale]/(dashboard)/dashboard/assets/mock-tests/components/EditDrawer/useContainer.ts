@@ -19,8 +19,6 @@ const schema = z.object({
     .transform((v) => v.trim()),
   description: z.string().nullish(),
   imageUrl: z.string().nullable(),
-  price: z.number().nonnegative().default(0).nullable().optional(),
-  perTime: z.number().nonnegative().default(1).nullable().optional(),
   published: z.boolean().default(false).optional(),
   categoryId: z.string().min(1),
 });
@@ -35,8 +33,6 @@ const useContainer = () => {
       title: "",
       description: "",
       imageUrl: null,
-      price: 0,
-      perTime: 1,
       published: false,
       categoryId: "",
     },
@@ -99,8 +95,6 @@ const useContainer = () => {
         title: mockTestDetail?.title || "",
         description: mockTestDetail?.description || "",
         imageUrl: mockTestDetail?.imageUrl ?? null,
-        price: mockTestDetail?.price || 0,
-        perTime: mockTestDetail?.perTime || 0,
         published: mockTestDetail?.published || false,
         categoryId: mockTestDetail?.categoryId || "",
       });

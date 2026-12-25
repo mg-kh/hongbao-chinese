@@ -14,40 +14,27 @@ import {
   Tabs,
   Text,
 } from "@mantine/core";
-import {
-  ArrowRightIcon,
-  RowsIcon,
-  ShoppingCartIcon,
-  SquaresFourIcon,
-} from "@phosphor-icons/react";
+import { RowsIcon, BooksIcon, SquaresFourIcon } from "@phosphor-icons/react";
+import { Link } from "@/i18n/navigation";
+import SubscriptionStatusCard from "@/components/Subscription/SubscriptionStatusCard/SubscriptionStatusCard";
 import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
 import CourseCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/CourseCard/CourseCard";
 import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/my-purchases/components/PageComponent/useContainer";
-
-/** Message keys for the copy shown when a type filter turns up nothing. */
-const emptyByType = {
-  all: "empty.all",
-  course: "empty.course",
-  flashcard: "empty.flashcard",
-  "mock-test": "empty.mock_test",
-} as const;
 
 const PageComponent = () => {
   const {
     isLoading,
     isFetching,
-    stats,
+    total,
+    items,
     page,
     setPage,
     totalPages,
-    filteredCourses,
     type,
     setType,
     typeFilters,
-    shopHref,
     layout,
     setLayout,
   } = useContainer();
@@ -69,18 +56,9 @@ const PageComponent = () => {
             { label: t("breadcrumb_my_purchases"), href: "", isActive: false },
           ]}
         />
-        <Button
-          component={Link}
-          href={shopHref}
-          color="hongbao-red"
-          radius="md"
-          size="sm"
-          rightSection={<ArrowRightIcon size={14} />}
-          className="shrink-0!"
-        >
-          {t("buy")}
-        </Button>
       </Group>
+
+      <SubscriptionStatusCard />
 
       {/* product type filter - server-side, also resets paging */}
       <Tabs
@@ -99,11 +77,11 @@ const PageComponent = () => {
       </Tabs>
 
       {/* item count for the selected type + grid / row layout switcher */}
-      {stats.total > 0 && !isLoading && (
+      {total > 0 && !isLoading && (
         <Group justify="space-between" align="center" wrap="nowrap" gap={8}>
           <Text size="sm" c="gray.6">
             {t.rich("showing_count", {
-              count: stats.total,
+              count: total,
               b: (chunks) => (
                 <Text span fw={700} c="gray.9">
                   {chunks}
@@ -145,7 +123,7 @@ const PageComponent = () => {
       {/* list */}
       {isLoading ? (
         <LoaderComponent />
-      ) : isEmpty(filteredCourses) ? (
+      ) : isEmpty(items) ? (
         <Paper
           withBorder
           bdrs={20}
@@ -154,31 +132,19 @@ const PageComponent = () => {
         >
           <Stack align="center" gap={14}>
             <Box className="flex! items-center! justify-center! w-14! h-14! rounded-2xl! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!">
-              <ShoppingCartIcon size={26} />
+              <BooksIcon size={26} />
             </Box>
             <Text ta={"center"} c="gray.7">
-              {t(emptyByType[type])}
+              {t("empty")}
             </Text>
-            {type === "all" ? (
-              <Button
-                component={Link}
-                href={shopHref}
-                color="hongbao-red"
-                rightSection={<ArrowRightIcon size={15} />}
-                className="w-full! sm:w-auto!"
-              >
-                {t("buy")}
-              </Button>
-            ) : (
-              <Button
-                variant="light"
-                color="hongbao-red"
-                size="sm"
-                onClick={() => setType("all")}
-              >
-                {t("show_all")}
-              </Button>
-            )}
+            <Button
+              component={Link}
+              href={type === "all" ? "/shop" : `/shop?type=${type}`}
+              color="hongbao-red"
+              size="sm"
+            >
+              {t("browse_library")}
+            </Button>
           </Stack>
         </Paper>
       ) : (
@@ -188,7 +154,7 @@ const PageComponent = () => {
           verticalSpacing={layout === "list" ? 8 : 12}
           className={`transition-opacity! duration-200! ${isFetching ? "opacity-60!" : ""}`}
         >
-          {filteredCourses.map((c) => (
+          {items.map((c) => (
             <CourseCard key={c?.id} data={c} layout={layout} />
           ))}
         </SimpleGrid>

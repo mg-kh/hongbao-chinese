@@ -6,8 +6,9 @@ import { getShopProducts, productPath } from "@/lib/seo.server";
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
-/** Public, indexable pages without per-item data. Cart, checkout and auth are noindex. */
+/** Public, indexable pages without per-item data. Checkout and auth are noindex. */
 const STATIC_PAGES: { path: string; changeFrequency: ChangeFrequency; priority: number }[] = [
+  { path: "/plans", changeFrequency: "weekly", priority: 0.9 },
   { path: "/shop", changeFrequency: "weekly", priority: 0.9 },
   { path: "/reels", changeFrequency: "daily", priority: 0.7 },
   { path: "/games", changeFrequency: "monthly", priority: 0.7 },

@@ -1,6 +1,4 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import { GiftIcon } from "@phosphor-icons/react";
-import InfoChip from "@/components/InfoChip/InfoChip";
 import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -54,19 +52,6 @@ const FlashcardPage = () => {
                 header: "Category",
                 element: (v) => {
                   return <>{v?.category?.name ?? "-"}</>;
-                },
-              },
-              {
-                id: "price",
-                header: "Price",
-                element: (v) => {
-                  return v?.price ? (
-                    <>{v.price.toLocaleString("en-US")} MMK</>
-                  ) : (
-                    <InfoChip tone="success" icon={GiftIcon}>
-                      Free
-                    </InfoChip>
-                  );
                 },
               },
               {

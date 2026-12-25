@@ -13,10 +13,9 @@ import { CurrentUser } from '@/decorators/current-user.decorator';
 import { Role, type User } from '@prisma/client';
 import { Roles } from '../role/role.decorator';
 import { AssignUserPromoCodesDto } from './dto/assign-user-promo-codes.dto';
-import { AssignUserEnrollmentDto } from './dto/assign-user-enrollment.dto';
-import { FilterEnrollmentDto } from './dto/filter-enrollment.dto';
+import { FilterSubscriptionDto } from './dto/filter-subscription.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
-import { GrantableProductQueryDto } from './dto/grantable-product-query.dto';
+import { GrantSubscriptionDto } from './dto/grant-subscription.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { UserService } from './user.service';
 
@@ -32,16 +31,10 @@ export class UserController {
     return this.userService.findAll(query);
   }
 
-  // Keep above `:id` so "enrollments" isn't read as a user id.
-  @Get('enrollments')
-  findEnrollments(@Query() query: FilterEnrollmentDto) {
-    return this.userService.findEnrollments(query);
-  }
-
-  // Keep above `:id` too.
-  @Get('grantable-products')
-  findGrantableProducts(@Query() query: GrantableProductQueryDto) {
-    return this.userService.findGrantableProducts(query);
+  // Keep above `:id` so "subscriptions" isn't read as a user id.
+  @Get('subscriptions')
+  findSubscriptions(@Query() query: FilterSubscriptionDto) {
+    return this.userService.findSubscriptions(query);
   }
 
   @Get(':id')
@@ -74,19 +67,16 @@ export class UserController {
     return this.userService.removePromoCode(id, promoCodeId);
   }
 
-  @Post(':id/enrollments')
-  assignEnrollment(
+  @Post(':id/subscription')
+  grantSubscription(
     @Param('id') id: string,
-    @Body() data: AssignUserEnrollmentDto,
+    @Body() data: GrantSubscriptionDto,
   ) {
-    return this.userService.assignEnrollment(id, data);
+    return this.userService.grantSubscription(id, data);
   }
 
-  @Delete(':id/enrollments/:enrollmentId')
-  revokeEnrollment(
-    @Param('id') id: string,
-    @Param('enrollmentId') enrollmentId: string,
-  ) {
-    return this.userService.revokeEnrollment(id, enrollmentId);
+  @Delete(':id/subscription')
+  revokeSubscription(@Param('id') id: string) {
+    return this.userService.revokeSubscription(id);
   }
 }

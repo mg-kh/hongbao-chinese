@@ -36,11 +36,6 @@ const PromoCodeCard: React.FC<Props> = ({ promoCode }) => {
   const usable =
     promoCode.status === "AVAILABLE" || promoCode.status === "UPCOMING";
 
-  const products = [
-    ...promoCode.courses.map((c) => c.title),
-    ...promoCode.mockTests.map((m) => m.title),
-    ...promoCode.flashcards.map((f) => f.name),
-  ];
   const usesLeft =
     promoCode.perUserLimit != null
       ? Math.max(promoCode.perUserLimit - promoCode.timesUsed, 0)
@@ -117,7 +112,9 @@ const PromoCodeCard: React.FC<Props> = ({ promoCode }) => {
 
         <Text size="xs" c="gray.6" lineClamp={2}>
           {t("applies_to")}:{" "}
-          {products.length ? products.join(", ") : t("all_products")}
+          {promoCode.plans.length
+            ? promoCode.plans.map((p) => p.name).join(", ")
+            : t("all_plans")}
         </Text>
 
         <Text size="xs" c="gray.5">

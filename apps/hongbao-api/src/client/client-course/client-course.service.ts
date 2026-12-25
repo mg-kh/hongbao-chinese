@@ -1,23 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { map, sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  PromotionPricingService,
-  toProductPromotion,
-} from '../../promotion/promotion-pricing.service';
-import { assertCourseAccess } from '../../utils/course-access';
+import { assertCourseAccess } from '../../utils/content-access';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
-export type { CourseAccessErrorCode } from '../../utils/course-access';
-
 @Injectable()
 export class ClientCourseService {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly pricing: PromotionPricingService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async getAllCourses() {
     return withErrorHandling(async () => {
@@ -33,8 +24,6 @@ export class ClientCourseService {
             'imageUrl',
             'includedAssets',
             'isFree',
-            'price',
-            'perTime',
           ]),
           category: {
             select: { id: true, name: true },
@@ -48,33 +37,21 @@ export class ClientCourseService {
   }
 
   /**
-   * Public pre-purchase preview. Lesson videos come without their `url`
+   * Public preview. Lesson videos come without their `url`
    * (only the intro video is playable) - the learn endpoints serve content.
    */
   async getCourseDetail(id: string) {
     return withErrorHandling(async () => {
-      const [course, priceWithPromotions] = await Promise.all([
-        this.findCourseDetail(id, { withLessonVideoUrls: false }),
-        this.pricing.cachedResolver(),
-      ]);
-      // `selectFromResponse` erases the field types; these two are selected.
-      const { isFree, price } = course as {
-        isFree?: boolean;
-        price?: number | null;
-      };
-      const promotion = priceWithPromotions([
-        { id, price: isFree ? 0 : (price ?? 0) },
-      ]).get(id);
       return successResponse({
-        data: { ...course, promotion: toProductPromotion(promotion) },
+        data: await this.findCourseDetail(id, { withLessonVideoUrls: false }),
       });
     });
   }
 
   /**
-   * Course detail for the learn pages. Paid courses need an APPROVED,
-   * unexpired enrollment; otherwise a 403 with `errors.code` tells the
-   * client why (expired / pending / never enrolled).
+   * Course detail for the learn pages. Courses that aren't free need an
+   * active subscription; otherwise a 403 with `errors.code` tells the client
+   * why (expired / pending / never subscribed).
    */
   async getLearnCourseDetail(id: string, userId: string) {
     return withErrorHandling(async () => {
@@ -116,14 +93,12 @@ export class ClientCourseService {
           'imageUrl',
           'includedAssets',
           'isFree',
-          'price',
-          'perTime',
         ]),
-        // Enrolled-only content: never sent with the public preview.
+        // Subscriber-only content: never sent with the public preview.
         descriptionDetail: withLessonVideoUrls,
         announcement: withLessonVideoUrls,
         showAnnouncement: withLessonVideoUrls,
-        // Downloadable files: enrolled-only, like descriptionDetail.
+        // Downloadable files: subscriber-only, like descriptionDetail.
         resources: withLessonVideoUrls && {
           orderBy: { sortOrder: 'asc' as const },
           select: selectFromResponse(['id', 'title', 'fileUrl', 'fileName']),

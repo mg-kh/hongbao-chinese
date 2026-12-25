@@ -1,8 +1,4 @@
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   gradeAnswer,
   toPlayableQuestion,
@@ -10,35 +6,15 @@ import {
 } from '@repo/shared';
 import { sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  PromotionPricingService,
-  toProductPromotion,
-} from '../../promotion/promotion-pricing.service';
-import {
-  enrollmentUniqueWhere,
-  isEnrollmentActive,
-} from '../../utils/enrollment';
+import { assertSubscribed } from '../../utils/content-access';
 import { asQuestionData } from '../../utils/question-data';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
-/** Sent in `errors.code` of the 403 from learn/mock-test-detail. */
-export type MockTestAccessErrorCode =
-  'ENROLLMENT_EXPIRED' | 'ENROLLMENT_PENDING' | 'NOT_ENROLLED';
-
-const accessDenied = (
-  code: MockTestAccessErrorCode,
-  message: string,
-  expiredAt: Date | null = null,
-) => new ForbiddenException({ message, errors: { code, expiredAt } });
-
 @Injectable()
 export class ClientMockTestService {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly pricing: PromotionPricingService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async getAllMockTests(categoryId?: string) {
     return withErrorHandling(async () => {
@@ -49,14 +25,7 @@ export class ClientMockTestService {
         },
         orderBy: { createdAt: 'desc' },
         select: {
-          ...selectFromResponse([
-            'id',
-            'title',
-            'description',
-            'imageUrl',
-            'price',
-            'perTime',
-          ]),
+          ...selectFromResponse(['id', 'title', 'description', 'imageUrl']),
           category: { select: { id: true, name: true } },
           quizzes: {
             select: {
@@ -74,49 +43,34 @@ export class ClientMockTestService {
   }
 
   /**
-   * Public pre-purchase preview: the test's info and the old question sets
+   * Public preview: the test's info and the old question sets
    * it includes - no question content or answers.
    */
   async getMockTestDetail(id: string) {
     return withErrorHandling(async () => {
-      const [mockTest, priceWithPromotions] = await Promise.all([
-        this.prisma.mockTest.findFirst({
-          where: { id, published: true },
-          select: {
-            ...selectFromResponse([
-              'id',
-              'title',
-              'description',
-              'imageUrl',
-              'price',
-              'perTime',
-            ]),
-            category: { select: { id: true, name: true } },
-            quizzes: {
-              orderBy: { quiz: { createdAt: 'asc' } },
-              select: {
-                quiz: {
-                  select: {
-                    id: true,
-                    title: true,
-                    description: true,
-                    _count: { select: { questions: true } },
-                  },
+      const mockTest = await this.prisma.mockTest.findFirst({
+        where: { id, published: true },
+        select: {
+          ...selectFromResponse(['id', 'title', 'description', 'imageUrl']),
+          category: { select: { id: true, name: true } },
+          quizzes: {
+            orderBy: { quiz: { createdAt: 'asc' } },
+            select: {
+              quiz: {
+                select: {
+                  id: true,
+                  title: true,
+                  description: true,
+                  _count: { select: { questions: true } },
                 },
               },
             },
           },
-        }),
-        this.pricing.cachedResolver(),
-      ]);
+        },
+      });
       if (!mockTest) throw new NotFoundException('Mock test not found');
 
       const { quizzes: links, ...rest } = mockTest;
-      // `selectFromResponse` erases the field types; price is selected.
-      const { price } = mockTest as { price?: number | null };
-      const promotion = priceWithPromotions([{ id, price: price ?? 0 }]).get(
-        id,
-      );
       const data = {
         ...rest,
         quizzes: links.map(({ quiz: { id, title, description } }) => ({
@@ -124,59 +78,23 @@ export class ClientMockTestService {
           title,
           description,
         })),
-        // Shown as the item's test count once it's in the cart.
         questionCount: sumBy(links, ({ quiz }) => quiz._count.questions),
-        promotion: toProductPromotion(promotion),
       };
       return successResponse({ data });
     });
   }
 
   /**
-   * Throws the 403 (with `errors.code`) unless the user has an APPROVED,
-   * unexpired enrollment in the mock test. Returns its expiry.
-   */
-  private async assertActiveEnrollment(mockTestId: string, userId: string) {
-    const enrollment = await this.prisma.enrollment.findUnique({
-      where: enrollmentUniqueWhere(userId, { mockTestId }),
-      select: { status: true, expiredAt: true },
-    });
-    if (!enrollment) {
-      throw accessDenied(
-        'NOT_ENROLLED',
-        'You are not enrolled in this mock test',
-      );
-    }
-    if (enrollment.status === 'PENDING') {
-      throw accessDenied(
-        'ENROLLMENT_PENDING',
-        'Your enrollment is waiting for approval',
-      );
-    }
-    // isEnrollmentActive is a type guard, so read expiredAt before it narrows.
-    const { expiredAt } = enrollment;
-    if (!isEnrollmentActive(enrollment)) {
-      throw accessDenied(
-        'ENROLLMENT_EXPIRED',
-        'Your access to this mock test has expired',
-        expiredAt,
-      );
-    }
-    return { expiredAt };
-  }
-
-  /**
    * Mock test detail for the profile page: the old question sets with their
-   * question counts. Needs an APPROVED, unexpired enrollment; otherwise a 403
-   * with `errors.code` says why (expired / pending / never enrolled).
+   * question counts. Needs an active subscription; otherwise a 403 with
+   * `errors.code` says why (expired / pending / never subscribed).
    */
   async getLearnMockTestDetail(id: string, userId: string) {
     return withErrorHandling(async () => {
-      const { expiredAt } = await this.assertActiveEnrollment(id, userId);
+      const { expiredAt } = await assertSubscribed(this.prisma, userId);
 
-      // Enrolled users keep access even if the test is later unpublished.
-      const mockTest = await this.prisma.mockTest.findUnique({
-        where: { id },
+      const mockTest = await this.prisma.mockTest.findFirst({
+        where: { id, published: true },
         select: {
           ...selectFromResponse(['id', 'title', 'description']),
           category: { select: { id: true, name: true } },
@@ -218,10 +136,10 @@ export class ClientMockTestService {
    */
   async getLearnMockTestQuiz(id: string, quizId: string, userId: string) {
     return withErrorHandling(async () => {
-      await this.assertActiveEnrollment(id, userId);
+      await assertSubscribed(this.prisma, userId);
 
-      const link = await this.prisma.mockTestQuiz.findUnique({
-        where: { mockTestId_quizId: { mockTestId: id, quizId } },
+      const link = await this.prisma.mockTestQuiz.findFirst({
+        where: { mockTestId: id, quizId, mockTest: { published: true } },
         select: {
           mockTest: { select: { id: true, title: true } },
           quiz: {
@@ -289,10 +207,10 @@ export class ClientMockTestService {
     answers: Record<string, string | string[]>,
   ) {
     return withErrorHandling(async () => {
-      await this.assertActiveEnrollment(id, userId);
+      await assertSubscribed(this.prisma, userId);
 
-      const link = await this.prisma.mockTestQuiz.findUnique({
-        where: { mockTestId_quizId: { mockTestId: id, quizId } },
+      const link = await this.prisma.mockTestQuiz.findFirst({
+        where: { mockTestId: id, quizId, mockTest: { published: true } },
         select: {
           quiz: {
             select: {

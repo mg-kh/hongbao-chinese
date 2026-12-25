@@ -1,16 +1,11 @@
-import {
-  ProductType,
-  PromotionStatus,
-  PromotionType,
-  type PromotableProductType,
-} from "@repo/shared";
+import { PromotionStatus, PromotionType } from "@repo/shared";
 import dayjs from "dayjs";
 
 /** Query keys every promotion mutation refreshes. */
 export const PROMOTION_KEYS = {
   list: "promotions",
   detail: "promotion",
-  products: "promotable-products",
+  plans: "promotable-plans",
 } as const;
 
 export const money = (value: number) =>
@@ -19,12 +14,6 @@ export const money = (value: number) =>
 export const PROMOTION_TYPE_LABEL: Record<PromotionType, string> = {
   [PromotionType.PERCENTAGE]: "Percent off",
   [PromotionType.AMOUNT_OFF]: "Amount off",
-};
-
-export const PRODUCT_TYPE_LABEL: Record<PromotableProductType, string> = {
-  [ProductType.COURSE]: "Course",
-  [ProductType.MOCK_TEST]: "Mock test",
-  [ProductType.FLASHCARD]: "Flashcard",
 };
 
 export const STATUS_META: Record<
@@ -58,14 +47,6 @@ export const windowLabel = (p: {
   if (p.endsAt) return `Until ${fmt(p.endsAt)}`;
   return "No end date";
 };
-
-/** "per 3 months", "per month" or "lifetime". */
-export const periodLabel = (perTime: number | null) =>
-  !perTime || perTime <= 0
-    ? "lifetime"
-    : perTime === 1
-      ? "per month"
-      : `per ${perTime} months`;
 
 /** Percent saved, rounded; 0 when nothing is saved. */
 export const percentSaved = (listPrice: number, promoPrice: number) =>

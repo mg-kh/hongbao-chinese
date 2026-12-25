@@ -18,8 +18,8 @@ export type TCategoryBreakdown = {
 export type TTopCourse = {
   id: string;
   title: string;
-  /** Students ever granted access (active or expired). */
-  enrollments: number;
+  /** Users who finished at least one of the course's videos. */
+  learners: number;
 };
 
 /** GET /dashboard/overview */

@@ -34,14 +34,14 @@ const MyPromoCodesPage: React.FC = () => {
         {!isEmpty && (
           <Button
             component={Link}
-            href="/shop"
+            href="/plans"
             color="hongbao-red"
             radius="md"
             size="sm"
             rightSection={<ArrowRightIcon size={14} />}
             className="w-full! shrink-0! sm:w-auto!"
           >
-            {t("use_in_shop")}
+            {t("see_plans")}
           </Button>
         )}
       </div>

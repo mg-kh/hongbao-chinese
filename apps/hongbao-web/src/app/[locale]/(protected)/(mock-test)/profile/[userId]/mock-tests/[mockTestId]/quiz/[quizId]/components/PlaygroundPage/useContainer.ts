@@ -9,7 +9,7 @@ import {
 } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
-import { toAccessError } from "@/hooks/global-data-fetching/useLearnMockTestDetail";
+import { toSubscriptionAccessError } from "@/hooks/global-data-fetching/useMySubscription";
 import { useRouter } from "@/i18n/navigation";
 import {
   answerLabelOf,
@@ -103,13 +103,13 @@ const useContainer = (config: TPlaygroundConfig) => {
     refetchOnWindowFocus: false,
     // 403/404 won't change by retrying.
     retry: (count, err) =>
-      !toAccessError(err) &&
+      !toSubscriptionAccessError(err) &&
       !(isAxiosError(err) && err.response?.status === 404) &&
       count < 2,
   });
 
   const accessError = useMemo(
-    () => (config.accessHref ? toAccessError(error) : null),
+    () => (config.accessHref ? toSubscriptionAccessError(error) : null),
     [config.accessHref, error],
   );
   const isNotFound = isAxiosError(error) && error.response?.status === 404;

@@ -1,5 +1,4 @@
 import { PrismaClient } from '@prisma/client';
-import { seedPrice } from './price';
 import { seedLessons } from './lesson';
 
 export type SeedCourse = {
@@ -7,9 +6,7 @@ export type SeedCourse = {
   description: string;
   /** Name of the category (see seed/category.ts). */
   category: string;
-  price: number;
   /** Access length in months (0 = lifetime). */
-  perTime: number;
 };
 
 export const SEED_COURSES: SeedCourse[] = [
@@ -17,22 +14,16 @@ export const SEED_COURSES: SeedCourse[] = [
     title: 'HSK 1',
     description: 'Beginner Mandarin Chinese course for HSK Level 1.',
     category: 'HSK 1',
-    price: 15000,
-    perTime: 1,
   },
   {
     title: 'HSK 2',
     description: 'Elementary Mandarin Chinese course for HSK Level 2.',
     category: 'HSK 2',
-    price: 30000,
-    perTime: 1,
   },
   {
     title: 'HSK 3',
     description: 'Intermediate Mandarin Chinese course for HSK Level 3.',
     category: 'HSK 3',
-    price: 45000,
-    perTime: 1,
   },
 ];
 
@@ -57,9 +48,7 @@ export async function seedCourses(
     const data = {
       title: seed.title,
       description: seed.description,
-      price: seedPrice(seed.price, `Course "${seed.title}"`),
       isFree: false,
-      perTime: seed.perTime,
       published: true,
       userId,
       categoryId,

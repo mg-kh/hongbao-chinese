@@ -18,7 +18,6 @@ import {
   type CreateClientPurchaseData,
   CreateClientPurchaseSchema,
 } from './dto/create-client-purchase.dto';
-import { FilterClientEnrollmentDto } from './dto/filter-client-enrollment.dto';
 import { FilterClientPurchaseDto } from './dto/filter-client-purchase.dto';
 import { ParseJsonFieldPipe } from './pipes/parse-json-field.pipe';
 
@@ -77,19 +76,6 @@ export class ClientPurchaseController {
     @Query() query: FilterClientPurchaseDto,
   ) {
     return this.clientPurchaseService.getMyPurchases(query, user.id);
-  }
-
-  @Get('my-enrollments')
-  getMyEnrollments(
-    @CurrentUser() user: User,
-    @Query() query: FilterClientEnrollmentDto,
-  ) {
-    return this.clientPurchaseService.getMyEnrollments(query, user.id);
-  }
-
-  @Get('lifetime-locked-products')
-  getLifetimeLockedProducts(@CurrentUser() user: User) {
-    return this.clientPurchaseService.getLifetimeLockedProducts(user.id);
   }
 
   @Get(':id')

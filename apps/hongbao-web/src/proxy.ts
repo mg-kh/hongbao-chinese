@@ -24,6 +24,7 @@ const isPublicRoute = createRouteMatcher([
   "/(en|mm)/mock-test-detail(.*)",
   "/(en|mm)/flashcard-detail(.*)",
   "/(en|mm)/shop(.*)",
+  "/(en|mm)/plans(.*)",
   "/(en|mm)/blogs(.*)",
   "/(en|mm)/reels(.*)",
   "/(en|mm)/games(.*)",

@@ -25,10 +25,13 @@ export type TMyPurchaseItem = {
   courseId: string | null;
   mockTestId: string | null;
   flashcardId: string | null;
+  /** Set on subscription orders; older ones carry a product id. */
+  planId: string | null;
   productName: string;
   /** Line price in the order's currency. */
   price: number;
-  durationDays: number;
+  durationMonths: number | null;
+  durationDays: number | null;
   quantity: number;
   /** Promo code used on this line at checkout, if any. */
   promoCodeCode: string | null;
@@ -38,6 +41,7 @@ export type TMyPurchaseItem = {
   course: { id: string; title: string } | null;
   mockTest: { id: string; title: string } | null;
   flashcard: { id: string; name: string } | null;
+  plan: { id: string; name: string } | null;
 };
 
 export type TMyPurchase = {

@@ -1,11 +1,11 @@
-import useCart from "@/hooks/useCart";
+import usePlanCheckout from "@/app/[locale]/shop/checkout/hooks/usePlanCheckout";
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import usePublicBankAccounts from "@/app/[locale]/shop/checkout/components/CheckoutSteps/hooks/usePublicBankAccounts";
 
 const useContainer = () => {
   const { control, setValue } = useFormContext();
-  const { total } = useCart();
+  const { total } = usePlanCheckout();
   const { accounts, isLoading, isError } = usePublicBankAccounts();
   const bankAccountId = useWatch({ control, name: "bank_account_id" });
 

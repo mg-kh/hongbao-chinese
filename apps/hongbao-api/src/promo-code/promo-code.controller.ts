@@ -11,9 +11,6 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 import { Roles } from '../role/role.decorator';
 import { PromoCodeService } from './promo-code.service';
-import { PromoCodeToCourseDto } from './dto/promo-code-to-course.dto';
-import { PromoCodeToFlashcardDto } from './dto/promo-code-to-flashcard.dto';
-import { PromoCodeToMockTestDto } from './dto/promo-code-to-mock-test.dto';
 import { CreatePromoCodeDto } from './dto/create-promo-code.dto';
 import { UpdatePromoCodeDto } from './dto/update-promo-code.dto';
 
@@ -45,36 +42,6 @@ export class PromoCodeController {
     @Body() updatePromoCodeDto: UpdatePromoCodeDto,
   ) {
     return this.promoCodeService.update(id, updatePromoCodeDto);
-  }
-
-  @Post('promo-code-to-course')
-  addCourse(@Body() data: PromoCodeToCourseDto) {
-    return this.promoCodeService.addCourse(data);
-  }
-
-  @Delete('promo-code-to-course')
-  removeCourse(@Body() data: PromoCodeToCourseDto) {
-    return this.promoCodeService.removeCourse(data);
-  }
-
-  @Post('promo-code-to-mock-test')
-  addMockTest(@Body() data: PromoCodeToMockTestDto) {
-    return this.promoCodeService.addMockTest(data);
-  }
-
-  @Delete('promo-code-to-mock-test')
-  removeMockTest(@Body() data: PromoCodeToMockTestDto) {
-    return this.promoCodeService.removeMockTest(data);
-  }
-
-  @Post('promo-code-to-flashcard')
-  addFlashcard(@Body() data: PromoCodeToFlashcardDto) {
-    return this.promoCodeService.addFlashcard(data);
-  }
-
-  @Delete('promo-code-to-flashcard')
-  removeFlashcard(@Body() data: PromoCodeToFlashcardDto) {
-    return this.promoCodeService.removeFlashcard(data);
   }
 
   @Delete(':id')

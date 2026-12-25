@@ -1,5 +1,5 @@
 // A storefront sale: a percent off, or an amount off, applied to the
-// courses / mock tests / flashcards attached to it while it is live
+// subscription plans attached to it while it is live
 // (isActive and inside its optional startsAt..endsAt window).
 model Promotion {
   id            String          @id @default(uuid())
@@ -21,27 +21,30 @@ model Promotion {
   @@index([createdAt])
 }
 
-// One product in a promotion. Exactly one product FK is set (CHECK constraint
-// in the migration); per-product composite uniques keep a product in a
-// promotion once.
+// One plan in a promotion. Exactly one FK is set (CHECK constraint in the
+// migration); the product FKs are only on rows from before subscriptions.
 model PromotionItem {
-  id          String     @id @default(cuid())
+  id          String            @id @default(cuid())
   promotionId String
   courseId    String?
   mockTestId  String?
   flashcardId String?
-  createdAt   DateTime   @default(now())
-  promotion   Promotion  @relation(fields: [promotionId], references: [id], onDelete: Cascade)
-  course      Course?    @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  mockTest    MockTest?  @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
-  flashcard   Flashcard? @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+  planId      String?
+  createdAt   DateTime          @default(now())
+  promotion   Promotion         @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  course      Course?           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  mockTest    MockTest?         @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+  flashcard   Flashcard?        @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+  plan        SubscriptionPlan? @relation(fields: [planId], references: [id], onDelete: Cascade)
 
   @@unique([promotionId, courseId])
   @@unique([promotionId, mockTestId])
   @@unique([promotionId, flashcardId])
+  @@unique([promotionId, planId])
   @@index([courseId])
   @@index([mockTestId])
   @@index([flashcardId])
+  @@index([planId])
 }
 
 enum PromotionType {

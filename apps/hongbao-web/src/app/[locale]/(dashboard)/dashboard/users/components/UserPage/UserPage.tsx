@@ -3,6 +3,7 @@ import {
   ROLE_OPTIONS,
 } from "@/app/[locale]/(dashboard)/dashboard/users/constants/user.constants";
 import { TDashboardUserRes } from "@/app/[locale]/(dashboard)/dashboard/users/types/user.type";
+import { isSubscriptionActive } from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/utils/subscription";
 import CopyableText from "@/components/CopyableText/CopyableText";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
@@ -132,9 +133,20 @@ const UserPage = () => {
             ),
           },
           {
-            id: "enrollments",
-            header: "Enrollments",
-            element: (v) => <>{v._count.enrollments}</>,
+            id: "subscription",
+            header: "Subscription",
+            element: (v) =>
+              !v.subscription ? (
+                "-"
+              ) : isSubscriptionActive(v.subscription) ? (
+                <Badge color="green" variant="light">
+                  Until {formatBlogDate(v.subscription.expiredAt)}
+                </Badge>
+              ) : (
+                <Badge color="gray" variant="light">
+                  Expired
+                </Badge>
+              ),
           },
           {
             id: "purchases",

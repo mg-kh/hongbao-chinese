@@ -7,7 +7,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RevenueQueryDto } from './dto/revenue-query.dto';
 
 type Range = { gte: Date; lte: Date };
-type ProductType = 'COURSE' | 'MOCK_TEST' | 'FLASHCARD' | 'DELETED';
+type ProductType = 'PLAN' | 'COURSE' | 'MOCK_TEST' | 'FLASHCARD' | 'DELETED';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -164,7 +164,8 @@ export class RevenueService {
   }
 
   private async byProduct(paidAt: Range) {
-    // Items whose product was deleted keep only their snapshot name, so they
+    // Courses, mock tests and flashcards only appear for orders from before
+    // subscriptions. Items whose product was deleted keep only their snapshot name, so they
     // are grouped by that name instead of an id.
     const rows = await this.prisma.$queryRaw<
       {
@@ -177,12 +178,13 @@ export class RevenueService {
       }[]
     >`
       SELECT CASE
+               WHEN i."planId"      IS NOT NULL THEN 'PLAN'
                WHEN i."courseId"    IS NOT NULL THEN 'COURSE'
                WHEN i."mockTestId"  IS NOT NULL THEN 'MOCK_TEST'
                WHEN i."flashcardId" IS NOT NULL THEN 'FLASHCARD'
                ELSE 'DELETED'
              END                                              AS "productType",
-             COALESCE(i."courseId", i."mockTestId", i."flashcardId") AS "productId",
+             COALESCE(i."planId", i."courseId", i."mockTestId", i."flashcardId") AS "productId",
              (ARRAY_AGG(i."productName" ORDER BY p."paidAt" DESC))[1] AS "productName",
              SUM(i."price" * i."quantity")                    AS revenue,
              SUM(i."quantity")                                AS quantity,
@@ -192,7 +194,7 @@ export class RevenueService {
       WHERE p."status" = 'APPROVED'
         AND p."paidAt" BETWEEN ${paidAt.gte} AND ${paidAt.lte}
       GROUP BY 1, 2,
-               CASE WHEN COALESCE(i."courseId", i."mockTestId", i."flashcardId") IS NULL
+               CASE WHEN COALESCE(i."planId", i."courseId", i."mockTestId", i."flashcardId") IS NULL
                     THEN i."productName" END
       ORDER BY revenue DESC
     `;
