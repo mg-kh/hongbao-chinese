@@ -8,7 +8,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/LanguageSwitch/useContainer";
 
 interface Props {
   className?: string;
@@ -42,9 +42,9 @@ const LanguageSwitch: React.FC<Props> = ({ className }) => {
         <UnstyledButton
           aria-label={t("label")}
           disabled={isPending}
-          className={`flex! items-center! gap-1.5! h-10! pl-3! pr-2.5! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red! disabled:opacity-60! ${className ?? ""}`}
+          className={`flex! items-center! gap-1.5! h-9! pl-2.5! pr-2! rounded-full! border! border-gray-200! bg-surface! text-gray-700! transition-colors! duration-200! ease-out! hover:border-hongbao-red-200! hover:bg-hongbao-cream-50! hover:text-hongbao-red-600! dark:hover:text-night-red! disabled:opacity-60! ${className ?? ""}`}
         >
-          <IconWorld size={18} stroke={1.8} />
+          <IconWorld size={16} stroke={1.8} />
           <Text component="span" size="xs" fw={700} className="tracking-wide!">
             {current?.label}
           </Text>

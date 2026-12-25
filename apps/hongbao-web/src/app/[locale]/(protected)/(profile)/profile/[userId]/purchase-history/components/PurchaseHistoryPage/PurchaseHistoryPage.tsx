@@ -12,6 +12,7 @@ import {
   Paper,
   Select,
   Stack,
+  Tabs,
   Text,
 } from "@mantine/core";
 import {
@@ -23,15 +24,14 @@ import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
-import OrderCard from "../OrderCard/OrderCard";
-import useContainer from "./useContainer";
+import OrderCard from "@/app/[locale]/(protected)/(profile)/profile/[userId]/purchase-history/components/OrderCard/OrderCard";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/purchase-history/components/PurchaseHistoryPage/useContainer";
 
 /** Message keys for the copy shown when a status filter turns up nothing. */
 const emptyByFilter = {
   ALL: "empty.all",
   PENDING: "empty.pending",
   APPROVED: "empty.approved",
-  EXPIRED: "empty.expired",
   CANCELLED: "empty.cancelled",
 } as const;
 
@@ -75,7 +75,7 @@ const PurchaseHistoryPage = () => {
         />
         <Button
           component={Link}
-          href="/shop"
+          href="/plans"
           color="hongbao-red"
           radius="md"
           size="sm"
@@ -86,33 +86,28 @@ const PurchaseHistoryPage = () => {
         </Button>
       </Group>
 
-      {/* status filter (scrolls sideways on narrow screens) + date range */}
+      {/* status tabs + date range side by side; wraps on narrow screens */}
       {hasAnyOrders && (
-        <Group justify="space-between" align="center" gap={12} wrap="wrap">
-          <Box className="-mx-1! min-w-0! max-w-full! overflow-x-auto! [&::-webkit-scrollbar]:hidden!">
-            <Group gap={8} wrap="nowrap" className="px-1! w-max!">
-              {filters.map((f) => {
-                const active = filter === f.value;
-                return (
-                  <button
-                    key={f.value}
-                    type="button"
-                    onClick={() => setFilter(f.value)}
-                    aria-pressed={active}
-                    className={`flex! items-center! gap-2! shrink-0! rounded-full! border! px-3.5! py-1.5! text-xs! font-semibold! cursor-pointer! transition-colors! duration-200! ease-out! ${
-                      active
-                        ? "border-hongbao-red-500! bg-hongbao-red-500! text-white!"
-                        : "border-gray-200! bg-surface! text-gray-600! hover:border-hongbao-red-200! hover:text-hongbao-red-600! dark:hover:text-night-red!"
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                );
-              })}
-            </Group>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Tabs
+            value={filter}
+            onChange={(value) => value && setFilter(value as typeof filter)}
+            color="hongbao-red"
+            aria-label={t("status_filter_label")}
+            className="min-w-0! max-w-full!"
+          >
+            <Tabs.List className="flex-nowrap! overflow-x-auto!">
+              {filters.map((f) => (
+                <Tabs.Tab key={f.value} value={f.value} className="shrink-0!">
+                  {f.label}
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+          </Tabs>
+          <Box className="shrink-0!">
+            <DateRangeInput value={dateRange} onChange={setDateRange} />
           </Box>
-          <DateRangeInput value={dateRange} onChange={setDateRange} />
-        </Group>
+        </div>
       )}
 
       {/* item count for the active filter */}
@@ -171,7 +166,7 @@ const PurchaseHistoryPage = () => {
             ) : filter === "ALL" ? (
               <Button
                 component={Link}
-                href="/shop"
+                href="/plans"
                 color="hongbao-red"
                 rightSection={<ArrowRightIcon size={15} />}
                 className="w-full! sm:w-auto!"

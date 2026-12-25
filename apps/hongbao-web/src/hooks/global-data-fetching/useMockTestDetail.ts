@@ -1,5 +1,5 @@
 import { useParams } from "next/navigation";
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TMockTestDetailQuiz = {
   id: string;
@@ -8,16 +8,15 @@ export type TMockTestDetailQuiz = {
 };
 
 /**
- * Public pre-purchase preview from `mock-test-detail/:id` - the test's info
+ * Public preview from `mock-test-detail/:id` - the test's info
  * and the old question sets it includes, never question content or answers.
  */
 export type TMockTestDetail = {
   id: string;
   title: string;
   description: string | null;
-  /** Price for `perTime` months of access. */
-  price: number | null;
-  perTime: number | null;
+  /** Cover image; the page skips the cover when missing. */
+  imageUrl: string | null;
   category: { id: string; name: string } | null;
   /** Old question sets in the test, in creation order. */
   quizzes: TMockTestDetailQuiz[];

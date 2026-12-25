@@ -1,4 +1,4 @@
-import FlashcardDetailPage from "../components/FlashcardDetailPage/FlashcardDetailPage";
+import FlashcardDetailPage from "@/app/[locale]/(protected)/(profile)/profile/[userId]/flashcards/components/FlashcardDetailPage/FlashcardDetailPage";
 
 const FlashcardDetail = () => <FlashcardDetailPage />;
 

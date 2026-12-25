@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/utils/cn";
-import type { NavLink, NavLinkGroup } from "../../../../types/sideBarMenu.type";
+import type { NavLink, NavLinkGroup } from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 interface Props {
   group: NavLinkGroup;

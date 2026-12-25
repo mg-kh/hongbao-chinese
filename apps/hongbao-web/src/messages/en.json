@@ -19,12 +19,24 @@
     "not_now": "Not now"
   },
   "Home": {
+    "Seo": {
+      "title": "Learn Chinese Online – HSK 1–5 Courses | Hong Bao",
+      "description": "Learn Mandarin Chinese online with free HSK 1–5 courses, video lessons, quizzes, timed HSK mock tests, spaced-repetition flashcards and word games.",
+      "og_title": "Learn Chinese Online – From HSK 1 to 5",
+      "og_eyebrow": "Learn Chinese Online",
+      "og_image_alt": "Hong Bao – learn Mandarin Chinese online, from HSK 1 to 5",
+      "keywords": "learn Chinese online, Mandarin course, HSK 1, HSK 2, HSK 3, HSK 4, HSK 5, HSK mock test, Chinese flashcards, spaced repetition, Chinese characters, pinyin, learn Chinese in Myanmar"
+    },
     "HeroSection": {
       "trusted_badge": "Trusted by 248,000+ learners worldwide",
       "headline_1": "Master Chinese.",
       "headline_2": "From HSK 1 to 5.",
       "description": "The world's most complete Mandarin platform — structured HSK curriculum, AI-powered tone coaching, and adaptive lessons that take you from your very first character to full native fluency.",
-      "lessons_button": "Lessons"
+      "lessons_button": "Lessons",
+      "how_it_works_button": "See how it works",
+      "feature_curriculum": "Structured HSK 1–5 curriculum",
+      "feature_strokes": "Interactive stroke-order practice",
+      "feature_srs": "Spaced-repetition flashcards"
     },
     "ToolsPreviewSection": {
       "stroke_styles_tab": "Stroke styles",
@@ -32,31 +44,32 @@
     },
     "StrokeStyle": {
       "input_placeholder": "Type a Chinese character",
-      "replay_aria": "Replay stroke animation",
+      "show_guide": "Show guide",
+      "hide_guide": "Hide guide",
       "update": "Update"
     },
     "DailyLesson": {
-      "title": "TODAY'S LESSON - Giving Directions",
-      "instruction": "Choose the correct answer",
+      "title": "TODAY'S LESSON",
+      "instruction": "Answer one quick question to keep your Chinese sharp.",
+      "check": "Check answer",
       "error_message": "Almost there! Give it another try.",
+      "correct_answer": "Correct answer:",
       "try_again": "Try again",
-      "success_message": "Correct! Great job.",
-      "close": "Close",
-      "option_what_time": "What time is it?",
-      "option_what_eat": "What did you eat?",
-      "option_what_name": "What is your name?",
-      "option_what_this": "What is this?"
+      "success_message": "Correct! Great job. 太棒了!",
+      "next_question": "Next question",
+      "empty": "No lesson today yet - check back soon!"
     },
     "UserGuideVideo": {
       "eyebrow": "See It In Action",
       "title": "Watch How Hong Bao Works",
       "subtitle": "A quick walkthrough of lessons, quizzes, and the tools that help you master Chinese faster.",
-      "video_title": "Product Walkthrough",
-      "video_coming_soon": "Video coming soon"
+      "see_all_videos": "See all how-to videos",
+      "previous_video": "Previous video",
+      "next_video": "Next video",
+      "go_to_video": "Go to video {number}"
     },
     "InstallAppSection": {
       "pwa_badge": "Progressive Web App",
-      "loved_by": "Loved by 248,000+ learners worldwide",
       "benefits": {
         "one_tap": {
           "title": "Opens in one tap",
@@ -81,18 +94,49 @@
       "eyebrow": "Why Learn With Us",
       "title": "We Generously Offer",
       "subtitle": "Everything you need to start learning Chinese — free courses, lessons, videos, quizzes and more.",
-      "free_courses": "Free Courses",
-      "free_lessons": "Free Lessons",
-      "free_videos": "Free Videos",
-      "free_quizzes": "Free Quizzes",
-      "mock_test": "Mock Test",
-      "spaced_repetition": "Spaced Repetition System"
+      "explore": "Explore",
+      "items": {
+        "courses": {
+          "title": "Free Courses",
+          "description": "Structured HSK-aligned courses that take you from your first characters to everyday conversation.",
+          "tag": "Free"
+        },
+        "lessons": {
+          "title": "Free Lessons",
+          "description": "Bite-sized lessons with pinyin, tones and example sentences you can finish in minutes.",
+          "tag": "Free"
+        },
+        "videos": {
+          "title": "Free Videos",
+          "description": "Clear video explanations so you can hear real pronunciation and see every stroke.",
+          "tag": "Free"
+        },
+        "quizzes": {
+          "title": "Free Quizzes",
+          "description": "Quick quizzes after each lesson to check what stuck and fix what didn't.",
+          "tag": "Free"
+        },
+        "mock_test": {
+          "title": "Mock Tests",
+          "description": "Timed, exam-style HSK practice tests that show you exactly where you stand.",
+          "tag": "Exam prep"
+        },
+        "spaced_repetition": {
+          "title": "Spaced Repetition",
+          "description": "Smart flashcard reviews scheduled right before you forget, so words stay for good.",
+          "tag": "Smart review"
+        },
+        "games": {
+          "title": "Free Games",
+          "description": "Fun word games that turn vocabulary practice into play — defend, whack and shoot your way to fluency.",
+          "tag": "Play & learn"
+        }
+      }
     },
     "StudentReview": {
       "eyebrow": "Testimonials",
       "title": "Our Student Feedbacks",
       "subtitle": "Real stories from learners who went from their first character to real confidence with Hong Bao.",
-      "loved_by": "Loved by {count, plural, one {# learner} other {# learners}}",
       "previous_aria": "Previous feedbacks",
       "next_aria": "Next feedbacks",
       "go_to_page_aria": "Go to page {page}",
@@ -101,43 +145,83 @@
     },
     "PlanAndPricing": {
       "title": "Plan & Pricing",
-      "subtitle": "Choose the course that fits your level and goals, and start learning today.",
-      "see_all_courses": "See all courses"
-    },
-    "PricingCard": {
-      "free": "Free",
-      "discount_off": "{discount}% off",
-      "we_provided": "We provided:",
-      "view_detail": "View Detail",
-      "add_to_cart_aria": "Add to cart",
-      "remove_from_cart_aria": "Remove from cart"
+      "subtitle": "One subscription opens every course, mock test and flashcard deck. Pick how long you want to learn.",
+      "see_all_products": "Browse the library"
     },
     "BeginYourJourneyBanner": {
       "badge": "Start today — basic lessons are free",
-      "title": "Your Chinese journey begins right now",
+      "title": "Your <highlight>Chinese journey</highlight> begins right now",
       "description": "Join thousands of learners mastering Mandarin with structured HSK courses, AI-powered tone coaching, and lessons that fit your schedule.",
       "start_with_basics": "Start with basics",
-      "view_all_courses": "View all courses",
-      "no_card_required": "No card required to start — upgrade anytime as you progress.",
-      "loved_by": "Loved by 248,000+ learners worldwide"
+      "view_all_courses": "View all courses"
+    },
+    "Faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions about Hong Bao",
+      "subtitle": "Everything you might want to know before you start learning with us.",
+      "more_title": "Still curious?",
+      "more_body": "See step by step how courses, mock tests and flashcards work on Hong Bao.",
+      "more_link": "See how it works"
     }
   },
   "Footer": {
     "tagline": "Chinese Online Class",
     "description": "The world's most complete Mandarin Chinese learning platform. From your first greeting to HSK 6 mastery.",
+    "trusted_by": "Trusted by 248,000+ learners worldwide",
     "courses": "Courses",
+    "all_courses": "Browse all courses",
+    "explore": "Explore",
+    "home": "Home",
+    "shop": "Library",
+    "blogs": "Blogs",
     "support": "Support",
     "privacy_policy": "Privacy Policy",
+    "how_it_works": "How it works",
+    "contact_us": "Contact us",
+    "follow_us": "Follow us",
+    "email_us": "Email us",
+    "footer_nav": "Footer",
+    "back_to_top": "Back to top",
+    "opens_new_tab": "(opens in a new tab)",
     "copyright": "© {year} Hong Bao. All rights reserved."
   },
   "Unauthorized": {
     "title": "Unauthorized Access",
     "go_home": "Go to home"
   },
+  "FinishingSetup": {
+    "title": "Setting up your account…",
+    "description": "This only takes a moment.",
+    "failed_title": "We couldn't finish setting up your account",
+    "failed_description": "Please try again. If it keeps happening, sign out and sign in again.",
+    "try_again": "Try again",
+    "sign_out": "Sign out"
+  },
+  "NotFound": {
+    "meta_title": "Page not found",
+    "code": "404",
+    "title": "Page not found",
+    "description": "Sorry, we couldn't find the page you're looking for. It may have been moved or no longer exists.",
+    "go_home": "Go to home",
+    "browse_courses": "Browse courses"
+  },
   "Auth": {
     "AuthLayout": {
-      "back_to_home_aria": "Back to home"
+      "tagline": "Chinese Online Class",
+      "back_to_home_aria": "Back to home",
+      "eyebrow": "Learn Chinese with Hong Bao",
+      "headline": "Your HSK journey starts here.",
+      "subtitle": "Pick up where you left off - courses, mock tests and flashcards, all in one place.",
+      "feature_courses": "HSK 1–5 video courses with quizzes",
+      "feature_mock_tests": "Timed mock tests from real past papers",
+      "feature_flashcards": "Spaced-repetition flashcards that stick",
+      "footer": "Learn a little every day"
     }
+  },
+  "HowItWorks": {
+    "title": "How it works",
+    "intro": "Short videos that walk you through using Hong Bao — from signing up and subscribing to learning on the website.",
+    "empty": "Videos are coming soon."
   },
   "PrivacyPolicy": {
     "title": "Privacy Policy",
@@ -147,17 +231,17 @@
     "sections": {
       "information_we_collect": {
         "title": "Information We Collect",
-        "p1": "We collect only what we need to run your account, process your course purchases, and personalize your learning experience.",
+        "p1": "We collect only what we need to run your account, process your subscription payments, and personalize your learning experience.",
         "b1": "Account information — your name, email address, and optional profile photo, managed through our authentication provider, Clerk. We never see or store your password.",
-        "b2": "Purchase verification — the course you select, the KBZ Pay transaction reference number, and the payment screenshot you upload for manual confirmation.",
+        "b2": "Purchase verification — the plan you select, the KBZ Pay transaction reference number, and the payment screenshot you upload for manual confirmation.",
         "b3": "Learning activity — course progress, lesson completion, and quiz results tied to your account.",
-        "b4": "Device-local data — your Flashcards \"learned\" status and Memo Space review schedule are stored only in your browser's local storage. This never leaves your device or reaches our servers.",
+        "b4": "Flashcard review progress — your Again / Hard / Good / Easy ratings and the date each card is next due, saved to your account so your reviews stay the same on every device.",
         "b5": "Technical data — your language preference (English/Myanmar) and general usage logs used for troubleshooting."
       },
       "how_we_use_it": {
         "title": "How We Use Your Information",
         "b1": "Create, secure, and manage your account.",
-        "b2": "Verify and process your course purchases.",
+        "b2": "Verify and process your subscription payments.",
         "b3": "Track your learning progress and personalize your dashboard.",
         "b4": "Send optional push notifications, such as flashcard or review reminders.",
         "b5": "Respond to your support requests.",
@@ -167,7 +251,7 @@
         "title": "Payments & Purchase Verification",
         "p1": "Hong Bao currently uses manual bank-app transfer (KBZ Pay) rather than an embedded card payment processor.",
         "p2": "We never ask for or store your banking password, PIN, or full card number. You transfer payment directly through your own banking app.",
-        "p3": "To confirm your purchase, you submit the last 6 digits of your transaction number and a screenshot as proof of payment. Our team manually reviews this to activate your course.",
+        "p3": "To confirm your purchase, you submit the last 6 digits of your transaction number and a screenshot as proof of payment. Our team manually reviews this to activate your subscription.",
         "p4": "Please double-check your transaction number before submitting — as noted during checkout, we can't be responsible for issues caused by an incorrect number."
       },
       "notifications": {
@@ -181,7 +265,7 @@
         "title": "Cookies & Local Storage",
         "b1": "We use minimal, essential cookies for keeping you signed in (via Clerk) and remembering your language preference.",
         "b2": "We do not use third-party advertising or analytics trackers.",
-        "b3": "Flashcards and Memo Space progress live in your browser's local storage, not on our servers, and clear automatically if you clear your browser data."
+        "b3": "Flashcards and Memo Space progress is saved to your account on our servers, not in your browser."
       },
       "sharing": {
         "title": "Sharing Your Information",
@@ -233,12 +317,13 @@
       "tagline": "Chinese Online Class",
       "primary_nav_aria": "Primary",
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "reading_blogs": "Blogs",
       "privacy_policy": "Privacy Policy",
+      "how_it_works": "How it works",
       "account": "Account",
       "profile": "Profile",
-      "my_courses": "My courses",
+      "my_purchases": "My learning",
       "dashboard": "Dashboard",
       "danger_zone": "Danger zone",
       "sign_out": "Sign out",
@@ -248,20 +333,45 @@
       "welcome_title": "Welcome to Hong Bao",
       "welcome_body": "Sign in to track your progress and pick up where you left off.",
       "trusted_by": "Trusted by 248,000+ learners worldwide",
-      "browse": "Browse"
+      "browse": "Browse",
+      "games": "Games",
+      "reels": "Reels",
+      "plans": "Plans"
     },
-    "CartButton": {
-      "cart": "Cart",
-      "aria_with_count": "Cart, {count, plural, one {# item} other {# items}}"
+    "MemoSpaceButton": {
+      "memo_space": "Memo Space",
+      "aria_with_due": "Memo Space - {count, plural, one {# card} other {# cards}} due"
+    },
+    "GlobalSearch": {
+      "open": "Search",
+      "placeholder": "Search courses, flashcards, mock tests, blogs…",
+      "aria_label": "Search",
+      "close": "Close search",
+      "courses": "Courses",
+      "mock_tests": "Mock tests",
+      "flashcards": "Flashcards",
+      "blogs": "Blogs",
+      "quick_links": "Quick links",
+      "shop": "Browse the library",
+      "reading_blogs": "Read blogs",
+      "games": "Play games",
+      "no_results": "No results for “{query}”",
+      "no_results_hint": "Try another word, pinyin, or an HSK level like “HSK 2”.",
+      "error": "Search is unavailable right now. Please try again.",
+      "hint_navigate": "to navigate",
+      "hint_open": "to open",
+      "hint_close": "to close"
     }
   },
   "MobileNav": {
     "primary_nav_aria": "Primary",
     "items": {
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "blogs": "Blogs",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "games": "Games",
+      "reels": "Reels"
     }
   },
   "Shared": {
@@ -285,19 +395,11 @@
       "title": "Advertisement",
       "placeholder": "Google AdSense will appear here"
     },
-    "PriceText": {
-      "free": "Free",
-      "no_payment_required": "No payment required",
-      "lifetime": "lifetime",
-      "per_months": "/ {count, plural, one {# month} other {# months}}"
-    },
-    "ProductPrice": {
-      "free": "Free",
-      "percent_off": "{discount}% off",
-      "per_month": "/ month",
-      "for_months": "for {count} months"
-    },
     "PurchaseOrderCard": {
+      "copy_order_no": "Copy order no",
+      "order_no_copied": "Copied",
+      "order_no": "Order no",
+      "ordered_at": "Ordered at",
       "txn": "Txn {number}",
       "no_payment_info": "No payment info",
       "type_course": "Course",
@@ -312,8 +414,11 @@
       "hide": "Hide",
       "details": "Details",
       "subtotal": "Subtotal",
-      "discount": "Discount",
-      "coupon": "Coupon {code}"
+      "promoCode": "Promo code {code}",
+      "promotion": "Promotion: {name}",
+      "promotion_discount": "Promotion",
+      "promo_code_discount": "Promo code discount",
+      "type_plan": "Subscription"
     },
     "HanziPractice": {
       "mode_watch": "Watch",
@@ -345,7 +450,11 @@
       "topics_aria": "Filter by topic",
       "subtopics_aria": "Filter by sub-topic",
       "all_subtopics": "All sub-topics",
-      "latest": "Latest articles"
+      "latest": "Latest articles",
+      "saved": "Saved",
+      "saved_count": "Saved ({count})",
+      "saved_empty_title": "No saved articles yet",
+      "saved_empty_body": "Tap the bookmark on any article to save it here for later."
     },
     "FeaturedArticle": {
       "featured": "Featured",
@@ -359,18 +468,23 @@
       "min": "{minutes} min"
     },
     "DetailPage": {
+      "hide_pinyin": "Hide pinyin",
+      "show_pinyin": "Show pinyin",
+      "on_this_page": "On this page",
       "listen": "Listen to this article",
       "not_found_title": "Article not found",
       "not_found_body": "This article may have been moved or removed.",
       "back_to_blogs": "Back to blogs",
       "min_read": "{minutes} min read",
       "keep_reading": "Keep reading",
-      "cta_title": "Ready to put this into practice?",
-      "cta_body": "Structured HSK courses, flashcards, and spaced repetition — all in one place.",
-      "cta_button": "Explore courses",
       "home": "Home",
       "blogs": "Blogs",
       "audio_available": "Audio available"
+    },
+    "Bookmark": {
+      "save": "Save for later",
+      "remove": "Remove from saved",
+      "error": "Couldn't update your saved articles. Please try again."
     }
   },
   "LanguageSwitch": {
@@ -384,34 +498,21 @@
       "mock_tests": "Mock Tests",
       "flashcard": "Flashcard",
       "flashcards": "Flashcards",
-      "all_products": "All products"
-    },
-    "MonthSelect": {
-      "months": "{count, plural, one {# month} other {# months}}"
+      "all_products": "All"
     },
     "ShopPage": {
-      "title": "Shop",
+      "title": "Library",
       "home": "Home",
-      "empty_title": "No products match your filters",
+      "empty_title": "Nothing matches your filters",
       "empty_body": "Try removing a filter or clearing your search.",
       "clear_all_filters": "Clear all filters",
       "filters": "Filters",
       "show_results": "Show {count, plural, one {# result} other {# results}}"
     },
-    "FlashDeals": {
-      "title": "Flash Deals",
-      "ends_in": "Ends in"
-    },
     "ProductCard": {
       "free": "FREE",
-      "sold": "{count} sold",
       "cards": "{count, plural, one {# card} other {# cards}}",
-      "claimed": "{pct}% claimed",
-      "in_cart": "In cart",
-      "add": "Add",
-      "add_to_cart": "Add to cart",
-      "add_aria": "Add {title} to cart",
-      "remove_aria": "Remove {title} from cart"
+      "tests": "{count, plural, one {# test} other {# tests}}"
     },
     "ResultsToolbar": {
       "results": "{count, plural, one {# result} other {# results}}",
@@ -420,101 +521,53 @@
       "clear_all": "Clear all"
     },
     "SortMenu": {
-      "aria": "Sort products, currently {current}",
+      "aria": "Sort the library, currently {current}",
       "sort_by_colon": "Sort by:",
       "sort_by": "Sort by",
       "options": {
         "relevance": "Recommended",
-        "top_sales": "Best selling",
-        "price_low": "Price: low to high",
-        "price_high": "Price: high to low"
+        "newest": "Newest",
+        "rating": "Top rated"
       }
     },
     "Filters": {
       "title": "Filters",
       "clear_all": "Clear all",
-      "search_placeholder": "Search products",
+      "search_placeholder": "Search the library",
       "clear_search": "Clear search",
-      "product_type": "Product type",
+      "product_type": "Type",
       "hsk_level": "HSK level",
       "all_levels": "All levels",
-      "level": "Level",
-      "deals": "Deals",
-      "on_sale": "On sale"
-    }
-  },
-  "Cart": {
-    "Promo": {
-      "enter_code": "Enter a promo code.",
-      "invalid_code": "That code isn't valid."
+      "level": "Level"
     },
-    "MonthStepper": {
-      "fewer": "Fewer months",
-      "more": "More months",
-      "months_short": "{count} mo"
+    "FlashSale": {
+      "days": "{count}d"
     },
-    "CartPage": {
-      "title": "Shopping Cart",
-      "shop": "Shop",
-      "cart": "Cart",
-      "items": "{count, plural, one {# item} other {# items}}",
-      "clear_cart": "Clear cart",
-      "empty_title": "Your cart is empty",
-      "empty_body": "Browse courses, flashcards, and mock tests to get started.",
-      "browse_shop": "Browse the shop",
-      "agree_terms": "I agree to the Terms and Conditions and Privacy Policy",
-      "total_count": "Total ({count})",
-      "checkout": "Checkout"
-    },
-    "CartLine": {
-      "remove_aria": "Remove {title}",
-      "per_month": "/ month",
-      "free_badge": "FREE",
-      "free": "Free",
-      "lifetime_access": "Lifetime access",
-      "remove_promo": "Remove promo code",
-      "promo_code": "Promo code",
-      "apply": "Apply",
-      "use_promo": "Use promo code"
-    },
-    "CartSummary": {
-      "title": "Order summary",
-      "free": "Free",
-      "free_access": "Free access",
-      "lifetime_access": "Lifetime access",
-      "per_month_price": "{price} / mo",
-      "months": "{count, plural, one {# month} other {# months}}",
-      "items_count": "Items ({count})",
-      "discounts": "Discounts",
-      "promo_codes": "Promo codes",
-      "total": "Total",
-      "saving": "You're saving {amount}",
-      "agree_terms": "I agree to the Terms and Conditions and Privacy Policy",
-      "proceed": "Proceed to checkout",
-      "payment_note": "Payment is by bank transfer and reviewed by our team before your purchase is activated."
+    "LoadMore": {
+      "load_more": "Load {count} more"
     }
   },
   "Checkout": {
     "CheckoutPage": {
       "order_received": "Order received",
-      "order_received_body": "Our team will verify your transfer and activate your purchase. You'll get an email once it's ready - this usually takes a few hours.",
-      "keep_shopping": "Keep shopping",
+      "order_received_body": "Our team will verify your transfer and activate your subscription. This usually takes a few hours.",
       "back_home": "Back to home",
-      "back_to_cart": "Back to cart",
       "title": "Checkout",
-      "subtitle": "Three quick steps: your details, payment, and proof of transfer."
+      "plans": "Plans",
+      "see_plans": "See plans",
+      "browse_library": "Browse the library",
+      "pending_title": "Your order is waiting for approval",
+      "pending_body": "We're checking your last payment. You can order again once it's reviewed.",
+      "no_plan_title": "Choose a plan first",
+      "no_plan_body": "This plan isn't available. Pick one to continue."
     },
     "CheckoutSummary": {
-      "order": "Order",
-      "items": "{count, plural, one {# item} other {# items}}",
-      "lifetime": "Lifetime",
-      "months": "{count, plural, one {# month} other {# months}}",
-      "promo_line": "Promo {code} · -{amount}",
-      "free": "Free",
+      "access": "{count, plural, one {# month} other {# months}} of access to everything",
       "discounts": "Discounts",
-      "promo_codes": "Promo codes",
+      "promo_code": "Promo code",
       "total": "Total",
-      "edit_cart": "Edit cart"
+      "renewal_note": "This adds to the time you have left, giving you access until {date}.",
+      "change_plan": "Change plan"
     },
     "CheckoutSteps": {
       "steps": {
@@ -523,23 +576,27 @@
         "confirm": "Confirm"
       },
       "confirm_title": "Submit your order?",
-      "confirm_body": "Double-check your 6-digit transaction number and payment screenshot. We can't activate a purchase from an incorrect reference.",
+      "confirm_body": "Double-check your 6-digit transaction number and payment screenshot. We can't activate a subscription from an incorrect reference.",
       "cancel": "Cancel",
       "confirm_order": "Confirm order",
       "back": "Back",
       "submit_order": "Submit order",
       "continue": "Continue",
-      "order_received": "Order received"
+      "order_received": "Order received",
+      "agree_terms": "I agree to the <link>Terms and Conditions and Privacy Policy</link>"
     },
     "Validation": {
       "name_required": "Please enter your name",
       "email_invalid": "Please enter a valid email",
       "phone_invalid": "Please enter a valid phone number",
-      "transaction_digits": "Enter the last 6 digits"
+      "transaction_digits": "Enter the last 6 digits",
+      "screenshot_required": "Please upload a screenshot of your payment",
+      "screenshot_too_large": "The screenshot must be 5 MB or smaller",
+      "screenshot_invalid_type": "Please upload an image file (PNG or JPG)"
     },
     "ContactDetails": {
       "title": "Your details",
-      "subtitle": "We'll use these to confirm your purchase and send access details.",
+      "subtitle": "We'll use these to confirm your order and contact you about it.",
       "full_name": "Full name",
       "full_name_placeholder": "Your name",
       "email": "Email",
@@ -572,11 +629,20 @@
       "remove_screenshot": "Remove screenshot",
       "tap_upload": "Tap to upload a screenshot",
       "file_hint": "PNG or JPG, up to 5 MB"
+    },
+    "PromoCode": {
+      "placeholder": "Promo code",
+      "apply": "Apply",
+      "remove": "Remove",
+      "remove_failed": "Couldn't remove the code. Please try again.",
+      "enter_code": "Enter a promo code.",
+      "invalid_code": "That code isn't valid."
     }
   },
   "CourseDetail": {
     "PageComponent": {
       "home": "Home",
+      "shop": "Library",
       "video": "Video",
       "quiz": "Quiz",
       "lessons": "{count, plural, one {# Lesson} other {# Lessons}}",
@@ -593,50 +659,76 @@
       "final_assessment": "Final Assessment",
       "preview_this_course": "Preview this course",
       "free": "Free",
-      "percent_off": "{pct}% off",
-      "buy_now": "Buy Now",
-      "add_to_cart": "Add to cart",
-      "in_cart": "In cart",
-      "whats_included": "What's included",
-      "share_course": "Share this course"
+      "share_course": "Share this course",
+      "about_course": "About this course",
+      "expand_all": "Expand all",
+      "collapse_all": "Collapse all"
     }
   },
   "MockTestDetail": {
     "PageComponent": {
       "home": "Home",
-      "shop": "Shop",
+      "shop": "Library",
       "not_found": "This mock test isn't available.",
       "back_to_shop": "Back to mock tests",
       "outline_coming_soon": "Past papers will be added soon.",
-      "buy_now": "Buy Now",
-      "add_to_cart": "Add to cart",
-      "in_cart": "In cart",
       "included_papers": "Old questions",
-      "level": "Level"
+      "level": "Level",
+      "about_test": "About this test",
+      "papers_count": "{count, plural, one {# old question set} other {# old question sets}}",
+      "questions_count": "{count, plural, one {# question} other {# questions}}"
+    }
+  },
+  "FlashcardDetail": {
+    "PageComponent": {
+      "home": "Home",
+      "shop": "Library",
+      "not_found": "This flashcard deck isn't available.",
+      "back_to_shop": "Back to flashcards",
+      "cards_count": "{count, plural, one {# card} other {# cards}}",
+      "included_memo_space": "Memo Space - spaced repetition reviews",
+      "whats_inside": "What's inside",
+      "feature_pinyin_title": "Pinyin & meanings",
+      "feature_pinyin_body": "Every word comes with pinyin and meanings in English and Myanmar.",
+      "feature_examples_title": "Example usage",
+      "feature_examples_body": "See each word in real sentences and common phrases.",
+      "feature_memo_title": "Memo Space",
+      "feature_memo_body": "Rate each card and Memo Space schedules your next review with spaced repetition, so words stick for the long term.",
+      "included_flash_map": "Flash Map - see how words connect",
+      "feature_map_title": "Flash Map",
+      "feature_map_body": "Explore a map of your cards linked by shared characters, and learn new words through the ones you already know.",
+      "included_strokes": "Stroke order guide & writing practice",
+      "feature_strokes_title": "Stroke order guide",
+      "feature_strokes_body": "Watch every character drawn stroke by stroke, with arrows showing the direction and order of each stroke.",
+      "feature_write_title": "Writing practice",
+      "feature_write_body": "Trace each character yourself on the practice grid - wrong strokes are caught and hints appear when you get stuck.",
+      "supported_by_hongbao": "Supported by Hong Bao",
+      "sample_label": "Example",
+      "samples": {
+        "rating_again": "Again",
+        "rating_hard": "Hard",
+        "rating_good": "Good",
+        "rating_easy": "Easy"
+      }
     }
   },
   "Profile": {
     "Nav": {
       "home": "Home",
       "home_page": "Home",
-      "my_courses": "My courses",
-      "my_courses_short": "My courses",
-      "mock_tests": "Mock tests",
+      "my_purchases": "My learning",
+      "my_purchases_short": "Learning",
       "purchase_history": "Purchase history",
-      "flashcards": "Flashcards",
       "memo_space": "Memo Space",
       "settings": "Settings",
       "menu": "Menu",
       "aria_profile": "Profile",
-      "coupons": "My coupons"
+      "promoCodes": "My promo codes",
+      "flash_map": "Flash Map"
     },
     "Overview": {
-      "my_courses": "My courses",
+      "my_purchases": "My learning",
       "view_all": "View all",
-      "enrolled": "Enrolled",
-      "in_progress": "In progress",
-      "pending_approval": "Pending approval",
-      "expired": "Expired",
       "learning_activity": "Learning activity",
       "videos_completed": "Videos completed",
       "videos_caption": "Lessons finished across your courses",
@@ -648,7 +740,10 @@
       "flashcards_caption": "{pct}% of the deck reviewed",
       "due_for_review": "Due for review",
       "due_caption": "Ready to review now",
-      "due_caption_empty": "All caught up!"
+      "due_caption_empty": "All caught up!",
+      "courses": "Courses",
+      "mock_tests": "Mock tests",
+      "flashcards": "Flashcards"
     },
     "AccountLinks": {
       "purchase_history": "Purchase history",
@@ -656,28 +751,20 @@
       "settings": "Settings",
       "settings_caption": "Profile and account preferences",
       "aria_account": "Account",
-      "coupons": "My coupons",
-      "coupons_caption": "Discount codes given to you"
+      "promoCodes": "My promo codes",
+      "promo_codes_caption": "Discount codes given to you"
     },
     "CourseCard": {
-      "renew": "Renew",
+      "subscribe": "Subscribe to open",
       "types": {
         "course": "Course",
         "mock_test": "Mock Test",
         "flashcard": "Flashcard"
       },
       "status": {
-        "approved": "In progress",
-        "pending": "Pending approval",
-        "expired": "Expired",
-        "rejected": "Rejected"
-      },
-      "meta": {
-        "access_until": "Access until {date}",
-        "lifetime": "Lifetime access",
-        "months_access": "{months, plural, one {# month access} other {# months access}}",
-        "pending": "Requested {date} · waiting for admin approval",
-        "rejected": "This purchase was not approved"
+        "open": "Open",
+        "free": "Free",
+        "locked": "Locked"
       }
     },
     "LearningStreak": {
@@ -723,24 +810,18 @@
       "settings": "Settings"
     },
     "Flashcards": {
-      "title": "Flashcards",
       "breadcrumb_profile": "Profile",
       "breadcrumb_flashcards": "Flashcards",
       "breadcrumb_cards": "Cards",
-      "browse": "Browse flashcards",
-      "buy": "Buy flashcards",
+      "browse": "See plans",
       "play_pronunciation": "Play pronunciation",
       "show_pinyin": "Show pinyin",
-      "List": {
-        "empty": "You haven't enrolled in any flashcards yet."
-      },
       "Detail": {
-        "unavailable": "This flashcard isn't available. You may not be enrolled, or your access has expired.",
-        "no_cards": "No cards in this flashcard yet."
-      },
-      "Tile": {
-        "type": "Flashcard",
-        "card_count": "{count, plural, one {# card} other {# cards}}"
+        "unavailable": "This flashcard isn't available. You need an active subscription to open it.",
+        "no_cards": "No cards in this flashcard yet.",
+        "review_due": "{count, plural, one {# card is} other {# cards are}} ready to review.",
+        "review_none": "No cards due right now.",
+        "review_button": "Review in Memo Space"
       },
       "CardBack": {
         "word": "Word",
@@ -749,7 +830,9 @@
         "examples": "Examples",
         "strokes": "Strokes",
         "write": "Write",
-        "no_examples": "No example sentences for this word yet."
+        "no_examples": "No example sentences for this word yet.",
+        "phrases": "Phrases",
+        "no_phrases": "No phrases for this word yet."
       },
       "CardFront": {
         "reveal_answer": "Reveal the answer",
@@ -757,14 +840,6 @@
         "tap_to_reveal": "Tap to reveal"
       },
       "CardDialog": {
-        "rating": {
-          "learning": "Still learning",
-          "known": "Got it"
-        },
-        "rating_badge": {
-          "learning": "Still learning",
-          "known": "Known"
-        },
         "card_position": "Card {position} / {total}",
         "default_deck_name": "Flashcards",
         "close_card": "Close card",
@@ -776,7 +851,12 @@
         "show_answer": "Show answer",
         "next_word": "Next: {word}",
         "last_card": "Last card",
-        "next_card": "Next card"
+        "next_card": "Next card",
+        "status": {
+          "new": "New",
+          "due": "Due",
+          "next": "Review {date}"
+        }
       },
       "WordType": {
         "noun": "noun",
@@ -790,16 +870,14 @@
         "conjunction": "conjunction",
         "particle": "particle",
         "interjection": "interjection"
+      },
+      "CardTile": {
+        "due": "Due for review"
       }
     },
     "MemoSpace": {
-      "back_to_profile": "Back to profile",
       "title": "Memo Space",
-      "description": "Flip each card, then rate how well you knew it. Practicing the HSK 1 starter deck.",
       "reviewed_progress": "{completed} of {total} reviewed",
-      "session_summary": "{again} again · {good} good+",
-      "tap_to_reveal": "Tap to reveal",
-      "press_space": "Press space to flip",
       "ratings": {
         "again": "Again",
         "hard": "Hard",
@@ -808,128 +886,181 @@
       },
       "interval": {
         "now": "now",
-        "under_day": "<1d",
         "days": "{count}d",
         "months": "{count}mo"
       },
       "all_caught_up": "All caught up!",
-      "reviewed_session": "You reviewed {count, plural, one {# card} other {# cards}} this session.",
       "nothing_due": "Nothing is due right now - come back later.",
-      "practice_again": "Practice again"
-    },
-    "MyCourses": {
-      "title": "My courses",
+      "practice_again": "Practice again",
+      "deck_label": "Deck",
+      "all_decks": "All decks",
+      "next_review": "Next review: {when}",
+      "save_error": "Couldn't save your rating. Check your connection and try again.",
+      "empty": "Memo Space is empty. Study cards in Flashcards and rate them Again, Hard, Good or Easy - they will appear here when they are due.",
+      "go_to_flashcards": "Go to Flashcards",
       "breadcrumb_profile": "Profile",
-      "breadcrumb_my_courses": "My courses",
-      "buy": "Buy courses",
-      "showing_count": "Showing <b>{count}</b> {count, plural, one {course} other {courses}}",
-      "empty": {
-        "all": "You haven't purchased any courses yet.",
-        "approved": "No courses in progress right now.",
-        "pending": "No courses waiting for approval.",
-        "expired": "No expired courses — nothing to renew."
-      },
-      "show_all": "Show all courses",
-      "filters": {
+      "start_review": "Start review",
+      "continue_review": "Continue review"
+    },
+    "MyPurchases": {
+      "title": "My learning",
+      "breadcrumb_profile": "Profile",
+      "breadcrumb_my_purchases": "My learning",
+      "showing_count": "Showing <b>{count}</b> {count, plural, one {item} other {items}}",
+      "empty": "You haven't enrolled in anything here yet. Pick something from the library to start.",
+      "types": {
         "all": "All",
-        "approved": "In progress",
-        "pending": "Pending",
-        "expired": "Expired"
-      }
-    },
-    "MockTests": {
-      "title": "My mock tests",
-      "breadcrumb_profile": "Profile",
-      "buy": "Buy mock tests",
-      "empty": "You haven't purchased any mock tests yet."
+        "course": "Courses",
+        "flashcard": "Flashcards",
+        "mock_test": "Mock tests"
+      },
+      "type_filter_label": "Filter by type",
+      "layout": {
+        "label": "Layout",
+        "grid": "Grid view",
+        "list": "List view"
+      },
+      "browse_library": "Browse the library"
     },
     "MockTestDetail": {
       "breadcrumb_profile": "Profile",
       "breadcrumb_mock_tests": "My mock tests",
       "summary": "{sets, plural, one {# question set} other {# question sets}} · {questions, plural, one {# question} other {# questions}}",
       "access_until": "Access until {date}",
-      "lifetime": "Lifetime access",
       "question_sets": "Old question sets",
       "empty": "No question sets in this mock test yet.",
       "question_count": "{count, plural, one {# question} other {# questions}}",
       "access": {
-        "expired_title": "Your access has expired",
+        "expired_title": "Your subscription has expired",
         "pending_title": "Waiting for admin approval",
-        "no_access_title": "You don't have access to this mock test",
-        "expired_description_on": "Your access ended on {date}. Renew to keep practicing.",
-        "expired_description": "Your access has ended. Renew to keep practicing.",
-        "pending_description": "Your purchase is being reviewed. You can start once it's approved.",
-        "no_access_description": "Purchase this mock test to see its question sets.",
+        "no_access_title": "You need a subscription",
+        "expired_description_on": "Your subscription ended on {date}. Renew to keep practicing.",
+        "expired_description": "Your subscription has ended. Renew to keep practicing.",
+        "pending_description": "We're checking your payment. Everything opens once it's approved.",
+        "no_access_description": "One plan opens every course, mock test and flashcard deck.",
         "renew": "Renew",
-        "go_to_shop": "Go to shop",
-        "back": "Back to my mock tests"
+        "back": "Back to my mock tests",
+        "subscribe": "See plans"
       }
     },
     "Settings": {
       "title": "Settings",
-      "coming_soon": "Settings coming soon",
-      "coming_soon_description": "Account preferences and notification controls will live here."
+      "ProfileForm": {
+        "title": "Profile",
+        "name": "Name",
+        "name_placeholder": "Your name",
+        "name_required": "Please enter your name.",
+        "name_too_long": "Name can be at most {max} characters.",
+        "email": "Email",
+        "email_hint": "Your sign-in email can't be changed here.",
+        "bio": "Bio",
+        "bio_placeholder": "Tell us a little about yourself and your Chinese learning goals.",
+        "bio_too_long": "Bio can be at most {max} characters.",
+        "change_photo": "Change photo",
+        "remove_photo": "Remove",
+        "undo_photo": "Undo",
+        "photo_hint": "JPG, PNG, WebP or GIF, {max} MB or smaller.",
+        "image_invalid": "That file couldn't be read as an image.",
+        "image_too_large": "Please choose an image {max} MB or smaller.",
+        "save": "Save changes",
+        "saved": "Profile updated.",
+        "save_failed": "Couldn't save your profile. Please try again.",
+        "upload_photo": "Upload new",
+        "processing_photo": "Preparing photo…",
+        "email_locked": "Locked",
+        "bio_hint": "Shown on your profile.",
+        "unsaved_changes": "You have unsaved changes",
+        "all_saved": "All changes saved",
+        "discard": "Discard"
+      },
+      "PasswordForm": {
+        "title": "Password",
+        "description": "Change the password you use to sign in.",
+        "current": "Current password",
+        "new": "New password",
+        "confirm": "Confirm new password",
+        "current_required": "Please enter your current password.",
+        "new_too_short": "Use at least {min} characters.",
+        "mismatch": "Passwords don't match.",
+        "same_as_current": "New password must be different from the current one.",
+        "sign_out_others": "Sign out of all other devices",
+        "save": "Update password",
+        "saved": "Password updated.",
+        "save_failed": "Couldn't update your password. Please try again.",
+        "strength": "Password strength",
+        "strength_weak": "Weak",
+        "strength_fair": "Fair",
+        "strength_good": "Good",
+        "strength_strong": "Strong",
+        "rule_length": "At least {min} characters",
+        "rule_case": "Upper and lower case letters",
+        "rule_number": "A number",
+        "rule_symbol": "A symbol (e.g. ! @ #)",
+        "rule_met": "done",
+        "no_password": "Your account doesn't use a password, so there's nothing to change here.",
+        "no_password_provider": "You sign in with {providers}, so there's no password to change here. Your sign-in security is managed by {providers}."
+      },
+      "subtitle": "Manage your profile, sign-in and how the app looks.",
+      "group_account": "Account",
+      "group_preferences": "Preferences",
+      "preferences_title": "App preferences",
+      "preferences_description": "Saved on this device."
     },
     "PurchaseHistory": {
+      "status_filter_label": "Order status",
       "title": "Purchase history",
       "breadcrumb_profile": "Profile",
-      "go_to_shop": "Go to shop",
+      "go_to_shop": "See plans",
       "showing_count": "Showing <b>{count}</b> {count, plural, one {order} other {orders}}",
       "date_range_applied": "Date range applied",
       "empty": {
         "all": "You haven't placed any orders yet.",
         "pending": "Nothing is waiting for review.",
-        "approved": "No active purchases right now.",
-        "expired": "Nothing has expired.",
+        "approved": "No approved orders yet.",
         "cancelled": "No declined orders.",
         "date_range": "No orders in this date range."
       },
       "clear_date_range": "Clear date range",
-      "browse_shop": "Browse the shop",
+      "browse_shop": "See plans",
       "show_all": "Show all orders",
       "per_page": "Per page",
       "orders_per_page": "Orders per page",
       "filter_all": "All",
       "status": {
         "pending": "Under review",
-        "approved": "Active",
-        "cancelled": "Declined",
-        "expired": "Expired"
+        "approved": "Approved",
+        "cancelled": "Declined"
       },
       "OrderCard": {
-        "buy_again": "Buy again",
         "start_learning": "Start learning",
-        "renew_access": "Renew access",
-        "try_again": "Try again"
+        "try_again": "Try again",
+        "renew": "Renew",
+        "browse_library": "Browse the library"
       },
       "Timeline": {
         "order_placed": "Order placed",
         "verifying": "Verifying your transfer",
-        "verifying_detail": "Usually confirmed within a few hours",
+        "verifying_detail": "Please wait. Usually confirmed within a few hours.",
         "access_activated": "Access activated",
         "access_activated_detail": "After your payment is confirmed",
         "payment_reviewed": "Payment reviewed",
         "order_declined": "Order declined",
         "see_reason": "See the reason above",
         "not_verified": "The transfer couldn't be verified",
-        "payment_confirmed": "Payment confirmed",
-        "access_ended": "Access ended",
-        "access_active": "Access active"
+        "payment_confirmed": "Payment confirmed"
       }
     },
-    "Coupons": {
-      "title": "My coupons",
+    "PromoCodes": {
+      "title": "My promo codes",
       "breadcrumb_profile": "Profile",
-      "use_in_shop": "Use in shop",
-      "empty": "You don't have any coupons yet. Coupons given to you will show up here.",
+      "empty": "You don't have any promo codes yet. Promo codes given to you will show up here.",
       "usable_title": "Ready to use",
       "past_title": "Used & expired",
-      "no_usable": "No coupons available to use right now.",
+      "no_usable": "No promo codes available to use right now.",
       "off": "off",
       "copy": "Copy code",
       "copied": "Copied",
       "applies_to": "Applies to",
-      "all_products": "All products",
       "valid_until": "Valid until {date}",
       "starts_on": "Starts {date}",
       "no_expiry": "No expiry",
@@ -941,7 +1072,45 @@
         "EXPIRED": "Expired",
         "INACTIVE": "Inactive",
         "SOLD_OUT": "Sold out"
-      }
+      },
+      "see_plans": "See plans",
+      "all_plans": "All plans"
+    },
+    "FlashMap": {
+      "title": "Flash Map",
+      "breadcrumb_profile": "Profile",
+      "deck_label": "Flashcard",
+      "all_decks": "All flashcards",
+      "card_count": "{count, plural, one {# card} other {# cards}}",
+      "empty": "Subscribe to see how your flashcard words connect.",
+      "no_cards": "This flashcard has no cards yet.",
+      "browse": "See plans",
+      "Detail": {
+        "breadcrumb_card": "Card",
+        "unavailable": "This card isn't in your flashcards.",
+        "back": "Back to Flash Map",
+        "connections": "{count, plural, =0 {No connected cards} one {# connected card} other {# connected cards}}",
+        "no_connections": "None of your other cards share a character or pinyin with this word yet.",
+        "filter_all": "All",
+        "filter_chinese": "Chinese",
+        "filter_pinyin": "Pinyin",
+        "no_filtered_connections": "No cards connect this way.",
+        "hint": "Tap a card to see its own connections.",
+        "map_label": "Connections of {word}",
+        "shares_char": "Shares {char}",
+        "more": "+{count} more",
+        "shares_pinyin": "Sounds like {syllable}",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out",
+        "zoom_reset": "Reset zoom",
+        "show_meaning": "Show the meaning of {word}",
+        "open_map_of": "See the connections of {word}",
+        "open_map": "See its connections",
+        "rated": "{word} saved to Memo Space - back in {when}",
+        "rated_now": "{word} saved to Memo Space - due again now"
+      },
+      "empty_enrolled": "Enroll in a flashcard deck to see how its words connect.",
+      "browse_library": "Browse the library"
     }
   },
   "Learn": {
@@ -959,19 +1128,24 @@
     },
     "CoursePage": {
       "lesson_count": "{count, plural, one {# Lesson} other {# Lessons}}",
-      "video_count": "{count, plural, one {# Video} other {# Videos}}"
+      "video_count": "{count, plural, one {# Video} other {# Videos}}",
+      "announcement": "Announcement",
+      "overview_tab": "Overview",
+      "resources_tab": "Resources",
+      "resources_empty": "No resources for this course yet.",
+      "open_resource": "Open"
     },
     "AccessGate": {
-      "expired_title": "Your access has expired",
+      "expired_title": "Your subscription has expired",
       "pending_title": "Waiting for admin approval",
-      "no_access_title": "You don't have access to this course",
-      "expired_description_on": "Your access ended on {date}. Renew to keep learning - your progress is saved.",
-      "expired_description": "Your access has ended. Renew to keep learning - your progress is saved.",
-      "pending_description": "Your purchase is being reviewed. You can start learning once it's approved.",
-      "no_access_description": "Purchase this course to start learning.",
+      "no_access_title": "You need a subscription",
+      "expired_description_on": "Your subscription ended on {date}. Renew to keep learning - your progress is saved.",
+      "expired_description": "Your subscription has ended. Renew to keep learning - your progress is saved.",
+      "pending_description": "We're checking your payment. Everything opens once it's approved.",
+      "no_access_description": "One plan opens every course, mock test and flashcard deck.",
       "renew": "Renew",
-      "go_to_shop": "Go to shop",
-      "back_to_my_courses": "Back to my courses"
+      "back_to_my_courses": "Back to my courses",
+      "subscribe": "See plans"
     },
     "Navigator": {
       "course": "Course",
@@ -981,7 +1155,8 @@
       "final_assessment": "Final Assessment",
       "open_course_content": "Open course content",
       "course_content": "Course content",
-      "show_course_menu": "Show course menu"
+      "show_course_menu": "Show course menu",
+      "hide_course_menu": "Hide course menu"
     },
     "Video": {
       "not_found_title": "Video not found",
@@ -1138,11 +1313,338 @@
       "review": "Review your answers",
       "filter_all": "All",
       "filter_missed": "Missed",
-      "nothing_missed": "Nothing missed - every answer was correct.",
+      "filter_wrong": "Wrong",
+      "nothing_missed": "Nothing missed - every question was answered.",
+      "nothing_wrong": "No wrong answers.",
       "question_number": "Question {number}",
       "your_answer": "Your answer",
       "not_answered": "Not answered",
       "correct_answer": "Correct answer"
+    },
+    "FinalAssessment": {
+      "eyebrow": "Final assessment",
+      "back_to_course": "Back to course",
+      "not_found_title": "Assessment not found",
+      "not_found_description": "It may have been removed from this course.",
+      "error_title": "Couldn't load this assessment"
+    }
+  },
+  "Games": {
+    "Breadcrumb": {
+      "home": "Home",
+      "games": "Games"
+    },
+    "Hub": {
+      "eyebrow": "Learn by playing",
+      "title": "Games",
+      "subtitle": "Quick arcade games that drill your Chinese vocabulary. Pick an HSK level and start playing - no sign-in needed.",
+      "badge_new": "New",
+      "word_defense_title": "HongBao Word Defense",
+      "word_defense_body": "Red envelopes are falling with Chinese words on them. Pick the right meaning before they hit the wall!",
+      "word_defense_meta": "Arcade · Vocabulary · 2-5 min",
+      "play": "Play",
+      "coming_soon_title": "More games coming soon",
+      "word_mole_title": "HongBao Word Mole",
+      "word_mole_body": "Cheeky moles pop up holding Chinese words. Read the meaning and whack the right one before it ducks!",
+      "word_mole_meta": "Arcade · Vocabulary · 1-2 min",
+      "word_shooter_title": "HongBao Word Shooter",
+      "word_shooter_body": "Cute birds fly across the sky carrying Chinese words. Aim your lucky cannon and shoot the one that matches the meaning!",
+      "word_shooter_meta": "Arcade · Vocabulary · 1-2 min"
+    },
+    "WordDefense": {
+      "eyebrow": "Arcade vocabulary game",
+      "title": "HongBao Word Defense",
+      "intro": "Chinese words fall from the sky in red envelopes. Pick the right meaning to burst each one before it reaches the city wall.",
+      "rule_answer": "Choose the correct meaning out of 5 to destroy the falling word.",
+      "rule_lives": "A word that reaches the bottom costs a life. You have {lives}.",
+      "rule_combo": "Answer quickly and in a row for combo bonuses.",
+      "level_label": "HSK level",
+      "level_hint": "Words are picked at random from that level's flashcards.",
+      "level_none": "No words available yet. Please check back soon.",
+      "level_placeholder": "Choose a level",
+      "word_count": "{count, plural, one {# word} other {# words}}",
+      "start": "Start game",
+      "keyboard_hint": "Tip: on a keyboard, press 1-5 to answer and P to pause. Faster speeds earn more points.",
+      "canvas_label": "Play field with the falling word",
+      "score": "Score",
+      "combo": "Combo",
+      "lives": "Lives",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused",
+      "quit": "Quit game",
+      "mute": "Mute sound",
+      "unmute": "Turn sound on",
+      "choices_label": "Meanings",
+      "feedback_empty": "Pick the meaning of the falling word.",
+      "feedback_correct": "Correct",
+      "feedback_missed": "Missed - the answer was",
+      "game_over": "Game over",
+      "final_score": "Final score",
+      "stat_correct": "Correct",
+      "stat_accuracy": "Accuracy",
+      "stat_best_combo": "Best combo",
+      "rank_rookie": "Lantern Rookie",
+      "rank_apprentice": "Envelope Apprentice",
+      "rank_guardian": "Wall Guardian",
+      "rank_champion": "Golden Champion",
+      "rank_legend": "Dragon Legend",
+      "play_again": "Play again",
+      "download": "Save card",
+      "change_level": "Change level",
+      "review_title": "Words to review",
+      "review_subtitle": "These reached the wall. Have another look before your next round.",
+      "card_footer": "Learn Chinese with Hong Bao",
+      "card_failed": "Couldn't create the score card. Please try again.",
+      "speed_label": "Speed",
+      "speed_points": "Points ×{multiplier}",
+      "speed_slow": "Slow",
+      "speed_normal": "Normal",
+      "speed_fast": "Fast",
+      "speed_extreme": "Extreme",
+      "time_label": "Game time",
+      "time_endless": "Endless",
+      "time_minutes": "{count} min",
+      "time_hint_endless": "Play until your lives run out",
+      "time_hint_timed": "Score as much as you can in time",
+      "time_left": "Time left",
+      "times_up": "Time's up",
+      "stat_missed": "Missed",
+      "cooldown_label": "Wrong - wait"
+    },
+    "WordMole": {
+      "eyebrow": "Whack-a-word arcade",
+      "title": "HongBao Word Mole",
+      "intro": "Moles pop out of their holes holding Chinese words. Read the meaning at the top and whack the mole with the matching word - fast!",
+      "rule_whack": "Whack the mole with the right Chinese word for +{points} points.",
+      "rule_wrong": "A wrong mole costs {points} points and breaks your combo.",
+      "rule_speed": "Every few right answers the moles get faster and more of them pop up.",
+      "time_label": "Game time",
+      "time_seconds": "{count}s",
+      "show_pinyin": "Show pinyin",
+      "show_pinyin_hint": "Turn off for a harder, characters-only game.",
+      "level_label": "HSK level",
+      "level_hint": "Words are picked at random from that level's flashcards.",
+      "level_none": "No words available yet. Please check back soon.",
+      "level_placeholder": "Choose a level",
+      "word_count": "{count, plural, one {# word} other {# words}}",
+      "start": "Start game",
+      "keyboard_hint": "Tip: on a keyboard, the number pad (7-9 / 4-6 / 1-3) whacks the holes. P pauses, M mutes.",
+      "canvas_label": "Mole field: click the mole holding the matching Chinese word",
+      "question_label": "Whack the word for",
+      "get_ready": "Get ready...",
+      "score": "Score",
+      "level": "Level",
+      "combo": "Combo",
+      "time_left": "Time left",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused",
+      "restart": "Restart",
+      "quit": "Quit game",
+      "mute": "Mute sound",
+      "unmute": "Turn sound on",
+      "banner_combo": "Combo ×{combo}!",
+      "banner_level": "Level {level} · Faster!",
+      "times_up": "Time's up!",
+      "final_score": "Final score",
+      "stat_correct": "Correct",
+      "stat_accuracy": "Accuracy",
+      "stat_best_combo": "Best combo",
+      "stat_level": "Level reached",
+      "rank_rookie": "Garden Rookie",
+      "rank_digger": "Busy Digger",
+      "rank_hunter": "Mole Hunter",
+      "rank_master": "Mallet Master",
+      "rank_legend": "Golden Hammer Legend",
+      "play_again": "Play again",
+      "change_level": "Change level",
+      "review_title": "Words to review",
+      "review_subtitle": "You whacked the wrong mole or let these get away. Have another look before your next round.",
+      "download": "Save card",
+      "card_footer": "Learn Chinese with Hong Bao",
+      "card_failed": "Couldn't create the score card. Please try again."
+    },
+    "WordShooter": {
+      "eyebrow": "Sky shooter arcade",
+      "title": "HongBao Word Shooter",
+      "intro": "Cartoon birds fly across the sky, each carrying a Chinese word. Read the meaning at the top, aim your lucky cannon and shoot the bird with the matching word!",
+      "rule_shoot": "Shoot the bird with the right Chinese word for +{points} points and build your combo.",
+      "rule_wrong": "Shooting a wrong bird costs a life - you have {lives}.",
+      "rule_speed": "Every few right answers the birds fly faster, in bigger flocks and wilder paths.",
+      "time_label": "Game time",
+      "time_seconds": "{count}s",
+      "show_pinyin": "Show pinyin",
+      "show_pinyin_hint": "Turn off for a harder, characters-only game.",
+      "level_label": "HSK level",
+      "level_hint": "Words are picked at random from that level's flashcards.",
+      "level_none": "No words available yet. Please check back soon.",
+      "level_placeholder": "Choose a level",
+      "word_count": "{count, plural, one {# word} other {# words}}",
+      "start": "Start game",
+      "controls_hint": "Tip: aim with the mouse and click to shoot, or tap a bird on a phone. P pauses, M mutes.",
+      "canvas_label": "Sky: shoot the bird carrying the matching Chinese word",
+      "question_label": "Shoot the word for",
+      "get_ready": "Get ready...",
+      "score": "Score",
+      "level": "Level",
+      "lives": "Lives",
+      "lives_left": "{count, plural, one {# life left} other {# lives left}}",
+      "combo": "Combo",
+      "time_left": "Time left",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused",
+      "restart": "Restart",
+      "quit": "Quit game",
+      "mute": "Mute sound",
+      "unmute": "Turn sound on",
+      "banner_combo": "Combo ×{combo}!",
+      "banner_level": "Level {level} · Faster!",
+      "times_up": "Time's up!",
+      "out_of_lives": "Out of lives!",
+      "final_score": "Final score",
+      "stat_correct": "Correct",
+      "stat_accuracy": "Accuracy",
+      "stat_best_combo": "Best combo",
+      "stat_level": "Level reached",
+      "rank_rookie": "Rookie Archer",
+      "rank_spotter": "Bird Spotter",
+      "rank_marksman": "Marksman",
+      "rank_sharpshooter": "Sharpshooter",
+      "rank_legend": "Golden Cannon Legend",
+      "play_again": "Play again",
+      "change_level": "Change level",
+      "review_title": "Words to review",
+      "review_subtitle": "You shot the wrong bird or let these fly away. Have another look before your next round.",
+      "download": "Save card",
+      "card_footer": "Learn Chinese with Hong Bao",
+      "card_failed": "Couldn't create the score card. Please try again."
+    }
+  },
+  "Seo": {
+    "shop_title": "Chinese Courses, HSK Mock Tests & Flashcards",
+    "shop_description": "Browse Hong Bao's HSK 1–5 Chinese courses, timed HSK mock tests and flashcard decks. One subscription opens them all.",
+    "course_fallback_title": "Chinese Course",
+    "course_fallback_description": "An HSK Chinese course on Hong Bao with video lessons, quizzes and a final assessment.",
+    "mock_test_fallback_title": "HSK Mock Test",
+    "mock_test_description": "{title} – a timed HSK mock test built from real past papers. Practise under exam conditions on Hong Bao.",
+    "flashcard_fallback_title": "Chinese Flashcards",
+    "flashcard_description": "{name}: {count, plural, one {# Chinese flashcard} other {# Chinese flashcards}} with pinyin, meanings and example usage, plus spaced-repetition reviews on Hong Bao.",
+    "sign_in_title": "Sign in",
+    "sign_up_title": "Create your account",
+    "plans_title": "Subscription Plans",
+    "plans_description": "Subscribe to Hong Bao and open every HSK course, mock test and flashcard deck with one plan."
+  },
+  "Reels": {
+    "meta_title": "Chinese Reels – Learn Mandarin in short videos",
+    "meta_description": "Swipe through bite-sized Chinese lessons: everyday phrases, culture and HSK vocabulary in short vertical videos.",
+    "for_you": "All",
+    "categories_aria": "Reel categories",
+    "home": "Home",
+    "back_to_feed": "All reels",
+    "back_to_top": "Back to top",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "tap_to_unmute": "Tap to unmute",
+    "mute": "Mute",
+    "unmute": "Sound",
+    "episodes": "Episodes",
+    "share": "Share",
+    "watch_series": "Watch the series",
+    "season": "Season {number}",
+    "episode": "Episode {number}",
+    "now_playing": "Now playing",
+    "views": "{count, plural, one {{formatted} view} other {{formatted} views}}",
+    "link_copied": "Link copied",
+    "previous": "Previous video",
+    "next": "Next video",
+    "error": "Couldn't load reels.",
+    "retry": "Try again",
+    "empty_title": "No reels yet",
+    "empty_body": "New short videos are on the way. Check back soon.",
+    "caught_up_title": "You're all caught up",
+    "caught_up_body": "You've watched every reel here. New ones are added regularly.",
+    "series_end_title": "End of the series",
+    "series_end_body": "You've finished every episode. Find something new in the feed.",
+    "video_error": "This video can't play here.",
+    "watch_on_youtube": "Watch on YouTube",
+    "eyebrow": "Hong Bao Reels",
+    "page_title": "Chinese in a minute",
+    "page_subtitle": "Bite-sized videos on everyday phrases, culture and HSK words. Swipe, listen, repeat.",
+    "episodes_count": "{count, plural, one {# episode} other {# episodes}}",
+    "seasons_count": "{count, plural, one {# season} other {# seasons}}",
+    "play_from_start": "Play",
+    "featured": "Featured",
+    "watch_now": "Watch now",
+    "start_watching": "Start watching",
+    "trending": "Trending now",
+    "all_series": "All series",
+    "series_count": "{count, plural, one {# series} other {# series}}",
+    "reels": "Reels",
+    "search_categories": "Search categories",
+    "no_categories_found": "No categories found",
+    "filter_by_category": "Filter by category"
+  },
+  "Subscription": {
+    "PlanGrid": {
+      "empty": "Subscription plans will be available soon.",
+      "load_error": "Couldn't load the plans. Please refresh the page."
+    },
+    "PlanCard": {
+      "most_popular": "Most popular",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "per_month": "About {price} MMK a month",
+      "subscribe": "Subscribe",
+      "renew": "Renew",
+      "awaiting_approval": "Awaiting approval"
+    },
+    "SubscribeCard": {
+      "title": "Included in every plan",
+      "body": "One subscription opens all courses, mock tests and flashcards.",
+      "free_title": "Free course",
+      "free_body": "No subscription needed. Sign in and start learning.",
+      "whats_included": "What's included"
+    },
+    "Action": {
+      "start": "Start learning",
+      "sign_in": "Sign in to start",
+      "awaiting_approval": "Awaiting approval",
+      "subscribe": "See plans",
+      "enroll": "Enroll",
+      "enrolled": "Added to My learning",
+      "enroll_error": "Couldn't enroll. Please try again."
+    },
+    "StatusCard": {
+      "current_plan": "Your plan",
+      "active": "Active",
+      "ending_soon": "Ending soon",
+      "full_access": "Full access",
+      "days_left": "{count, plural, one {# day left} other {# days left}}",
+      "started": "Started",
+      "ends": "Ends",
+      "renew": "Renew",
+      "see_plans": "See plans",
+      "view_order": "View order",
+      "renewal_pending": "Your renewal ({plan}, order {orderNo}) is waiting for approval.",
+      "plan": "Plan",
+      "order_no": "Order number",
+      "ordered_on": "Ordered on",
+      "expired": "Expired",
+      "ended_ago": "{count, plural, =0 {Ended today} one {Ended # day ago} other {Ended # days ago}}",
+      "ended": "Ended",
+      "progress_saved": "Your progress is saved. Renew to pick up where you left off.",
+      "notice": {
+        "NONE": {
+          "title": "You don't have a plan yet",
+          "body": "Subscribe to open all courses, mock tests and flashcards."
+        },
+        "PENDING": {
+          "title": "Your order is waiting for approval",
+          "body": "Everything opens as soon as your payment is approved."
+        }
+      }
     }
   }
 }

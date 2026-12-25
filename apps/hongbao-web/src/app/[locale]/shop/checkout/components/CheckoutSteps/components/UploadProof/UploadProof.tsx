@@ -12,13 +12,21 @@ import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
 import { CaretDownIcon, UploadSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
-import { TCheckoutErrorKey } from "../../schema/checkout.schema";
-import useContainer from "./useContainer";
+import type { TCheckoutErrorKey } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/schema/checkout.schema";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/UploadProof/useContainer";
 
 const UploadProof = () => {
   const t = useTranslations("Checkout.UploadProof");
   const tv = useTranslations("Checkout.Validation");
-  const { form, preview, handleDrop, clearPreview } = useContainer();
+  const {
+    form,
+    preview,
+    handleDrop,
+    handleReject,
+    clearPreview,
+    rejectReason,
+    fieldError,
+  } = useContainer();
   const errorText = (message?: string) =>
     message ? tv(message as TCheckoutErrorKey) : undefined;
 
@@ -73,7 +81,10 @@ const UploadProof = () => {
       {/* screenshot */}
       <Stack gap={8}>
         <Text fw={500} size="sm">
-          {t("screenshot")}
+          {t("screenshot")}{" "}
+          <Text span c="red">
+            *
+          </Text>
         </Text>
 
         {preview ? (
@@ -105,7 +116,7 @@ const UploadProof = () => {
         ) : (
           <Dropzone
             onDrop={handleDrop}
-            onReject={() => {}}
+            onReject={handleReject}
             maxSize={5 * 1024 ** 2}
             accept={IMAGE_MIME_TYPE}
             radius={10}
@@ -131,6 +142,11 @@ const UploadProof = () => {
               </Box>
             </Stack>
           </Dropzone>
+        )}
+        {(rejectReason || fieldError) && (
+          <Text size="xs" c="red">
+            {rejectReason ? tv(rejectReason) : errorText(fieldError)}
+          </Text>
         )}
       </Stack>
     </Stack>

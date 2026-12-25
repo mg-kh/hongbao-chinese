@@ -1,11 +1,12 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { ActionIcon, Badge, Box, Button, Group, Stack } from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TFlashcardRes } from "../../types/flashcard.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TFlashcardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/types/flashcard.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/components/FlashcardPage/useContainer";
 
 const FlashcardPage = () => {
   const { open, opened, flashcardRes, isLoading } = useContainer();
@@ -54,17 +55,6 @@ const FlashcardPage = () => {
                 },
               },
               {
-                id: "price",
-                header: "Price",
-                element: (v) => {
-                  return v?.price ? (
-                    <>{v.price.toLocaleString()} MMK</>
-                  ) : (
-                    <Badge color="green">Free</Badge>
-                  );
-                },
-              },
-              {
                 id: "cards",
                 header: "Cards",
                 element: (v) => {
@@ -75,11 +65,7 @@ const FlashcardPage = () => {
                 id: "published",
                 header: "Is published",
                 element: (v) => {
-                  return v?.published ? (
-                    <Badge color="green">Yes</Badge>
-                  ) : (
-                    <Badge color="gray">No</Badge>
-                  );
+                  return <BooleanChip value={!!v?.published} />;
                 },
               },
               {

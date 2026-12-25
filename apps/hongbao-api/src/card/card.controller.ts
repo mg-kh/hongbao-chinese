@@ -9,6 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 import { CardService } from './card.service';
 import { BulkCreateCardDto } from './dto/bulk-create-card.dto';
 import { CreateCardDto } from './dto/create-card.dto';
@@ -17,6 +19,7 @@ import { UpdateCardDto } from './dto/update-card.dto';
 
 @ApiTags('Dashboard - Card')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN, Role.TEACHER)
 @Controller('dashboard/card')
 export class CardController {
   constructor(private readonly cardService: CardService) {}

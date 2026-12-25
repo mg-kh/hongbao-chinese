@@ -3,8 +3,8 @@ import { showErrorNoti } from "@/utils/notifications-helper";
 import { Dropzone, IMAGE_MIME_TYPE } from "@mantine/dropzone";
 import { IconUpload, IconX } from "@tabler/icons-react";
 import { UseFormReturn } from "react-hook-form";
-import { TBankAccountFormField } from "../EditDrawer/schema";
-import useContainer from "./useContainer";
+import { TBankAccountFormField } from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/EditDrawer/schema";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/QrImageField/useContainer";
 
 const MAX_IMAGE_MB = 5;
 

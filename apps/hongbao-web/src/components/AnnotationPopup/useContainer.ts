@@ -103,15 +103,22 @@ const useContainer = (container: HTMLElement | null) => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") hide();
     };
+    // Scrolling the popup's own (overflowing) content must not close it -
+    // only page/ancestor scrolls that would detach it from the word.
+    const handleScroll = (event: Event) => {
+      const node = event.target;
+      if (node instanceof Node && popupRef.current?.contains(node)) return;
+      hide();
+    };
 
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("scroll", hide, true);
+    window.addEventListener("scroll", handleScroll, true);
     window.addEventListener("resize", hide);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("scroll", handleScroll, true);
       window.removeEventListener("resize", hide);
     };
   }, [target, hide]);

@@ -7,8 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useBlogCategories from "../../../../hooks/data-fetching/useBlogCategories";
-import useBlogSubCategories from "../../../../hooks/data-fetching/useBlogSubCategories";
+import useBlogCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogCategories";
+import useBlogSubCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBlogSubCategories";
 
 const schema = z.object({
   categoryId: z.string().min(1, "Category is required"),

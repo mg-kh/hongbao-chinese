@@ -1,9 +1,9 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import {
   ActionIcon,
-  Badge,
   Box,
   Button,
   Group,
@@ -12,9 +12,9 @@ import {
   Text,
 } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TBankAccountRes } from "../../../types/general.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TBankAccountRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/bank-accounts/components/BankAccountPage/useContainer";
 
 const BankAccountPage = () => {
   const { open, opened, bankAccounts, isLoading } = useContainer();
@@ -66,7 +66,7 @@ const BankAccountPage = () => {
               {
                 id: "bankName",
                 header: "Bank / Wallet",
-                element: (v) => <Text fw={600}>{v.bankName}</Text>,
+                element: (v) => <Text>{v.bankName}</Text>,
               },
               {
                 id: "accountName",
@@ -87,9 +87,11 @@ const BankAccountPage = () => {
                 id: "status",
                 header: "Status",
                 element: (v) => (
-                  <Badge color={v.isActive ? "green" : "gray"} variant="light">
-                    {v.isActive ? "Active" : "Inactive"}
-                  </Badge>
+                  <BooleanChip
+                    value={v.isActive}
+                    trueLabel="Active"
+                    falseLabel="Inactive"
+                  />
                 ),
               },
               {

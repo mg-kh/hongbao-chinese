@@ -16,15 +16,49 @@ export type TMockTestQuizSection = {
   questions: TQuizQuestion[];
 };
 
-/** Response of `learn/mock-test-detail/:id/quiz/:quizId`. */
+/** Response of `learn/mock-test-detail/:id/quiz/:quizId`, and of
+ * `learning-progress/quiz/:id/play` (a course quiz played like a mock test). */
 export type TMockTestQuiz = {
   id: string;
   title: string;
   description: string | null;
-  mockTest: { id: string; title: string };
+  /** Set for a mock test's question set. */
+  mockTest?: { id: string; title: string };
+  /** Set for a course's final assessment. */
+  course?: { id: string; title: string } | null;
   sections: TMockTestQuizSection[];
   /** Questions not filed under any section. */
   questions: TQuizQuestion[];
+};
+
+export type TPlaygroundCrumb = { label: string; href: string };
+
+/** What the playground plays and where it leads: a mock test's question set
+ * or a course quiz (final assessment / lesson quiz). */
+export type TPlaygroundConfig = {
+  /** GET: the quiz with its sections, answers stripped. */
+  quizUrl: string;
+  /** POST: grades the answers. */
+  submitUrl: string;
+  queryKey: unknown[];
+  /** The page the learner came from. */
+  backHref: string;
+  /** Breadcrumb links leading up to the quiz title. */
+  breadcrumbs: (quiz: TMockTestQuiz) => TPlaygroundCrumb[];
+  /** Small heading above the title on the cover. */
+  eyebrow: (quiz: TMockTestQuiz) => string | undefined;
+  /** Mock tests only: where the "no access" state sends the learner. Without
+   * it a 403 shows the generic error. */
+  accessHref?: string;
+  labels: {
+    back: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
+    errorTitle: string;
+    noQuestionsDescription: string;
+  };
+  /** After a successful submit. */
+  onSubmitted?: () => void;
 };
 
 /** One part of the exam as the playground walks through it. */

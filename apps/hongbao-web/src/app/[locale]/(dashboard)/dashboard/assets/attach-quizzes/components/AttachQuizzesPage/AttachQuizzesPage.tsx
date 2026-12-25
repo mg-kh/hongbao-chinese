@@ -6,9 +6,9 @@ import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { Alert, Paper, Stack, Text, TextInput } from "@mantine/core";
 import { IconInfoCircle, IconSearch } from "@tabler/icons-react";
 import { isEmpty } from "lodash";
-import CourseNode from "../CourseNode/CourseNode";
-import QuizDialog from "../QuizDialog/QuizDialog";
-import useContainer from "./useContainer";
+import CourseNode from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/CourseNode/CourseNode";
+import QuizDialog from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/QuizDialog/QuizDialog";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/AttachQuizzesPage/useContainer";
 
 const AttachQuizzesPage = () => {
   const { search, setSearch, isLoading, filteredCourses, isDialogOpen } =

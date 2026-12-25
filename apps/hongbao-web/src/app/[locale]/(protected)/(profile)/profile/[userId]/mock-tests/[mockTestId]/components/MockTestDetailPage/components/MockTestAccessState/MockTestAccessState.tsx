@@ -1,4 +1,4 @@
-import { TMockTestAccessError } from "@/hooks/global-data-fetching/useLearnMockTestDetail";
+import type { SubscriptionAccessError } from "@repo/shared";
 import { Link } from "@/i18n/navigation";
 import { Button, Paper, Text } from "@mantine/core";
 import {
@@ -12,15 +12,15 @@ import { useTranslations } from "next-intl";
 import React from "react";
 
 interface Props {
-  error: TMockTestAccessError;
+  error: SubscriptionAccessError;
   backHref: string;
 }
 
 /** Shown in place of the question sets when the API refuses access. */
 const MockTestAccessState: React.FC<Props> = ({ error, backHref }) => {
   const t = useTranslations("Profile.MockTestDetail.access");
-  const isPending = error.code === "ENROLLMENT_PENDING";
-  const isExpired = error.code === "ENROLLMENT_EXPIRED";
+  const isPending = error.code === "SUBSCRIPTION_PENDING";
+  const isExpired = error.code === "SUBSCRIPTION_EXPIRED";
 
   const title = isExpired
     ? t("expired_title")
@@ -69,13 +69,13 @@ const MockTestAccessState: React.FC<Props> = ({ error, backHref }) => {
             {!isPending && (
               <Button
                 component={Link}
-                href="/shop?type=mock-test"
+                href="/plans"
                 color="hongbao-red"
                 radius="md"
                 fullWidth
                 rightSection={<ArrowRightIcon size={14} />}
               >
-                {isExpired ? t("renew") : t("go_to_shop")}
+                {isExpired ? t("renew") : t("subscribe")}
               </Button>
             )}
             <Button

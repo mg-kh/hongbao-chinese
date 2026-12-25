@@ -4,7 +4,7 @@ hongbao-chinese-fe
 
 # Description
 
-Chinese language online learning platform where user can buy course by course.User can also test theire HSK level.User can read blog, learn with flash card, memorize with the help of space-repeatation system.
+Chinese language online learning platform where one subscription plan (e.g. 1 month) opens every course, mock test and flashcard until it expires. User can also test theire HSK level.User can read blog, learn with flash card, memorize with the help of space-repeatation system.
 
 # Techanical Goal
 

@@ -2,11 +2,11 @@ import { Collapse, Loader, Text } from "@mantine/core";
 import { IconSchool } from "@tabler/icons-react";
 import { isEmpty } from "lodash";
 import React from "react";
-import { TCourseRes } from "../../../courses/types/courses.type";
-import AttachedQuizList from "../AttachedQuizList/AttachedQuizList";
-import LessonNode from "../LessonNode/LessonNode";
-import NodeRow from "../NodeRow/NodeRow";
-import useContainer from "./useContainer";
+import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
+import AttachedQuizList from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/AttachedQuizList/AttachedQuizList";
+import LessonNode from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/LessonNode/LessonNode";
+import NodeRow from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/NodeRow/NodeRow";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/components/CourseNode/useContainer";
 
 interface Props {
   course: TCourseRes;

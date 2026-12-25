@@ -3,7 +3,7 @@ import { Button, Popover, Tooltip, UnstyledButton } from "@mantine/core";
 import { RichTextEditor } from "@mantine/tiptap";
 import { TextAUnderlineIcon } from "@phosphor-icons/react";
 import { memo } from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/TextColorControl/useContainer";
 
 const TextColorControl: React.FC = () => {
   const { opened, toggle, close, activeColor, applyColor, removeColor } =

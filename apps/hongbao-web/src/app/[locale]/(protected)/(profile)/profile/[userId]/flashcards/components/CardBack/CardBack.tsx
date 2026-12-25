@@ -13,6 +13,7 @@ import {
   ChatsCircleIcon,
   PencilSimpleLineIcon,
   PlayCircleIcon,
+  QuotesIcon,
   StudentIcon,
   TranslateIcon,
 } from "@phosphor-icons/react";
@@ -30,10 +31,12 @@ interface Props {
 /**
  * Answer side, split into three labelled sections read top-down in order of
  * importance: Word (compare with your guess), Meaning (the answer, given the
- * most weight), and Practice (examples / stroke order / writing, in tabs).
+ * most weight), and Practice (examples / phrases / stroke order / writing,
+ * in tabs).
  */
 const CardBack: React.FC<Props> = ({ card }) => {
   const examples = card.exampleUsage ?? [];
+  const phrases = card.phrases ?? [];
   const t = useTranslations("Profile.Flashcards.CardBack");
   const tWordType = useTranslations("Profile.Flashcards.WordType");
   const typeLabel = wordTypeLabel(card.type, (key) => tWordType(key));
@@ -71,7 +74,6 @@ const CardBack: React.FC<Props> = ({ card }) => {
                     size="sm"
                     variant="light"
                     color="hongbao-red"
-                    radius="sm"
                     tt="lowercase"
                   >
                     {typeLabel}
@@ -96,7 +98,7 @@ const CardBack: React.FC<Props> = ({ card }) => {
           </div>
         </section>
 
-        {/* 3 - practice: examples, stroke order and writing */}
+        {/* 3 - practice: examples, phrases, stroke order and writing */}
         <section className={sectionCard}>
           <SectionHeading
             icon={<StudentIcon size={14} weight="bold" />}
@@ -123,6 +125,10 @@ const CardBack: React.FC<Props> = ({ card }) => {
               >
                 {t("examples")}
                 {examples.length > 0 ? ` · ${examples.length}` : ""}
+              </Tabs.Tab>
+              <Tabs.Tab value="phrases" leftSection={<QuotesIcon size={16} />}>
+                {t("phrases")}
+                {phrases.length > 0 ? ` · ${phrases.length}` : ""}
               </Tabs.Tab>
               <Tabs.Tab
                 value="watch"
@@ -155,6 +161,28 @@ const CardBack: React.FC<Props> = ({ card }) => {
                   <ChatsCircleIcon size={28} />
                   <Text className="text-sm! text-gray-500!">
                     {t("no_examples")}
+                  </Text>
+                </div>
+              )}
+            </Tabs.Panel>
+
+            <Tabs.Panel value="phrases">
+              {phrases.length > 0 ? (
+                <ol className="divide-y! divide-gray-100!">
+                  {phrases.map((phrase, i) => (
+                    <ExampleSentence
+                      key={i}
+                      number={i + 1}
+                      example={phrase}
+                      word={card.cnWord}
+                    />
+                  ))}
+                </ol>
+              ) : (
+                <div className="flex! flex-col! items-center! gap-2! py-8! text-gray-400!">
+                  <QuotesIcon size={28} />
+                  <Text className="text-sm! text-gray-500!">
+                    {t("no_phrases")}
                   </Text>
                 </div>
               )}

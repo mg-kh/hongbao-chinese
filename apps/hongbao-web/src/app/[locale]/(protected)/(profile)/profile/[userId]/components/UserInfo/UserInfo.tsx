@@ -25,7 +25,9 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { memo } from "react";
-import useContainer, { TRole } from "./useContainer";
+import useContainer, {
+  TRole,
+} from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/UserInfo/useContainer";
 
 const roleColor: Record<TRole, string> = {
   ADMIN: "hongbao-maroon",
@@ -111,12 +113,18 @@ const UserInfo = () => {
                   >
                     {user?.name || ""}
                   </Text>
-                  <Badge color={roleColor[role]} radius="sm" variant="light">
+                  <Badge color={roleColor[role]} variant="light">
                     {t(`roles.${role}`)}
                   </Badge>
                 </div>
-                <Text size="sm" c="gray.6" mt={4}>
-                  {t("greeting")}
+                <Text
+                  size="sm"
+                  c="gray.6"
+                  mt={4}
+                  lineClamp={3}
+                  className="whitespace-pre-line!"
+                >
+                  {user?.bio || t("greeting")}
                 </Text>
               </>
             )}

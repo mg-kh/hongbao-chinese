@@ -10,7 +10,10 @@ export const QUESTION_TYPE_META: Record<
   [QuestionType.TRUE_OR_FALSE]: { label: "True or False", color: "indigo" },
   [QuestionType.REARRANGE]: { label: "Re-arrange", color: "green" },
   [QuestionType.MATCHING]: { label: "Matching", color: "grape" },
-  [QuestionType.FILL_IN_THE_BLANK]: { label: "Fill in the Blank", color: "teal" },
+  [QuestionType.FILL_IN_THE_BLANK]: {
+    label: "Fill in the Blank",
+    color: "teal",
+  },
 };
 
 interface Props extends Omit<BadgeProps, "children" | "color"> {
@@ -22,7 +25,7 @@ const QuestionTypeBadge: React.FC<Props> = ({ type, ...props }) => {
   if (!meta) return null;
 
   return (
-    <Badge variant="light" radius="sm" color={meta.color} {...props}>
+    <Badge variant="light" color={meta.color} {...props}>
       {meta.label}
     </Badge>
   );

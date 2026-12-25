@@ -13,19 +13,19 @@ export type TRevenueTrendPoint = {
   bucketStart: string;
   revenue: number;
   orders: number;
-  /** Purchased items in the bucket (one per product granted). */
+  /** Purchased items in the bucket (one per plan or product bought). */
   enrollments: number;
 };
 
 export type TRevenueProductType =
-  "COURSE" | "MOCK_TEST" | "FLASHCARD" | "DELETED";
+  "PLAN" | "COURSE" | "MOCK_TEST" | "FLASHCARD" | "DELETED";
 
 export type TRevenueProductRow = {
   productType: TRevenueProductType;
   /** Null when the product has since been deleted. */
   productId: string | null;
   productName: string;
-  /** Sum of list prices snapshotted at checkout; excludes coupon discounts. */
+  /** Sum of list prices snapshotted at checkout; excludes promo code discounts. */
   revenue: number;
   quantity: number;
   orders: number;

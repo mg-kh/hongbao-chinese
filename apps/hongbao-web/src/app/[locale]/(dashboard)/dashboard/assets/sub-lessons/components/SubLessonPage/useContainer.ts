@@ -1,36 +1,83 @@
+import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
-import useLessons from "../../../../hooks/data-fetching/useLessons";
-import useSubLessons from "../../../../hooks/data-fetching/useSubLessons";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
+import useLessons from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useLessons";
+import { TSubLessonListRes } from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/types/sub-lesson.type";
+
+type TSubLessonFilter = {
+  courseId: string | null;
+  lessonId: string | null;
+};
+
+const EMPTY_FILTER: TSubLessonFilter = { courseId: null, lessonId: null };
 
 const useContainer = () => {
-  const filterForm = useForm({
+  const filterForm = useForm<TSubLessonFilter>({
     mode: "onChange",
+    defaultValues: EMPTY_FILTER,
   });
-  const { open, opened } = useEditDrawer();
+  const courseId = filterForm.watch("courseId");
+  const lessonId = filterForm.watch("lessonId");
+  const [params, setParams] = useState({ limit: DEFAULT_PAGE_SIZE, page: 1 });
 
-  const { data: subLessonRes, isLoading } = useSubLessons({
-    courseId: filterForm.watch("courseId"),
-    lessonId: filterForm.watch("lessonId"),
+  // A lesson belongs to one course, so changing the course clears the lesson
+  // and the combination can never point at nothing.
+  useEffect(() => {
+    const sub = filterForm.watch((_, { name }) => {
+      if (name === "courseId") filterForm.setValue("lessonId", null);
+    });
+    return () => sub.unsubscribe();
+  }, [filterForm]);
+
+  // A new filter changes the result set, so start again from page 1.
+  useEffect(() => {
+    setParams((prev) => ({ ...prev, page: 1 }));
+  }, [courseId, lessonId]);
+
+  const { open, opened } = useEditDrawer();
+  const { data, isLoading, isFetching } = useApiQuery<
+    { data: TSubLessonListRes },
+    TSubLessonListRes
+  >({
+    url: `dashboard/sub-lesson`,
+    key: "sub-lesson",
+    params: {
+      page: params.page,
+      limit: params.limit,
+      ...(courseId && { courseId }),
+      ...(lessonId && { lessonId }),
+    },
+    select: (res) => res?.data,
+    // keep the current rows on screen while the next page loads
+    placeholderData: (prev) => prev,
   });
   const { courseDropdownData, isLoading: courseDropdownDataLoading } =
     useCourse();
-  const { lessonDropdownData, isLoading: lessonDropdownDataLoading } =
-    useLessons({
-      courseId: filterForm.watch("courseId"),
-    });
+  // Only load lessons once a course is picked.
+  const { lessonDropdownData, isFetching: lessonDropdownDataLoading } =
+    useLessons({ courseId: courseId ?? "", enabled: !!courseId });
 
   return {
     open,
     opened,
-    subLessonRes,
+    subLessonRes: data?.items || [],
+    totalPages: data?.totalPage || 1,
+    total: data?.total ?? 0,
     isLoading,
+    isFetching,
     filterForm,
     courseDropdownData,
     courseDropdownDataLoading,
-    lessonDropdownData,
+    courseId,
+    lessonDropdownData: courseId ? lessonDropdownData : [],
     lessonDropdownDataLoading,
+    params,
+    setParams,
+    hasFilters: !!courseId || !!lessonId,
+    clearFilters: () => filterForm.reset(EMPTY_FILTER),
   };
 };
 

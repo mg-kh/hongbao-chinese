@@ -3,9 +3,9 @@ import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TCategoryRes } from "../../types/category.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TCategoryRes } from "@/app/[locale]/(dashboard)/dashboard/assets/category/types/category.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/category/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/category/components/CategoryPage/useContainer";
 
 const CategoryPage = () => {
   const { open, opened, categoryRes, isLoading } = useContainer();

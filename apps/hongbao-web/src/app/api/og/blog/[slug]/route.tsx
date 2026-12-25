@@ -1,5 +1,5 @@
 import { getPublicBlog } from "@/app/[locale]/blogs/blogs.server";
-import { renderBlogOgCard } from "../blogOgCard";
+import { renderBlogOgCard } from "@/app/api/og/blog/blogOgCard";
 
 /** Share card for one post: GET /api/og/blog/:slug */
 export async function GET(

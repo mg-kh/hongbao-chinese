@@ -1,6 +1,6 @@
 import { Button, Flex, ModalProps, Stack, Text } from "@mantine/core";
 import React from "react";
-import BaseModal from "../BaseModal/BaseModal";
+import BaseModal from "@/components/Modals/BaseModal/BaseModal";
 
 interface Props extends ModalProps {
   title?: string | React.ReactNode;

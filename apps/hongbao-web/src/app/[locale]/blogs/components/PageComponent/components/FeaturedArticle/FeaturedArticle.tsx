@@ -1,9 +1,10 @@
+import InfoChip from "@/components/InfoChip/InfoChip";
 import { Link } from "@/i18n/navigation";
 import { TBlog } from "@/types/blog.type";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
 import AudioBadge from "@/app/[locale]/blogs/components/AudioBadge/AudioBadge";
+import BookmarkButton from "@/app/[locale]/blogs/components/BookmarkButton/BookmarkButton";
 import CoverFallback from "@/app/[locale]/blogs/components/CoverFallback/CoverFallback";
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import { Text } from "@mantine/core";
@@ -38,17 +39,18 @@ const FeaturedArticle: React.FC<Props> = ({ blog }) => {
             className="object-cover! transition-transform! duration-700! ease-out! group-hover:scale-[1.03]!"
           />
         ) : (
-          <CoverFallback label={blog.category.name} />
+          <CoverFallback />
         )}
         {blog.audioUrl && <AudioBadge />}
+        <BookmarkButton blog={blog} variant="overlay" />
       </div>
 
       {/* text */}
       <div className="min-w-0!">
         <div className="mb-4! flex! flex-wrap! items-center! gap-x-3! gap-y-2!">
-          <span className="rounded-full! border! border-hongbao-gold-300/70! bg-hongbao-gold-50! px-2.5! py-0.5! text-[0.65rem]! font-semibold! uppercase! tracking-[0.18em]! text-hongbao-gold-800! dark:border-night-gold/30! dark:text-night-gold!">
+          <InfoChip color="hongbao-gold" icon={false}>
             {t("featured")}
-          </span>
+          </InfoChip>
           <Text
             truncate
             className="text-[0.65rem]! font-semibold! uppercase! tracking-[0.2em]! text-gray-500!"
@@ -61,8 +63,7 @@ const FeaturedArticle: React.FC<Props> = ({ blog }) => {
           component="h2"
           fw={700}
           lineClamp={3}
-          style={{ fontFamily: editorialSerifFamily }}
-          className="m-0! text-[1.75rem]! leading-[1.15]! tracking-[-0.01em]! text-balance! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! sm:text-[2.25rem]! dark:text-[#f3ece9]! dark:group-hover:text-night-red!"
+          className="m-0! text-[1.75rem]! leading-[1.15]! tracking-[-0.01em]! text-balance! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! sm:text-[2.25rem]! dark:text-[#ece4da]! dark:group-hover:text-night-red!"
         >
           {blog.title}
         </Text>

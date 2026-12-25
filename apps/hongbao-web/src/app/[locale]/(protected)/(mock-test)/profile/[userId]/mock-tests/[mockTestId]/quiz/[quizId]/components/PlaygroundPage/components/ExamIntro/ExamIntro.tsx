@@ -1,6 +1,7 @@
 import {
   TExamPart,
   TMockTestQuiz,
+  TPlaygroundCrumb,
 } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { MockTestTypeIcon } from "@/components/icons/productTypeIcons";
@@ -26,7 +27,9 @@ interface Props {
   hasUntimedPart: boolean;
   onStart: () => void;
   backHref: string;
-  mockTestsHref: string;
+  backLabel: string;
+  breadcrumbs: TPlaygroundCrumb[];
+  eyebrow?: string;
 }
 
 /** The cover page: what's in the set and the rules, before the clock starts. */
@@ -37,7 +40,9 @@ const ExamIntro: React.FC<Props> = ({
   hasUntimedPart,
   onStart,
   backHref,
-  mockTestsHref,
+  backLabel,
+  breadcrumbs,
+  eyebrow,
 }) => {
   const t = useTranslations("MockTestPlay");
   const hasAudio = parts.some((p) => p.audioUrl);
@@ -72,12 +77,7 @@ const ExamIntro: React.FC<Props> = ({
       <CustomBreadCrumb
         title={quiz.title}
         links={[
-          {
-            label: t("breadcrumb_mock_tests"),
-            href: mockTestsHref,
-            isActive: true,
-          },
-          { label: quiz.mockTest.title, href: backHref, isActive: true },
+          ...breadcrumbs.map((c) => ({ ...c, isActive: true })),
           { label: quiz.title, href: "", isActive: false },
         ]}
       />
@@ -93,14 +93,16 @@ const ExamIntro: React.FC<Props> = ({
             <MockTestTypeIcon size={24} weight="fill" />
           </div>
           <div className="flex! flex-col! gap-1.5!">
-            <Text
-              size="xs"
-              fw={700}
-              c="gray.6"
-              className="uppercase! tracking-[0.12em]!"
-            >
-              {quiz.mockTest.title}
-            </Text>
+            {eyebrow && (
+              <Text
+                size="xs"
+                fw={700}
+                c="gray.6"
+                className="uppercase! tracking-[0.12em]!"
+              >
+                {eyebrow}
+              </Text>
+            )}
             <Text
               fw={800}
               className="text-2xl! leading-tight! text-gray-900! sm:text-3xl!"
@@ -221,7 +223,7 @@ const ExamIntro: React.FC<Props> = ({
               fullWidth
               leftSection={<ArrowLeftIcon size={14} />}
             >
-              {t("back_to_sets")}
+              {backLabel}
             </Button>
           </div>
         </div>

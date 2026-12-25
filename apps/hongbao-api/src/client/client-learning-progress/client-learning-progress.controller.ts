@@ -1,8 +1,17 @@
-import { Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ClientLearningProgressService } from './client-learning-progress.service';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { type User } from '@prisma/client';
 import { CurrentUser } from '../../decorators/current-user.decorator';
+import { SubmitQuizAnswersDto } from '../client-mock-test/dto/submit-quiz-answers.dto';
 
 @ApiTags('# Client - Learning Progress')
 @ApiBearerAuth('access-token')
@@ -36,8 +45,8 @@ export class ClientLearningProgressController {
   }
 
   @Get('video/:id')
-  findVideo(@Param('id') id: string) {
-    return this.clientLearningProgressService.findVideo(id);
+  findVideo(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.clientLearningProgressService.findVideo(id, user.id);
   }
 
   @Post('video/:id/complete')
@@ -53,8 +62,30 @@ export class ClientLearningProgressController {
   }
 
   @Get('quiz/:id')
-  findQuiz(@Param('id') id: string) {
-    return this.clientLearningProgressService.findQuiz(id);
+  findQuiz(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.clientLearningProgressService.findQuiz(id, user.id);
+  }
+
+  // A course quiz played like a mock test (sections, timed parts): served
+  // without answers and graded here, which also marks it complete.
+
+  @Get('quiz/:id/play')
+  findPlayableQuiz(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.clientLearningProgressService.findPlayableQuiz(id, user.id);
+  }
+
+  @Post('quiz/:id/submit')
+  @HttpCode(200)
+  submitQuiz(
+    @Param('id') id: string,
+    @CurrentUser() user: User,
+    @Body() dto: SubmitQuizAnswersDto,
+  ) {
+    return this.clientLearningProgressService.submitQuiz(
+      id,
+      user.id,
+      dto.answers,
+    );
   }
 
   @Post('quiz/:id/complete')

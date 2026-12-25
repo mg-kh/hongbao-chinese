@@ -3,6 +3,7 @@ import { successResponse } from '@/utils/response';
 import { withErrorHandling } from '@/utils/withErrorHandling';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FirebaseService } from '../firebase/firebase.service';
+import { RemoveNotificationTokenDto } from './dto/remove-notification-token.dto';
 import { SaveNotificationTokenDto } from './dto/save-notification-token.dto';
 import { SendNotificationDto } from './dto/send-notification.dto';
 
@@ -28,6 +29,14 @@ export class NotificationsService {
         token,
       },
     });
+  }
+
+  /** Only the signed-in user's own token is removed, never someone else's. */
+  async removeNotiToken(data: RemoveNotificationTokenDto, userId: string) {
+    const { count } = await this.prisma.fcmToken.deleteMany({
+      where: { token: data.token, userId },
+    });
+    return { removed: count > 0 };
   }
 
   async sendToUser(payload: SendNotificationDto, userId: string) {

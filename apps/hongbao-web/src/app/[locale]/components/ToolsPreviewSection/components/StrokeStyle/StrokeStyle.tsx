@@ -1,4 +1,5 @@
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
+import StrokeArrows from "@/components/HanziPractice/components/StrokeArrows/StrokeArrows";
 import {
   Box,
   Button,
@@ -8,41 +9,54 @@ import {
   Tabs,
   TextInput,
 } from "@mantine/core";
-import { IconRepeat } from "@tabler/icons-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import HanziWriter from "hanzi-writer";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 const sampleChars = ["随", "游", "勤", "稳", "警"];
 
+/** Writer size / padding - shared with the stroke-arrow overlay so they line up. */
+const WRITER_SIZE = 200;
+const WRITER_PADDING = 5;
+
 const StrokeStyle = () => {
   const t = useTranslations("Home.StrokeStyle");
   const [input, setInput] = useState("随");
   const [char, setChar] = useState("随");
-  const writerRef = useRef<HanziWriter | null>(null);
+  const targetRef = useRef<HTMLDivElement>(null);
+  // stroke centre-lines of the loaded character, for the direction arrows
+  const [strokeData, setStrokeData] = useState<{
+    char: string;
+    medians: number[][][];
+  } | null>(null);
+  const [showArrows, setShowArrows] = useState(true);
 
   useEffect(() => {
-    const container = document.getElementById("preview");
+    const container = targetRef.current;
     if (!container || !char) return;
 
     // Clear previous writer
     container.innerHTML = "";
+    let cancelled = false;
 
-    const writer = HanziWriter.create("preview", char, {
-      width: 200,
-      height: 200,
-      padding: 5,
+    const writer = HanziWriter.create(container, char, {
+      width: WRITER_SIZE,
+      height: WRITER_SIZE,
+      padding: WRITER_PADDING,
       strokeAnimationSpeed: 1,
       delayBetweenStrokes: 100,
       delayBetweenLoops: 3000,
+      onLoadCharDataSuccess: (data) => {
+        if (!cancelled) setStrokeData({ char, medians: data.medians });
+      },
     });
 
     writer.loopCharacterAnimation();
-    writerRef.current = writer;
 
     return () => {
+      cancelled = true;
       container.innerHTML = "";
-      writerRef.current = null;
     };
   }, [char]);
 
@@ -54,22 +68,45 @@ const StrokeStyle = () => {
     setChar(firstChar);
   };
 
-  const handleAnimate = () => {
-    writerRef.current?.animateCharacter();
-  };
-
   return (
     <Box p={10}>
       <Stack gap="md">
         <Flex gap={10}>
           <Flex
+            pos="relative"
             bg="var(--hb-tint-cream)"
             w="100%"
             bdrs={15}
             align={"center"}
             justify={"center"}
           >
-            <Box id="preview" w={200} h={200} />
+            <Button
+              pos="absolute"
+              top={8}
+              right={8}
+              className="z-10!"
+              size="compact-xs"
+              radius="xl"
+              variant={showArrows ? "filled" : "light"}
+              color="hongbao-red"
+              leftSection={<IconArrowUpRight size={12} />}
+              onClick={() => setShowArrows((v) => !v)}
+              aria-pressed={showArrows}
+            >
+              {t(showArrows ? "hide_guide" : "show_guide")}
+            </Button>
+            <Box pos="relative" w={WRITER_SIZE} h={WRITER_SIZE}>
+              {/* hanzi-writer owns this node's children - keep the overlay a sibling */}
+              <Box ref={targetRef} w="100%" h="100%" />
+              {showArrows && strokeData?.char === char && (
+                <StrokeArrows
+                  key={char}
+                  medians={strokeData.medians}
+                  size={WRITER_SIZE}
+                  padding={WRITER_PADDING}
+                />
+              )}
+            </Box>
           </Flex>
           <Paper
             bg="var(--hb-tint-cream)"
@@ -127,15 +164,6 @@ const StrokeStyle = () => {
           />
 
           <Flex gap={10} className="shrink-0!">
-            <Button
-              size="lg"
-              variant="light"
-              color="hongbao-red"
-              onClick={handleAnimate}
-              aria-label={t("replay_aria")}
-            >
-              <IconRepeat />
-            </Button>
             <RubyButtonComponent
               size="lg"
               onClick={handleUpdate}

@@ -3,35 +3,32 @@ import {
   ROLE_OPTIONS,
 } from "@/app/[locale]/(dashboard)/dashboard/users/constants/user.constants";
 import { TDashboardUserRes } from "@/app/[locale]/(dashboard)/dashboard/users/types/user.type";
+import { isSubscriptionActive } from "@/app/[locale]/(dashboard)/dashboard/users/[userId]/utils/subscription";
 import CopyableText from "@/components/CopyableText/CopyableText";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import CustomTable from "@/components/CustomTable/CustomTable";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import DateRangeInput from "@/components/Inputs/DateRangeInput/DateRangeInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
-import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import {
-  Avatar,
-  Badge,
-  Pagination,
-  Select,
-  Text,
-  TextInput,
-} from "@mantine/core";
+import { Avatar, Badge, Select, Text, TextInput } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import useContainer from "./useContainer";
+import FilterBar from "@/components/FilterBar/FilterBar";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/components/UserPage/useContainer";
 
 const UserPage = () => {
   const {
     users,
     total,
     isLoading,
+    isFetching,
     openDetail,
     hasFilters,
-    search,
-    handleSearchChange,
+    clearFilters,
+    searchInputProps,
     role,
     handleRoleChange,
+    pickerRange,
     handleDateRangeChange,
     page,
     setPage,
@@ -50,9 +47,6 @@ const UserPage = () => {
             { label: "Users", href: "", isActive: false },
           ]}
         />
-        <Text c="dimmed" size="sm">
-          {total} {total === 1 ? "user" : "users"}
-        </Text>
       </div>
 
       <CustomTable<TDashboardUserRes>
@@ -61,53 +55,47 @@ const UserPage = () => {
         rows={users}
         noOffset={(page - 1) * Number(limit)}
         footer={
-          <div className="flex items-center justify-end gap-2.5">
-            <Select
-              placeholder="Per page"
-              aria-label="Rows per page"
-              data={PAGE_SIZE_OPTIONS}
-              w={120}
-              value={limit}
-              onChange={handleLimitChange}
-              allowDeselect={false}
-            />
-            <Pagination
-              size="lg"
-              value={page}
-              total={totalPages}
-              onChange={setPage}
-              siblings={1}
-              boundaries={1}
-            />
-          </div>
+          <TablePagination
+            page={page}
+            totalPages={totalPages}
+            limit={limit}
+            onPageChange={setPage}
+            onLimitChange={handleLimitChange}
+          />
         }
         emptyLabel={
           hasFilters ? "No users match these filters" : "No users yet"
         }
         header={
-          <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <FilterBar
+            total={total}
+            noun={["user", "users"]}
+            isLoading={isLoading}
+            isFetching={isFetching}
+            hasFilters={hasFilters}
+            onClear={clearFilters}
+          >
             <TextInput
-              placeholder="Search ID, name or email"
-              aria-label="Search users"
+              label="Search"
+              placeholder="ID, name or email, then Enter"
               leftSection={<IconSearch size={16} />}
-              value={search}
-              onChange={(e) => handleSearchChange(e.currentTarget.value)}
-              className="w-full sm:w-[260px]"
+              {...searchInputProps}
             />
             <Select
+              label="Role"
               placeholder="All roles"
-              aria-label="Role"
               data={ROLE_OPTIONS}
               value={role}
               onChange={handleRoleChange}
               clearable
-              className="w-full sm:w-[180px]"
             />
             <DateRangeInput
-              aria-label="Join date"
+              label="Join date"
+              w="100%"
+              value={pickerRange}
               onChange={handleDateRangeChange}
             />
-          </div>
+          </FilterBar>
         }
         columns={[
           {
@@ -145,9 +133,20 @@ const UserPage = () => {
             ),
           },
           {
-            id: "enrollments",
-            header: "Enrollments",
-            element: (v) => <>{v._count.enrollments}</>,
+            id: "subscription",
+            header: "Subscription",
+            element: (v) =>
+              !v.subscription ? (
+                "-"
+              ) : isSubscriptionActive(v.subscription) ? (
+                <Badge color="green" variant="light">
+                  Until {formatBlogDate(v.subscription.expiredAt)}
+                </Badge>
+              ) : (
+                <Badge color="gray" variant="light">
+                  Expired
+                </Badge>
+              ),
           },
           {
             id: "purchases",

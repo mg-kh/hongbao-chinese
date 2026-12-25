@@ -21,24 +21,25 @@ export class CourseController {
   constructor(private readonly courseService: CourseService) {}
 
   @Post()
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.TEACHER)
   create(@CurrentUser() user: User, @Body() data: CreateCourseDto) {
     return this.courseService.create(data, user?.id);
   }
 
   @Get()
+  @Roles(Role.ADMIN, Role.TEACHER)
   findAll() {
     return this.courseService.findAll();
   }
 
   @Get(':id')
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.TEACHER)
   findOne(@Param('id') id: string) {
     return this.courseService.findOne(id);
   }
 
   @Patch(':id')
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.TEACHER)
   update(
     @CurrentUser() user: User,
     @Param('id') id: string,
@@ -48,7 +49,7 @@ export class CourseController {
   }
 
   @Delete(':id')
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.TEACHER)
   remove(@Param('id') id: string) {
     return this.courseService.remove(id);
   }

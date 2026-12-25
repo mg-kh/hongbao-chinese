@@ -6,7 +6,7 @@ import { DeleteDialogAtom } from "@/store/general.store";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { useParams } from "next/navigation";
-import { TQuestion } from "../../types/question.type";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/types/question.type";
 
 const useContainer = () => {
   const router = useRouter();
@@ -20,6 +20,8 @@ const useContainer = () => {
     url: `dashboard/question`,
     params: {
       quizzId: quizzId,
+      // Section questions are managed on each section's own page.
+      sectionId: "none",
     },
     select: (data) => data?.data,
     key: "questions",

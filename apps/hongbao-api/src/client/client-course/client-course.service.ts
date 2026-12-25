@@ -1,27 +1,10 @@
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { map, sumBy } from 'lodash';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  enrollmentUniqueWhere,
-  isEnrollmentActive,
-} from '../../utils/enrollment';
+import { assertCourseAccess } from '../../utils/content-access';
 import { successResponse } from '../../utils/response';
 import selectFromResponse from '../../utils/selectFromResponse';
 import { withErrorHandling } from '../../utils/withErrorHandling';
-
-/** Sent in `errors.code` of the 403 from learn/course-detail. */
-export type CourseAccessErrorCode =
-  'ENROLLMENT_EXPIRED' | 'ENROLLMENT_PENDING' | 'NOT_ENROLLED';
-
-const accessDenied = (
-  code: CourseAccessErrorCode,
-  message: string,
-  expiredAt: Date | null = null,
-) => new ForbiddenException({ message, errors: { code, expiredAt } });
 
 @Injectable()
 export class ClientCourseService {
@@ -38,10 +21,9 @@ export class ClientCourseService {
             'id',
             'title',
             'description',
+            'imageUrl',
             'includedAssets',
             'isFree',
-            'price',
-            'perTime',
           ]),
           category: {
             select: { id: true, name: true },
@@ -54,59 +36,45 @@ export class ClientCourseService {
     });
   }
 
-  async getCourseDetail(id: string) {
-    return withErrorHandling(async () =>
-      successResponse({ data: await this.findCourseDetail(id) }),
-    );
-  }
-
   /**
-   * Course detail for the learn pages. Paid courses need an APPROVED,
-   * unexpired enrollment; otherwise a 403 with `errors.code` tells the
-   * client why (expired / pending / never enrolled).
+   * Public preview. Lesson videos come without their `url`
+   * (only the intro video is playable) - the learn endpoints serve content.
    */
-  async getLearnCourseDetail(id: string, userId: string) {
+  async getCourseDetail(id: string) {
     return withErrorHandling(async () => {
-      const course = await this.prisma.course.findUnique({
-        where: { id },
-        select: { isFree: true },
+      return successResponse({
+        data: await this.findCourseDetail(id, { withLessonVideoUrls: false }),
       });
-      if (!course) throw new NotFoundException('Course not found');
-
-      if (!course.isFree) {
-        const enrollment = await this.prisma.enrollment.findUnique({
-          where: enrollmentUniqueWhere(userId, { courseId: id }),
-          select: { status: true, expiredAt: true },
-        });
-        if (!enrollment) {
-          throw accessDenied(
-            'NOT_ENROLLED',
-            'You are not enrolled in this course',
-          );
-        }
-        if (enrollment.status === 'PENDING') {
-          throw accessDenied(
-            'ENROLLMENT_PENDING',
-            'Your enrollment is waiting for approval',
-          );
-        }
-        // isEnrollmentActive is a type guard, so read expiredAt before it narrows.
-        const { expiredAt } = enrollment;
-        if (!isEnrollmentActive(enrollment)) {
-          throw accessDenied(
-            'ENROLLMENT_EXPIRED',
-            'Your access to this course has expired',
-            expiredAt,
-          );
-        }
-      }
-
-      return successResponse({ data: await this.findCourseDetail(id) });
     });
   }
 
-  private async findCourseDetail(id: string) {
+  /**
+   * Course detail for the learn pages. Courses that aren't free need an
+   * active subscription; otherwise a 403 with `errors.code` tells the client
+   * why (expired / pending / never subscribed).
+   */
+  async getLearnCourseDetail(id: string, userId: string) {
+    return withErrorHandling(async () => {
+      await assertCourseAccess(this.prisma, userId, id);
+
+      return successResponse({
+        data: await this.findCourseDetail(id, { withLessonVideoUrls: true }),
+      });
+    });
+  }
+
+  private async findCourseDetail(
+    id: string,
+    { withLessonVideoUrls }: { withLessonVideoUrls: boolean },
+  ) {
+    // Postgres returns rows in no fixed order without an ORDER BY: list
+    // content oldest first, title breaking same-millisecond ties (seeds).
+    const byCreated = [
+      { createdAt: 'asc' as const },
+      { title: 'asc' as const },
+    ];
     const quizSelect = {
+      orderBy: { quiz: { createdAt: 'asc' as const } },
       select: {
         quiz: {
           select: selectFromResponse(['id', 'title']),
@@ -122,18 +90,28 @@ export class ClientCourseService {
           'id',
           'title',
           'description',
+          'imageUrl',
           'includedAssets',
           'isFree',
-          'price',
-          'perTime',
         ]),
+        // Subscriber-only content: never sent with the public preview.
+        descriptionDetail: withLessonVideoUrls,
+        announcement: withLessonVideoUrls,
+        showAnnouncement: withLessonVideoUrls,
+        // Downloadable files: subscriber-only, like descriptionDetail.
+        resources: withLessonVideoUrls && {
+          orderBy: { sortOrder: 'asc' as const },
+          select: selectFromResponse(['id', 'title', 'fileUrl', 'fileName']),
+        },
         category: {
           select: { id: true, name: true },
         },
         lessons: {
+          orderBy: byCreated,
           select: {
             ...selectFromResponse(['id', 'title', 'description']),
             subLessons: {
+              orderBy: byCreated,
               select: {
                 ...selectFromResponse(['id', 'title', 'description']),
                 quizzes: quizSelect,
@@ -141,12 +119,11 @@ export class ClientCourseService {
                   where: {
                     isIntroVideo: false,
                   },
-                  select: selectFromResponse([
-                    'id',
-                    'title',
-                    'description',
-                    'url',
-                  ]),
+                  orderBy: byCreated,
+                  select: {
+                    ...selectFromResponse(['id', 'title', 'description']),
+                    url: withLessonVideoUrls,
+                  },
                 },
               },
             },
@@ -156,6 +133,7 @@ export class ClientCourseService {
         quizzes: quizSelect,
         videos: {
           where: { isIntroVideo: true },
+          orderBy: byCreated,
           select: selectFromResponse([
             'id',
             'title',
@@ -177,8 +155,13 @@ export class ClientCourseService {
         sumBy(lesson.subLessons, (subLesson) => subLesson.videos.length),
       );
     const lessonCount = course?._count.lessons ?? 0;
+    const { showAnnouncement, ...courseFields } = course ?? {};
     const data = {
-      ...course,
+      ...courseFields,
+      // A hidden announcement is not sent at all.
+      ...(withLessonVideoUrls && {
+        announcement: showAnnouncement ? course?.announcement : null,
+      }),
       quizzes: map(course?.quizzes, 'quiz'),
       lessons: map(course?.lessons, (lesson) => ({
         ...lesson,

@@ -2,8 +2,7 @@ export type TMockTestRes = {
   id: string;
   title: string;
   description?: string | null;
-  price?: number | null;
-  perTime?: number | null;
+  imageUrl?: string | null;
   published?: boolean;
   categoryId: string;
   category?: {

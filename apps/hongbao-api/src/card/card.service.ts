@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
@@ -16,6 +17,23 @@ const cardInclude = {
     },
   },
 } as const;
+
+/** Tone-marked vowels and their plain letters, for `translate()` in SQL. */
+const TONED = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛÜ';
+const PLAIN = 'aaaaeeeeiiiioooouuuuvvvvvaaaaeeeeiiiioooouuuuvvvvv';
+
+/**
+ * Pinyin reduced to bare letters - no tone marks, tone numbers, spaces or
+ * apostrophes; ü written as v - so "xué shēng", "xue2sheng1" and
+ * "xuesheng" compare equal.
+ */
+const plainPinyin = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/u\u0308/g, 'v')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z]/g, '');
 
 @Injectable()
 export class CardService {
@@ -44,20 +62,28 @@ export class CardService {
   async findAll({
     categoryId,
     flashcardId,
+    search,
     page = 1,
     limit = 10,
   }: Partial<FilterCardDto> = {}) {
     return withErrorHandling(async () => {
       const skip = (page - 1) * limit;
-      const where = {
+      const term = search?.trim();
+      const where: Prisma.CardWhereInput = {
         ...(categoryId && { flashcard: { categoryId } }),
         ...(flashcardId && { flashcardId }),
+        ...(term && {
+          OR: [
+            { cnWord: { contains: term, mode: 'insensitive' } },
+            { id: { in: await this.findIdsByPinyin(term) } },
+          ],
+        }),
       };
 
       const [items, total] = await this.prisma.$transaction([
         this.prisma.card.findMany({
           where,
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: 'asc' },
           include: cardInclude,
           skip,
           take: limit,
@@ -75,6 +101,24 @@ export class CardService {
         },
       });
     });
+  }
+
+  /**
+   * Ids of cards whose pinyin contains `term`, comparing both sides without
+   * tones, spaces or apostrophes. Empty when the term has no latin letters
+   * (e.g. it is Chinese), which then only matches on the word.
+   */
+  private async findIdsByPinyin(term: string): Promise<string[]> {
+    const plain = plainPinyin(term);
+    if (!plain) return [];
+    const rows = await this.prisma.$queryRaw<{ id: string }[]>`
+      SELECT "id" FROM "Card"
+      WHERE regexp_replace(
+        translate(lower("pinyin"), ${TONED}, ${PLAIN}),
+        '[^a-z]', '', 'g'
+      ) LIKE ${`%${plain}%`}
+    `;
+    return rows.map((r) => r.id);
   }
 
   async findOne(id: string) {

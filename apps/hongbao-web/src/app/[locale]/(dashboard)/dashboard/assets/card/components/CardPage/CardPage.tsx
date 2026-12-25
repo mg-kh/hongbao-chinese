@@ -1,4 +1,5 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import TablePagination from "@/components/TablePagination/TablePagination";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
@@ -6,27 +7,34 @@ import {
   ActionIcon,
   Box,
   Button,
-  Flex,
   Group,
-  Pagination,
-  Paper,
-  Select,
   Stack,
   Text,
+  TextInput,
 } from "@mantine/core";
-import { IconFileImport, IconPencil, IconPlus } from "@tabler/icons-react";
-import { TCardRes } from "../../types/card.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import ImportCsvModal from "../ImportCsvModal/ImportCsvModal";
-import useContainer from "./useContainer";
-import { PAGE_SIZE_OPTIONS } from "@/constants/pagination";
+import {
+  IconFileImport,
+  IconPencil,
+  IconPlus,
+  IconSearch,
+} from "@tabler/icons-react";
+import { TCardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/card/types/card.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/EditDrawer/EditDrawer";
+import ImportCsvModal from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/ImportCsvModal/ImportCsvModal";
+import FilterBar from "@/components/FilterBar/FilterBar";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/card/components/CardPage/useContainer";
 
 const CardPage = () => {
   const {
+    searchInputProps,
+    hasFilters,
+    clearFilters,
     open,
     opened,
     cardRes,
     isLoading,
+    isFetching,
+    total,
     filterForm,
     flashcardDropdownData,
     flashcardDropdownDataLoading,
@@ -72,48 +80,48 @@ const CardPage = () => {
             isLoading={isLoading}
             noOffset={(Number(params.page) - 1) * Number(params.limit)}
             header={
-              <Paper className="overflow-hidden!">
-                <Flex
-                  justify="end"
-                  gap={10}
-                  align="center"
-                  bg="var(--hb-surface)"
-                >
-                  <DropDownInput
-                    control={filterForm.control}
-                    name="flashcardId"
-                    data={flashcardDropdownData || []}
-                    className="w-75"
-                    placeholder="Choose Flashcard"
-                    isLoading={flashcardDropdownDataLoading}
-                    clearable={true}
-                  />
-                </Flex>
-              </Paper>
+              <FilterBar
+                total={total}
+                noun={["card", "cards"]}
+                isLoading={isLoading}
+                isFetching={isFetching}
+                hasFilters={hasFilters}
+                onClear={clearFilters}
+              >
+                <TextInput
+                  label="Search"
+                  placeholder="Word or pinyin, then press Enter"
+                  leftSection={<IconSearch size={16} />}
+                  {...searchInputProps}
+                />
+                <DropDownInput
+                  control={filterForm.control}
+                  name="flashcardId"
+                  label="Flashcard"
+                  data={flashcardDropdownData || []}
+                  placeholder="All flashcards"
+                  isLoading={flashcardDropdownDataLoading}
+                  searchable
+                  clearable
+                  nothingFoundMessage="No matching flashcard"
+                />
+              </FilterBar>
             }
             footer={
-              <Flex justify="end" align={"center"} gap={10}>
-                <Select
-                  placeholder="Per page"
-                  data={PAGE_SIZE_OPTIONS}
-                  w={120}
-                  value={params.limit}
-                  allowDeselect={false}
-                  onChange={(v) => {
-                    setParams({ limit: `${v}`, page: 1 });
-                  }}
-                />
-                <Pagination
-                  size="lg"
-                  total={totalPages}
-                  value={params.page}
-                  onChange={(value: number) => {
-                    setParams((prev) => ({ ...prev, page: value }));
-                  }}
-                  siblings={1}
-                  boundaries={1}
-                />
-              </Flex>
+              <TablePagination
+                page={params.page}
+                totalPages={totalPages}
+                limit={params.limit}
+                onPageChange={(page) =>
+                  setParams((prev) => ({ ...prev, page }))
+                }
+                onLimitChange={(limit) =>
+                  setParams((prev) => ({ ...prev, limit, page: 1 }))
+                }
+              />
+            }
+            emptyLabel={
+              hasFilters ? "No cards match these filters" : "No cards yet"
             }
             onTableRowClick={(d) => {
               open(d.id);

@@ -1,6 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { Public } from '../../auth/auth-public.decorator';
+import { type User } from '@prisma/client';
+import { CurrentUser } from '../../decorators/current-user.decorator';
 import { ClientCardService } from './client-card.service';
 import { FilterClientCardDto } from './dto/filter-client-card.dto';
 
@@ -10,9 +11,9 @@ import { FilterClientCardDto } from './dto/filter-client-card.dto';
 export class ClientCardController {
   constructor(private readonly clientCardService: ClientCardService) {}
 
-  @Public()
+  // Signed-in only: cards are paid content, limited to the user's decks.
   @Get('all-cards')
-  findAll(@Query() query: FilterClientCardDto) {
-    return this.clientCardService.findAll(query);
+  findAll(@CurrentUser() user: User, @Query() query: FilterClientCardDto) {
+    return this.clientCardService.findAll(user.id, query);
   }
 }

@@ -1,10 +1,11 @@
+import type { DashboardSectionId } from "@/constants/dashboardAccess";
 import { Tooltip, UnstyledButton } from "@mantine/core";
-import type { NavSection } from "../../types/sideBarMenu.type";
+import type { NavSection } from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 interface Props {
   sections: NavSection[];
-  activeId: string;
-  onSelect: (id: string) => void;
+  activeId: DashboardSectionId | undefined;
+  onSelect: (id: DashboardSectionId) => void;
 }
 
 const SectionRail: React.FC<Props> = ({ sections, activeId, onSelect }) => {

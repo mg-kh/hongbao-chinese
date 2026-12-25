@@ -1,6 +1,16 @@
 "use client";
 
-import { Box, Collapse, Paper, Text, UnstyledButton } from "@mantine/core";
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
+import {
+  ActionIcon,
+  Box,
+  Collapse,
+  CopyButton,
+  Paper,
+  Text,
+  Tooltip,
+  UnstyledButton,
+} from "@mantine/core";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -8,8 +18,12 @@ import {
 } from "@/components/icons/productTypeIcons";
 import {
   CaretDownIcon,
+  CheckIcon,
+  CopyIcon,
   CreditCardIcon,
+  CrownIcon,
   InfoIcon,
+  SealPercentIcon,
   TicketIcon,
 } from "@phosphor-icons/react";
 import { format } from "date-fns";
@@ -25,42 +39,48 @@ import { useTranslations } from "next-intl";
 const typeMeta: Record<
   TPurchaseCardItemType,
   {
-    labelKey: "type_course" | "type_mock_test" | "type_flashcard";
+    labelKey: "type_plan" | "type_course" | "type_mock_test" | "type_flashcard";
     tile: string;
     icon: React.ReactNode;
   }
 > = {
+  plan: {
+    labelKey: "type_plan",
+    tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
+    icon: <CrownIcon size={14} weight="fill" />,
+  },
   course: {
     labelKey: "type_course",
-    tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
+    tile: PRODUCT_TYPE_COLORS.course.tile,
     icon: <CourseTypeIcon size={14} weight="fill" />,
   },
   "mock-test": {
     labelKey: "type_mock_test",
-    tile: "bg-hongbao-orange-50! text-hongbao-orange-600! dark:text-night-orange!",
+    tile: PRODUCT_TYPE_COLORS["mock-test"].tile,
     icon: <MockTestTypeIcon size={14} weight="fill" />,
   },
   flashcard: {
     labelKey: "type_flashcard",
-    tile: "bg-hongbao-gold-50! text-hongbao-gold-700! dark:text-night-gold!",
+    tile: PRODUCT_TYPE_COLORS.flashcard.tile,
     icon: <FlashcardTypeIcon size={14} weight="fill" />,
   },
 };
 
 type TCardT = ReturnType<typeof useTranslations<"Shared.PurchaseOrderCard">>;
 
-/** "3 months" for whole months, otherwise "45 days"; `null` is lifetime. */
-const durationLabel = (t: TCardT, days: number | null) => {
+/** Plan months; older product lines count days, `null` being lifetime. */
+const durationLabel = (
+  t: TCardT,
+  { durationMonths, durationDays: days }: TPurchaseCardItem,
+) => {
+  if (durationMonths) return t("months", { count: durationMonths });
   if (days === null) return t("lifetime");
   if (days > 0 && days % 30 === 0) return t("months", { count: days / 30 });
   return t("days", { count: days });
 };
 
 const lineMeta = (t: TCardT, item: TPurchaseCardItem) =>
-  [
-    durationLabel(t, item.durationDays),
-    item.quantity > 1 ? `×${item.quantity}` : null,
-  ]
+  [durationLabel(t, item), item.quantity > 1 ? `×${item.quantity}` : null]
     .filter(Boolean)
     .join(" · ");
 
@@ -68,7 +88,7 @@ interface Props {
   order: TPurchaseCardOrder;
   /** Status badge - wording differs between customer and admin views. */
   badge: React.ReactNode;
-  /** Line under the order number; defaults to the order date. */
+  /** Value of the "Ordered at" row; defaults to the order date. */
   subtitle?: React.ReactNode;
   /** Order-level actions next to the total (e.g. Approve / Reject). */
   action?: React.ReactNode;
@@ -91,7 +111,15 @@ const PurchaseOrderCard: React.FC<Props> = ({
   children,
   surfaceClassName = "border-gray-200! bg-surface!",
 }) => {
-  const { expanded, toggle, payment, hasDiscount } = useContainer(order);
+  const {
+    expanded,
+    toggle,
+    payment,
+    listTotal,
+    promotionTotal,
+    promoCodeTotal,
+    hasDiscount,
+  } = useContainer(order);
   const t = useTranslations("Shared.PurchaseOrderCard");
   const money = (value: number, currency = "MMK") =>
     value <= 0
@@ -108,20 +136,59 @@ const PurchaseOrderCard: React.FC<Props> = ({
       {/* ---------- always-visible summary ---------- */}
       <Box className="px-3! pt-3! pb-2.5! sm:px-4!">
         <div className="flex items-start justify-between gap-2">
-          <Box className="min-w-0!">
-            <Text
-              size="sm"
-              fw={700}
-              lh={1.3}
-              className="font-mono! tracking-tight! text-gray-900! select-all!"
-              lineClamp={1}
-            >
-              {order.reference}
+          {/* label | ":" | value grid so both colons line up */}
+          <div className="grid min-w-0 grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-1.5 gap-y-0.5">
+            <Text size="xs" c="gray.5" className="whitespace-nowrap!">
+              {t("order_no")}
             </Text>
-            <Text size="11px" c="gray.5" lineClamp={1}>
+            <Text size="xs" c="gray.5">
+              :
+            </Text>
+            <div className="flex min-w-0 items-center gap-1">
+              <Text
+                size="sm"
+                fw={700}
+                lh="var(--hb-lh-tight)"
+                className="font-mono! tracking-tight! text-gray-900! select-all!"
+                lineClamp={1}
+              >
+                {order.reference}
+              </Text>
+              <CopyButton value={order.reference} timeout={1500}>
+                {({ copied, copy }) => (
+                  <Tooltip
+                    label={copied ? t("order_no_copied") : t("copy_order_no")}
+                    withArrow
+                  >
+                    <ActionIcon
+                      variant="subtle"
+                      color={copied ? "green" : "gray"}
+                      size="sm"
+                      onClick={copy}
+                      aria-label={t("copy_order_no")}
+                      className="shrink-0!"
+                    >
+                      {copied ? (
+                        <CheckIcon size={14} />
+                      ) : (
+                        <CopyIcon size={14} />
+                      )}
+                    </ActionIcon>
+                  </Tooltip>
+                )}
+              </CopyButton>
+            </div>
+
+            <Text size="xs" c="gray.5" className="whitespace-nowrap!">
+              {t("ordered_at")}
+            </Text>
+            <Text size="xs" c="gray.5">
+              :
+            </Text>
+            <Text size="xs" c="gray.7" lineClamp={1}>
               {subtitle ?? format(new Date(order.createdAt), "d MMM yyyy")}
             </Text>
-          </Box>
+          </div>
           <Box className="shrink-0!">{badge}</Box>
         </div>
 
@@ -141,7 +208,7 @@ const PurchaseOrderCard: React.FC<Props> = ({
                   <Text
                     size="sm"
                     fw={600}
-                    lh={1.3}
+                    lh="var(--hb-lh-tight)"
                     lineClamp={1}
                     className="text-gray-900!"
                   >
@@ -155,20 +222,45 @@ const PurchaseOrderCard: React.FC<Props> = ({
                       {lineMeta(t, item)}
                     </Text>
                   </div>
-                  {item.coupon && (
-                    <div className="mt-1 flex min-w-0 items-center gap-1 text-[var(--hb-accent-text)]">
-                      <TicketIcon size={12} weight="fill" className="shrink-0!" />
+                  {item.promotion && (
+                    <div className="mt-1 flex min-w-0 items-center gap-1 text-hongbao-red-600 dark:text-night-red">
+                      <SealPercentIcon
+                        size={12}
+                        weight="fill"
+                        className="shrink-0!"
+                      />
                       <Text size="11px" fw={600} c="inherit" lineClamp={1}>
-                        {t("coupon", { code: item.coupon.code })}
+                        {t("promotion", { name: item.promotion.name })}
+                      </Text>
+                    </div>
+                  )}
+                  {item.promoCode && (
+                    <div className="mt-1 flex min-w-0 items-center gap-1 text-[var(--hb-accent-text)]">
+                      <TicketIcon
+                        size={12}
+                        weight="fill"
+                        className="shrink-0!"
+                      />
+                      <Text size="11px" fw={600} c="inherit" lineClamp={1}>
+                        {t("promoCode", { code: item.promoCode.code })}
                       </Text>
                     </div>
                   )}
                 </Box>
               </div>
               <div className="flex shrink-0 flex-col items-end">
+                {/* What the line would have cost without the promotion. */}
+                {item.promotion && item.promotion.discount > 0 && (
+                  <Text size="11px" c="gray.5" td="line-through">
+                    {money(
+                      item.lineTotal + item.promotion.discount,
+                      order.currency,
+                    )}
+                  </Text>
+                )}
                 <Text size="sm" fw={600} className="text-gray-700!">
                   {money(
-                    item.lineTotal - (item.coupon?.discount ?? 0),
+                    item.lineTotal - (item.promoCode?.discount ?? 0),
                     order.currency,
                   )}
                 </Text>
@@ -246,17 +338,33 @@ const PurchaseOrderCard: React.FC<Props> = ({
                   {t("subtotal")}
                 </Text>
                 <Text size="xs" fw={600} c="gray.7">
-                  {money(order.subtotal, order.currency)}
+                  {money(listTotal, order.currency)}
                 </Text>
               </div>
-              <div className="flex justify-between">
-                <Text size="xs" c="gray.6">
-                  {t("discount")}
-                </Text>
-                <Text size="xs" fw={600} c="var(--hb-accent-text)">
-                  -{money(order.subtotal - order.total, order.currency)}
-                </Text>
-              </div>
+              {promotionTotal > 0 && (
+                <div className="flex justify-between">
+                  <Text size="xs" c="gray.6">
+                    {t("promotion_discount")}
+                  </Text>
+                  <Text
+                    size="xs"
+                    fw={600}
+                    className="text-hongbao-red-600! dark:text-night-red!"
+                  >
+                    -{money(promotionTotal, order.currency)}
+                  </Text>
+                </div>
+              )}
+              {promoCodeTotal > 0 && (
+                <div className="flex justify-between">
+                  <Text size="xs" c="gray.6">
+                    {t("promo_code_discount")}
+                  </Text>
+                  <Text size="xs" fw={600} c="var(--hb-accent-text)">
+                    -{money(promoCodeTotal, order.currency)}
+                  </Text>
+                </div>
+              )}
             </div>
           )}
           {children}

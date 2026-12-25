@@ -1,6 +1,6 @@
 import { IMAGE_MIME_TYPE } from "@mantine/dropzone";
 import { ImageIcon } from "@phosphor-icons/react";
-import { createMediaPlaceholder } from "./createMediaPlaceholder";
+import { createMediaPlaceholder } from "@/components/Inputs/CustomRichTextEditor/extensions/createMediaPlaceholder";
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {

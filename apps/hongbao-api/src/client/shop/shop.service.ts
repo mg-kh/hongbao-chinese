@@ -12,10 +12,9 @@ const courseSelect = {
   id: true,
   title: true,
   description: true,
+  imageUrl: true,
   includedAssets: true,
   isFree: true,
-  price: true,
-  perTime: true,
   createdAt: true,
   category: categorySelect,
 } satisfies Prisma.CourseSelect;
@@ -24,8 +23,7 @@ const mockTestSelect = {
   id: true,
   title: true,
   description: true,
-  price: true,
-  perTime: true,
+  imageUrl: true,
   createdAt: true,
   category: categorySelect,
   quizzes: {
@@ -38,7 +36,8 @@ const mockTestSelect = {
 const flashcardSelect = {
   id: true,
   name: true,
-  price: true,
+  description: true,
+  imageUrl: true,
   createdAt: true,
   category: categorySelect,
   _count: { select: { cards: true } },
@@ -51,6 +50,24 @@ type ShopMockTest = Prisma.MockTestGetPayload<{
 type ShopFlashcard = Prisma.FlashcardGetPayload<{
   select: typeof flashcardSelect;
 }>;
+
+const toShopCourse = (course: ShopCourse) => ({
+  ...course,
+  type: ProductType.COURSE,
+});
+
+const toShopMockTest = ({ quizzes, ...mockTest }: ShopMockTest) => ({
+  ...mockTest,
+  type: ProductType.MOCK_TEST,
+  testCount: sumBy(quizzes, (q) => q.quiz._count.questions),
+});
+
+const toShopFlashcard = ({ name, _count, ...flashcard }: ShopFlashcard) => ({
+  ...flashcard,
+  title: name,
+  type: ProductType.FLASHCARD,
+  cardCount: _count.cards,
+});
 
 @Injectable()
 export class ShopService {
@@ -78,24 +95,9 @@ export class ShopService {
       ]);
 
       const data = [
-        ...courses.map((course) => ({
-          ...course,
-          type: ProductType.COURSE,
-        })),
-        ...mockTests.map(({ quizzes, ...mockTest }) => ({
-          ...mockTest,
-          type: ProductType.MOCK_TEST,
-          testCount: sumBy(quizzes, (q) => q.quiz._count.questions),
-        })),
-        // Decks have no description or access period: sold for lifetime access.
-        ...flashcards.map(({ name, _count, ...flashcard }) => ({
-          ...flashcard,
-          title: name,
-          description: null,
-          perTime: 0,
-          type: ProductType.FLASHCARD,
-          cardCount: _count.cards,
-        })),
+        ...courses.map(toShopCourse),
+        ...mockTests.map(toShopMockTest),
+        ...flashcards.map(toShopFlashcard),
       ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
       return successResponse({ data });

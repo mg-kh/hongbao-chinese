@@ -13,24 +13,19 @@ const useContainer = (order: TPurchaseOrder) => {
 
   /** The one action most useful for an order in this state. */
   const primaryAction = useMemo<OrderAction>(() => {
-    const firstCourse = order.items.find((i) => i.type === "course");
-
-    if (order.status === "APPROVED" && firstCourse?.productId) {
+    if (order.status === "APPROVED") {
       return {
         label: t("start_learning"),
-        href: `/profile/${userId}/learn/${firstCourse.productId}`,
+        href: `/profile/${userId}/my-purchases`,
         variant: "filled",
       };
     }
-    if (order.status === "EXPIRED") {
-      return { label: t("renew_access"), href: "/shop", variant: "filled" };
-    }
     if (order.status === "CANCELLED") {
-      return { label: t("try_again"), href: "/shop", variant: "filled" };
+      return { label: t("try_again"), href: "/plans", variant: "filled" };
     }
-    // PENDING, or an APPROVED order with no course item
-    return { label: t("buy_again"), href: "/shop", variant: "light" };
-  }, [order, userId, t]);
+    // PENDING: nothing to buy until this order is reviewed.
+    return { label: t("browse_library"), href: "/shop", variant: "light" };
+  }, [order.status, userId, t]);
 
   return { primaryAction };
 };

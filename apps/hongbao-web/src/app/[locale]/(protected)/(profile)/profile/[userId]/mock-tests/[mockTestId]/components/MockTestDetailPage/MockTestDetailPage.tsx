@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_TYPE_COLORS } from "@/constants/productTypeColors";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { MockTestTypeIcon } from "@/components/icons/productTypeIcons";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
@@ -8,9 +9,9 @@ import { CalendarDotIcon, ListNumbersIcon } from "@phosphor-icons/react";
 import { isEmpty } from "lodash";
 import { useTranslations } from "next-intl";
 import React from "react";
-import MockTestAccessState from "./components/MockTestAccessState/MockTestAccessState";
-import QuestionSetItem from "./components/QuestionSetItem/QuestionSetItem";
-import useContainer from "./useContainer";
+import MockTestAccessState from "@/app/[locale]/(protected)/(profile)/profile/[userId]/mock-tests/[mockTestId]/components/MockTestDetailPage/components/MockTestAccessState/MockTestAccessState";
+import QuestionSetItem from "@/app/[locale]/(protected)/(profile)/profile/[userId]/mock-tests/[mockTestId]/components/MockTestDetailPage/components/QuestionSetItem/QuestionSetItem";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/mock-tests/[mockTestId]/components/MockTestDetailPage/useContainer";
 
 const MockTestDetailPage: React.FC = () => {
   const {
@@ -53,14 +54,15 @@ const MockTestDetailPage: React.FC = () => {
       {/* summary */}
       <Paper withBorder bdrs={20} className="border-gray-200! p-5! sm:p-6!">
         <div className="flex! items-start! gap-4!">
-          <div className="flex! h-12! w-12! shrink-0! items-center! justify-center! rounded-2xl! bg-hongbao-gold-50! text-hongbao-gold-700!">
+          <div
+            className={`flex! h-12! w-12! shrink-0! items-center! justify-center! rounded-2xl! ${PRODUCT_TYPE_COLORS["mock-test"].tile}`}
+          >
             <MockTestTypeIcon size={24} weight="fill" />
           </div>
           <div className="flex! min-w-0! flex-1! flex-col! gap-2!">
             {mockTestDetail?.category && (
               <Badge
                 size="xs"
-                radius="sm"
                 variant="light"
                 color="hongbao-gold"
                 className="self-start!"
@@ -94,9 +96,7 @@ const MockTestDetailPage: React.FC = () => {
                 className="flex! items-center! gap-1.5!"
               >
                 <CalendarDotIcon size={14} />
-                {accessUntil
-                  ? t("access_until", { date: accessUntil })
-                  : t("lifetime")}
+                {accessUntil && t("access_until", { date: accessUntil })}
               </Text>
             </div>
           </div>

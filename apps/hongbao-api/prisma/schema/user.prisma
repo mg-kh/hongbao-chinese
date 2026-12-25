@@ -1,21 +1,32 @@
 model User {
-  id                String             @id @default(uuid())
-  name              String
-  clerkId           String             @unique
-  email             String             @unique
-  role              Role               @default(STUDENT)
-  createdAt         DateTime           @default(now())
-  imageUrl          String?
-  couponRedemptions CouponRedemption[]
-  userCoupons       UserCoupon[]
-  courses           Course[]
-  enrollments       Enrollment[]
-  purchases         Purchase[]
-  fcmTokens         FcmToken[]
-  questions         Question[]
-  quizzes           Quiz[]
-  progresses        UserProgress[]
-  blogs             Blog[]
+  id                   String                @id @default(uuid())
+  name                 String
+  clerkId              String                @unique
+  email                String                @unique
+  role                 Role                  @default(STUDENT)
+  createdAt            DateTime              @default(now())
+  imageUrl             String?
+  /// Short self-description the user writes on their settings page. Name and
+  /// avatar live in Clerk (synced here); bio exists only in our database.
+  bio                  String?
+  /// Set when the Clerk account is deleted (user.deleted webhook). The row is
+  /// kept so purchases and enrollments stay; signing up again with the same
+  /// verified email restores it.
+  deletedAt            DateTime?
+  promoCodeRedemptions PromoCodeRedemption[]
+  userPromoCodes       UserPromoCode[]
+  courses              Course[]
+  /// What the user added to My learning. Lists only; access is `subscription`.
+  enrollments          Enrollment[]
+  subscription         Subscription?
+  purchases            Purchase[]
+  fcmTokens            FcmToken[]
+  questions            Question[]
+  quizzes              Quiz[]
+  progresses           UserProgress[]
+  cardReviews          CardReview[]
+  blogs                Blog[]
+  blogBookmarks        BlogBookmark[]
 }
 
 enum Role {

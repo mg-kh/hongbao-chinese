@@ -1,13 +1,9 @@
 "use client";
 
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/ApproveModal/useContainer";
+import PurchaseItemIcon from "@/app/[locale]/(dashboard)/dashboard/users/purchases/components/PurchaseItemIcon/PurchaseItemIcon";
 import { TPurchaseActionTarget } from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseActions";
 import { Button, Text } from "@mantine/core";
-import {
-  CourseTypeIcon,
-  FlashcardTypeIcon,
-  MockTestTypeIcon,
-} from "@/components/icons/productTypeIcons";
 import {
   CheckCircleIcon,
   CreditCardIcon,
@@ -61,25 +57,15 @@ const ApproveModal: React.FC<Props> = ({ purchase, onConfirm, onCancel }) => {
               className="flex items-center justify-between gap-3 px-3 py-2.5"
             >
               <div className="flex min-w-0 items-center gap-2.5">
-                <div
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                    item.type === "mock-test"
-                      ? "bg-hongbao-orange-50 text-hongbao-orange-600 dark:text-night-orange"
-                      : item.type === "flashcard"
-                        ? "bg-hongbao-gold-50 text-hongbao-gold-700 dark:text-night-gold"
-                        : "bg-hongbao-red-50 text-hongbao-red-600 dark:text-night-red"
-                  }`}
-                >
-                  {item.type === "mock-test" ? (
-                    <MockTestTypeIcon size={14} weight="fill" />
-                  ) : item.type === "flashcard" ? (
-                    <FlashcardTypeIcon size={14} weight="fill" />
-                  ) : (
-                    <CourseTypeIcon size={14} weight="fill" />
-                  )}
-                </div>
+                <PurchaseItemIcon type={item.type} size="sm" />
                 <div className="min-w-0">
-                  <Text size="sm" fw={600} c="gray.9" lh={1.3} lineClamp={1}>
+                  <Text
+                    size="sm"
+                    fw={600}
+                    c="gray.9"
+                    lh="var(--hb-lh-tight)"
+                    lineClamp={1}
+                  >
                     {item.title}
                   </Text>
                   <Text size="11px" c="gray.5" lineClamp={1}>
@@ -140,7 +126,8 @@ const ApproveModal: React.FC<Props> = ({ purchase, onConfirm, onCancel }) => {
       <div className="flex items-start gap-1.5">
         <InfoIcon size={14} className="mt-0.5! shrink-0! text-gray-400!" />
         <Text size="xs" c="gray.5">
-          {customer} gets access right away and will be notified.
+          {customer}&apos;s subscription starts (or is extended) right away and
+          they will be notified.
         </Text>
       </div>
 

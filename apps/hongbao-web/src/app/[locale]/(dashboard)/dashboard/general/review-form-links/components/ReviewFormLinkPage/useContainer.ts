@@ -1,5 +1,5 @@
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
-import useReviewFormLinks from "../../../../hooks/data-fetching/useReviewFormLinks";
+import useReviewFormLinks from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useReviewFormLinks";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

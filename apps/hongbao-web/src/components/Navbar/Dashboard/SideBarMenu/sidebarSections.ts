@@ -8,17 +8,27 @@ import {
   CATEGORY_LIST,
   COURSE_LIST,
   CREATE_HANZI_GRID,
+  DAILY_LESSON_LIST,
   DASHBOARD,
+  FAQS,
   FEED_BACKS,
+  FESTIVE_GREETINGS,
   FLASHCARD_LIST,
-  GENERATE_COUPONS,
+  GENERATE_PROMO_CODES,
+  PROMOTIONS,
+  HOW_IT_WORKS_VIDEOS,
   LESSON_LIST,
   MOCK_TEST_LIST,
+  PRIVACY_POLICY_EDITOR,
   PURCHASES_APPROVED,
   QUIZZES_LIST,
+  REEL_CATEGORY_LIST,
+  REEL_LIST,
   REVENUE,
   REVIEW_FORM_LINKS,
   SUB_LESSON_LIST,
+  SUBSCRIPTION_PLANS,
+  SUBSCRIPTIONS,
   USERS,
   VIDEO_LIST,
 } from "@/constants/DashboardRoutes";
@@ -31,7 +41,7 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import type { useTranslations } from "next-intl";
-import type { NavSection } from "./types/sideBarMenu.type";
+import type { NavSection } from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 export const getSidebarSections = (
   t: ReturnType<typeof useTranslations>,
@@ -41,7 +51,7 @@ export const getSidebarSections = (
     label: "Dashboard",
     icon: IconLayoutDashboard,
     links: [
-      { label: "Overview", href: DASHBOARD },
+      { label: "Overview", href: DASHBOARD, exact: true },
       { label: "Revenue", href: REVENUE, segment: "revenue" },
     ],
   },
@@ -52,6 +62,7 @@ export const getSidebarSections = (
     segment: "users",
     links: [
       { label: "All Users", href: USERS },
+      { label: "Subscriptions", href: SUBSCRIPTIONS, segment: "subscriptions" },
       { label: "Purchases", href: PURCHASES_APPROVED, segment: "purchases" },
       { label: "Feedbacks", href: FEED_BACKS, segment: "feedbacks" },
     ],
@@ -96,6 +107,11 @@ export const getSidebarSections = (
             href: MOCK_TEST_LIST,
             segment: "mock-tests",
           },
+          {
+            label: "Daily Lessons",
+            href: DAILY_LESSON_LIST,
+            segment: "daily-lessons",
+          },
         ],
       },
       {
@@ -109,6 +125,13 @@ export const getSidebarSections = (
           { label: "Blogs", href: BLOG_LIST, segment: "blogs" },
         ],
       },
+      {
+        group: "Reels",
+        links: [
+          { label: "Reel Categories", href: REEL_CATEGORY_LIST },
+          { label: "Reels", href: REEL_LIST, segment: "reels" },
+        ],
+      },
     ],
   },
   {
@@ -117,10 +140,9 @@ export const getSidebarSections = (
     icon: IconMoneybagPlus,
     segment: "promotion",
     links: [
-      { label: "Generate Coupons", href: GENERATE_COUPONS },
-      // { label: "Pricing - Course", href: PRICING_COURSE },
-      // { label: "Pricing - Flash Cards", href: PRICING_FLASHCARD },
-      // { label: "Mock Tests", href: PRICING_MOCK_TEST },
+      { label: "Subscription Plans", href: SUBSCRIPTION_PLANS },
+      { label: "Promotions", href: PROMOTIONS },
+      { label: "Generate Promo Codes", href: GENERATE_PROMO_CODES },
     ],
   },
   {
@@ -131,6 +153,10 @@ export const getSidebarSections = (
     links: [
       { label: "Bank Accounts", href: BANK_ACCOUNTS },
       { label: "Review Form Links", href: REVIEW_FORM_LINKS },
+      { label: "How It Works Videos", href: HOW_IT_WORKS_VIDEOS },
+      { label: "Festive Greetings", href: FESTIVE_GREETINGS },
+      { label: "Privacy Policy", href: PRIVACY_POLICY_EDITOR },
+      { label: "FAQs", href: FAQS },
     ],
   },
   {

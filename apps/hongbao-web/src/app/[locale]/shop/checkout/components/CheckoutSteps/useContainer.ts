@@ -1,23 +1,32 @@
 "use client";
 
-import useCart from "@/hooks/useCart";
+import usePlanCheckout from "@/app/[locale]/shop/checkout/hooks/usePlanCheckout";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
+import useTurnstile from "@/hooks/useTurnstile";
+import { MY_SUBSCRIPTION_KEY } from "@/hooks/global-data-fetching/useMySubscription";
+import { SUBSCRIPTION_PLANS_KEY } from "@/hooks/global-data-fetching/useSubscriptionPlans";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { useDisclosure } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
-import usePublicBankAccounts from "./hooks/usePublicBankAccounts";
-import { checkoutSteps } from "./schema/checkout.schema";
+import { checkoutSteps } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/schema/checkout.schema";
 
 const useContainer = (onSubmitted: () => void) => {
   const t = useTranslations("Checkout.CheckoutSteps");
   const form = useFormContext();
   const { control, setValue, getValues, trigger } = form;
-  const [opened, { open, close }] = useDisclosure(false);
-  const { items, total, clearCart, getItemPromo } = useCart();
-  const { accounts } = usePublicBankAccounts();
+  const turnstile = useTurnstile();
+  const [opened, { open, close: closeModal }] = useDisclosure(false);
+  const close = () => {
+    closeModal();
+    turnstile.reset();
+  };
+  const queryClient = useQueryClient();
+  const { plan, total, promoCode, forgetPromoCode } = usePlanCheckout();
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const step = useWatch({ control, name: "step" });
   const values = useWatch({ control });
@@ -37,34 +46,40 @@ const useContainer = (onSubmitted: () => void) => {
 
   const { mutate, isPending } = useMutationQuery({
     url: `purchase`,
+    invalidateKeys: [[MY_SUBSCRIPTION_KEY], "my-purchases"],
+    headers: turnstile.headers,
   });
 
   const handleConfirm = () => {
+    if (!plan) return;
     const v = getValues();
     const payload = {
-      items: items.map((i) => ({
-        productId: i.product.id,
-        productType: i.product.type,
-        months: i.months ?? 1,
-        promoCode: getItemPromo(i.product.id)?.promo.code,
-      })),
+      planId: plan.id,
+      promoCode: promoCode?.code,
       totalAmount: total,
-      // The form holds the account id; orders record the bank / wallet name.
-      paymentType:
-        accounts.find((a) => a.id === v.payment_type)?.bankName ??
-        v.payment_type,
+      bankAccountId: v.bank_account_id,
       transactionNo: v.transaction_no,
       contact: { name: v.full_name, email: v.email, phone: v.phone },
     };
-    mutate(payload, {
+    // Multipart: the order travels as one JSON field next to the slip image.
+    const formData = new FormData();
+    formData.append("data", JSON.stringify(payload));
+    formData.append("paymentScreenshot", v.payment_screenshot);
+    mutate(formData, {
       onSuccess: () => {
         showSuccessNoti(t("order_received"));
-        clearCart();
+        forgetPromoCode();
         close();
         onSubmitted();
       },
       onError: (e: TErrorOptions) => {
         showErrorNoti(e.message);
+        // The price may have changed since the page loaded: show the new one.
+        void queryClient.invalidateQueries({
+          queryKey: [SUBSCRIPTION_PLANS_KEY],
+        });
+        // Turnstile tokens are single-use: get a fresh one for the retry.
+        turnstile.reset();
       },
     });
   };
@@ -80,6 +95,9 @@ const useContainer = (onSubmitted: () => void) => {
     close,
     handleConfirm,
     isPending,
+    turnstile,
+    agreedToTerms,
+    setAgreedToTerms,
   };
 };
 

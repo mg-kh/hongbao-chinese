@@ -1,12 +1,20 @@
 "use client";
 
 import RichTextContent from "@/components/RichTextContent/RichTextContent";
-import { Badge, Box, Group, Stack, Text } from "@mantine/core";
-import { BookOpenIcon, VideoIcon } from "@phosphor-icons/react";
+import { Badge, Box, Group, Image, Stack, Tabs, Text } from "@mantine/core";
+import {
+  BookOpenIcon,
+  MegaphoneIcon,
+  FolderOpenIcon,
+  InfoIcon,
+  VideoIcon,
+} from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/useContainer";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import { htmlToPlainText } from "@/utils/questionPreview";
+import CourseResources from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseResources/CourseResources";
 
 const Page = () => {
   const { courseDetail } = useContainer();
@@ -19,10 +27,14 @@ const Page = () => {
       <Stack gap={18}>
         <CustomBreadCrumb
           links={[
-            { label: tc("profile"), href: `/profile/${userId}`, isActive: true },
+            {
+              label: tc("profile"),
+              href: `/profile/${userId}`,
+              isActive: true,
+            },
             {
               label: tc("my_courses"),
-              href: `/profile/${userId}/my-courses`,
+              href: `/profile/${userId}/my-purchases?type=course`,
               isActive: true,
             },
             {
@@ -32,8 +44,48 @@ const Page = () => {
             },
           ]}
         />
+        {courseDetail?.announcement &&
+          htmlToPlainText(courseDetail.announcement) && (
+            <Group
+              wrap="nowrap"
+              align="flex-start"
+              gap={12}
+              p={16}
+              className="rounded-2xl! bg-hongbao-red-50! ring-1! ring-hongbao-red-100! dark:bg-white/5! dark:ring-white/10!"
+            >
+              <Box className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-full! bg-hongbao-red-600! text-white!">
+                <MegaphoneIcon size={18} weight="fill" />
+              </Box>
+              <Stack gap={2} className="min-w-0! flex-1!">
+                <Text
+                  size="sm"
+                  fw={700}
+                  className="text-hongbao-red-700! dark:text-night-red!"
+                >
+                  {t("announcement")}
+                </Text>
+                <RichTextContent
+                  html={courseDetail.announcement}
+                  className="rte-content"
+                />
+              </Stack>
+            </Group>
+          )}
         <Box className="relative! w-full! aspect-video! rounded-2xl! overflow-hidden! bg-gradient-to-br! from-hongbao-red-600! via-hongbao-red-700! to-hongbao-maroon-800!">
-          <Box className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.16)_1px,transparent_0)] bg-[length:22px_22px]" />
+          {courseDetail?.imageUrl ? (
+            <>
+              <Image
+                src={courseDetail.imageUrl}
+                alt={courseDetail.title}
+                fit="cover"
+                className="absolute! inset-0! h-full! w-full!"
+              />
+              {/* Darken the bottom so the title stays readable on any photo. */}
+              <Box className="pointer-events-none absolute! inset-0! bg-gradient-to-t! from-black/70! via-black/20! to-transparent!" />
+            </>
+          ) : (
+            <Box className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.16)_1px,transparent_0)] bg-[length:22px_22px]" />
+          )}
           <Stack
             gap={10}
             justify="end"
@@ -41,6 +93,7 @@ const Page = () => {
           >
             {courseDetail?.level && (
               <Badge
+                variant="filled"
                 size="lg"
                 radius="md"
                 className="w-fit! bg-surface/95! text-hongbao-red-700! dark:text-night-red!"
@@ -80,12 +133,45 @@ const Page = () => {
           </Badge>
         </Group>
 
-        {courseDetail?.description && (
-          <RichTextContent
-            html={courseDetail.description}
-            className="text-gray-700! leading-relaxed! [&_p]:mb-3! [&_strong]:font-semibold! [&_ul]:list-disc! [&_ul]:pl-5! [&_ol]:list-decimal! [&_ol]:pl-5!"
-          />
-        )}
+        <Tabs defaultValue="overview" color="hongbao-red" keepMounted={false}>
+          <Tabs.List className="flex-nowrap! overflow-x-auto!">
+            <Tabs.Tab
+              value="overview"
+              leftSection={<InfoIcon size={16} />}
+              className="shrink-0!"
+            >
+              {t("overview_tab")}
+            </Tabs.Tab>
+            <Tabs.Tab
+              value="resources"
+              leftSection={<FolderOpenIcon size={16} />}
+              rightSection={
+                courseDetail?.resources?.length ? (
+                  <Badge size="sm" variant="light" color="hongbao-red">
+                    {courseDetail.resources.length}
+                  </Badge>
+                ) : null
+              }
+              className="shrink-0!"
+            >
+              {t("resources_tab")}
+            </Tabs.Tab>
+          </Tabs.List>
+
+          <Tabs.Panel value="overview" pt={16}>
+            {(courseDetail?.descriptionDetail || courseDetail?.description) && (
+              <RichTextContent
+                html={
+                  courseDetail.descriptionDetail || courseDetail.description
+                }
+                className="rte-content"
+              />
+            )}
+          </Tabs.Panel>
+          <Tabs.Panel value="resources" pt={16}>
+            <CourseResources resources={courseDetail?.resources} />
+          </Tabs.Panel>
+        </Tabs>
       </Stack>
     </div>
   );

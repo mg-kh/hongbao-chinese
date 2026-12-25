@@ -1,45 +1,41 @@
 import { SITE_NAME } from "@/constants/site";
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /**
  * Satori (behind ImageResponse) only ships a Latin font, so Burmese / Chinese
- * titles would render as boxes. Pull just the glyphs we need from Google Fonts
- * (TTF, which Satori can read); any failure falls back to the default font.
+ * titles would render as boxes. Load MiSans Bold from disk (Satori reads TTF,
+ * not the woff2 slices the site uses); read once per server instance.
  */
-const loadGoogleFont = async (family: string, text: string) => {
-  try {
-    const css = await (
-      await fetch(
-        `https://fonts.googleapis.com/css2?family=${family}:wght@700&text=${encodeURIComponent(text)}`,
-      )
-    ).text();
-    const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    const res = await fetch(url);
-    return res.ok ? await res.arrayBuffer() : null;
-  } catch {
-    return null;
-  }
-};
-
-const FONT_FAMILIES = [
-  { name: "Noto Sans", family: "Noto+Sans" },
-  { name: "Noto Sans Myanmar", family: "Noto+Sans+Myanmar" },
-  { name: "Noto Sans SC", family: "Noto+Sans+SC" },
+const FONT_FILES = [
+  { name: "MiSans", file: "MiSans-Bold.ttf" },
+  { name: "MiSans Myanmar", file: "MiSansMyanmar-Bold.ttf" },
 ];
 
-const loadFonts = async (text: string) => {
+let fontsPromise: ReturnType<typeof readFonts> | null = null;
+
+const readFonts = async () => {
   const loaded = await Promise.all(
-    FONT_FAMILIES.map(async (f) => ({
-      name: f.name,
-      data: await loadGoogleFont(f.family, text),
-    })),
+    FONT_FILES.map(async (f) => {
+      try {
+        const data = await readFile(join(process.cwd(), "assets/fonts", f.file));
+        return { name: f.name, data };
+      } catch {
+        return null;
+      }
+    }),
   );
   return loaded
-    .filter((f): f is { name: string; data: ArrayBuffer } => !!f.data)
+    .filter((f) => f !== null)
     .map((f) => ({ ...f, weight: 700 as const, style: "normal" as const }));
+};
+
+const loadFonts = () => {
+  fontsPromise ??= readFonts();
+  return fontsPromise;
 };
 
 type Props = {
@@ -51,7 +47,7 @@ type Props = {
 /** Branded 1200x630 share card in the Hong Bao red/gold palette. */
 export const renderBlogOgCard = async ({ title, eyebrow, footer }: Props) => {
   const brand = SITE_NAME;
-  const fonts = await loadFonts(`${title}${eyebrow ?? ""}${footer ?? ""}${brand}`);
+  const fonts = await loadFonts();
   const titleSize = title.length > 60 ? 52 : title.length > 30 ? 64 : 76;
 
   return new ImageResponse(

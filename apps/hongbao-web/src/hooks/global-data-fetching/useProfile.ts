@@ -1,9 +1,10 @@
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TProfileRes = {
   id: string;
   name: string;
   imageUrl: string | null;
+  bio: string | null;
   clerkId: string;
   email: string;
   role: string;

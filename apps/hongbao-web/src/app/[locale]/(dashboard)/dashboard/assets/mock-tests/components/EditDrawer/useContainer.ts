@@ -8,8 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useCategories from "../../../../hooks/data-fetching/useCategories";
-import { TMockTestRes } from "../../types/mock-test.type";
+import useCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCategories";
+import { TMockTestRes } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/mock-test.type";
 
 const schema = z.object({
   title: z
@@ -18,8 +18,7 @@ const schema = z.object({
     .max(200)
     .transform((v) => v.trim()),
   description: z.string().nullish(),
-  price: z.number().nonnegative().default(0).nullable().optional(),
-  perTime: z.number().nonnegative().default(1).nullable().optional(),
+  imageUrl: z.string().nullable(),
   published: z.boolean().default(false).optional(),
   categoryId: z.string().min(1),
 });
@@ -33,8 +32,7 @@ const useContainer = () => {
     defaultValues: {
       title: "",
       description: "",
-      price: 0,
-      perTime: 1,
+      imageUrl: null,
       published: false,
       categoryId: "",
     },
@@ -92,12 +90,11 @@ const useContainer = () => {
   };
 
   useEffect(() => {
-    if (currentId) {
+    if (currentId && mockTestDetail) {
       reset({
         title: mockTestDetail?.title || "",
         description: mockTestDetail?.description || "",
-        price: mockTestDetail?.price || 0,
-        perTime: mockTestDetail?.perTime || 0,
+        imageUrl: mockTestDetail?.imageUrl ?? null,
         published: mockTestDetail?.published || false,
         categoryId: mockTestDetail?.categoryId || "",
       });

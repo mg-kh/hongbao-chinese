@@ -35,9 +35,9 @@ const AccountLinks = () => {
       icon: <ReceiptIcon size={17} weight="fill" />,
     },
     {
-      label: t("coupons"),
-      caption: t("coupons_caption"),
-      href: `/profile/${userId}/coupons`,
+      label: t("promoCodes"),
+      caption: t("promo_codes_caption"),
+      href: `/profile/${userId}/promo-codes`,
       icon: <TicketIcon size={17} weight="fill" />,
     },
     {

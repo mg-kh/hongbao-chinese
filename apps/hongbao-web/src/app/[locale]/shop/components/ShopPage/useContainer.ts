@@ -1,7 +1,7 @@
 "use client";
 
 import useAllCategoryList from "@/hooks/global-data-fetching/useAllCategoryList";
-import calculateDiscountPrice from "@/utils/calculateDiscountPrice";
+import useShopOverview from "@/app/[locale]/shop/hooks/useShopOverview";
 import { useDisclosure } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { useDeferredValue, useMemo, useState } from "react";
@@ -11,32 +11,29 @@ import {
   ShopProductType,
   TShopProduct,
 } from "@/app/[locale]/shop/types/shop.type";
-import {
-  pickFlashDeals,
-  productSold,
-} from "@/app/[locale]/shop/utils/productSignals";
+import { productRating } from "@/app/[locale]/shop/utils/productSignals";
 
 export type ShopTypeFilter = "all" | ShopProductType;
-export type ShopSort = "relevance" | "top-sales" | "price-low" | "price-high";
+export type ShopSort = "relevance" | "newest" | "rating";
 
 /** `labelKey` is a translation key under `Shop.SortMenu.options`. */
 export const SHOP_SORT_OPTIONS: {
   value: ShopSort;
-  labelKey: "relevance" | "top_sales" | "price_low" | "price_high";
+  labelKey: ShopSort;
 }[] = [
   { value: "relevance", labelKey: "relevance" },
-  { value: "top-sales", labelKey: "top_sales" },
-  { value: "price-low", labelKey: "price_low" },
-  { value: "price-high", labelKey: "price_high" },
+  { value: "newest", labelKey: "newest" },
+  { value: "rating", labelKey: "rating" },
 ];
 
 /** A removable chip shown above the results for each active filter. */
 export type TAppliedFilter = { key: string; label: string; remove: () => void };
 
-const isOnSale = (p: TShopProduct) => !p.isFree && p.discount > 0;
+const createdOf = (p: TShopProduct) =>
+  p.createdAt ? new Date(p.createdAt).getTime() : 0;
 
-const priceOf = (p: TShopProduct) =>
-  p.isFree ? 0 : calculateDiscountPrice(p.price, p.discount);
+/** Cards rendered per "Load more" step. */
+export const SHOP_PAGE_SIZE = 24;
 
 const useContainer = (initialType: ShopTypeFilter) => {
   const t = useTranslations("Shop");
@@ -45,13 +42,18 @@ const useContainer = (initialType: ShopTypeFilter) => {
   // `initialType` comes from `?type=` (the homepage "See all courses" link).
   const [type, setType] = useState<ShopTypeFilter>(initialType);
   const [categoryId, setCategoryId] = useState<string | null>(null);
-  const [onSaleOnly, setOnSaleOnly] = useState(false);
   const [sort, setSort] = useState<ShopSort>("relevance");
   const [drawerOpened, drawer] = useDisclosure(false);
-
-  // Type and category are filtered by the API; search, sale and sort stay client-side.
-  const { products, isFetching } = useShopProducts({ type, categoryId });
+  const [visibleCount, setVisibleCount] = useState(SHOP_PAGE_SIZE);
+  // Type and category are filtered by the API; search and sort stay client-side.
+  const { products, isLoading, isFetching } = useShopProducts({
+    type,
+    categoryId,
+  });
   const { categoryOptions } = useAllCategoryList();
+  const { typeCounts } = useShopOverview();
+
+  const loadMore = () => setVisibleCount((n) => n + SHOP_PAGE_SIZE);
 
   const toggleCategory = (id: string) =>
     setCategoryId((prev) => (prev === id ? null : id));
@@ -59,38 +61,37 @@ const useContainer = (initialType: ShopTypeFilter) => {
   const clearFilters = () => {
     setType("all");
     setCategoryId(null);
-    setOnSaleOnly(false);
     setSearch("");
   };
 
-  const flashDeals = useMemo(() => pickFlashDeals(products), [products]);
-
   const searched = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
-    if (!q) return products;
     return products.filter(
       (p) =>
+        !q ||
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q),
     );
   }, [products, deferredSearch]);
 
   const results = useMemo(() => {
-    const filtered = searched.filter((p) => !onSaleOnly || isOnSale(p));
-
-    const sorted = [...filtered];
-    if (sort === "price-low") sorted.sort((a, b) => priceOf(a) - priceOf(b));
-    else if (sort === "price-high")
-      sorted.sort((a, b) => priceOf(b) - priceOf(a));
-    else if (sort === "top-sales")
-      sorted.sort((a, b) => productSold(b.id) - productSold(a.id));
-    else
-      sorted.sort(
-        (a, b) => b.discount - a.discount || a.title.localeCompare(b.title),
-      );
+    const sorted = [...searched];
+    if (sort === "newest") sorted.sort((a, b) => createdOf(b) - createdOf(a));
+    else if (sort === "rating")
+      sorted.sort((a, b) => productRating(b.id) - productRating(a.id));
+    else sorted.sort((a, b) => a.title.localeCompare(b.title));
 
     return sorted;
-  }, [searched, onSaleOnly, sort]);
+  }, [searched, sort]);
+
+  // A new filter, search or sort starts again from the first page.
+  const pageKey = `${type}|${categoryId}|${deferredSearch}|${sort}`;
+  const [prevPageKey, setPrevPageKey] = useState(pageKey);
+  if (pageKey !== prevPageKey) {
+    setPrevPageKey(pageKey);
+    setVisibleCount(SHOP_PAGE_SIZE);
+  }
+  const visibleResults = results.slice(0, visibleCount);
 
   const appliedFilters: TAppliedFilter[] = [];
   if (search.trim())
@@ -109,37 +110,34 @@ const useContainer = (initialType: ShopTypeFilter) => {
     appliedFilters.push({
       key: "category",
       label:
-        categoryOptions.find((o) => o.value === categoryId)?.label ?? t("Filters.level"),
+        categoryOptions.find((o) => o.value === categoryId)?.label ??
+        t("Filters.level"),
       remove: () => setCategoryId(null),
-    });
-  if (onSaleOnly)
-    appliedFilters.push({
-      key: "sale",
-      label: t("Filters.on_sale"),
-      remove: () => setOnSaleOnly(false),
     });
 
   // Sort is not a filter, so it isn't counted or cleared with the chips.
   const activeFilterCount = appliedFilters.length;
 
   return {
-    isFetching,
+    // First load shows skeletons; a refetch keeps the old grid, dimmed.
+    isLoading: isLoading && products.length === 0,
+    isRefreshing: isFetching && !isLoading,
+    typeCounts,
     search,
     setSearch,
     type,
     setType,
     categoryId,
     toggleCategory,
-    onSaleOnly,
-    setOnSaleOnly,
     sort,
     setSort,
     clearFilters,
     categoryOptions,
     appliedFilters,
-    flashDeals,
-    results,
+    results: visibleResults,
     total: results.length,
+    shownCount: visibleResults.length,
+    loadMore,
     activeFilterCount,
     drawerOpened,
     openDrawer: drawer.open,

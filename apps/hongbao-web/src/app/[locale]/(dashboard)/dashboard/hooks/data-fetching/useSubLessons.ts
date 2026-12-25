@@ -1,7 +1,7 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { map } from "lodash";
 import { useMemo } from "react";
-import { TSubLessonRes } from "../../assets/sub-lessons/types/sub-lesson.type";
+import { TSubLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/types/sub-lesson.type";
 
 interface Props {
   courseId?: string;

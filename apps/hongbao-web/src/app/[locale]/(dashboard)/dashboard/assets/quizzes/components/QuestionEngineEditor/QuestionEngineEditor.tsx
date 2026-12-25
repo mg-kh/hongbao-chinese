@@ -3,10 +3,10 @@
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { Stack } from "@mantine/core";
 import { FormProvider } from "react-hook-form";
-import FormFooter from "./components/FormFooter/FormFooter";
-import QuestionSection from "./components/QuestionSection/QuestionSection";
-import QuestionTypeSelector from "./components/QuestionTypeSelector/QuestionTypeSelector";
-import useContainer from "./useContainer";
+import FormFooter from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/FormFooter/FormFooter";
+import QuestionSection from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionSection/QuestionSection";
+import QuestionTypeSelector from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/useContainer";
 
 const QuestionEngineEditor = () => {
   const { form, handleFormSubmit, isLoading, quizzId } = useContainer();

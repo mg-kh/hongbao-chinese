@@ -1,13 +1,13 @@
 import { Link } from "@/i18n/navigation";
 import { Button, Paper, Text } from "@mantine/core";
 import { ArrowLeftIcon, SealQuestionIcon } from "@phosphor-icons/react";
-import { useTranslations } from "next-intl";
 import React from "react";
 
 interface Props {
   title: string;
   description: string;
   backHref: string;
+  backLabel: string;
 }
 
 /** Shown when the question set is missing or has no questions. */
@@ -15,8 +15,8 @@ const PlaygroundEmptyState: React.FC<Props> = ({
   title,
   description,
   backHref,
+  backLabel,
 }) => {
-  const t = useTranslations("MockTestPlay");
 
   return (
     <div className="flex! w-full! justify-center! py-10! sm:py-20!">
@@ -44,7 +44,7 @@ const PlaygroundEmptyState: React.FC<Props> = ({
             fullWidth
             leftSection={<ArrowLeftIcon size={14} />}
           >
-            {t("back_to_sets")}
+            {backLabel}
           </Button>
         </div>
       </Paper>

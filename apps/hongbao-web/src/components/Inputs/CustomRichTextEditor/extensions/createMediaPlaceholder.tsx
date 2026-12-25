@@ -15,7 +15,7 @@ import {
 } from "@tiptap/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
-import useMediaStorage from "../services/mediaStorage";
+import useMediaStorage from "@/components/Inputs/CustomRichTextEditor/services/mediaStorage";
 
 export interface MediaPlaceholderConfig {
   /** Tiptap node name for the placeholder itself, e.g. "audioPlaceholder". */

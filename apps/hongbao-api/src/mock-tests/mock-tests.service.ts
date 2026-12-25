@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { sumBy } from 'lodash';
 import { PrismaService } from '../prisma/prisma.service';
+import { R2Service } from '../r2/r2.service';
 import { CreateQuizDto } from '../quiz/dto/create-quiz.dto';
 import { UpdateQuizDto } from '../quiz/dto/update-quiz.dto';
 import { successResponse } from '../utils/response';
@@ -15,7 +16,10 @@ const categoryInclude = {
 
 @Injectable()
 export class MockTestsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly r2Service: R2Service,
+  ) {}
 
   async create(data: CreateMockTestDto) {
     return withErrorHandling(async () => {
@@ -31,12 +35,12 @@ export class MockTestsService {
     return withErrorHandling(async () => {
       const res = await this.prisma.mockTest.findMany({
         where: categoryId ? { categoryId } : undefined,
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: 'asc' },
         include: {
           ...categoryInclude,
           quizzes: {
-            include: {
-              quiz: { include: { _count: { select: { questions: true } } } },
+            select: {
+              quiz: { select: { _count: { select: { questions: true } } } },
             },
           },
         },
@@ -54,17 +58,7 @@ export class MockTestsService {
     return withErrorHandling(async () => {
       const mockTest = await this.prisma.mockTest.findUnique({
         where: { id },
-        include: {
-          ...categoryInclude,
-          quizzes: {
-            orderBy: { quiz: { createdAt: 'asc' } },
-            include: {
-              quiz: {
-                include: { questions: { orderBy: { createdAt: 'asc' } } },
-              },
-            },
-          },
-        },
+        include: categoryInclude,
       });
       if (!mockTest) throw new NotFoundException('Mock test not found');
       return successResponse({ data: mockTest });
@@ -73,11 +67,26 @@ export class MockTestsService {
 
   async update(id: string, data: UpdateMockTestDto) {
     return withErrorHandling(async () => {
+      const existing = await this.prisma.mockTest.findUnique({
+        where: { id },
+        select: { imageUrl: true },
+      });
+      if (!existing) throw new NotFoundException('Mock test not found');
+
       const res = await this.prisma.mockTest.update({
         where: { id },
         data,
         include: categoryInclude,
       });
+
+      // The image was replaced or removed: drop the old file from R2.
+      if (
+        data.imageUrl !== undefined &&
+        existing.imageUrl &&
+        existing.imageUrl !== res.imageUrl
+      ) {
+        await this.r2Service.deleteByPublicUrl(existing.imageUrl);
+      }
       return successResponse({ data: res });
     });
   }
@@ -85,6 +94,7 @@ export class MockTestsService {
   async remove(id: string) {
     return withErrorHandling(async () => {
       const res = await this.prisma.mockTest.delete({ where: { id } });
+      await this.r2Service.deleteByPublicUrl(res.imageUrl);
       return successResponse({ data: res });
     });
   }

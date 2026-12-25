@@ -1,5 +1,5 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TReviewFormLinkRes } from "../../general/types/general.type";
+import { TReviewFormLinkRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
 
 const useReviewFormLinks = () => {
   const { data, isLoading, isFetching } = useApiQuery<

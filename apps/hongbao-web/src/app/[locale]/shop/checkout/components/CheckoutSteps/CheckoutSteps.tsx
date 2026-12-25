@@ -1,6 +1,15 @@
 "use client";
 
-import { Box, Button, Group, Modal, Stack, Text } from "@mantine/core";
+import { Link } from "@/i18n/navigation";
+import {
+  Box,
+  Button,
+  Checkbox,
+  Group,
+  Modal,
+  Stack,
+  Text,
+} from "@mantine/core";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -8,12 +17,13 @@ import {
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import CheckoutSummary from "../CheckoutSummary/CheckoutSummary";
-import CheckoutProgress from "./components/CheckoutProgress/CheckoutProgress";
-import ContactDetails from "./components/ContactDetails/ContactDetails";
-import PaymentMethod from "./components/PaymentMethod/PaymentMethod";
-import UploadProof from "./components/UploadProof/UploadProof";
-import useContainer from "./useContainer";
+import TurnstileWidget from "@/components/Turnstile/TurnstileWidget";
+import CheckoutSummary from "@/app/[locale]/shop/checkout/components/CheckoutSummary/CheckoutSummary";
+import CheckoutProgress from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/CheckoutProgress/CheckoutProgress";
+import ContactDetails from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/ContactDetails/ContactDetails";
+import PaymentMethod from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/PaymentMethod/PaymentMethod";
+import UploadProof from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/UploadProof/UploadProof";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/useContainer";
 
 const STEP_KEYS = ["details", "payment", "confirm"] as const;
 
@@ -34,6 +44,9 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
     close,
     handleConfirm,
     isPending,
+    turnstile,
+    agreedToTerms,
+    setAgreedToTerms,
   } = useContainer(onSubmitted);
 
   return (
@@ -57,6 +70,31 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
               {t("confirm_body")}
             </Text>
           </Stack>
+          <Checkbox
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.currentTarget.checked)}
+            color="hongbao-red"
+            label={
+              <Text size="xs" c="gray.6">
+                {t.rich("agree_terms", {
+                  link: (chunks) => (
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      className="font-semibold! text-hongbao-red-600! dark:text-night-red! underline! underline-offset-2!"
+                    >
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </Text>
+            }
+          />
+          <TurnstileWidget
+            action="purchase"
+            {...turnstile.widgetProps}
+            className="w-full!"
+          />
           <Group
             justify="end"
             gap={10}
@@ -78,6 +116,7 @@ const CheckoutSteps: React.FC<Props> = ({ onSubmitted }) => {
               radius="xl"
               color="hongbao-red"
               loading={isPending}
+              disabled={!turnstile.isVerified || !agreedToTerms}
               className="w-full! sm:w-auto!"
             >
               {t("confirm_order")}

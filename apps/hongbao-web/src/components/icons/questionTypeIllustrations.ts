@@ -1,10 +1,10 @@
 import { QuestionType } from "@repo/shared";
 import type React from "react";
-import FillInTheBlankIllustration from "./FillInTheBlankIllustration";
-import MatchingIllustration from "./MatchingIllustration";
-import MultipleChoiceIllustration from "./MultipleChoiceIllustration";
-import RearrangeIllustration from "./RearrangeIllustration";
-import TrueFalseIllustration from "./TrueFalseIllustration";
+import FillInTheBlankIllustration from "@/components/icons/FillInTheBlankIllustration";
+import MatchingIllustration from "@/components/icons/MatchingIllustration";
+import MultipleChoiceIllustration from "@/components/icons/MultipleChoiceIllustration";
+import RearrangeIllustration from "@/components/icons/RearrangeIllustration";
+import TrueFalseIllustration from "@/components/icons/TrueFalseIllustration";
 
 /**
  * One illustration per question type, plus the tinted tile it sits on

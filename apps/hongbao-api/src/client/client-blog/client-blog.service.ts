@@ -7,7 +7,7 @@ import { FilterClientBlogDto } from './dto/filter-client-blog.dto';
 
 const RELATED_LIMIT = 3;
 
-const blogSummarySelect = {
+export const blogSummarySelect = {
   id: true,
   title: true,
   slug: true,

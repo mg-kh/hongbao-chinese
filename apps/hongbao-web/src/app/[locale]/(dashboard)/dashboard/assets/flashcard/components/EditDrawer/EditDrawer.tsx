@@ -1,13 +1,14 @@
 "use client";
 
 import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
-import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
+import CustomImageUpload from "@/components/Inputs/CustomImageUpload/CustomImageUpload";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
+import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/components/EditDrawer/useContainer";
 
 const EditDrawer = () => {
   const {
@@ -34,7 +35,17 @@ const EditDrawer = () => {
       <form id="form-area" onSubmit={handleFormSubmit}>
         <Stack>
           <FormSectionWrapper sectionTitle="Basic Info">
+            <CustomImageUpload
+              control={form.control}
+              name="imageUrl"
+              label="Cover image (optional)"
+            />
             <CustomTextInput name="name" control={form.control} label="Name" />
+            <CustomTextArea
+              name="description"
+              control={form.control}
+              label="Description"
+            />
             <DropDownInput
               control={form.control}
               name="categoryId"
@@ -43,14 +54,7 @@ const EditDrawer = () => {
               label="Category"
             />
           </FormSectionWrapper>
-          <FormSectionWrapper sectionTitle="Pricing">
-            <CustomNumberInput
-              control={form.control}
-              name="price"
-              label="Price"
-              min={0}
-              allowDecimal={false}
-            />
+          <FormSectionWrapper sectionTitle="Others">
             <CustomSwitch
               control={form.control}
               name="published"

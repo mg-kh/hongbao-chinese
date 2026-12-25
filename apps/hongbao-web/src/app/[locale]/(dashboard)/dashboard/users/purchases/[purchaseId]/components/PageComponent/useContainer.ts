@@ -86,21 +86,44 @@ const useContainer = () => {
           raw && item.quantity > 1
             ? `${money(raw.price, order.currency)} × ${item.quantity}`
             : undefined,
-        coupon: item.coupon ? { code: item.coupon.code } : undefined,
+        promoCode: item.promoCode ? { code: item.promoCode.code } : undefined,
+        promotion: item.promotion
+          ? {
+              name: item.promotion.name,
+              // List price of the line, struck through above what was paid.
+              listTotal: money(
+                item.lineTotal + item.promotion.discount,
+                order.currency,
+              ),
+            }
+          : undefined,
         netTotal:
-          item.coupon && item.coupon.discount > 0
-            ? money(item.lineTotal - item.coupon.discount, order.currency)
+          item.promoCode && item.promoCode.discount > 0
+            ? money(item.lineTotal - item.promoCode.discount, order.currency)
             : undefined,
       };
     });
   }, [purchase, order]);
 
+  // List price - promotion - promo code = total. `subtotal` is already after
+  // promotions, so their savings are added back for the list price.
+  const promotionTotal = order
+    ? order.items.reduce((sum, i) => sum + (i.promotion?.discount ?? 0), 0)
+    : 0;
+  const promoCodeTotal = order ? Math.max(order.subtotal - order.total, 0) : 0;
   const totals = order
     ? {
-        subtotal: money(order.subtotal, order.currency),
-        discount: `-${money(order.subtotal - order.total, order.currency)}`,
+        subtotal: money(order.subtotal + promotionTotal, order.currency),
+        promotion:
+          promotionTotal > 0
+            ? `-${money(promotionTotal, order.currency)}`
+            : undefined,
+        discount:
+          promoCodeTotal > 0
+            ? `-${money(promoCodeTotal, order.currency)}`
+            : undefined,
         total: money(order.total, order.currency),
-        hasDiscount: order.subtotal > order.total,
+        hasDiscount: promotionTotal > 0 || promoCodeTotal > 0,
       }
     : null;
 
@@ -113,6 +136,9 @@ const useContainer = () => {
     list: listByStatus[purchase?.status ?? "PENDING"],
     timeline,
     isPending: purchase?.status === "PENDING",
+    // Orders from before subscriptions sold single products, which grant
+    // nothing any more: the API refuses to approve them.
+    canApprove: !!purchase && purchase.items.every((i) => !!i.planId),
     isBusy: !!purchase && busyId === purchase.id,
     handleApprove: () => purchase && confirmApprove(purchase),
     handleReject: () => purchase && confirmReject(purchase),

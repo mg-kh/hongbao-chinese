@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { TFeedbackRes } from "../../types/feedback.type";
+import { TFeedbackRes } from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/types/feedback.type";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required"),

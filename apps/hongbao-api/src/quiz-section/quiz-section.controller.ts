@@ -8,12 +8,15 @@ import {
   Post,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 import { CreateQuizSectionDto } from './dto/create-quiz-section.dto';
 import { UpdateQuizSectionDto } from './dto/update-quiz-section.dto';
 import { QuizSectionService } from './quiz-section.service';
 
 @ApiTags('Dashboard - Quiz Section')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN, Role.TEACHER)
 @Controller('dashboard/quiz-section')
 export class QuizSectionController {
   constructor(private readonly quizSectionService: QuizSectionService) {}

@@ -1,9 +1,9 @@
 import { Link } from "@/i18n/navigation";
 import { TBlog } from "@/types/blog.type";
 import { formatBlogDate } from "@/utils/formatBlogDate";
-import { editorialSerifFamily } from "@/fonts/editorialSerif";
 import { BLOG_PUBLISHER } from "@/app/[locale]/blogs/blogs.data";
 import AudioBadge from "@/app/[locale]/blogs/components/AudioBadge/AudioBadge";
+import BookmarkButton from "@/app/[locale]/blogs/components/BookmarkButton/BookmarkButton";
 import CoverFallback from "@/app/[locale]/blogs/components/CoverFallback/CoverFallback";
 import PublisherAvatar from "@/app/[locale]/blogs/components/PublisherAvatar/PublisherAvatar";
 import { Text } from "@mantine/core";
@@ -15,17 +15,17 @@ interface Props {
   blog: TBlog;
 }
 
-/** Editorial grid card: framed cover, gold category eyebrow, serif title. */
+/** Editorial grid card: bordered card with cover on top, gold category eyebrow, serif title. */
 const BlogCard: React.FC<Props> = ({ blog }) => {
   const t = useTranslations("Blogs.BlogCard");
 
   return (
     <Link
       href={`/blogs/${blog.slug}`}
-      className="group! flex! h-full! flex-col! no-underline!"
+      className="group! flex! h-full! flex-col! overflow-hidden! rounded-2xl! border! border-gray-200! bg-white! no-underline! shadow-[0_10px_30px_-18px_rgba(122,31,31,0.35)]! transition-[border-color,box-shadow]! duration-300! hover:border-hongbao-red-200! hover:shadow-[0_18px_40px_-18px_rgba(122,31,31,0.45)]! dark:bg-transparent! dark:shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]!"
     >
-      {/* cover */}
-      <div className="relative! aspect-[16/10]! overflow-hidden! rounded-2xl! border! border-gray-200! bg-gray-100! shadow-[0_10px_30px_-18px_rgba(122,31,31,0.35)]! transition-shadow! duration-300! group-hover:shadow-[0_18px_40px_-18px_rgba(122,31,31,0.45)]! dark:shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]!">
+      {/* cover: clipped to the card's rounded top corners */}
+      <div className="relative! aspect-[16/10]! overflow-hidden! border-b! border-gray-200! bg-gray-100!">
         {blog.coverImage ? (
           <Image
             src={blog.coverImage}
@@ -36,13 +36,14 @@ const BlogCard: React.FC<Props> = ({ blog }) => {
             className="object-cover! transition-transform! duration-700! ease-out! group-hover:scale-[1.04]!"
           />
         ) : (
-          <CoverFallback label={blog.category.name} />
+          <CoverFallback />
         )}
         {blog.audioUrl && <AudioBadge />}
+        <BookmarkButton blog={blog} variant="overlay" />
       </div>
 
       {/* body */}
-      <div className="flex! flex-1! flex-col! pt-5!">
+      <div className="flex! flex-1! flex-col! p-5!">
         <div className="mb-2.5! flex! items-center! gap-2.5!">
           <span className="h-px! w-5! shrink-0! bg-hongbao-gold-500! dark:bg-night-gold!" />
           <Text
@@ -57,8 +58,7 @@ const BlogCard: React.FC<Props> = ({ blog }) => {
           component="h3"
           fw={700}
           lineClamp={2}
-          style={{ fontFamily: editorialSerifFamily }}
-          className="m-0! text-[1.2rem]! leading-snug! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! dark:text-[#f3ece9]! dark:group-hover:text-night-red!"
+          className="m-0! text-[1.2rem]! leading-snug! text-[#2a1416]! transition-colors! duration-200! group-hover:text-hongbao-red-700! dark:text-[#ece4da]! dark:group-hover:text-night-red!"
         >
           {blog.title}
         </Text>

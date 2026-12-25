@@ -3,7 +3,7 @@
 import { Stack, Text, TextInput } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { Controller, useFormContext } from "react-hook-form";
-import { TCheckoutErrorKey } from "../../schema/checkout.schema";
+import { TCheckoutErrorKey } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/schema/checkout.schema";
 
 const ContactDetails = () => {
   const t = useTranslations("Checkout.ContactDetails");

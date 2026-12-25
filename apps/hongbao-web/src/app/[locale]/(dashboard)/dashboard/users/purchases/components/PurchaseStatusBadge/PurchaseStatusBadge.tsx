@@ -36,13 +36,7 @@ interface Props {
 const PurchaseStatusBadge: React.FC<Props> = ({ status }) => {
   const meta = statusMeta[status] ?? statusMeta.PENDING;
   return (
-    <Badge
-      color={meta.color}
-      size="sm"
-      variant="light"
-      radius="sm"
-      leftSection={meta.icon}
-    >
+    <Badge color={meta.color} size="sm" variant="light" leftSection={meta.icon}>
       {meta.label}
     </Badge>
   );

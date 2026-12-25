@@ -28,7 +28,7 @@ const DropDownInput = <T extends FieldValues>({
           <Select
             error={fieldState.error?.message}
             {...props}
-            value={value}
+            value={value ?? null}
             data={data}
             onChange={(d) => {
               onChange(d);

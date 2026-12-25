@@ -6,7 +6,6 @@ import {
   BellRingingIcon,
   DeviceMobileIcon,
   LightningIcon,
-  StarIcon,
   WifiSlashIcon,
 } from "@phosphor-icons/react";
 import { IconDownload } from "@tabler/icons-react";
@@ -127,23 +126,6 @@ const InstallAppSection = () => {
               </div>
             )}
           </Box>
-
-          {/* proof sits next to the action it supports, not in a separate block */}
-          <Group gap={10} justify="center" wrap="nowrap" mt={20}>
-            <Group gap={2} wrap="nowrap">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <StarIcon
-                  key={i}
-                  size={14}
-                  weight="fill"
-                  className="text-hongbao-gold-300!"
-                />
-              ))}
-            </Group>
-            <Text size="xs" c="white" fw={600} className="opacity-75!">
-              {t("loved_by")}
-            </Text>
-          </Group>
 
           {/* Benefits as glass cards. Compact icon-beside-text rows on mobile
               so they don't dominate the fold; centred stacked cards from `sm`. */}

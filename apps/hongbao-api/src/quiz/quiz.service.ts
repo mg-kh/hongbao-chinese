@@ -25,10 +25,21 @@ export class QuizService {
     });
   }
 
-  async findAll() {
+  /** `search` matches the title or description, ignoring case. */
+  async findAll(search?: string) {
     return withErrorHandling(async () => {
+      const term = search?.trim();
       const res = await this.prisma.quiz.findMany({
-        where: { isMockTest: false },
+        where: {
+          isMockTest: false,
+          ...(term && {
+            OR: [
+              { title: { contains: term, mode: 'insensitive' } },
+              { description: { contains: term, mode: 'insensitive' } },
+            ],
+          }),
+        },
+        orderBy: { createdAt: 'asc' },
         include: {
           sections: {
             orderBy: { createdAt: 'asc' },
@@ -86,12 +97,19 @@ export class QuizService {
             orderBy: { createdAt: 'asc' },
             select: {
               ...selectFromResponse(['id', 'title', 'timeLimit', 'audioUrl']),
+              _count: { select: { questions: true } },
             },
           },
         },
       });
       return successResponse({
-        data,
+        data: data && {
+          ...data,
+          sections: data.sections.map(({ _count, ...section }) => ({
+            ...section,
+            questionCount: _count.questions,
+          })),
+        },
       });
     });
   }

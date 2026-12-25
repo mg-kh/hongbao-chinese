@@ -19,8 +19,19 @@ export type FilterDashboardUserQuery = z.input<
   typeof FilterDashboardUserSchema
 >;
 
-/** Dashboard: give one or more coupons to a user. Already-held ones are skipped. */
-export const AssignUserCouponsSchema = z.object({
-  couponIds: z.array(z.string().min(1)).min(1),
+/** Dashboard: give one or more promo codes to a user. Already-held ones are skipped. */
+export const AssignUserPromoCodesSchema = z.object({
+  promoCodeIds: z.array(z.string().min(1)).min(1),
 });
-export type AssignUserCouponsRequest = z.input<typeof AssignUserCouponsSchema>;
+export type AssignUserPromoCodesRequest = z.input<
+  typeof AssignUserPromoCodesSchema
+>;
+
+/**
+ * Dashboard: change a user's role. Our database is the source of truth; the
+ * API copies the new role to Clerk so the web app's page checks see it.
+ */
+export const UpdateUserRoleSchema = z.object({
+  role: z.enum(Role),
+});
+export type UpdateUserRoleRequest = z.input<typeof UpdateUserRoleSchema>;

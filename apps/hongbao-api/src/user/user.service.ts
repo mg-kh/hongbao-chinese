@@ -1,14 +1,24 @@
 import {
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma, type User } from '@prisma/client';
+import { ADMIN_GRANT_PREFIX } from '@repo/shared';
+import { randomBytes } from 'crypto';
+import { format } from 'date-fns';
+import { AuthService } from '../auth/auth.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { paginated } from '../utils/paginated';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
-import { AssignUserCouponsDto } from './dto/assign-user-coupons.dto';
+import { grantSubscription } from '../utils/subscription';
+import { AssignUserPromoCodesDto } from './dto/assign-user-promo-codes.dto';
+import { FilterSubscriptionDto } from './dto/filter-subscription.dto';
 import { FilterUserDto } from './dto/filter-user.dto';
+import { GrantSubscriptionDto } from './dto/grant-subscription.dto';
+import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 
 const userListSelect = {
   id: true,
@@ -17,14 +27,17 @@ const userListSelect = {
   role: true,
   imageUrl: true,
   createdAt: true,
-  _count: { select: { enrollments: true, purchases: true } },
+  subscription: { select: { expiredAt: true } },
+  _count: { select: { purchases: true } },
 } satisfies Prisma.UserSelect;
 
-const productSelect = {
-  course: { select: { id: true, title: true } },
-  mockTest: { select: { id: true, title: true } },
-  flashcard: { select: { id: true, name: true } },
-} as const;
+const subscriptionSelect = {
+  id: true,
+  orderNo: true,
+  startedAt: true,
+  expiredAt: true,
+  plan: { select: { id: true, name: true } },
+} satisfies Prisma.SubscriptionSelect;
 
 const userDetailSelect = {
   id: true,
@@ -34,18 +47,7 @@ const userDetailSelect = {
   imageUrl: true,
   clerkId: true,
   createdAt: true,
-  enrollments: {
-    orderBy: { createdAt: 'desc' },
-    select: {
-      id: true,
-      status: true,
-      orderNo: true,
-      startedAt: true,
-      expiredAt: true,
-      createdAt: true,
-      ...productSelect,
-    },
-  },
+  subscription: { select: subscriptionSelect },
   purchases: {
     orderBy: { createdAt: 'desc' },
     select: {
@@ -55,37 +57,76 @@ const userDetailSelect = {
       totalAmount: true,
       currency: true,
       createdAt: true,
-      paidAt: true,
-      items: { select: { id: true, productName: true } },
+      items: { select: { productName: true } },
     },
   },
-  userCoupons: {
-    orderBy: { assignedAt: 'desc' },
+  userPromoCodes: {
+    orderBy: { assignedAt: 'asc' },
     select: {
       assignedAt: true,
-      coupon: {
+      promoCode: {
         select: {
           id: true,
           code: true,
-          description: true,
           discountType: true,
           discountValue: true,
           perUserLimit: true,
           isActive: true,
-          startsAt: true,
           expiresAt: true,
         },
       },
     },
   },
-  _count: {
-    select: { enrollments: true, purchases: true, couponRedemptions: true },
-  },
 } satisfies Prisma.UserSelect;
+
+// e.g. ADMIN-20261211-9F3A1C7B: marks the subscription as granted by an admin.
+const generateAdminGrantNo = () =>
+  `${ADMIN_GRANT_PREFIX}${format(new Date(), 'yyyyMMdd')}-${randomBytes(4).toString('hex').toUpperCase()}`;
 
 @Injectable()
 export class UserService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(UserService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly authService: AuthService,
+  ) {}
+
+  /**
+   * Changes a user's role. Our database is the source of truth: it is saved
+   * first, then copied to Clerk (publicMetadata.role) so the web app's page
+   * checks see it once the user's session token refreshes (about a minute).
+   * If the copy to Clerk fails, the change still stands: AuthGuard repairs
+   * Clerk on the user's next request. `clerkSynced` tells the admin which.
+   */
+  async updateRole(actor: User, id: string, { role }: UpdateUserRoleDto) {
+    return withErrorHandling(async () => {
+      if (actor.id === id) {
+        // Stops an admin locking themselves out of the dashboard.
+        throw new BadRequestException("You can't change your own role");
+      }
+      const user = await this.prisma.user.update({
+        where: { id },
+        data: { role },
+      });
+
+      let clerkSynced = true;
+      try {
+        await this.authService.pushRoleToClerk(user);
+      } catch (error) {
+        clerkSynced = false;
+        this.logger.warn(
+          { err: error as Error },
+          `Role of user ${user.id} saved, but not copied to Clerk`,
+        );
+      }
+
+      return successResponse({
+        data: { id: user.id, role: user.role, clerkSynced },
+        message: 'Role updated',
+      });
+    });
+  }
 
   async findAll({
     search,
@@ -138,76 +179,168 @@ export class UserService {
     });
   }
 
+  async findSubscriptions({
+    search,
+    status,
+    page,
+    limit,
+  }: FilterSubscriptionDto) {
+    return withErrorHandling(async () => {
+      const now = new Date();
+      const where: Prisma.SubscriptionWhereInput = {
+        ...(status && {
+          expiredAt: status === 'ACTIVE' ? { gt: now } : { lte: now },
+        }),
+        ...(search && {
+          OR: [
+            { userId: search },
+            { user: { name: { contains: search, mode: 'insensitive' } } },
+            { user: { email: { contains: search, mode: 'insensitive' } } },
+          ],
+        }),
+      };
+
+      const [items, total] = await this.prisma.$transaction([
+        this.prisma.subscription.findMany({
+          where,
+          orderBy: { updatedAt: 'desc' },
+          select: {
+            ...subscriptionSelect,
+            user: {
+              select: { id: true, name: true, email: true, imageUrl: true },
+            },
+          },
+          skip: (page - 1) * limit,
+          take: limit,
+        }),
+        this.prisma.subscription.count({ where }),
+      ]);
+      return successResponse({ data: paginated(items, total, page, limit) });
+    });
+  }
+
   async findOne(id: string) {
     return withErrorHandling(async () => {
-      const user = await this.prisma.user.findUnique({
-        where: { id },
-        select: userDetailSelect,
-      });
+      // Both run at once: redemptions are counted per promo code for all of the
+      // user's promo codes, which also gives the total without a separate count.
+      const [user, redemptions] = await Promise.all([
+        this.prisma.user.findUnique({
+          where: { id },
+          select: userDetailSelect,
+        }),
+        this.prisma.promoCodeRedemption.groupBy({
+          by: ['promoCodeId'],
+          where: { userId: id },
+          _count: { _all: true },
+        }),
+      ]);
       if (!user) throw new NotFoundException('User not found');
 
-      // How many times this user has redeemed each of their coupons.
-      const redemptions = await this.prisma.couponRedemption.groupBy({
-        by: ['couponId'],
-        where: {
-          userId: id,
-          couponId: { in: user.userCoupons.map((uc) => uc.coupon.id) },
-        },
-        _count: { _all: true },
-      });
       const usedBy = new Map(
-        redemptions.map((r) => [r.couponId, r._count._all]),
+        redemptions.map((r) => [r.promoCodeId, r._count._all]),
+      );
+      const redeemedCount = redemptions.reduce(
+        (sum, r) => sum + r._count._all,
+        0,
       );
 
-      const { userCoupons, ...rest } = user;
+      const { userPromoCodes, ...rest } = user;
       return successResponse({
         data: {
           ...rest,
-          coupons: userCoupons.map(({ assignedAt, coupon }) => ({
-            ...coupon,
+          redeemedCount,
+          promoCodes: userPromoCodes.map(({ assignedAt, promoCode }) => ({
+            ...promoCode,
             assignedAt,
-            usedCount: usedBy.get(coupon.id) ?? 0,
+            usedCount: usedBy.get(promoCode.id) ?? 0,
           })),
         },
       });
     });
   }
 
-  async assignCoupons(userId: string, { couponIds }: AssignUserCouponsDto) {
+  async assignPromoCodes(
+    userId: string,
+    { promoCodeIds }: AssignUserPromoCodesDto,
+  ) {
     return withErrorHandling(async () => {
-      const ids = [...new Set(couponIds)];
+      const ids = [...new Set(promoCodeIds)];
       const [user, found] = await Promise.all([
         this.prisma.user.findUnique({
           where: { id: userId },
           select: { id: true },
         }),
-        this.prisma.coupon.count({ where: { id: { in: ids } } }),
+        this.prisma.promoCode.count({ where: { id: { in: ids } } }),
       ]);
       if (!user) throw new NotFoundException('User not found');
       if (found !== ids.length) {
-        throw new BadRequestException('One or more coupons do not exist');
+        throw new BadRequestException('One or more promo codes do not exist');
       }
 
-      const { count } = await this.prisma.userCoupon.createMany({
-        data: ids.map((couponId) => ({ userId, couponId })),
+      const { count } = await this.prisma.userPromoCode.createMany({
+        data: ids.map((promoCodeId) => ({ userId, promoCodeId })),
         skipDuplicates: true,
       });
       return successResponse({
         data: { assigned: count },
-        message: `${count} coupon(s) assigned`,
+        message: `${count} promo code(s) assigned`,
       });
     });
   }
 
-  async removeCoupon(userId: string, couponId: string) {
+  async removePromoCode(userId: string, promoCodeId: string) {
     return withErrorHandling(async () => {
-      const { count } = await this.prisma.userCoupon.deleteMany({
-        where: { userId, couponId },
+      const { count } = await this.prisma.userPromoCode.deleteMany({
+        where: { userId, promoCodeId },
       });
       if (count === 0) {
-        throw new NotFoundException('This user does not have that coupon');
+        throw new NotFoundException('This user does not have that promo code');
       }
-      return successResponse({ data: null, message: 'Coupon removed' });
+      return successResponse({ data: null, message: 'Promo code removed' });
+    });
+  }
+
+  /**
+   * Gives a user months of access without a purchase, by the same rules as an
+   * approved order: the time stacks on whatever they have left.
+   */
+  async grantSubscription(userId: string, { months }: GrantSubscriptionDto) {
+    return withErrorHandling(async () => {
+      const subscription = await this.prisma.$transaction(async (tx) => {
+        const user = await tx.user.findUnique({
+          where: { id: userId },
+          select: { id: true },
+        });
+        if (!user) throw new NotFoundException('User not found');
+
+        // Serialize grants per user, as purchase approval does.
+        await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+
+        return grantSubscription(tx, {
+          userId,
+          orderNo: generateAdminGrantNo(),
+          planId: null,
+          months,
+        });
+      });
+
+      return successResponse({
+        data: subscription,
+        message: 'Subscription granted',
+      });
+    });
+  }
+
+  /** Ends a user's access now. Their orders stay in the purchase history. */
+  async revokeSubscription(userId: string) {
+    return withErrorHandling(async () => {
+      const { count } = await this.prisma.subscription.deleteMany({
+        where: { userId },
+      });
+      if (count === 0) {
+        throw new NotFoundException('This user has no subscription');
+      }
+      return successResponse({ data: null, message: 'Subscription revoked' });
     });
   }
 }

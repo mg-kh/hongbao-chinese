@@ -3,7 +3,7 @@ import { Menu } from "@mantine/core";
 import { RichTextEditor } from "@mantine/tiptap";
 import { ColumnsIcon, RowsIcon } from "@phosphor-icons/react";
 import { memo } from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ColumnsControl/useContainer";
 
 const COLUMN_OPTIONS = Array.from(
   { length: MAX_COLUMNS - MIN_COLUMNS + 1 },

@@ -42,13 +42,7 @@ const CardFront: React.FC<Props> = ({ card, onReveal }) => {
         {/* top row: word type · audio */}
         <div className="flex! items-center! justify-between! gap-2! p-4! sm:p-5!">
           {typeLabel ? (
-            <Badge
-              size="xs"
-              radius="sm"
-              variant="light"
-              color="hongbao-red"
-              tt="lowercase"
-            >
+            <Badge size="xs" variant="light" color="hongbao-red" tt="lowercase">
               {typeLabel}
             </Badge>
           ) : (

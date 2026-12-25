@@ -64,7 +64,12 @@ const CustomBreadCrumb = ({
             styles={{
               root: { flexWrap: "nowrap", overflow: "hidden" },
               separator: { marginInline: 4 },
-              breadcrumb: { whiteSpace: "nowrap" },
+              // Mantine sets line-height: 1 here, which (with the root's
+              // overflow: hidden and truncate) clips Burmese stacked marks.
+              breadcrumb: {
+                whiteSpace: "nowrap",
+                lineHeight: "var(--hb-lh-tight)",
+              },
             }}
           >
             {links.map((link, index) =>
@@ -96,7 +101,7 @@ const CustomBreadCrumb = ({
         )}
 
         {title && (
-          <Title order={3} lh={1.25} lineClamp={1}>
+          <Title order={3} lh="var(--hb-lh-tight)" lineClamp={1}>
             {title}
           </Title>
         )}

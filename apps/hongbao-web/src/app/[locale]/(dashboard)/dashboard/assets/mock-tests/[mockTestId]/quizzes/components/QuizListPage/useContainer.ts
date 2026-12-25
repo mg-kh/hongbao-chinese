@@ -1,7 +1,7 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
 import { useParams } from "next/navigation";
-import { TQuiz } from "../../../../types/quiz.type";
+import { TQuiz } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/quiz.type";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

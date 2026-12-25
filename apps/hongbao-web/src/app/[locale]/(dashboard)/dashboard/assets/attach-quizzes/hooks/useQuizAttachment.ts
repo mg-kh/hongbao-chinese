@@ -1,7 +1,7 @@
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
 import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
-import { TAttachLevel } from "../types/attach-quizzes.type";
+import { TAttachLevel } from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/types/attach-quizzes.type";
 
 const LEVEL_CONFIG: Record<
   TAttachLevel,

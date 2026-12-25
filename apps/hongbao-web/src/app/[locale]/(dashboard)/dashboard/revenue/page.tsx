@@ -1,4 +1,4 @@
-import RevenuePage from "./components/RevenuePage/RevenuePage";
+import RevenuePage from "@/app/[locale]/(dashboard)/dashboard/revenue/components/RevenuePage/RevenuePage";
 
 const Revenue = () => {
   return <RevenuePage />;

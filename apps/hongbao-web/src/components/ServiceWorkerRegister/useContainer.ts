@@ -3,6 +3,7 @@ import {
   getFCMToken,
   listenForForegroundMessages,
 } from "@/lib/firebase/messaging";
+import { saveFcmToken } from "@/utils/auth/fcmTokenStore";
 import { playNotificationSound } from "@/utils/play-notification-sound";
 import { useAuth } from "@clerk/nextjs";
 import { notifications } from "@mantine/notifications";
@@ -59,6 +60,8 @@ const useContainer = () => {
 
         // 3. Send token to backend
         saveNotiToken({ token: fcmToken });
+        // remembered so sign-out can remove it (shared devices)
+        saveFcmToken(fcmToken);
 
         // 4. Listen for messages while the app is in the foreground
         // (the service worker only handles background messages)

@@ -1,11 +1,16 @@
 "use client";
 
+import { RowsIcon } from "@phosphor-icons/react";
+import InfoChip from "@/components/InfoChip/InfoChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { Badge, Button, Modal, Progress, Rating, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { IconDownload, IconFileTypeCsv, IconUpload } from "@tabler/icons-react";
 import React from "react";
-import useContainer, { TImportRow, TImportStatus } from "./useContainer";
+import useContainer, {
+  TImportRow,
+  TImportStatus,
+} from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/components/ImportCsvModal/useContainer";
 
 interface Props {
   opened: boolean;
@@ -81,21 +86,17 @@ const ImportCsvModal: React.FC<Props> = ({ opened, onClose }) => {
                 </Text>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="light">{counts.total} rows</Badge>
+                <InfoChip tone="info" icon={RowsIcon}>
+                  {counts.total} rows
+                </InfoChip>
                 {!!counts.invalid && (
-                  <Badge variant="light" color="orange">
-                    {counts.invalid} invalid
-                  </Badge>
+                  <InfoChip tone="warning">{counts.invalid} invalid</InfoChip>
                 )}
                 {!!counts.created && (
-                  <Badge variant="light" color="green">
-                    {counts.created} created
-                  </Badge>
+                  <InfoChip tone="success">{counts.created} created</InfoChip>
                 )}
                 {!!counts.failed && (
-                  <Badge variant="light" color="red">
-                    {counts.failed} failed
-                  </Badge>
+                  <InfoChip tone="danger">{counts.failed} failed</InfoChip>
                 )}
               </div>
             </div>

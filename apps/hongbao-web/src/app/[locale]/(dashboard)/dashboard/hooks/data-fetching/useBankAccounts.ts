@@ -1,5 +1,5 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TBankAccountRes } from "../../general/types/general.type";
+import { TBankAccountRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
 
 const useBankAccounts = () => {
   const { data, isLoading, isFetching } = useApiQuery<

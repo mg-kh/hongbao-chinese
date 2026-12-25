@@ -1,21 +1,19 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { type EnrollmentStatus, type OrderStatus } from '@repo/shared';
-import {
-  activeEnrollmentWhere,
-  isEnrollmentActive,
-} from '../../utils/enrollment';
-import { generateOrderNo, perTimeToDurationDays } from '../../utils/purchase';
+import { PromotionPricingService } from '../../promotion/promotion-pricing.service';
+import { R2Service } from '../../r2/r2.service';
+import { promoCodeDiscount, type OrderStatus } from '@repo/shared';
+import { generateOrderNo } from '../../utils/purchase';
 import { successResponse } from '../../utils/response';
+import { planOrderWhere } from '../../utils/subscription';
 import { withErrorHandling } from '../../utils/withErrorHandling';
-import { ProductType } from '../shop/dto/filter-shop.dto';
 import { CreateClientPurchaseDto } from './dto/create-client-purchase.dto';
-import { FilterClientEnrollmentDto } from './dto/filter-client-enrollment.dto';
 import { FilterClientPurchaseDto } from './dto/filter-client-purchase.dto';
 
 const purchaseInclude = {
@@ -24,244 +22,176 @@ const purchaseInclude = {
       course: { select: { id: true, title: true } },
       mockTest: { select: { id: true, title: true } },
       flashcard: { select: { id: true, name: true } },
+      plan: { select: { id: true, name: true } },
     },
   },
 } satisfies Prisma.PurchaseInclude;
 
-const enrollmentInclude = {
-  course: { select: { id: true, title: true, perTime: true } },
-  mockTest: { select: { id: true, title: true, perTime: true } },
-  flashcard: { select: { id: true, name: true } },
-} satisfies Prisma.EnrollmentInclude;
-
-type ShopProduct = {
-  title: string;
-  price: number | null;
-  perTime: number | null;
-};
-
-const productLabel: Record<CheckoutProductType, string> = {
-  [ProductType.COURSE]: 'Course',
-  [ProductType.MOCK_TEST]: 'Mock test',
-  [ProductType.FLASHCARD]: 'Flashcard',
-};
-
-type CheckoutProductType =
-  CreateClientPurchaseDto['items'][number]['productType'];
-
-const toLineSnapshot = (product: ShopProduct, months: number) => {
-  const basePrice = product.price ?? 0;
-  const baseDays = perTimeToDurationDays(product.perTime);
-  // Lifetime products have no period to multiply.
-  if (baseDays === null) return { price: basePrice, durationDays: null };
-
-  const chosenMonths = Math.max(months, 1);
-  const perTime = product.perTime ?? 1;
-  const monthlyPrice =
-    perTime > 1 ? Math.round(basePrice / perTime) : basePrice;
-  return {
-    price: monthlyPrice * chosenMonths,
-    durationDays: perTimeToDurationDays(chosenMonths),
-  };
-};
-
-/** Amount `coupon` takes off a line costing `linePrice`, clamped to it. */
-const couponDiscountFor = (
-  coupon: { discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number },
-  linePrice: number,
-) => {
-  if (linePrice <= 0) return 0;
-  const raw =
-    coupon.discountType === 'PERCENTAGE'
-      ? (linePrice * coupon.discountValue) / 100
-      : coupon.discountValue;
-  return Math.min(Math.round(raw), linePrice);
-};
-
 @Injectable()
 export class ClientPurchaseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly r2: R2Service,
+    private readonly pricing: PromotionPricingService,
+  ) {}
 
-  async createPurchase(data: CreateClientPurchaseDto, userId: string) {
+  async createPurchase(
+    data: CreateClientPurchaseDto,
+    paymentScreenshot: Express.Multer.File | undefined,
+    userId: string,
+  ) {
     return withErrorHandling(async () => {
-      const { items, paymentType, transactionNo, totalAmount } = data;
+      const { planId, promoCode, bankAccountId, transactionNo, totalAmount } =
+        data;
 
-      const purchaseItems: Prisma.PurchaseItemCreateManyPurchaseInput[] = [];
-
-      for (const { productType, productId, months, promoCode } of items) {
-        const product = await this.findPublishedProduct(productType, productId);
-        if (!product) {
-          throw new NotFoundException(
-            `${productLabel[productType]} ${productId} not found`,
-          );
-        }
-
-        const productWhere = {
-          [ProductType.COURSE]: { courseId: productId },
-          [ProductType.MOCK_TEST]: { mockTestId: productId },
-          [ProductType.FLASHCARD]: { flashcardId: productId },
-        }[productType];
-
-        // Name/price/duration are snapshotted. The shop sells timed products
-        // by the month (price covers `perTime` months), so the line reflects
-        // the months the buyer chose, not the product's base period.
-        const { price, durationDays } = toLineSnapshot(product, months);
-        const coupon = promoCode
-          ? await this.findAppliedCoupon(userId, productWhere, promoCode, price)
-          : null;
-        purchaseItems.push({
-          ...productWhere,
-          productName: product.title,
-          price,
-          durationDays,
-          ...(coupon && {
-            couponCode: coupon.code,
-            couponDiscount: coupon.discount,
-            couponRedemptionId: coupon.redemptionId,
-          }),
-        });
+      if (!paymentScreenshot) {
+        throw new BadRequestException('Payment screenshot is required');
       }
+
+      // Only accounts shown at checkout (active) can be paid to.
+      const bankAccount = await this.prisma.bankAccount.findFirst({
+        where: { id: bankAccountId, isActive: true },
+        select: { id: true, bankName: true },
+      });
+      if (!bankAccount) {
+        throw new BadRequestException('Payment method is not available');
+      }
+
+      const line = await this.buildPlanLine(userId, planId, promoCode);
+      // The buyer already transferred the amount they were shown, so an order
+      // at any other price is refused instead of silently changed.
+      const amountDue = line.price - (line.promoCodeDiscount ?? 0);
+      if (totalAmount !== amountDue) {
+        throw new ConflictException(
+          `The price of this plan is now ${amountDue} MMK. Refresh to see it; if you have already paid, please contact us.`,
+        );
+      }
+
+      // Uploaded once the order has passed validation, so rejected orders
+      // don't leave slips behind; removed again if the order isn't created.
+      const paymentScreenshotUrl =
+        await this.r2.uploadPaymentScreenshot(paymentScreenshot);
+
       // Access is only granted once an admin confirms the payment
       // (PurchasesService.confirmPurchase).
-      const res = await this.prisma.$transaction(async (tx) => {
-        const purchase = await tx.purchase.create({
-          data: {
-            userId,
-            orderNo: generateOrderNo(),
-            totalAmount,
-            paymentType,
-            transactionNo,
-          },
-        });
+      const res = await this.prisma
+        .$transaction(async (tx) => {
+          // Serialize checkouts per user so two concurrent orders (double
+          // submit, web + API) can't both pass the pending order check.
+          await tx.$queryRaw`SELECT 1 FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+          const pending = await tx.purchase.findFirst({
+            where: { userId, status: 'PENDING', ...planOrderWhere },
+            select: { orderNo: true },
+          });
+          if (pending) {
+            throw new ConflictException(
+              `Your order ${pending.orderNo} is still waiting for approval`,
+            );
+          }
 
-        await this.addPurchaseItems(tx, purchase.id, purchaseItems);
-        await this.addPendingEnrollments(
-          tx,
-          userId,
-          purchase.orderNo,
-          purchaseItems,
-        );
-
-        return tx.purchase.findUniqueOrThrow({
-          where: { id: purchase.id },
-          include: purchaseInclude,
+          return tx.purchase.create({
+            data: {
+              userId,
+              orderNo: generateOrderNo(),
+              totalAmount: amountDue,
+              bankAccountId: bankAccount.id,
+              paymentType: bankAccount.bankName,
+              transactionNo,
+              paymentScreenshotUrl,
+              items: { create: line },
+            },
+            include: purchaseInclude,
+          });
+        })
+        .catch(async (error: unknown) => {
+          await this.r2.deleteByPublicUrl(paymentScreenshotUrl);
+          throw error;
         });
-      });
 
       return successResponse({ data: res });
     });
   }
 
   /**
-   * The redemption `coupon/apply` created when the buyer applied `code` to
-   * this product in the cart, not yet used by another order. Its discount is
-   * recomputed from the coupon so the order records what was actually taken
-   * off the line.
+   * The order line for a plan, priced from the database (not the storefront
+   * cache): the promotion live right now, then the buyer's promo code. Name,
+   * price and months are snapshots, so later plan edits don't change it.
    */
-  private async findAppliedCoupon(
+  private async buildPlanLine(
     userId: string,
-    productWhere: Prisma.CouponRedemptionWhereInput,
+    planId: string,
+    promoCode: string | undefined,
+  ): Promise<Prisma.PurchaseItemUncheckedCreateWithoutPurchaseInput> {
+    const plan = await this.prisma.subscriptionPlan.findFirst({
+      where: { id: planId, isActive: true },
+      select: { id: true, name: true, months: true, price: true },
+    });
+    if (!plan) throw new NotFoundException('This plan is no longer available');
+
+    const promotion = (await this.pricing.resolveFresh([plan])).get(plan.id);
+    const price = promotion?.salePrice ?? plan.price;
+    const applied = promoCode
+      ? await this.findAppliedPromoCode(userId, plan.id, promoCode, price)
+      : null;
+
+    return {
+      planId: plan.id,
+      productName: plan.name,
+      price,
+      durationMonths: plan.months,
+      ...(promotion && {
+        promotionId: promotion.id,
+        promotionName: promotion.name,
+        promotionDiscount: promotion.discount,
+      }),
+      ...(applied && {
+        promoCodeCode: applied.code,
+        promoCodeDiscount: applied.discount,
+        promoCodeRedemptionId: applied.redemptionId,
+      }),
+    };
+  }
+
+  /**
+   * The redemption `promo-code/apply` created when the buyer applied `code` to
+   * this plan, not yet used by another order. Its discount is recomputed from
+   * the promo code so the order records what was actually taken off.
+   */
+  private async findAppliedPromoCode(
+    userId: string,
+    planId: string,
     code: string,
     linePrice: number,
   ) {
-    const redemption = await this.prisma.couponRedemption.findFirst({
+    const redemption = await this.prisma.promoCodeRedemption.findFirst({
       where: {
         userId,
-        ...productWhere,
-        coupon: { code },
+        planId,
+        promoCode: { code: code.toUpperCase() },
         purchaseItem: null,
       },
       orderBy: { createdAt: 'desc' },
       include: {
-        coupon: {
+        promoCode: {
           select: { code: true, discountType: true, discountValue: true },
         },
       },
     });
     if (!redemption) {
       throw new BadRequestException(
-        `Coupon ${code} has not been applied to this item. Please apply it again.`,
+        `Promo code ${code} has not been applied to this plan. Please apply it again.`,
       );
     }
     return {
       redemptionId: redemption.id,
-      code: redemption.coupon.code,
-      discount: couponDiscountFor(redemption.coupon, linePrice),
+      code: redemption.promoCode.code,
+      discount: promoCodeDiscount(redemption.promoCode, linePrice),
     };
-  }
-
-  private addPurchaseItems(
-    tx: Prisma.TransactionClient,
-    purchaseId: string,
-    items: Prisma.PurchaseItemCreateManyPurchaseInput[],
-  ) {
-    return tx.purchaseItem.createMany({
-      data: items.map((item) => ({ ...item, purchaseId })),
-    });
-  }
-
-  // PENDING until confirmPurchase activates it. skipDuplicates leaves existing
-  // enrollments (e.g. an APPROVED one being renewed) untouched.
-  private addPendingEnrollments(
-    tx: Prisma.TransactionClient,
-    userId: string,
-    orderNo: string,
-    items: Prisma.PurchaseItemCreateManyPurchaseInput[],
-  ) {
-    return tx.enrollment.createMany({
-      data: items.map(({ courseId, mockTestId, flashcardId }) => ({
-        userId,
-        orderNo,
-        courseId,
-        mockTestId,
-        flashcardId,
-      })),
-      skipDuplicates: true,
-    });
-  }
-
-  private async findPublishedProduct(
-    productType: CheckoutProductType,
-    id: string,
-  ): Promise<ShopProduct | null> {
-    const where = { id, published: true };
-    switch (productType) {
-      case ProductType.COURSE:
-        return this.prisma.course.findFirst({ where });
-      case ProductType.MOCK_TEST:
-        return this.prisma.mockTest.findFirst({ where });
-      case ProductType.FLASHCARD: {
-        // Decks have no access period: lifetime access.
-        const flashcard = await this.prisma.flashcard.findFirst({ where });
-        return flashcard
-          ? { title: flashcard.name, price: flashcard.price, perTime: null }
-          : null;
-      }
-      default:
-        return null;
-    }
   }
 
   async getMyPurchases(query: FilterClientPurchaseDto, userId: string) {
     return withErrorHandling(async () => {
       const { page, limit, status, start_date, end_date } = query;
-
-      // An approved order is "active" while an active enrollment still points
-      // at it. Renewals overwrite Enrollment.orderNo, so an order whose access
-      // ran out (or was superseded by a renewal) counts as expired.
-      const activeEnrollments = await this.prisma.enrollment.findMany({
-        where: { userId, ...activeEnrollmentWhere() },
-        select: { orderNo: true },
-        distinct: ['orderNo'],
-      });
-      const activeOrderNos = activeEnrollments.map((e) => e.orderNo);
-
-      const statusWhere: Record<OrderStatus, Prisma.PurchaseWhereInput> = {
-        PENDING: { status: 'PENDING' },
-        APPROVED: { status: 'APPROVED', orderNo: { in: activeOrderNos } },
-        EXPIRED: { status: 'APPROVED', orderNo: { notIn: activeOrderNos } },
-        CANCELLED: { status: 'CANCELLED' },
-      };
 
       // User + date range. The status filter is layered on top, so the
       // per-status counts don't depend on the selected tab.
@@ -279,11 +209,11 @@ export class ClientPurchaseService {
         }),
       };
       const withStatus = (s: OrderStatus): Prisma.PurchaseWhereInput => ({
-        AND: [baseWhere, statusWhere[s]],
+        AND: [baseWhere, { status: s }],
       });
       const where = status ? withStatus(status) : baseWhere;
 
-      const [items, total, all, pending, approved, expired, cancelled] =
+      const [items, total, all, pending, approved, cancelled] =
         await this.prisma.$transaction([
           this.prisma.purchase.findMany({
             where,
@@ -296,19 +226,12 @@ export class ClientPurchaseService {
           this.prisma.purchase.count({ where: baseWhere }),
           this.prisma.purchase.count({ where: withStatus('PENDING') }),
           this.prisma.purchase.count({ where: withStatus('APPROVED') }),
-          this.prisma.purchase.count({ where: withStatus('EXPIRED') }),
           this.prisma.purchase.count({ where: withStatus('CANCELLED') }),
         ]);
 
-      const activeSet = new Set(activeOrderNos);
-      const toOrderStatus = (p: (typeof items)[number]): OrderStatus => {
-        if (p.status !== 'APPROVED') return p.status;
-        return activeSet.has(p.orderNo) ? 'APPROVED' : 'EXPIRED';
-      };
-
       return successResponse({
         data: {
-          items: items.map((p) => ({ ...p, orderStatus: toOrderStatus(p) })),
+          items,
           page,
           limit,
           total,
@@ -317,79 +240,7 @@ export class ClientPurchaseService {
             ALL: all,
             PENDING: pending,
             APPROVED: approved,
-            EXPIRED: expired,
             CANCELLED: cancelled,
-          },
-        },
-      });
-    });
-  }
-
-  async getMyEnrollments(query: FilterClientEnrollmentDto, userId: string) {
-    return withErrorHandling(async () => {
-      const { page, limit, type, status } = query;
-      const now = new Date();
-
-      // EXPIRED is never written by a job: an enrollment stays APPROVED and
-      // only its expiredAt passes, so the buckets are derived from both.
-      const statusWhere: Record<EnrollmentStatus, Prisma.EnrollmentWhereInput> =
-        {
-          PENDING: { status: 'PENDING' },
-          APPROVED: activeEnrollmentWhere(now),
-          EXPIRED: {
-            OR: [
-              { status: 'EXPIRED' },
-              { status: 'APPROVED', expiredAt: { lte: now } },
-            ],
-          },
-        };
-
-      // User + product type. The status filter is layered on top, so the
-      // per-status counts don't depend on the selected tab.
-      const baseWhere: Prisma.EnrollmentWhereInput = {
-        userId,
-        ...(type === ProductType.COURSE && { courseId: { not: null } }),
-        ...(type === ProductType.MOCK_TEST && { mockTestId: { not: null } }),
-        ...(type === ProductType.FLASHCARD && { flashcardId: { not: null } }),
-      };
-      const withStatus = (
-        s: EnrollmentStatus,
-      ): Prisma.EnrollmentWhereInput => ({
-        AND: [baseWhere, statusWhere[s]],
-      });
-      const where = status ? withStatus(status) : baseWhere;
-
-      const [items, total, all, pending, approved, expired] =
-        await this.prisma.$transaction([
-          this.prisma.enrollment.findMany({
-            where,
-            include: enrollmentInclude,
-            orderBy: { createdAt: 'desc' },
-            skip: (page - 1) * limit,
-            take: limit,
-          }),
-          this.prisma.enrollment.count({ where }),
-          this.prisma.enrollment.count({ where: baseWhere }),
-          this.prisma.enrollment.count({ where: withStatus('PENDING') }),
-          this.prisma.enrollment.count({ where: withStatus('APPROVED') }),
-          this.prisma.enrollment.count({ where: withStatus('EXPIRED') }),
-        ]);
-
-      return successResponse({
-        data: {
-          items: items.map((enrollment) => ({
-            ...enrollment,
-            hasAccess: isEnrollmentActive(enrollment, now),
-          })),
-          page,
-          limit,
-          total,
-          totalPage: Math.ceil(total / limit),
-          counts: {
-            ALL: all,
-            PENDING: pending,
-            APPROVED: approved,
-            EXPIRED: expired,
           },
         },
       });

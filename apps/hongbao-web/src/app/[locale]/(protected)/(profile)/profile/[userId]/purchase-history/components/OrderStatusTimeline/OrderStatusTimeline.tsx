@@ -2,7 +2,7 @@ import { Box, Text } from "@mantine/core";
 import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { format } from "date-fns";
 import { useTranslations } from "next-intl";
-import { TPurchaseOrder } from "../../../types/purchase-history.type";
+import { TPurchaseOrder } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
 
 type StepState = "done" | "current" | "failed" | "upcoming";
 
@@ -72,7 +72,7 @@ const buildSteps = (order: TPurchaseOrder, t: TFn): Step[] => {
     ];
   }
 
-  // APPROVED or EXPIRED
+  // APPROVED
   return [
     placed,
     {
@@ -80,17 +80,11 @@ const buildSteps = (order: TPurchaseOrder, t: TFn): Step[] => {
       detail: fmt(order.paidAt),
       state: "done",
     },
-    order.status === "EXPIRED"
-      ? {
-          title: t("access_ended"),
-          detail: "",
-          state: "failed",
-        }
-      : {
-          title: t("access_active"),
-          detail: "",
-          state: "done",
-        },
+    {
+      title: t("access_activated"),
+      detail: "",
+      state: "done",
+    },
   ];
 };
 

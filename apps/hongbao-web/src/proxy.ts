@@ -2,17 +2,18 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { isUndefined } from "lodash";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
-import { routing } from "./i18n/routing";
-import { TRole } from "./types/roles";
-
-// type TUser = {
-//   id: string;
-//   name: string;
-//   clerkId: string;
-//   email: string;
-//   role: TRole;
-//   createdAt: string;
-// };
+import {
+  getDashboardHome,
+  getDashboardPaths,
+} from "@/constants/dashboardAccess";
+import { routing } from "@/i18n/routing";
+import { TRole } from "@/types/roles";
+import {
+  finishingSetupRedirect,
+  localizedRedirect,
+  signInRedirect,
+  unauthorizedRedirect,
+} from "@/utils/auth/locale";
 
 // 🌐 public routes (WITH locale!)
 const isPublicRoute = createRouteMatcher([
@@ -21,33 +22,41 @@ const isPublicRoute = createRouteMatcher([
   "/(en|mm)/unauthorized",
   "/(en|mm)/course-detail(.*)",
   "/(en|mm)/mock-test-detail(.*)",
+  "/(en|mm)/flashcard-detail(.*)",
   "/(en|mm)/shop(.*)",
+  "/(en|mm)/plans(.*)",
   "/(en|mm)/blogs(.*)",
+  "/(en|mm)/reels(.*)",
+  "/(en|mm)/games(.*)",
   "/(en|mm)/privacy-policy(.*)",
+  "/(en|mm)/how-it-works(.*)",
   "/(en|mm)/sign-in(.*)",
   "/(en|mm)/sign-up(.*)",
 ]);
 
 // 🔐 role routes
-const roleRoutes: Record<TRole, RegExp[]> = {
+const LOCALE_PREFIX = /^\/(en|mm)(?=\/|$)/;
+const PROFILE_ROUTE = /^\/((en|mm)\/)?profile/;
+// Checkout sits under the public /shop, but placing an order needs an
+// account: signed-out visitors are sent to sign in and brought back.
+const CHECKOUT_ROUTE = /^\/((en|mm)\/)?shop\/checkout(\/|$)/;
+// Signed in, but the session has no role yet (e.g. right after sign-up,
+// before Clerk's next token refresh). This page sets the account up and
+// sends the user back to where they were going.
+const FINISHING_SETUP_ROUTE = /^\/((en|mm)\/)?finishing-setup\/?$/;
+
+// Dashboard access per role comes from constants/dashboardAccess.ts (shared
+// with the sidebar). Keep in step with the API's @Roles.
+const isRouteAllowed = (role: TRole, pathname: string) => {
   // ADMIN can access every route
-  ADMIN: [/.*/],
-  // TEACHER is limited to the dashboard root, assets routes, create-hanzi-grid, and profile
-  TEACHER: [
-    /^\/(en|mm)\/dashboard\/?$/,
-    /^\/(en|mm)\/dashboard\/assets/,
-    /^\/(en|mm)\/dashboard\/create-hanzi-grid/,
-    /^\/((en|mm)\/)?profile/,
-  ],
-  // STAFF rules not finalized yet, keep existing access for now,
-  // except admin-only pages (users, purchases, feedbacks, coupons, general)
-  STAFF: [
-    /^\/(en|mm)\/dashboard(?!\/users|\/promotion\/generate-coupons|\/general)/,
-    /^\/((en|mm)\/)?profile/,
-  ],
-  // STUDENT is limited to (protected) routes
-  STUDENT: [/^\/((en|mm)\/)?profile/],
+  if (role === "ADMIN") return true;
+  if (PROFILE_ROUTE.test(pathname)) return true;
+  if (CHECKOUT_ROUTE.test(pathname)) return true;
+  const path = pathname.replace(LOCALE_PREFIX, "") || "/";
+  return getDashboardPaths(role).some((route) => route.test(path));
 };
+
+const DASHBOARD_ROOT = /^\/(en|mm)\/dashboard\/?$/;
 
 const handleI18nRouting = createIntlMiddleware({
   locales: routing.locales,
@@ -56,46 +65,52 @@ const handleI18nRouting = createIntlMiddleware({
 
 export default clerkMiddleware(
   async (auth, req) => {
-    const defaultLocale = "mm";
     const pathname = req.nextUrl.pathname;
     const intlResponse = handleI18nRouting(req);
 
-    if (isPublicRoute(req)) {
+    const isCheckout = CHECKOUT_ROUTE.test(pathname);
+
+    if (isPublicRoute(req) && !isCheckout) {
       return intlResponse;
     }
 
+    // Every redirect below keeps the language of the requested page.
+    const requestUrl = req.nextUrl;
+
+    let role: TRole | undefined;
     try {
       const { sessionClaims } = await auth.protect();
-      const role = sessionClaims?.metadata?.role;
-      if (isUndefined(role)) {
-        return NextResponse.redirect(
-          new URL(`/${defaultLocale}/sign-in`, req.url),
-        );
-      }
-
-      // 🔐 3. Protected route
-      const allowedRoutes = roleRoutes[role] || [];
-      const isAllowed = allowedRoutes.some((route) => route.test(pathname));
-
-      if (!isAllowed) {
-        return NextResponse.redirect(
-          new URL(`/${defaultLocale}/unauthorized`, req.url),
-        );
-      }
-
-      return intlResponse;
-    } catch (error) {
-      if (isPublicRoute(req)) {
-        return intlResponse;
-      }
-      return NextResponse.redirect(
-        new URL(`/${defaultLocale}/sign-in`, req.url),
-      );
+      role = sessionClaims?.metadata?.role;
+    } catch {
+      // Signed out: sign in (same language), then come back here.
+      return NextResponse.redirect(signInRedirect(requestUrl));
     }
+
+    // Any signed-in user may open the setup page, with or without a role.
+    if (FINISHING_SETUP_ROUTE.test(pathname)) {
+      return intlResponse;
+    }
+
+    if (isUndefined(role)) {
+      // Signed in, so don't send them to sign-in: finish setting up the
+      // account, then come back here.
+      return NextResponse.redirect(finishingSetupRedirect(requestUrl));
+    }
+
+    if (!isRouteAllowed(role, pathname)) {
+      // roles without the overview (e.g. TEACHER) land on their own home
+      const home = getDashboardHome(role);
+      if (DASHBOARD_ROOT.test(pathname) && home) {
+        return NextResponse.redirect(localizedRedirect(requestUrl, home));
+      }
+      return NextResponse.redirect(unauthorizedRedirect(requestUrl));
+    }
+
+    return intlResponse;
   },
   { debug: false },
 );
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/([\\w-]+)?/users/(.+)"],
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };

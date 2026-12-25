@@ -1,11 +1,11 @@
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { useFormContext, useWatch } from "react-hook-form";
-import MultipleChoice from "../QuestionForms/MultipleChoice/MultipleChoice";
-import RearrangeForm from "../QuestionForms/RearrangeForm/RearrangeForm";
-import { QuestionType } from "../QuestionTypeSelector/QuestionTypeSelector";
-import MatchingForm from "../QuestionForms/MatchingForm/MatchingForm";
-import FillInTheBlankForm from "../QuestionForms/FillInTheBlankForm/FillInTheBlankForm";
-import TrueOrFalseForm from "../QuestionForms/TrueOrFalseForm/TrueOrFalseForm";
+import MultipleChoice from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/MultipleChoice/MultipleChoice";
+import RearrangeForm from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/RearrangeForm/RearrangeForm";
+import { QuestionType } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
+import MatchingForm from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/MatchingForm/MatchingForm";
+import FillInTheBlankForm from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/FillInTheBlankForm/FillInTheBlankForm";
+import TrueOrFalseForm from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionForms/TrueOrFalseForm/TrueOrFalseForm";
 
 const QuestionSection = () => {
   const { control } = useFormContext();

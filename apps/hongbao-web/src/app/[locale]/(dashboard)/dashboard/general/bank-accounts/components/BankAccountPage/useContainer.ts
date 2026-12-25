@@ -1,5 +1,5 @@
 import { useEditDrawer } from "@/providers/EditDrawerProvider";
-import useBankAccounts from "../../../../hooks/data-fetching/useBankAccounts";
+import useBankAccounts from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useBankAccounts";
 
 const useContainer = () => {
   const { open, opened } = useEditDrawer();

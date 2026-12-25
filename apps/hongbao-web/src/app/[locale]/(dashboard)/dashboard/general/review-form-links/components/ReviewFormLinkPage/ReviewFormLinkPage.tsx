@@ -1,10 +1,10 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { DASHBOARD } from "@/constants/DashboardRoutes";
 import {
   ActionIcon,
   Anchor,
-  Badge,
   Box,
   Button,
   Group,
@@ -12,9 +12,9 @@ import {
   Text,
 } from "@mantine/core";
 import { IconExternalLink, IconPencil, IconPlus } from "@tabler/icons-react";
-import { TReviewFormLinkRes } from "../../../types/general.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TReviewFormLinkRes } from "@/app/[locale]/(dashboard)/dashboard/general/types/general.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/general/review-form-links/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/general/review-form-links/components/ReviewFormLinkPage/useContainer";
 
 const ReviewFormLinkPage = () => {
   const { open, opened, reviewFormLinks, isLoading } = useContainer();
@@ -44,7 +44,7 @@ const ReviewFormLinkPage = () => {
               {
                 id: "title",
                 header: "Title",
-                element: (v) => <Text fw={600}>{v.title}</Text>,
+                element: (v) => <Text>{v.title}</Text>,
                 columnClass: "min-w-[120px]! max-w-[220px]!",
               },
               {
@@ -83,9 +83,11 @@ const ReviewFormLinkPage = () => {
                 id: "status",
                 header: "Status",
                 element: (v) => (
-                  <Badge color={v.isActive ? "green" : "gray"} variant="light">
-                    {v.isActive ? "Active" : "Inactive"}
-                  </Badge>
+                  <BooleanChip
+                    value={v.isActive}
+                    trueLabel="Active"
+                    falseLabel="Inactive"
+                  />
                 ),
               },
               {

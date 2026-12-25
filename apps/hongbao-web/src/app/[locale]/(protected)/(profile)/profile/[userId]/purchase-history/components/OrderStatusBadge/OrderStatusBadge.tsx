@@ -1,18 +1,17 @@
 import { Badge, BadgeProps } from "@mantine/core";
 import {
   CheckCircleIcon,
-  ClockCountdownIcon,
   HourglassMediumIcon,
   XCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { TOrderStatus } from "../../../types/purchase-history.type";
+import { TOrderStatus } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
 
 const statusMeta: Record<
   TOrderStatus,
   {
     /** Message key under `Profile.PurchaseHistory.status`. */
-    labelKey: "pending" | "approved" | "cancelled" | "expired";
+    labelKey: "pending" | "approved" | "cancelled";
     color: string;
     icon: React.ReactNode;
     /** Light card background + border for an order in this status. */
@@ -29,19 +28,14 @@ const statusMeta: Record<
     labelKey: "approved",
     color: "green",
     icon: <CheckCircleIcon size={12} weight="fill" />,
-    surface: "bg-green-50/80! border-green-200/70!",
+    // Plain white card: an approved order is just a record of the purchase.
+    surface: "bg-surface! border-gray-200!",
   },
   CANCELLED: {
     labelKey: "cancelled",
     color: "gray",
     icon: <XCircleIcon size={12} weight="fill" />,
     surface: "bg-gray-50! border-gray-200/70!",
-  },
-  EXPIRED: {
-    labelKey: "expired",
-    color: "hongbao-red",
-    icon: <ClockCountdownIcon size={12} weight="fill" />,
-    surface: "bg-hongbao-red-50/50! border-hongbao-red-200/70!",
   },
 };
 
@@ -58,7 +52,6 @@ const OrderStatusBadge: React.FC<Props> = ({ status, ...props }) => {
     <Badge
       color={meta.color}
       variant="light"
-      radius="sm"
       leftSection={meta.icon}
       {...props}
     >

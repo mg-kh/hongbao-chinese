@@ -1,7 +1,8 @@
 // Accounts shoppers transfer payment to at checkout. Managed by ADMIN only.
-// `bankName` is what gets stored on `Purchase.paymentType` for an order.
+// Orders reference the account by `Purchase.bankAccountId` and keep a
+// `bankName` snapshot in `Purchase.paymentType` for display.
 model BankAccount {
-  id            String   @id @default(uuid())
+  id            String     @id @default(uuid())
   bankName      String
   accountName   String
   accountNumber String
@@ -9,11 +10,12 @@ model BankAccount {
   qrImageUrl    String?
   note          String?
   // Inactive accounts are hidden from checkout but kept for reference.
-  isActive      Boolean  @default(true)
+  isActive      Boolean    @default(true)
   // Lower comes first at checkout.
-  sortOrder     Int      @default(0)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  sortOrder     Int        @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  purchases     Purchase[]
 
   @@index([isActive, sortOrder])
 }
@@ -28,6 +30,80 @@ model ReviewFormLink {
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+// "How it works" tutorial videos shown to users on the public /how-it-works
+// page. `url` is anything the Vidstack player accepts (YouTube, Vimeo, mp4,
+// HLS). Managed by ADMIN only.
+model HowItWorksVideo {
+  id             String   @id @default(uuid())
+  title          String
+  url            String
+  description    String?
+  isActive       Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  // Also shown in the home page "Watch how Hong Bao works" section.
+  showOnHomePage Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@index([isActive, showOnHomePage, sortOrder])
+}
+
+// Seasonal greetings (e.g. Chinese New Year blessings) shown as a banner on
+// the home page between `startDate` and `endDate` (inclusive, Myanmar time).
+// Festival dates move every year, so admins set the range per occasion.
+// Managed by ADMIN only.
+model FestiveGreeting {
+  id        String   @id @default(uuid())
+  // Occasion name, e.g. "Chinese New Year 2027".
+  title     String
+  // Banner background gradient, as #rrggbb.
+  colorFrom String   @default("#8c1515")
+  colorTo   String   @default("#d91e26")
+  // Big Chinese blessing, e.g. 新年快乐.
+  greeting  String
+  pinyin    String?
+  // Translation / wishes text under the greeting.
+  message   String?
+  // Optional graphic (R2 public URL) shown beside the greeting.
+  imageUrl  String?
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, startDate, endDate])
+}
+
+// Privacy policy shown on the public /privacy-policy page: one rich-text
+// (editor HTML) document per site locale ("en", "mm"). Managed by ADMIN only.
+model PrivacyPolicy {
+  locale    String   @id
+  content   String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Questions shown in the home page FAQ section (and its FAQPage JSON-LD).
+// One row per question holding every site locale: English is required and
+// Myanmar falls back to it when blank. When nothing is active the site shows
+// its built-in questions. Managed by ADMIN only.
+model Faq {
+  id         String   @id @default(uuid())
+  questionEn String
+  answerEn   String
+  questionMm String?
+  answerMm   String?
+  isActive   Boolean  @default(true)
+  // Lower comes first.
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   @@index([isActive, sortOrder])
 }

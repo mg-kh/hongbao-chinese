@@ -9,7 +9,10 @@ import { CalendarDotsIcon } from "@phosphor-icons/react";
 import dayjs, { Dayjs } from "dayjs";
 import { useState } from "react";
 
-interface Props extends Omit<DatePickerInputProps<"range">, "type" | "onChange"> {
+interface Props extends Omit<
+  DatePickerInputProps<"range">,
+  "type" | "onChange"
+> {
   onChange?: (value: DatesRangeValue) => void;
 }
 
@@ -38,14 +41,24 @@ const getDefaultPresets = (
   { label: "1 Year", value: [fmt(today.subtract(1, "year")), fmt(today)] },
 ];
 
-const DateRangeInput: React.FC<Props> = ({ onChange, value, presets, ...props }) => {
-  const [internalValue, setInternalValue] = useState<DatesRangeValue>([null, null]);
+const DateRangeInput: React.FC<Props> = ({
+  onChange,
+  value,
+  presets,
+  ...props
+}) => {
+  const [internalValue, setInternalValue] = useState<DatesRangeValue>([
+    null,
+    null,
+  ]);
 
   const today = dayjs();
   const resolvedValue = value ?? internalValue;
 
   return (
     <DatePickerInput
+      // Default width; callers can override it (e.g. full width in a grid).
+      w={{ base: "100%", sm: 250 }}
       {...props}
       type="range"
       value={resolvedValue}
@@ -57,7 +70,6 @@ const DateRangeInput: React.FC<Props> = ({ onChange, value, presets, ...props })
       valueFormat="DD-MM-YYYY"
       maxDate={new Date()}
       clearable
-      w={{ base: "100%", sm: 250 }}
       renderDay={dayRenderer}
       presets={presets ?? getDefaultPresets(today)}
       rightSection={<CalendarDotsIcon />}

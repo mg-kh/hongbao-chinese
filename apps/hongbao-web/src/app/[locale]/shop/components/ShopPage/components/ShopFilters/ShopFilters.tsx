@@ -1,6 +1,6 @@
 "use client";
 
-import { TextInput, Text, UnstyledButton } from "@mantine/core";
+import { Select, TextInput, Text, UnstyledButton } from "@mantine/core";
 import {
   CourseTypeIcon,
   FlashcardTypeIcon,
@@ -9,13 +9,15 @@ import {
 import {
   MagnifyingGlassIcon,
   SquaresFourIcon,
-  TagIcon,
   XIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import type { ShopTypeFilter } from "@/app/[locale]/shop/components/ShopPage/useContainer";
 import FilterOption from "@/app/[locale]/shop/components/ShopPage/components/ShopFilters/components/FilterOption/FilterOption";
 import FilterSection from "@/app/[locale]/shop/components/ShopPage/components/ShopFilters/components/FilterSection/FilterSection";
+
+/** Select value standing in for "no level filter" (Mantine needs a string). */
+const ALL_LEVELS = "__all__";
 
 const TYPE_OPTIONS: {
   value: ShopTypeFilter;
@@ -36,12 +38,14 @@ interface Props {
   setType: (t: ShopTypeFilter) => void;
   categoryId: string | null;
   toggleCategory: (id: string) => void;
-  onSaleOnly: boolean;
-  setOnSaleOnly: (v: boolean) => void;
+  /** Catalogue size per type, across every level. */
+  typeCounts: Record<ShopTypeFilter, number>;
   activeFilterCount: number;
   clearFilters: () => void;
   /** HSK levels (categories) to filter by. */
   categoryOptions: { label: string; value: string }[];
+  /** Off in the mobile drawer, where the toolbar already has a search box. */
+  showSearch?: boolean;
 }
 
 const ShopFilters: React.FC<Props> = ({
@@ -51,11 +55,11 @@ const ShopFilters: React.FC<Props> = ({
   setType,
   categoryId,
   toggleCategory,
-  onSaleOnly,
-  setOnSaleOnly,
+  typeCounts,
   activeFilterCount,
   clearFilters,
   categoryOptions,
+  showSearch = true,
 }) => {
   const t = useTranslations("Shop.Filters");
   const tTypes = useTranslations("Shop.Types");
@@ -91,28 +95,55 @@ const ShopFilters: React.FC<Props> = ({
       </div>
 
       {/* search within results */}
-      <div className="pb-3.5!">
-        <TextInput
-          value={search}
-          onChange={(e) => setSearch(e.currentTarget.value)}
-          placeholder={t("search_placeholder")}
-          aria-label={t("search_placeholder")}
-          radius="md"
-          size="sm"
-          leftSection={<MagnifyingGlassIcon size={15} />}
-          rightSection={
-            search ? (
-              <UnstyledButton
-                onClick={() => setSearch("")}
-                aria-label={t("clear_search")}
-                className="flex! text-gray-400! hover:text-gray-700!"
-              >
-                <XIcon size={14} weight="bold" />
-              </UnstyledButton>
-            ) : null
-          }
-        />
-      </div>
+      {showSearch && (
+        <div className="pb-3.5!">
+          <TextInput
+            value={search}
+            onChange={(e) => setSearch(e.currentTarget.value)}
+            placeholder={t("search_placeholder")}
+            aria-label={t("search_placeholder")}
+            radius="md"
+            size="sm"
+            leftSection={<MagnifyingGlassIcon size={15} />}
+            rightSection={
+              search ? (
+                <UnstyledButton
+                  onClick={() => setSearch("")}
+                  aria-label={t("clear_search")}
+                  className="flex! text-gray-400! hover:text-gray-700!"
+                >
+                  <XIcon size={14} weight="bold" />
+                </UnstyledButton>
+              ) : null
+            }
+          />
+        </div>
+      )}
+
+      {categoryOptions.length > 0 && (
+        <FilterSection title={t("hsk_level")} summary={levelLabel}>
+          <Select
+            aria-label={t("hsk_level")}
+            data={[
+              { value: ALL_LEVELS, label: t("all_levels") },
+              ...categoryOptions,
+            ]}
+            value={categoryId ?? ALL_LEVELS}
+            onChange={(v) => {
+              const next = v && v !== ALL_LEVELS ? v : null;
+              if (next === categoryId) return;
+              // toggleCategory clears when given the active id, sets otherwise.
+              toggleCategory(next ?? (categoryId as string));
+            }}
+            allowDeselect={false}
+            checkIconPosition="right"
+            radius="md"
+            size="sm"
+            comboboxProps={{ withinPortal: true }}
+            classNames={{ input: "font-medium!" }}
+          />
+        </FilterSection>
+      )}
 
       <FilterSection title={t("product_type")} summary={typeLabel}>
         <div role="radiogroup" className="flex! flex-col! gap-0.5!">
@@ -123,49 +154,17 @@ const ShopFilters: React.FC<Props> = ({
               icon={opt.icon}
               active={type === opt.value}
               onClick={() => setType(opt.value)}
+              // Counts span every level, so hide them once a level narrows the list.
+              count={
+                !categoryId && typeCounts[opt.value]
+                  ? typeCounts[opt.value]
+                  : undefined
+              }
             >
               {tTypes(opt.labelKey)}
             </FilterOption>
           ))}
         </div>
-      </FilterSection>
-
-      {categoryOptions.length > 0 && (
-        <FilterSection title={t("hsk_level")} summary={levelLabel}>
-          <div role="radiogroup" className="flex! flex-col! gap-0.5!">
-            <FilterOption
-              shape="radio"
-              active={!categoryId}
-              onClick={() => categoryId && toggleCategory(categoryId)}
-            >
-              {t("all_levels")}
-            </FilterOption>
-            {categoryOptions.map((opt) => (
-              <FilterOption
-                key={opt.value}
-                shape="radio"
-                active={categoryId === opt.value}
-                onClick={() => toggleCategory(opt.value)}
-              >
-                {opt.label}
-              </FilterOption>
-            ))}
-          </div>
-        </FilterSection>
-      )}
-
-      <FilterSection
-        title={t("deals")}
-        summary={onSaleOnly ? t("on_sale") : undefined}
-      >
-        <FilterOption
-          shape="checkbox"
-          icon={TagIcon}
-          active={onSaleOnly}
-          onClick={() => setOnSaleOnly(!onSaleOnly)}
-        >
-          {t("on_sale")}
-        </FilterOption>
       </FilterSection>
     </div>
   );

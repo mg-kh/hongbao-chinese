@@ -15,10 +15,6 @@ const useContainer = () => {
     select: (data) => data?.data ?? [],
   });
 
-  const averageRating = feedbacks.length
-    ? feedbacks.reduce((sum, f) => sum + f.rating, 0) / feedbacks.length
-    : 0;
-
   const totalPages = Math.ceil(feedbacks.length / PAGE_SIZE);
   const visibleFeedbacks = feedbacks.slice(
     page * PAGE_SIZE,
@@ -32,7 +28,6 @@ const useContainer = () => {
     isLoading,
     // Nothing to show yet - the section hides rather than render an empty grid.
     isEmpty: !isLoading && feedbacks.length === 0,
-    averageRating,
     totalPages,
     visibleFeedbacks,
   };

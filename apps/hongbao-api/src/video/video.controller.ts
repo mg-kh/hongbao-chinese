@@ -9,6 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
+import { Roles } from '../role/role.decorator';
 import { CreateVideoDto } from './dto/create-video.dto';
 import { FilterVideoDto } from './dto/filter-video.dto';
 import { UpdateVideoDto } from './dto/update-video.dto';
@@ -16,6 +18,7 @@ import { VideoService } from './video.service';
 
 @ApiTags('Dashboard - Video')
 @ApiBearerAuth('access-token')
+@Roles(Role.ADMIN, Role.TEACHER)
 @Controller('dashboard/video')
 export class VideoController {
   constructor(private readonly videoService: VideoService) {}

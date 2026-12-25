@@ -1,12 +1,12 @@
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
+import BooleanChip from "@/components/BooleanChip/BooleanChip";
 import CustomTable from "@/components/CustomTable/CustomTable";
 import { COURSE_LIST, DASHBOARD } from "@/constants/DashboardRoutes";
-import { currencyFormatter } from "@/utils/currencyFormatter";
-import { ActionIcon, Badge, Box, Button, Group, Stack } from "@mantine/core";
+import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { IconPencil, IconPlus } from "@tabler/icons-react";
-import { TCourseRes } from "../../types/courses.type";
-import EditDrawer from "../EditDrawer/EditDrawer";
-import useContainer from "./useContainer";
+import { TCourseRes } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/types/courses.type";
+import EditDrawer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/EditDrawer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/CoursesPage/useContainer";
 
 const CoursesPage = () => {
   const { open, opened, courseRes, isLoading } = useContainer();
@@ -53,25 +53,7 @@ const CoursesPage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.isFree ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
-                    </>
-                  );
-                },
-              },
-              {
-                id: "price",
-                header: "Pricing",
-                element: (v) => {
-                  return (
-                    <>
-                      {currencyFormatter({
-                        value: v?.price,
-                      })}{" "}
-                      / {v?.perTime} Month
+                      <BooleanChip value={!!v?.isFree} />
                     </>
                   );
                 },
@@ -89,11 +71,7 @@ const CoursesPage = () => {
                 element: (v) => {
                   return (
                     <>
-                      {v?.published ? (
-                        <Badge color="green">Yes</Badge>
-                      ) : (
-                        <Badge color="gray">No</Badge>
-                      )}
+                      <BooleanChip value={!!v?.published} />
                     </>
                   );
                 },

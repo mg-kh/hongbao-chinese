@@ -18,3 +18,11 @@ export type TVideoDetail = TVideo & {
     };
   };
 };
+
+export type TVideoListRes = {
+  items: TVideo[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPage: number;
+};

@@ -1,15 +1,17 @@
 "use client";
 
 import EditDrawerFrame from "@/components/EditDrawerFrame/EditDrawerFrame";
+import CustomImageUpload from "@/components/Inputs/CustomImageUpload/CustomImageUpload";
 import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
-import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
+import CustomRichTextEditor from "@/components/Inputs/CustomRichTextEditor/CustomRichTextEditor";
 import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
-import { ActionIcon, Flex, Stack } from "@mantine/core";
+import { ActionIcon, Button, Flex, Stack, Text } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import useContainer from "./useContianer";
-import CustomNumberInput from "@/components/Inputs/CustomNumberInput/CustomNumberInput";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/useContianer";
+import ResourceItem from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/components/ResourceItem/ResourceItem";
+import { emptyCourseResource } from "@/app/[locale]/(dashboard)/dashboard/assets/courses/components/EditDrawer/course-form-schema";
 
 const EditDrawer = () => {
   const {
@@ -19,6 +21,9 @@ const EditDrawer = () => {
     fields,
     append,
     remove,
+    resourceFields,
+    appendResource,
+    removeResource,
     categoryDropdownData,
     categoryDropdownDataLoading,
     isFetching,
@@ -29,6 +34,7 @@ const EditDrawer = () => {
   return (
     <EditDrawerFrame
       title="Course Builder"
+      size="lg"
       handleUpdate={handleFormSubmit}
       handleDelete={handleDelete}
       isLoading={isFetching}
@@ -40,15 +46,28 @@ const EditDrawer = () => {
         <Stack>
           {/* Basic info */}
           <FormSectionWrapper sectionTitle="Basic info">
+            <CustomImageUpload
+              control={form.control}
+              name="imageUrl"
+              label="Cover image (optional)"
+              description="Shown on the course card. A 16:9 image works best."
+            />
             <CustomTextInput
               control={form.control}
               name="title"
               label="Title"
             />
-            <CustomTextArea
+            <CustomRichTextEditor
               control={form.control}
               name="description"
               label="Description"
+              commands={["bold", "link", "bulletList", "orderedList"]}
+            />
+            <CustomRichTextEditor
+              control={form.control}
+              name="descriptionDetail"
+              label="Description detail (students with access only)"
+              commands={["bold", "link", "bulletList", "orderedList"]}
             />
             <DropDownInput
               control={form.control}
@@ -58,17 +77,21 @@ const EditDrawer = () => {
               label="Category"
             />
           </FormSectionWrapper>
-          {/* Pricing */}
-          <FormSectionWrapper sectionTitle="Pricing">
-            <CustomNumberInput
+          {/* Announcement */}
+          <FormSectionWrapper sectionTitle="Announcement">
+            <Text size="xs" c="dimmed">
+              Optional. Shown to students with access above the course poster on
+              the learn page once the switch below is on.
+            </Text>
+            <CustomRichTextEditor
               control={form.control}
-              name="price"
-              label="Price"
+              name="announcement"
+              commands={["bold", "link", "bulletList", "orderedList"]}
             />
-            <CustomNumberInput
+            <CustomSwitch
               control={form.control}
-              name="perTime"
-              label="Per time"
+              name="showAnnouncement"
+              label="Show announcement to students"
             />
           </FormSectionWrapper>
           {/* Assets */}
@@ -108,12 +131,44 @@ const EditDrawer = () => {
               );
             })}
           </FormSectionWrapper>
+          {/* Resources */}
+          <FormSectionWrapper
+            sectionTitle="Resources"
+            actions={
+              <Button
+                variant="subtle"
+                size="xs"
+                leftSection={<IconPlus size={16} />}
+                onClick={() => appendResource(emptyCourseResource())}
+              >
+                Add resource
+              </Button>
+            }
+          >
+            {resourceFields.length ? (
+              <Stack gap={10}>
+                {resourceFields.map((f, i) => (
+                  <ResourceItem
+                    key={f.id}
+                    form={form}
+                    index={i}
+                    onRemove={removeResource}
+                  />
+                ))}
+              </Stack>
+            ) : (
+              <Text size="sm" c="dimmed">
+                No resources yet. Add worksheets, slides or other files for
+                students to download.
+              </Text>
+            )}
+          </FormSectionWrapper>
           {/* Others */}
           <FormSectionWrapper sectionTitle="Others">
             <CustomSwitch
               control={form.control}
               name="isFree"
-              label="Is free course?"
+              label="Free course (opens without a subscription)"
             />
             <CustomSwitch
               control={form.control}

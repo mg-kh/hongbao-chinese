@@ -8,8 +8,8 @@ import { isEmpty, isUndefined } from "lodash";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { TQuestion } from "../../types/question.type";
-import { QuestionType } from "./components/QuestionTypeSelector/QuestionTypeSelector";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/question.type";
+import { QuestionType } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/components/QuestionTypeSelector/QuestionTypeSelector";
 import {
   QuizFormField,
   QuizMatchingQuestion,
@@ -18,22 +18,37 @@ import {
   getEmptyMatchingQuestions,
   getEmptyValues,
   getFirstErrorMessage,
-} from "./quiz-editor-schema";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/quiz-editor-schema";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
 import { normalizeTrueOrFalse } from "@/utils/normalizeTrueOrFalse";
 import { normalizeMultipleChoice } from "@/utils/normalizeMultipleChoice";
 import { nanoid } from "nanoid";
+import { TQuestionEditorConfig } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/components/QuestionEngineEditor/types";
 
-const useContainer = () => {
+const useContainer = (config?: TQuestionEditorConfig) => {
   const { mockTestId, quizzId, sectionId, questionId } = useParams();
   const router = useRouter();
   const currentQuestionId = questionId?.[0];
   const isEdit = !!currentQuestionId;
 
+  // Mock-test quiz questions, filed under a section when there is one.
+  const hasSection = !isUndefined(sectionId);
+  const { detailUrl, saveUrl, payload, backHref }: TQuestionEditorConfig =
+    config ?? {
+      detailUrl: (id) => `dashboard/question/${id}`,
+      saveUrl: (id) => (id ? `dashboard/question/${id}` : `dashboard/question`),
+      payload: hasSection ? { sectionId } : { quizId: quizzId },
+      backHref: hasSection
+        ? `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/${sectionId}`
+        : `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/questions`,
+    };
+
   const form = useForm<QuizFormField>({
     mode: "onChange",
     resolver: zodResolver(QuizSchema),
-    defaultValues: getEmptyValues(QuestionType.MULTIPLE_CHOICES),
+    defaultValues: getEmptyValues(
+      config?.types?.[0] ?? QuestionType.MULTIPLE_CHOICES,
+    ),
   });
 
   const { handleSubmit, reset } = form;
@@ -42,23 +57,20 @@ const useContainer = () => {
     { data: TQuestion },
     TQuestion
   >({
-    url: `dashboard/question/${currentQuestionId}`,
+    url: detailUrl(currentQuestionId ?? ""),
     enabled: isEdit,
     select: (data) => data?.data,
   });
   const { mutate: save } = useMutationQuery({
-    url: isEdit
-      ? `dashboard/question/${currentQuestionId}`
-      : `dashboard/question`,
+    url: saveUrl(currentQuestionId),
     method: isEdit ? "patch" : "post",
   });
 
   const handleFormSubmit = handleSubmit(
     (data) => {
-      const hasSection = !isUndefined(sectionId);
       save(
         {
-          ...(hasSection ? { sectionId } : { quizId: quizzId }),
+          ...payload,
           type: data?.type,
           title: data?.title,
           data: data?.data,
@@ -66,11 +78,7 @@ const useContainer = () => {
         {
           onSuccess: () => {
             showSuccessNoti();
-            router.push(
-              hasSection
-                ? `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/${sectionId}`
-                : `/dashboard/assets/mock-tests/${mockTestId}/quizzes/${quizzId}/questions`,
-            );
+            router.push(backHref);
           },
           onError: (e: TErrorOptions) => {
             showErrorNoti(e.message);
@@ -167,8 +175,7 @@ const useContainer = () => {
     form,
     handleFormSubmit,
     isLoading,
-    mockTestId,
-    quizzId,
+    backHref,
   };
 };
 

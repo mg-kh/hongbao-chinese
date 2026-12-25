@@ -11,13 +11,20 @@ import QuestionMap from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]
 import SectionHeader from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/components/SectionHeader/SectionHeader";
 import useContainer from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/useContainer";
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
+import { TPlaygroundConfig } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import { Button, Text } from "@mantine/core";
 import { ArrowRightIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { FormProvider } from "react-hook-form";
 
-const PlaygroundPage: React.FC = () => {
+interface Props {
+  config: TPlaygroundConfig;
+}
+
+/** Plays a quiz exam-style: timed parts, a question map, server grading.
+ * Used for mock tests and for a course's final assessment. */
+const PlaygroundPage: React.FC<Props> = ({ config }) => {
   const {
     isLoading,
     accessError,
@@ -54,22 +61,24 @@ const PlaygroundPage: React.FC = () => {
     band,
     elapsed,
     backHref,
-    mockTestsHref,
-  } = useContainer();
+    accessHref,
+  } = useContainer(config);
+  const { labels } = config;
   const t = useTranslations("MockTestPlay");
 
   if (isLoading) return <LoaderComponent h={320} />;
 
   if (accessError) {
-    return <MockTestAccessState error={accessError} backHref={mockTestsHref} />;
+    return <MockTestAccessState error={accessError} backHref={accessHref} />;
   }
 
   if (isError) {
     return (
       <PlaygroundEmptyState
-        title={t("error_title")}
+        title={labels.errorTitle}
         description={t("error_description")}
         backHref={backHref}
+        backLabel={labels.back}
       />
     );
   }
@@ -77,9 +86,10 @@ const PlaygroundPage: React.FC = () => {
   if (isNotFound || !quiz) {
     return (
       <PlaygroundEmptyState
-        title={t("not_found_title")}
-        description={t("not_found_description")}
+        title={labels.notFoundTitle}
+        description={labels.notFoundDescription}
         backHref={backHref}
+        backLabel={labels.back}
       />
     );
   }
@@ -88,8 +98,9 @@ const PlaygroundPage: React.FC = () => {
     return (
       <PlaygroundEmptyState
         title={t("no_questions_title")}
-        description={t("no_questions_description")}
+        description={labels.noQuestionsDescription}
         backHref={backHref}
+        backLabel={labels.back}
       />
     );
   }
@@ -104,7 +115,9 @@ const PlaygroundPage: React.FC = () => {
           hasUntimedPart={hasUntimedPart}
           onStart={start}
           backHref={backHref}
-          mockTestsHref={mockTestsHref}
+          backLabel={labels.back}
+          breadcrumbs={config.breadcrumbs(quiz)}
+          eyebrow={config.eyebrow(quiz)}
         />
       )}
 
@@ -202,6 +215,7 @@ const PlaygroundPage: React.FC = () => {
           elapsed={elapsed}
           onRetake={retake}
           backHref={backHref}
+          backLabel={labels.back}
         />
       )}
 

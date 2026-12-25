@@ -1,7 +1,7 @@
 import type { SlashCommandItem } from "@/components/Inputs/CustomRichTextEditor/extensions/slashCommandItems";
 import { Paper, Text, ThemeIcon, UnstyledButton } from "@mantine/core";
 import React, { Ref } from "react";
-import useContainer, { SlashCommandMenuRef } from "./useContainer";
+import useContainer, { SlashCommandMenuRef } from "@/components/Inputs/CustomRichTextEditor/extensions/components/SlashCommandMenu/useContainer";
 
 export type { SlashCommandMenuRef };
 

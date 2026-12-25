@@ -1,25 +1,52 @@
 model Course {
-  id             String         @id @default(uuid())
-  title          String
-  description    String
-  includedAssets String[]
-  isFree         Boolean        @default(false)
-  price          Int?           @default(0)
-  published      Boolean        @default(false)
-  createdAt      DateTime       @default(now())
-  userId         String
-  perTime        Int?           @default(0)
-  updatedAt      DateTime       @updatedAt
-  categoryId     String?
-  coupons        CouponCourse[]
-  category       Category?      @relation(fields: [categoryId], references: [id])
-  user           User           @relation(fields: [userId], references: [id])
-  enrollments    Enrollment[]
-  purchaseItems  PurchaseItem[]
-  quizzes        CourseQuiz[]
-  lessons        Lesson[]
-  videos         Video[]
+  id                String            @id @default(uuid())
+  title             String
+  description       String
+  /// Shown only to enrolled users on the learn page.
+  descriptionDetail String?
+  /// Notice shown to enrolled users above the poster on the learn page.
+  announcement      String?
+  /// Hides the announcement without deleting its text.
+  showAnnouncement  Boolean           @default(false)
+  imageUrl          String?
+  includedAssets    String[]
+  /// Open to every signed-in user, without a subscription.
+  isFree            Boolean           @default(false)
+  /// Legacy: courses are no longer sold on their own (see SubscriptionPlan).
+  price             Int?              @default(0)
+  published         Boolean           @default(false)
+  createdAt         DateTime          @default(now())
+  userId            String
+  /// Legacy, see `price`.
+  perTime           Int?              @default(0)
+  updatedAt         DateTime          @updatedAt
+  categoryId        String?
+  promoCodes        PromoCodeCourse[]
+  category          Category?         @relation(fields: [categoryId], references: [id])
+  user              User              @relation(fields: [userId], references: [id])
+  enrollments       Enrollment[]
+  purchaseItems     PurchaseItem[]
+  promotionItems    PromotionItem[]
+  quizzes           CourseQuiz[]
+  lessons           Lesson[]
+  videos            Video[]
+  resources         CourseResource[]
 
   @@index([userId])
   @@index([categoryId])
+}
+
+/// Downloadable file attached to a course (worksheet, PDF, slides, ...).
+model CourseResource {
+  id        String   @id @default(uuid())
+  courseId  String
+  title     String
+  fileUrl   String
+  fileName  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId, sortOrder])
 }

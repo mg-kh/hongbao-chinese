@@ -14,3 +14,25 @@ export const OG_LOCALE: Record<string, string> = {
   en: "en_US",
   mm: "my_MM",
 };
+
+/**
+ * Public contact + social profiles shown in the footer. Leave a value empty to
+ * hide that entry - the footer never renders a dead icon.
+ */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+
+export const SOCIAL_LINKS = {
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "",
+  tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
+} as const;
+
+/**
+ * Search-console ownership tokens (just the content value of the meta tag).
+ * Empty = tag not rendered.
+ */
+export const SITE_VERIFICATION = {
+  google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+  bing: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
+  yandex: process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION ?? "",
+} as const;

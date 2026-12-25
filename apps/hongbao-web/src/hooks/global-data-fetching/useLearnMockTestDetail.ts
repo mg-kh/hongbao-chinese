@@ -1,16 +1,7 @@
-import { isAxiosError } from "axios";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
-import useApiQuery from "../fetching/useApiQuery";
-
-/** `errors.code` of the 403 from `learn/mock-test-detail/:id`. */
-export type TMockTestAccessErrorCode =
-  "ENROLLMENT_EXPIRED" | "ENROLLMENT_PENDING" | "NOT_ENROLLED";
-
-export type TMockTestAccessError = {
-  code: TMockTestAccessErrorCode;
-  expiredAt: string | null;
-};
+import useApiQuery from "@/hooks/fetching/useApiQuery";
+import { toSubscriptionAccessError } from "@/hooks/global-data-fetching/useMySubscription";
 
 export type TLearnMockTestQuiz = {
   id: string;
@@ -19,26 +10,18 @@ export type TLearnMockTestQuiz = {
   questionCount: number;
 };
 
-/** An enrolled user's view of a mock test: its old question sets. */
+/** A subscriber's view of a mock test: its old question sets. */
 export type TLearnMockTestDetail = {
   id: string;
   title: string;
   description: string | null;
   category: { id: string; name: string } | null;
-  /** Null means lifetime access. */
-  expiredAt: string | null;
+  /** When the subscription ends. */
+  expiredAt: string;
   /** Old question sets in the test, in creation order. */
   quizzes: TLearnMockTestQuiz[];
   /** Total questions across every quiz. */
   questionCount: number;
-};
-
-/** Pull the access error out of a 403 response, if that's what failed. */
-export const toAccessError = (error: unknown): TMockTestAccessError | null => {
-  if (!isAxiosError(error) || error.response?.status !== 403) return null;
-  const errors = (error.response.data as { errors?: TMockTestAccessError })
-    ?.errors;
-  return errors?.code ? errors : null;
 };
 
 /**
@@ -57,10 +40,10 @@ const useLearnMockTestDetail = () => {
     select: (data) => data?.data,
     key: ["learn-mock-test-detail", mockTestId],
     // A 403 won't change by retrying.
-    retry: (count, err) => !toAccessError(err) && count < 2,
+    retry: (count, err) => !toSubscriptionAccessError(err) && count < 2,
   });
 
-  const accessError = useMemo(() => toAccessError(error), [error]);
+  const accessError = useMemo(() => toSubscriptionAccessError(error), [error]);
 
   return { mockTestDetail, accessError, error, isLoading };
 };

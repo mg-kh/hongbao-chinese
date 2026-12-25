@@ -1,4 +1,4 @@
-import { TRole } from "./roles";
+import { TRole } from "@/types/roles";
 
 export {};
 

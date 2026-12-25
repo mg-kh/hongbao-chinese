@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import BlogCategoryPage from "./components/BlogCategoryPage/BlogCategoryPage";
+import BlogCategoryPage from "@/app/[locale]/(dashboard)/dashboard/assets/blog-category/components/BlogCategoryPage/BlogCategoryPage";
 
 const BlogCategory = () => {
   return (

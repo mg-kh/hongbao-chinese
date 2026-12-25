@@ -27,10 +27,10 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
     >
       <div className="flex! flex-col! gap-1.5!">
         <div className="flex! flex-wrap! items-center! gap-1.5!">
-          <Badge size="sm" radius="sm" variant="filled" color="hongbao-red">
+          <Badge size="sm" variant="filled" color="hongbao-red">
             {t("Intro.part", { number: partNumber })}
           </Badge>
-          <Badge size="sm" radius="sm" variant="light" color="gray">
+          <Badge size="sm" variant="light" color="gray">
             {t("Exam.question_range", {
               from: part.startNumber,
               to: lastNumber,
@@ -39,7 +39,6 @@ const SectionHeader: React.FC<Props> = ({ part, partNumber }) => {
           {part.timeLimit && (
             <Badge
               size="sm"
-              radius="sm"
               variant="light"
               color="hongbao-gold"
               leftSection={<ClockIcon size={11} weight="fill" />}

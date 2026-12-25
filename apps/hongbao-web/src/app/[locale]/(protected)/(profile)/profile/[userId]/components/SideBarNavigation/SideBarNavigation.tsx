@@ -4,27 +4,27 @@ import { useActiveRoute } from "@/hooks/useActiveRoute";
 import { Link } from "@/i18n/navigation";
 import { Box, Paper, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import {
-  CourseTypeIcon,
-  FlashcardTypeIcon,
-  MockTestTypeIcon,
-} from "@/components/icons/productTypeIcons";
+import { CourseTypeIcon } from "@/components/icons/productTypeIcons";
 import {
   BrainIcon,
   CaretRightIcon,
   GearIcon,
   HouseSimpleIcon,
+  GraphIcon,
   ReceiptIcon,
   TicketIcon,
 } from "@phosphor-icons/react";
-import useContainer from "./useContainer";
+import { trackEvent } from "@/lib/analytics";
+import useContainer from "@/app/[locale]/(protected)/(profile)/profile/[userId]/components/SideBarNavigation/useContainer";
 
 type NavItem = {
   label: string;
   href: string;
   /** Route fragment used for the active check when it differs from `href`. */
-  match: string;
+  match: string | readonly string[];
   icon: React.ReactNode;
+  /** Sends a `feature_nav_click` event with this feature name on click. */
+  trackFeature?: string;
 };
 
 const SideBarNavigation = () => {
@@ -40,22 +40,11 @@ const SideBarNavigation = () => {
       icon: <HouseSimpleIcon size={17} weight="fill" />,
     },
     {
-      label: t("my_courses"),
-      href: `/profile/${userId}/my-courses`,
-      match: "my-courses",
+      label: t("my_purchases"),
+      href: `/profile/${userId}/my-purchases`,
+      // purchased flashcard / mock-test detail pages open from here
+      match: ["my-purchases", "flashcards", "mock-tests"],
       icon: <CourseTypeIcon size={17} weight="fill" />,
-    },
-    {
-      label: t("mock_tests"),
-      href: `/profile/${userId}/mock-tests`,
-      match: "mock-tests",
-      icon: <MockTestTypeIcon size={17} weight="fill" />,
-    },
-    {
-      label: t("flashcards"),
-      href: `/profile/${userId}/flashcards`,
-      match: "flashcards",
-      icon: <FlashcardTypeIcon size={17} weight="fill" />,
     },
     {
       label: t("purchase_history"),
@@ -64,16 +53,24 @@ const SideBarNavigation = () => {
       icon: <ReceiptIcon size={17} weight="fill" />,
     },
     {
-      label: t("coupons"),
-      href: `/profile/${userId}/coupons`,
-      match: "coupons",
+      label: t("promoCodes"),
+      href: `/profile/${userId}/promo-codes`,
+      match: "promo-codes",
       icon: <TicketIcon size={17} weight="fill" />,
     },
     {
       label: t("memo_space"),
       href: `/profile/${userId}/memo-space`,
       match: "memo-space",
+      trackFeature: "memo_space",
       icon: <BrainIcon size={17} weight="fill" />,
+    },
+    {
+      label: t("flash_map"),
+      href: `/profile/${userId}/flash-map`,
+      match: "flash-map",
+      trackFeature: "flash_map",
+      icon: <GraphIcon size={17} weight="fill" />,
     },
     {
       label: t("settings"),
@@ -112,6 +109,15 @@ const SideBarNavigation = () => {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
+              onClick={
+                item.trackFeature
+                  ? () =>
+                      trackEvent("feature_nav_click", {
+                        feature: item.trackFeature,
+                        source: "sidebar",
+                      })
+                  : undefined
+              }
               className="no-underline!"
             >
               <Box

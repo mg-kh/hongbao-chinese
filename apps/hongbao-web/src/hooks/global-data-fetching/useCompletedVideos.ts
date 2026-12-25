@@ -1,7 +1,7 @@
 import {
   TCompletedProgress,
   useCompletedProgress,
-} from "./useCompletedProgress";
+} from "@/hooks/global-data-fetching/useCompletedProgress";
 
 /**
  * Tracks which videos a user has finished watching, so the "complete" badge

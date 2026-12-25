@@ -212,7 +212,6 @@ const QuestionBlock: React.FC<Props> = ({ index, canRemove, onRemove }) => {
                             <div className="flex items-center gap-2">
                               <Badge
                                 size="lg"
-                                radius="sm"
                                 variant="filled"
                                 color={isCorrect ? "green" : "gray"}
                               >

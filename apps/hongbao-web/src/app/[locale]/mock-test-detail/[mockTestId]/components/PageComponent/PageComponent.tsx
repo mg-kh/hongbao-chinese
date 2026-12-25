@@ -1,18 +1,20 @@
 "use client";
 
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
-import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";import { Link } from "@/i18n/navigation";
+import SubscribeCard from "@/components/Subscription/SubscribeCard/SubscribeCard";
+import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
+import SubscribeBar from "@/components/Subscription/SubscribeBar/SubscribeBar";
+import { Link } from "@/i18n/navigation";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
-import { Anchor, Text } from "@mantine/core";
+import { Anchor, Image, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
-import PurchaseBar from "./components/PurchaseBar/PurchaseBar";
-import QuizCard from "./components/QuizCard/QuizCard";
-import useContainer from "./useContainer";
+import MockTestHero from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/components/MockTestHero/MockTestHero";
+import QuizCard from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/components/QuizCard/QuizCard";
+import useContainer from "@/app/[locale]/mock-test-detail/[mockTestId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const t = useTranslations("MockTestDetail.PageComponent");
-  const { mockTestDetail, isLoading, inCart, handleBuyNow, handleToggleCart } =
-    useContainer();
+  const { mockTestDetail, isLoading, includedItems } = useContainer();
 
   if (isLoading) {
     return (
@@ -40,7 +42,6 @@ const PageComponent = () => {
   return (
     <ClientLayout>
       <div className="flex! flex-col! gap-6! py-5! md:py-8!">
-        {/* breadcrumb */}
         <CustomBreadCrumb
           links={[
             { label: t("home"), href: "/", isActive: true },
@@ -49,45 +50,59 @@ const PageComponent = () => {
           ]}
         />
 
-        <div className="flex! flex-col! gap-9!">
-          {/* header */}
-          <div className="flex! flex-col! gap-3.5! w-full! lg:mx-auto! lg:w-2/3!">
-            <Text
-              fw={800}
-              className="text-[1.75rem]! leading-tight! tracking-tight! sm:text-[2.25rem]!"
-            >
-              {mockTestDetail.title}
-            </Text>
-            {mockTestDetail.description && (
+        {/* Same two-column layout as the course detail page. */}
+        <div className="grid! grid-cols-1! gap-6! lg:grid-cols-[minmax(0,1fr)_380px]! lg:gap-8!">
+          <div className="lg:col-start-1! lg:row-start-1!">
+            <MockTestHero
+              title={mockTestDetail.title}
+              paperCount={mockTestDetail.quizzes.length}
+              questionCount={mockTestDetail.questionCount}
+            />
+          </div>
+
+          <aside className="lg:sticky! lg:top-24! lg:col-start-2! lg:row-span-3! lg:row-start-1! lg:self-start!">
+            <SubscribeCard
+              type="mock-test"
+              contentId={mockTestDetail.id}
+              media={
+                mockTestDetail.imageUrl ? (
+                  <Image
+                    src={mockTestDetail.imageUrl}
+                    alt={mockTestDetail.title}
+                    fit="cover"
+                    className="aspect-video! w-full! rounded-[18px]!"
+                  />
+                ) : undefined
+              }
+              includedItems={includedItems}
+            />
+          </aside>
+
+          {mockTestDetail.description && (
+            <section className="flex! flex-col! gap-3! lg:col-start-1!">
+              <Text component="h2" fw={800} className="text-xl! sm:text-2xl!">
+                {t("about_test")}
+              </Text>
               <Text
-                c="gray.6"
+                c="gray.7"
                 className="whitespace-pre-line! leading-relaxed!"
               >
                 {mockTestDetail.description}
               </Text>
-            )}
-            {mockTestDetail.category?.name && (
-              <div className="flex! flex-col! gap-1!">
-                <Text fw={700} size="lg">
-                  {t("level")}
-                </Text>
-                <Text c="gray.7">{mockTestDetail.category.name}</Text>
-              </div>
-            )}
-          </div>
+            </section>
+          )}
 
-          {/* test structure */}
-          <div className="flex! flex-col! gap-4! w-full! lg:mx-auto! lg:w-2/3!">
-            <Text fw={700} size="lg">
+          <section className="flex! flex-col! gap-4! lg:col-start-1!">
+            <Text component="h2" fw={800} className="text-xl! sm:text-2xl!">
               {t("included_papers")}{" "}
-              <Text span inherit c="gray.6">
+              <Text span inherit c="gray.6" fw={600}>
                 ({mockTestDetail.quizzes.length})
               </Text>
             </Text>
             {mockTestDetail.quizzes.length > 0 ? (
               <div className="grid! grid-cols-1! gap-3! sm:grid-cols-2! md:grid-cols-3!">
-                {mockTestDetail.quizzes.map((quiz) => (
-                  <QuizCard key={quiz.id} quiz={quiz} />
+                {mockTestDetail.quizzes.map((quiz, index) => (
+                  <QuizCard key={quiz.id} quiz={quiz} index={index} />
                 ))}
               </div>
             ) : (
@@ -95,17 +110,10 @@ const PageComponent = () => {
                 {t("outline_coming_soon")}
               </Text>
             )}
-          </div>
-
-          <PurchaseBar
-            price={mockTestDetail.price ?? 0}
-            perTime={mockTestDetail.perTime || 1}
-            isFree={!mockTestDetail.price}
-            inCart={inCart}
-            onBuyNow={handleBuyNow}
-            onToggleCart={handleToggleCart}
-          />
+          </section>
         </div>
+
+        <SubscribeBar type="mock-test" contentId={mockTestDetail.id} />
       </div>
     </ClientLayout>
   );

@@ -6,7 +6,7 @@ import { TPublicFeedback } from "@/app/[locale]/components/StudentReview/types/f
 import { Badge, Paper, Text } from "@mantine/core";
 import { UserIcon } from "@phosphor-icons/react";
 import React from "react";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/StudentReview/components/FeedbackCard/useContainer";
 
 interface Props {
   data: TPublicFeedback;
@@ -39,7 +39,6 @@ const FeedbackCard: React.FC<Props> = ({ data, index = 0 }) => {
           <div className="flex flex-wrap items-center gap-1">
             <Badge
               size="xs"
-              radius="sm"
               variant="light"
               color="hongbao-gold"
               leftSection={<UserIcon size={10} weight="bold" />}
@@ -51,7 +50,7 @@ const FeedbackCard: React.FC<Props> = ({ data, index = 0 }) => {
           <Text
             size="sm"
             fw={700}
-            c="dark.7"
+            c="var(--hb-text)"
             lineClamp={1}
             className="leading-snug!"
           >

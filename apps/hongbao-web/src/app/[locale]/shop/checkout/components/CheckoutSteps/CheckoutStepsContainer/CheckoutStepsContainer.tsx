@@ -1,8 +1,8 @@
 "use client";
 
 import { FormProvider } from "react-hook-form";
-import CheckoutSteps from "../CheckoutSteps";
-import useContainer from "./useContainer";
+import CheckoutSteps from "@/app/[locale]/shop/checkout/components/CheckoutSteps/CheckoutSteps";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/CheckoutStepsContainer/useContainer";
 
 interface Props {
   onSubmitted: () => void;

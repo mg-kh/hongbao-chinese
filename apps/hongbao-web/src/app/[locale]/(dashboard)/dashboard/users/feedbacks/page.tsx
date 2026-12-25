@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import FeedbackPage from "./components/FeedbackPage/FeedbackPage";
+import FeedbackPage from "@/app/[locale]/(dashboard)/dashboard/users/feedbacks/components/FeedbackPage/FeedbackPage";
 
 const Page = () => {
   return (

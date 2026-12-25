@@ -1,29 +1,34 @@
-import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
-import { Accordion, Stack } from "@mantine/core";
+import { Paper, SimpleGrid, Text } from "@mantine/core";
 import { useFormContext } from "react-hook-form";
+import CustomSwitch from "@/components/Inputs/CustomSwitch/CustomSwitch";
+import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput";
+import { FormField } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
 
 const GeneralSection = () => {
-  const { control } = useFormContext();
+  const { control } = useFormContext<FormField>();
   return (
-    <Accordion defaultValue="general" p={0} variant="filled">
-      <Accordion.Item value="general" p={0}>
-        <Accordion.Control p={0}>General</Accordion.Control>
-        <Accordion.Panel bg="var(--hb-surface)" px={0}>
-          <Stack gap={1}>
-            <CustomTextInput
-              control={control}
-              name="website_name"
-              label="Website Name"
-            />
-            <CustomTextInput
-              control={control}
-              name="website_type"
-              label="Business Type"
-            />
-          </Stack>
-        </Accordion.Panel>
-      </Accordion.Item>
-    </Accordion>
+    <Paper withBorder p="md" radius="md" bg="var(--hb-surface)">
+      <Text fw={600} mb={4}>
+        Worksheet header
+      </Text>
+      <Text size="xs" c="dimmed" mb="sm">
+        Shown at the top of every page.
+      </Text>
+      <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+        <CustomTextInput control={control} name="website_name" label="Title" />
+        <CustomTextInput
+          control={control}
+          name="website_type"
+          label="Subtitle"
+        />
+      </SimpleGrid>
+      <CustomSwitch
+        control={control}
+        name="hide_pinyin"
+        label="Hide pinyin"
+        mt="md"
+      />
+    </Paper>
   );
 };
 

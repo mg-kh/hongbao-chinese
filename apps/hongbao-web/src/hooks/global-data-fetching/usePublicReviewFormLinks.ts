@@ -1,4 +1,4 @@
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 /** Active review form link (Dashboard > General > Review Form Links). */
 export type TPublicReviewFormLink = {

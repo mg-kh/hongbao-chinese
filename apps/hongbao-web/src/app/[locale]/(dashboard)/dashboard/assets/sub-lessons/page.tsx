@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import SubLessonPage from "./components/SubLessonPage/SubLessonPage";
+import SubLessonPage from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/components/SubLessonPage/SubLessonPage";
 
 const SubLessons = () => {
   return (

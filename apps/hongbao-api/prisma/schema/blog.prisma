@@ -26,6 +26,7 @@ model Blog {
   // Deleting a sub-category leaves its posts in the parent category.
   subCategory   BlogSubCategory? @relation(fields: [subCategoryId], references: [id], onDelete: SetNull)
   author        User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  bookmarks     BlogBookmark[]
 
   @@index([published, publishedAt])
   @@index([categoryId])
@@ -58,4 +59,18 @@ model BlogSubCategory {
 
   @@unique([categoryId, name])
   @@index([categoryId])
+}
+
+// A post a signed-in reader saved to read later. Guests keep theirs in the
+// browser (IndexedDB); the web app merges those in here after sign-in.
+model BlogBookmark {
+  userId    String
+  blogId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  @@id([userId, blogId])
+  @@index([userId, createdAt])
+  @@index([blogId])
 }

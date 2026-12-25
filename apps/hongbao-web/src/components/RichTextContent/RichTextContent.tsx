@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import AdsenseBanner from "@/components/AdsenseBanner/AdsenseBanner";
 import AnnotationPopup from "@/components/AnnotationPopup/AnnotationPopup";
-import useContainer from "./useContainer";
+import useContainer from "@/components/RichTextContent/useContainer";
 
 interface Props {
   html: string;

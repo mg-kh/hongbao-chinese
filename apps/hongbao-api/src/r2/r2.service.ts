@@ -26,6 +26,11 @@ const WEBP_QUALITY = 80;
 
 const ALLOWED_PDF_MIME_TYPES = ['application/pdf'];
 
+// Every key this service creates lives under one of these folders; deletes
+// are limited to them so a caller can't remove arbitrary bucket objects.
+const DELETABLE_KEY =
+  /^(images|pdfs|audios|videos|resources|payment-screenshots)\/[\w./-]+$/;
+
 const ALLOWED_AUDIO_MIME_TYPES = [
   'audio/mpeg',
   'audio/mp3',
@@ -36,6 +41,38 @@ const ALLOWED_AUDIO_MIME_TYPES = [
   'audio/mp4',
   'audio/x-m4a',
 ];
+
+// Reel episodes: short vertical clips. Mapped to the stored key's extension.
+const ALLOWED_VIDEO_MIME_TYPES: Record<string, string> = {
+  'video/mp4': 'mp4',
+  'video/webm': 'webm',
+  'video/quicktime': 'mov',
+};
+
+// Course resources: downloadable documents, slides, sheets, archives, images
+// and audio. Mapped to the extension the stored key gets.
+const ALLOWED_RESOURCE_MIME_TYPES: Record<string, string> = {
+  'application/pdf': 'pdf',
+  'application/msword': 'doc',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+    'docx',
+  'application/vnd.ms-powerpoint': 'ppt',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+    'pptx',
+  'application/vnd.ms-excel': 'xls',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
+  'text/plain': 'txt',
+  'text/csv': 'csv',
+  'application/zip': 'zip',
+  'application/x-zip-compressed': 'zip',
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+  'audio/mpeg': 'mp3',
+  'audio/mp4': 'm4a',
+  'audio/x-m4a': 'm4a',
+  'audio/wav': 'wav',
+};
 
 @Injectable()
 export class R2Service {
@@ -87,6 +124,33 @@ export class R2Service {
     });
   }
 
+  /**
+   * Stores a checkout payment slip under `payment-screenshots/` and returns
+   * its public URL. Throws on a missing or non-image file; callers run it
+   * inside their own error handling.
+   */
+  async uploadPaymentScreenshot(file: Express.Multer.File) {
+    if (!file) {
+      throw new BadRequestException('Payment screenshot is required');
+    }
+    if (!ALLOWED_IMAGE_MIME_TYPES.includes(file.mimetype)) {
+      throw new BadRequestException('Payment screenshot must be an image');
+    }
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const { buffer, mimetype } = await this.compressImage(
+      file.buffer,
+      file.mimetype,
+    );
+    const ext = mimetype.split('/')[1];
+    const key = `payment-screenshots/${year}/${month}/${randomUUID()}.${ext}`;
+
+    await this.uploadFile(key, buffer, mimetype);
+    return `${this.publicUrl}/${key}`;
+  }
+
   async uploadPdf(file: Express.Multer.File) {
     return withErrorHandling(async () => {
       if (!file) {
@@ -134,6 +198,65 @@ export class R2Service {
     });
   }
 
+  /** Stores a reel video as-is under `videos/`. */
+  async uploadVideo(file: Express.Multer.File) {
+    return withErrorHandling(async () => {
+      if (!file) {
+        throw new BadRequestException('Video file is required');
+      }
+
+      const ext = ALLOWED_VIDEO_MIME_TYPES[file.mimetype];
+      if (!ext) {
+        throw new BadRequestException(
+          'Only MP4, WebM or MOV videos are allowed',
+        );
+      }
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const key = `videos/${year}/${month}/${randomUUID()}.${ext}`;
+
+      await this.uploadFile(key, file.buffer, file.mimetype);
+
+      return successResponse({
+        data: { id: key, url: `${this.publicUrl}/${key}` },
+      });
+    });
+  }
+
+  /**
+   * Stores a course resource file as-is (no compression) under `resources/`.
+   * The response also carries the original file name for display.
+   */
+  async uploadResource(file: Express.Multer.File) {
+    return withErrorHandling(async () => {
+      if (!file) {
+        throw new BadRequestException('File is required');
+      }
+
+      const ext = ALLOWED_RESOURCE_MIME_TYPES[file.mimetype];
+      if (!ext) {
+        throw new BadRequestException('This file type is not allowed');
+      }
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const key = `resources/${year}/${month}/${randomUUID()}.${ext}`;
+
+      await this.uploadFile(key, file.buffer, file.mimetype);
+
+      return successResponse({
+        data: {
+          id: key,
+          url: `${this.publicUrl}/${key}`,
+          name: file.originalname,
+        },
+      });
+    });
+  }
+
   /**
    * Shrinks an uploaded image before it goes to R2: fixes phone-photo
    * rotation, caps the longest side at MAX_IMAGE_DIMENSION and re-encodes as
@@ -175,6 +298,9 @@ export class R2Service {
     return withErrorHandling(async () => {
       if (!key) {
         throw new BadRequestException('Image key is required');
+      }
+      if (!DELETABLE_KEY.test(key) || key.includes('..')) {
+        throw new BadRequestException('Invalid file key');
       }
 
       await this.deleteFile(key);

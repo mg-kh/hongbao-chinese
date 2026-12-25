@@ -1,6 +1,6 @@
 "use client";
 
-import BlogListPage from "./components/BlogListPage/BlogListPage";
+import BlogListPage from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogListPage/BlogListPage";
 
 const Blogs = () => {
   return <BlogListPage />;

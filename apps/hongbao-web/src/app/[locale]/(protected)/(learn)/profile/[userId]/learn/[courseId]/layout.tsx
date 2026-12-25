@@ -1,8 +1,8 @@
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
 import { Flex, Stack } from "@mantine/core";
 import React from "react";
-import CourseAccessGate from "./components/CourseAccessGate/CourseAccessGate";
-import CourseNavigator from "./components/CourseNavigator/CourseNavigator";
+import CourseAccessGate from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseAccessGate/CourseAccessGate";
+import CourseNavigator from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/components/CourseNavigator/CourseNavigator";
 
 interface Props {
   children: React.ReactNode;
@@ -14,7 +14,8 @@ const LearnLayout: React.FC<Props> = ({ children }) => {
       <CourseAccessGate>
         <Flex
           gap={{ base: 14, lg: 20 }}
-          py={10}
+          pt={10}
+          pb={{ base: 32, lg: 48 }}
           align="start"
           direction={{ base: "column", lg: "row" }}
         >

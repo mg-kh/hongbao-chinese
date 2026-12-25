@@ -1,0 +1,16 @@
+// Quick one-question "Today's lesson" shown on the home page: every visit
+// picks one active question at random. Kept apart from quizzes; uses the same
+// question engine (`type` + `data`), limited to MULTIPLE_CHOICES and
+// TRUE_OR_FALSE. Managed in Dashboard > Assets > Mock Tests > Daily Lessons.
+model DailyLesson {
+  id        String       @id @default(uuid())
+  type      QuestionType
+  title     String
+  data      Json
+  // Inactive questions are kept but never picked for the home page.
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([isActive])
+}

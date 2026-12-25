@@ -4,9 +4,10 @@ import { useAuth } from "@clerk/nextjs";
 const useFetcher = () => {
   const { getToken } = useAuth();
 
-  const HttpService = createHttpService(() =>
-    getToken({ template: "dev_token" }),
-  );
+  // The default Clerk session token: short-lived (about a minute, refreshed
+  // by Clerk) and carries the `metadata.role` claim the API uses to repair
+  // role drift. No custom JWT template to keep in step per Clerk instance.
+  const HttpService = createHttpService(() => getToken());
 
   return { HttpService };
 };

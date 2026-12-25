@@ -9,12 +9,11 @@ import type {
   TPurchaseCardItem,
   TPurchaseCardOrder,
 } from "@/types/purchase-order.type";
-import type { OrderStatus, PurchaseStatus } from "@repo/shared";
+import type { OrderStatus } from "@repo/shared";
 
 /**
- * Customer-facing order status, computed by the API (`orderStatus`):
- * APPROVED = still grants access, EXPIRED = approved but access has ended,
- * CANCELLED = declined by an admin.
+ * Order status as recorded: PENDING = awaiting review, APPROVED = payment
+ * confirmed, CANCELLED = declined by an admin.
  */
 export type TOrderStatus = OrderStatus;
 
@@ -26,27 +25,31 @@ export type TMyPurchaseItem = {
   courseId: string | null;
   mockTestId: string | null;
   flashcardId: string | null;
+  /** Set on subscription orders; older ones carry a product id. */
+  planId: string | null;
   productName: string;
   /** Line price in the order's currency. */
   price: number;
-  durationDays: number;
+  durationMonths: number | null;
+  durationDays: number | null;
   quantity: number;
-  /** Coupon used on this line at checkout, if any. */
-  couponCode: string | null;
-  /** Amount the coupon took off `price`. */
-  couponDiscount: number;
+  /** Promo code used on this line at checkout, if any. */
+  promoCodeCode: string | null;
+  /** Amount the promo code took off `price`. */
+  promoCodeDiscount: number;
   createdAt: string;
   course: { id: string; title: string } | null;
   mockTest: { id: string; title: string } | null;
   flashcard: { id: string; name: string } | null;
+  plan: { id: string; name: string } | null;
 };
 
 export type TMyPurchase = {
   id: string;
   userId: string;
   orderNo: string;
-  /** Raw DB status (PENDING / APPROVED / CANCELLED). */
-  status: PurchaseStatus;
+  /** DB status (PENDING / APPROVED / CANCELLED). */
+  status: TOrderStatus;
   totalAmount: number;
   currency: string;
   paymentType: string;
@@ -56,8 +59,6 @@ export type TMyPurchase = {
   /** Admin's reason, set when the order was rejected (CANCELLED). */
   rejectReason: string | null;
   updatedAt: string;
-  /** Status the customer sees; derived server-side. */
-  orderStatus: TOrderStatus;
   items: TMyPurchaseItem[];
 };
 

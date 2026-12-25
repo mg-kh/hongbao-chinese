@@ -22,7 +22,7 @@ import {
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import { reviewPromptOf } from "@/utils/quizGrading";
 import { useTranslations } from "next-intl";
-import { TGradedQuestion } from "../../types/quiz.type";
+import { TGradedQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 
 interface Props {
   graded: TGradedQuestion[];
@@ -62,7 +62,6 @@ const toneStyles = {
     tile: "bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!",
   },
 };
-
 
 const QuizResult: React.FC<Props> = ({
   graded,
@@ -136,7 +135,6 @@ const QuizResult: React.FC<Props> = ({
             >
               <Badge
                 size="sm"
-                radius="sm"
                 variant="light"
                 color="green"
                 leftSection={<CheckCircleIcon size={11} weight="fill" />}
@@ -146,7 +144,6 @@ const QuizResult: React.FC<Props> = ({
               {wrongCount > 0 && (
                 <Badge
                   size="sm"
-                  radius="sm"
                   variant="light"
                   color="red"
                   leftSection={<XCircleIcon size={11} weight="fill" />}
@@ -157,7 +154,6 @@ const QuizResult: React.FC<Props> = ({
               {skippedCount > 0 && (
                 <Badge
                   size="sm"
-                  radius="sm"
                   variant="light"
                   color="gray"
                   leftSection={<MinusCircleIcon size={11} weight="fill" />}
@@ -167,7 +163,6 @@ const QuizResult: React.FC<Props> = ({
               )}
               <Badge
                 size="sm"
-                radius="sm"
                 variant="light"
                 color="gray"
                 leftSection={<ClockIcon size={11} weight="fill" />}
@@ -385,7 +380,9 @@ const QuizResult: React.FC<Props> = ({
                     size={14}
                     weight="fill"
                     className={`shrink-0! mt-0.5! ${
-                      g.isCorrect ? "text-green-600! dark:text-night-green!" : "text-hongbao-gold-600! dark:text-night-gold!"
+                      g.isCorrect
+                        ? "text-green-600! dark:text-night-green!"
+                        : "text-hongbao-gold-600! dark:text-night-gold!"
                     }`}
                   />
                   <Text

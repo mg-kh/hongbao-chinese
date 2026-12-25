@@ -15,3 +15,11 @@ export type TLessonRes = {
   }[];
   quizzesCount: number;
 };
+
+export type TLessonListRes = {
+  items: TLessonRes[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPage: number;
+};

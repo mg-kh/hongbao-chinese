@@ -1,0 +1,104 @@
+model PromoCode {
+  id             String                @id @default(uuid())
+  code           String                @unique
+  description    String?
+  discountType   DiscountType          @default(PERCENTAGE)
+  discountValue  Int
+  usageLimit     Int?
+  usedCount      Int                   @default(0)
+  perUserLimit   Int?                  @default(1)
+  isActive       Boolean               @default(true)
+  startsAt       DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  // Plans the code is limited to; none = every plan.
+  plans          PromoCodePlan[]
+  // Legacy product restrictions, from before subscriptions.
+  courses        PromoCodeCourse[]
+  mockTests      PromoCodeMockTest[]
+  flashcards     PromoCodeFlashcard[]
+  redemptions    PromoCodeRedemption[]
+  userPromoCodes UserPromoCode[]
+
+  @@index([code])
+}
+
+model PromoCodePlan {
+  promoCodeId String
+  planId      String
+  promoCode   PromoCode        @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  plan        SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@id([promoCodeId, planId])
+  @@index([planId])
+}
+
+model PromoCodeCourse {
+  promoCodeId String
+  courseId    String
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([promoCodeId, courseId])
+  @@index([courseId])
+}
+
+model PromoCodeMockTest {
+  promoCodeId String
+  mockTestId  String
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  mockTest    MockTest  @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+
+  @@id([promoCodeId, mockTestId])
+  @@index([mockTestId])
+}
+
+model PromoCodeFlashcard {
+  promoCodeId String
+  flashcardId String
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  flashcard   Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  @@id([promoCodeId, flashcardId])
+  @@index([flashcardId])
+}
+
+// planId is set by the app; the product ids are only on older redemptions.
+model PromoCodeRedemption {
+  id           String            @id @default(uuid())
+  promoCodeId  String
+  userId       String
+  courseId     String?
+  mockTestId   String?
+  flashcardId  String?
+  planId       String?
+  discount     Int
+  createdAt    DateTime          @default(now())
+  promoCode    PromoCode         @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan         SubscriptionPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+  // Set once the order using this redemption is placed.
+  purchaseItem PurchaseItem?
+
+  @@index([promoCodeId])
+  @@index([userId])
+  @@index([planId])
+}
+
+// A promo code an admin has given to a user; shown in the user's promo code wallet.
+model UserPromoCode {
+  userId      String
+  promoCodeId String
+  assignedAt  DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, promoCodeId])
+  @@index([promoCodeId])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}

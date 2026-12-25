@@ -3,6 +3,7 @@ import { PURCHASES_PENDING } from "@/constants/DashboardRoutes";
 import { Link } from "@/i18n/navigation";
 import { Button, Group, Paper, Text, ThemeIcon } from "@mantine/core";
 import { IconClockHour4 } from "@tabler/icons-react";
+import { memo } from "react";
 
 interface Props {
   pendingCount: number;
@@ -17,8 +18,9 @@ const PendingApprovalBanner: React.FC<Props> = ({ pendingCount }) => {
       p="md"
       style={{
         background:
-          "linear-gradient(135deg, var(--mantine-color-yellow-0), var(--mantine-color-hongbao-cream-1))",
-        border: "1px solid var(--mantine-color-yellow-3)",
+          "light-dark(linear-gradient(135deg, var(--mantine-color-yellow-0), var(--mantine-color-hongbao-cream-1)), var(--mantine-color-yellow-light))",
+        border:
+          "1px solid light-dark(var(--mantine-color-yellow-3), var(--mantine-color-yellow-9))",
       }}
     >
       <Group justify="space-between" wrap="wrap">
@@ -31,7 +33,7 @@ const PendingApprovalBanner: React.FC<Props> = ({ pendingCount }) => {
               {pluralize(pendingCount, "purchase")} awaiting approval
             </Text>
             <Text size="xs" c="dimmed">
-              Review pending course purchases before students lose access.
+              Students get access once their payment is approved.
             </Text>
           </div>
         </Group>
@@ -50,4 +52,4 @@ const PendingApprovalBanner: React.FC<Props> = ({ pendingCount }) => {
   );
 };
 
-export default PendingApprovalBanner;
+export default memo(PendingApprovalBanner);

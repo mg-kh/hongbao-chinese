@@ -3,7 +3,7 @@ import CustomTextInput from "@/components/Inputs/CustomTextInput/CustomTextInput
 import DropDownInput from "@/components/Inputs/DropDownInput/DropDownInput";
 import FormSectionWrapper from "@/components/Inputs/FormSectionWrapper/FormSectionWrapper";
 import { Stack } from "@mantine/core";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/sub-lessons/components/EditDrawer/useContainer";
 import CustomTextArea from "@/components/Inputs/CustomTextArea/CustomTextArea";
 
 const EditDrawer = () => {

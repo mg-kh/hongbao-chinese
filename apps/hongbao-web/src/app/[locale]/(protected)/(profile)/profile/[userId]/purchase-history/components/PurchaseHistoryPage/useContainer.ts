@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { OrderFilter } from "../../../types/purchase-history.type";
-import usePurchaseOrders from "../../hooks/usePurchaseOrders";
+import { OrderFilter } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/types/purchase-history.type";
+import usePurchaseOrders from "@/app/[locale]/(protected)/(profile)/profile/[userId]/purchase-history/hooks/usePurchaseOrders";
 
 const useContainer = () => {
   const {
@@ -27,8 +27,6 @@ const useContainer = () => {
   const filters: { value: OrderFilter; label: string; count: number }[] = [
     { value: "ALL", label: t("filter_all"), count: stats.total },
     { value: "PENDING", label: t("status.pending"), count: stats.pending },
-    { value: "APPROVED", label: t("status.approved"), count: stats.approved },
-    { value: "EXPIRED", label: t("status.expired"), count: stats.expired },
     {
       value: "CANCELLED",
       label: t("status.cancelled"),

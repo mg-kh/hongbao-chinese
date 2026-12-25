@@ -22,25 +22,6 @@
   }
 }
 
-/* CartButton - bounce when an item is added to the cart */
-@keyframes cart-bump {
-  0% {
-    transform: scale(1);
-  }
-  30% {
-    transform: scale(1.35) translateY(-3px);
-  }
-  55% {
-    transform: scale(0.92);
-  }
-  75% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 /* StudentReview - card entrance on mount / page change */
 @keyframes fade-up {
   from {
@@ -50,6 +31,21 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* FestiveGreetingBanner - drifting sparkles */
+@keyframes festive-drift {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-90px) scale(1.1);
+    opacity: 0;
   }
 }
 
@@ -118,15 +114,21 @@
   /* Softened accents for text on dark surfaces (used only via `dark:`).
      Fully saturated brand reds vibrate on near-black; these keep the hue
      but lift lightness / drop chroma to ~AA contrast without glare. */
-  --color-night-red: #f2918a;
-  --color-night-orange: #f5a86e;
-  --color-night-gold: #e8c66a;
-  --color-night-brown: #d6bba9;
-  --color-night-maroon: #e4a7a7;
-  --color-night-green: #86d19e;
-  --color-night-blue: #93b8ef;
-  --color-night-teal: #7fd1c7;
-  --color-night-violet: #b9a6f0;
+  --color-night-red: #eb9a8f;
+  --color-night-orange: #eba977;
+  --color-night-gold: #dfc177;
+  --color-night-brown: #d0bba8;
+  --color-night-maroon: #dba7a1;
+  --color-night-green: #8fc9a0;
+  --color-night-blue: #9bb9e3;
+  --color-night-teal: #88c8bf;
+  --color-night-violet: #b8a9e6;
+
+  /* Pastel ink for surfaces that are dark in BOTH schemes (games, footer,
+     banners). The hongbao-*-50..200 ramps turn into dark tints in dark mode,
+     so text set in them disappears on those surfaces; use these instead. */
+  --color-ondark-gold: #ffdc70;
+  --color-ondark-red: #ff8a8a;
 }
 
 /* Semantic surface/text tokens - resolve per color scheme. */
@@ -149,63 +151,69 @@
 }
 
 /* ------------------------------------------------------------------
-   Dark mode - "lantern night"
-   Warm charcoal (a faint red undertone that matches the brand) instead
-   of pure black, off-white text instead of #fff, and low-chroma tints
-   for the pastel brand fills. Layering: page bg < card < raised.
-     page  #141112   card  #1d191a   raised #262122   border #352e2f
+   Dark mode - "lamplight"
+   Tuned for long night-time reading: a warm sepia charcoal (no blue,
+   no pure black, lifted just enough to avoid halation around glyphs),
+   parchment text at ~12-13:1 instead of a glaring ~15:1 off-white,
+   and low-chroma accents / tints so nothing vibrates on the dark page.
+   Layering: page bg < card < raised.
+     page  #171412   card  #1f1b18   raised #28231f   border #342d29
    Light-mode values are untouched - every override lives in this scope.
    Applies site-wide, dashboard included.
    ------------------------------------------------------------------ */
 [data-mantine-color-scheme="dark"] {
   color-scheme: dark;
 
-  --hb-surface: #1d191a;
-  --hb-text: #ece6e4;
-  --hb-text-soft: #b5acac;
-  --hb-hero-bg: #1a1516;
+  --hb-surface: #1f1b18;
+  --hb-text: #e2d9cf;
+  --hb-text-soft: #b3a89c;
+  --hb-hero-bg: #1b1715;
   --hb-accent-text: var(--color-night-red);
   --hb-accent-strong: var(--color-night-red);
   --hb-success-text: var(--color-night-green);
   --hb-danger-text: var(--color-night-red);
   --hb-gold-text: var(--color-night-gold);
-  --hb-tint-red: #2a1a1b;
-  --hb-tint-cream: #231d1b;
+  --hb-tint-red: #2a1c1a;
+  --hb-tint-cream: #221d1a;
+
+  /* Same pastels, eased off a little for night viewing. */
+  --color-ondark-gold: #ecd28a;
+  --color-ondark-red: #f0a39a;
 
   /* Neutral ramp, inverted: low numbers = backgrounds, high = text.
      Covers bg-gray-50 / border-gray-200 / text-gray-900 etc. */
-  --color-gray-50: #141112;
-  --color-gray-100: #262122;
-  --color-gray-200: #352e2f;
-  --color-gray-300: #463d3e;
-  --color-gray-400: #7d7374;
-  --color-gray-500: #9c9293;
-  --color-gray-600: #b5acac;
-  --color-gray-700: #cbc3c2;
-  --color-gray-800: #ddd6d5;
-  --color-gray-900: #ece6e4;
-  --color-gray-950: #f6f1ef;
+  --color-gray-50: #171412;
+  --color-gray-100: #28231f;
+  --color-gray-200: #342d29;
+  --color-gray-300: #453d37;
+  --color-gray-400: #7a7067;
+  --color-gray-500: #988d82;
+  --color-gray-600: #b3a89c;
+  --color-gray-700: #cbc0b4;
+  --color-gray-800: #dcd3c9;
+  --color-gray-900: #e2d9cf;
+  --color-gray-950: #ece4da;
 
   /* Pastel brand fills (50-200) become deep, desaturated tints. 300+ stay
      as-is so solid buttons, gradients and banners keep their identity. */
-  --color-hongbao-red-50: #2a1a1b;
-  --color-hongbao-red-100: #3a1f21;
-  --color-hongbao-red-200: #5a2a2c;
-  --color-hongbao-maroon-50: #261a1a;
-  --color-hongbao-maroon-100: #352020;
-  --color-hongbao-maroon-200: #4f2b2b;
-  --color-hongbao-gold-50: #2a2418;
-  --color-hongbao-gold-100: #3a311c;
-  --color-hongbao-gold-200: #574823;
-  --color-hongbao-orange-50: #2b1e16;
-  --color-hongbao-orange-100: #3c281a;
-  --color-hongbao-orange-200: #5a3820;
-  --color-hongbao-brown-50: #241d1a;
-  --color-hongbao-brown-100: #33281f;
-  --color-hongbao-brown-200: #4a3a2e;
-  --color-hongbao-cream-50: #231d1b;
-  --color-hongbao-cream-100: #2c2421;
-  --color-hongbao-cream-200: #3a302b;
+  --color-hongbao-red-50: #2a1c1a;
+  --color-hongbao-red-100: #392320;
+  --color-hongbao-red-200: #553029;
+  --color-hongbao-maroon-50: #261b19;
+  --color-hongbao-maroon-100: #33221f;
+  --color-hongbao-maroon-200: #4b2e2a;
+  --color-hongbao-gold-50: #28231a;
+  --color-hongbao-gold-100: #37301f;
+  --color-hongbao-gold-200: #514528;
+  --color-hongbao-orange-50: #2a1f18;
+  --color-hongbao-orange-100: #3a2a1e;
+  --color-hongbao-orange-200: #543a26;
+  --color-hongbao-brown-50: #241e1a;
+  --color-hongbao-brown-100: #322a23;
+  --color-hongbao-brown-200: #473a30;
+  --color-hongbao-cream-50: #221d1a;
+  --color-hongbao-cream-100: #2b2521;
+  --color-hongbao-cream-200: #39312b;
 
   /* Status tints */
   --color-green-50: #172219;
@@ -215,6 +223,9 @@
   --color-red-50: #2a1718;
   --color-red-100: #3a1d1f;
   --color-red-200: #5a2729;
+  --color-violet-50: #1d1a27;
+  --color-violet-100: #262036;
+  --color-violet-200: #352b4d;
   --color-blue-50: #161c27;
   --color-blue-100: #1b2536;
   --color-blue-200: #24344d;
@@ -254,7 +265,7 @@
       rgba(122, 31, 31, 0.16),
       transparent 60%
     ),
-    linear-gradient(180deg, #1d1718 0%, #141112 100%);
+    linear-gradient(180deg, #1f1a17 0%, #171412 100%);
 }
 
 .hb-grain {
@@ -267,9 +278,32 @@
   opacity: 0.35;
   mix-blend-mode: soft-light;
   filter: invert(1);
-}[data-mantine-color-scheme="dark"] ::selection {
-  background-color: rgba(242, 145, 138, 0.3);
-  color: #fff;
+}
+[data-mantine-color-scheme="dark"] ::selection {
+  background-color: rgba(235, 154, 143, 0.3);
+  color: #f5eee6;
+}
+
+/* Night reading comfort.
+   - Light-on-dark text renders heavier with subpixel AA; grayscale AA thins
+     strokes back to their designed weight (big win for Chinese characters).
+   - A touch more leading in long-form text keeps light lines from blurring
+     into each other.
+   - Photos / illustrations inside articles are dimmed slightly so a bright
+     image doesn't flash against the dark page; full brightness on hover. */
+[data-mantine-color-scheme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+[data-mantine-color-scheme="dark"] .rte-content {
+  line-height: calc(var(--mantine-line-height) + 0.05);
+}
+[data-mantine-color-scheme="dark"] .rte-content img {
+  filter: brightness(0.88) contrast(1.04);
+  transition: filter 200ms ease-out;
+}
+[data-mantine-color-scheme="dark"] .rte-content img:hover {
+  filter: none;
 }
 
 /* CustomRichTextEditor - draggable resize handles for inline images */
@@ -403,7 +437,9 @@ img[data-wrap="right"] {
 
 /* Wrapped images can be dragged to a new spot in the text (the image node
    is draggable) - hint that while it's selected. */
-.ProseMirror:not([contenteditable="false"]) .ProseMirror-selectednode[data-wrap] img {
+.ProseMirror:not([contenteditable="false"])
+  .ProseMirror-selectednode[data-wrap]
+  img {
   cursor: grab;
 }
 
@@ -449,6 +485,11 @@ ruby[data-rt]::after {
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
+}
+
+/* Blog "Hide pinyin" toggle (blogs/[slug] PinyinToggle). */
+.hb-hide-pinyin ruby[data-rt]::after {
+  display: none;
 }
 
 /* CustomRichTextEditor - popup notes (Annotation mark).
@@ -526,6 +567,14 @@ span[data-annotation] {
   font-style: italic;
 }
 
+/* CustomRichTextEditor - links. Tailwind's preflight strips link color and
+   underline, so saved HTML would otherwise show links as plain text. */
+.rte-content a {
+  color: var(--mantine-color-anchor);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* CustomRichTextEditor - horizontal rule (StarterKit's horizontalRule).
    Unscoped to .rte-content as well so saved HTML renders the same divider. */
 .ProseMirror hr,
@@ -533,6 +582,79 @@ span[data-annotation] {
   border: 0;
   border-top: 1px solid var(--mantine-color-gray-4);
   margin: 1em 0;
+}
+
+/* CustomRichTextEditor - Title, Subtitle and Heading 1-3 (extensions/Title.ts,
+   extensions/Subtitle.ts, StarterKit heading). Unscoped to .rte-content as
+   well so saved HTML keeps the same type scale. */
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.rte-content h1,
+.rte-content h2,
+.rte-content h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #2a1416;
+  text-wrap: balance;
+}
+
+.ProseMirror h1[data-type="title"],
+.rte-content h1[data-type="title"] {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 1.4em 0 0.3em;
+}
+
+.ProseMirror p[data-type="subtitle"],
+.rte-content p[data-type="subtitle"] {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--mantine-color-gray-6);
+  margin: 0 0 1em;
+}
+
+.ProseMirror h1:not([data-type]),
+.rte-content h1:not([data-type]) {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  margin: 1.3em 0 0.5em;
+}
+
+.ProseMirror h2,
+.rte-content h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 1.2em 0 0.45em;
+}
+
+.ProseMirror h3,
+.rte-content h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 1.1em 0 0.4em;
+}
+
+.ProseMirror > :is(h1, h2, h3):first-child,
+.rte-content > :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}
+
+/* Jump targets of the blog outline: land below the 80px sticky header. */
+.rte-content :is(h1, h2, h3, p[data-type="subtitle"])[id] {
+  scroll-margin-top: 104px;
+}
+
+:where([data-mantine-color-scheme="dark"]) .ProseMirror :is(h1, h2, h3),
+:where([data-mantine-color-scheme="dark"]) .rte-content :is(h1, h2, h3) {
+  color: #ece4da;
+}
+
+:where([data-mantine-color-scheme="dark"]) .ProseMirror p[data-type="subtitle"],
+:where([data-mantine-color-scheme="dark"])
+  .rte-content
+  p[data-type="subtitle"] {
+  color: var(--color-night-brown);
 }
 
 .ProseMirror hr.ProseMirror-selectednode {
@@ -551,14 +673,26 @@ span[data-annotation] {
 }
 
 @media (min-width: 40rem) {
-  [data-type="columns"][data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-type="columns"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  [data-type="columns"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-type="columns"][data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-type="columns"][data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-type="columns"][data-cols="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.ProseMirror [data-type="columns"][data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ProseMirror [data-type="columns"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ProseMirror [data-type="columns"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ProseMirror [data-type="columns"][data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ProseMirror [data-type="columns"][data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ProseMirror [data-type="columns"][data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 
 [data-type="column"] {
   display: flow-root;
@@ -576,7 +710,9 @@ span[data-annotation] {
   outline: 1px dashed var(--mantine-color-gray-4);
 }
 
-:where([data-mantine-color-scheme="dark"]) .ProseMirror:not([contenteditable="false"]) [data-type="column"] {
+:where([data-mantine-color-scheme="dark"])
+  .ProseMirror:not([contenteditable="false"])
+  [data-type="column"] {
   outline-color: var(--mantine-color-dark-3);
 }
 
@@ -654,7 +790,7 @@ a[data-type="pdf-attachment"]:hover {
    (see extensions/TextHighlight.ts, TextColor.ts, editorColors.ts).
    Saved as <mark data-color="name">, so the color resolves per scheme here
    rather than being baked into the HTML. Each pair keeps >= 7:1 (WCAG AAA)
-   contrast with the scheme's text color (#141414 light / #ece6e4 dark). */
+   contrast with the scheme's text color (#141414 light / #e2d9cf dark). */
 :root {
   --rte-highlight-yellow: #fef08a;
   --rte-highlight-orange: #fed7aa;
@@ -703,13 +839,27 @@ mark[data-color] {
   -webkit-box-decoration-break: clone;
 }
 
-mark[data-color="yellow"] { background-color: var(--rte-highlight-yellow); }
-mark[data-color="orange"] { background-color: var(--rte-highlight-orange); }
-mark[data-color="red"] { background-color: var(--rte-highlight-red); }
-mark[data-color="pink"] { background-color: var(--rte-highlight-pink); }
-mark[data-color="purple"] { background-color: var(--rte-highlight-purple); }
-mark[data-color="blue"] { background-color: var(--rte-highlight-blue); }
-mark[data-color="green"] { background-color: var(--rte-highlight-green); }
+mark[data-color="yellow"] {
+  background-color: var(--rte-highlight-yellow);
+}
+mark[data-color="orange"] {
+  background-color: var(--rte-highlight-orange);
+}
+mark[data-color="red"] {
+  background-color: var(--rte-highlight-red);
+}
+mark[data-color="pink"] {
+  background-color: var(--rte-highlight-pink);
+}
+mark[data-color="purple"] {
+  background-color: var(--rte-highlight-purple);
+}
+mark[data-color="blue"] {
+  background-color: var(--rte-highlight-blue);
+}
+mark[data-color="green"] {
+  background-color: var(--rte-highlight-green);
+}
 
 /* Rich text (editor + rendered lesson/blog HTML) in dark mode - lift the
    saturated reds/browns to the softened night palette for readable ink. */
@@ -719,7 +869,7 @@ mark[data-color="green"] { background-color: var(--rte-highlight-green); }
 
 :where([data-mantine-color-scheme="dark"]) .ProseMirror blockquote,
 :where([data-mantine-color-scheme="dark"]) .rte-content blockquote {
-  border-inline-start-color: #5a2a2c;
+  border-inline-start-color: #553029;
   color: var(--color-night-brown);
 }
 
@@ -744,7 +894,497 @@ mark[data-color="green"] { background-color: var(--rte-highlight-green); }
    reset --hb-text so <Text> inside a label stays readable too. A `color`
    prop on a Tooltip still wins (it sets --tooltip-bg inline). */
 :where([data-mantine-color-scheme="dark"]) .mantine-Tooltip-tooltip {
-  --tooltip-bg: #e6dfdc;
-  --tooltip-color: #1d191a;
-  --hb-text: #1d191a;
+  --tooltip-bg: #ddd4c9;
+  --tooltip-color: #1f1b18;
+  --hb-text: #1f1b18;
+}
+
+/* ------------------------------------------------------------------
+   Burmese (Myanmar script) line-height
+   Burmese stacks vowel signs and medials above and below the base
+   consonant, so its glyphs are much taller than Latin at the same font
+   size. The Latin-tuned line-heights used across the app (Mantine 1.3-1.55,
+   Tailwind leading-tight / text-* defaults, display headings at ~1.1)
+   clip those marks or make lines collide. Stacked-mark scripts need about
+   1.6 or more; body copy reads best at ~1.8.
+   Scoped to :lang(my) (<html lang="my"> in the mm locale), so the
+   English layout is untouched.
+   ------------------------------------------------------------------ */
+html:lang(my) {
+  /* Mantine: body text, <Text size=...>, and headings */
+  --mantine-line-height: 1.8;
+  --mantine-line-height-xs: 1.75;
+  --mantine-line-height-sm: 1.75;
+  --mantine-line-height-md: 1.8;
+  --mantine-line-height-lg: 1.85;
+  --mantine-line-height-xl: 1.85;
+  --mantine-h1-line-height: 1.55;
+  --mantine-h2-line-height: 1.6;
+  --mantine-h3-line-height: 1.6;
+  --mantine-h4-line-height: 1.65;
+  --mantine-h5-line-height: 1.7;
+  --mantine-h6-line-height: 1.7;
+
+  /* Tailwind: leading-* and the line-height bundled with text-* sizes */
+  --leading-tight: 1.5;
+  --leading-snug: 1.6;
+  --leading-normal: 1.75;
+  --leading-relaxed: 1.85;
+  --text-xs--line-height: 1.75;
+  --text-sm--line-height: 1.75;
+  --text-base--line-height: 1.8;
+  --text-lg--line-height: 1.8;
+  --text-xl--line-height: 1.7;
+  --text-2xl--line-height: 1.6;
+  --text-3xl--line-height: 1.55;
+  --text-4xl--line-height: 1.5;
+  --text-5xl--line-height: 1.45;
+  --text-6xl--line-height: 1.45;
+  --text-7xl--line-height: 1.4;
+  --text-8xl--line-height: 1.4;
+  --text-9xl--line-height: 1.4;
+
+  /* For inline Mantine `lh` props on text that may be Burmese
+     (lh="var(--hb-lh-tight)"); 1.3 everywhere else. */
+  --hb-lh-tight: 1.6;
+}
+
+:root {
+  --hb-lh-tight: 1.3;
+}
+
+/* Hardcoded tight values (leading-none, leading-[1.05]...) can't be
+   retuned with a variable. Tailwind marks most of them `!important`, and
+   important declarations in a cascade layer beat unlayered ones, so this
+   has to sit in the utilities layer too, with higher specificity. */
+@layer utilities {
+  html:lang(my) :is(.leading-none, [class*="leading-[1."]) {
+    line-height: 1.45 !important;
+  }
+}
+
+/* Chips (Mantine Badge, see CustomMantineProvider + components/InfoChip).
+   One look app-wide, modelled on the blog FEATURED tag: pastel fill, a
+   same-hue hairline border, deep ink, small uppercase tracked label.
+   The -l / -d values are set per color by the Badge vars resolver. */
+.hb-chip {
+  --hb-chip-bg: var(--hb-chip-bg-l);
+  --hb-chip-ink: var(--hb-chip-ink-l, currentColor);
+  --hb-chip-bd: var(--hb-chip-bd-l, transparent);
+  font-variant-numeric: tabular-nums;
+}
+[data-mantine-color-scheme="dark"] .hb-chip {
+  --hb-chip-bg: var(--hb-chip-bg-d);
+  --hb-chip-ink: var(--hb-chip-ink-d, currentColor);
+  --hb-chip-bd: var(--hb-chip-bd-d, transparent);
+}
+/* Burmese has no case and wide tracking breaks its stacked marks. */
+:lang(my) .hb-chip {
+  letter-spacing: 0;
+}
+.hb-chip .mantine-Badge-section {
+  display: inline-flex;
+}
+/* InfoChip status dot - a tiny dot with a soft halo of the same hue. */
+.hb-chip-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 0 0.2em color-mix(in srgb, currentColor 22%, transparent);
+}
+.hb-chip-dot[data-pulse] {
+  animation: hb-chip-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hb-chip-pulse {
+  50% {
+    box-shadow: 0 0 0 0.32em color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-chip-dot[data-pulse] {
+    animation: none;
+  }
+}
+
+/* ==================================================================
+   Liquid glass (LiquidGlass component + client navbar)
+   - glassmorphism / blur & transparency: __refract tint + backdrop blur
+   - refraction / lensing: SVG displacement via --hb-lg-filter (Chromium)
+   - specular highlights: __sheen rim, top glare, pointer-following light
+   - fluid animation: morphing capsule + flowing nav lens
+   ================================================================== */
+.hb-liquid-glass {
+  --lg-tint-a: rgba(255, 255, 255, 0.5);
+  --lg-tint-b: rgba(255, 255, 255, 0.18);
+  --lg-rim-hi: rgba(255, 255, 255, 0.95);
+  --lg-rim-lo: rgba(255, 255, 255, 0.35);
+  --lg-glare: rgba(255, 255, 255, 0.45);
+  --lg-spot: rgba(255, 255, 255, 0.55);
+  --lg-blur: 14px;
+  --lg-tone: brightness(1.05);
+  position: relative;
+  box-shadow:
+    0 14px 34px -16px rgba(120, 24, 24, 0.32),
+    0 3px 10px -4px rgba(120, 24, 24, 0.12);
+}
+[data-mantine-color-scheme="dark"] .hb-liquid-glass {
+  --lg-tint-a: rgba(50, 43, 38, 0.55);
+  --lg-tint-b: rgba(31, 27, 24, 0.3);
+  --lg-rim-hi: rgba(255, 255, 255, 0.32);
+  --lg-rim-lo: rgba(255, 255, 255, 0.08);
+  --lg-glare: rgba(255, 255, 255, 0.08);
+  --lg-spot: rgba(255, 220, 200, 0.16);
+  --lg-tone: brightness(0.85);
+  box-shadow:
+    0 16px 40px -16px rgba(0, 0, 0, 0.75),
+    0 3px 10px -4px rgba(0, 0, 0, 0.45);
+}
+
+.hb-liquid-glass__refract,
+.hb-liquid-glass__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Frosted body. Fallback first; Chromium swaps in refraction below. */
+.hb-liquid-glass__refract {
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    var(--lg-tint-a) 0%,
+    var(--lg-tint-b) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%) var(--lg-tone);
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%) var(--lg-tone);
+}
+.hb-liquid-glass[data-refract] .hb-liquid-glass__refract {
+  /* light blur, then bend - the rim warps a still-readable backdrop */
+  backdrop-filter: blur(5px) var(--hb-lg-filter) saturate(190%) var(--lg-tone);
+}
+
+/* Specular: crisp top rim, soft bottom bounce, inner caustic glow. */
+.hb-liquid-glass__sheen {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    var(--lg-glare) 0%,
+    transparent 42%,
+    transparent 78%,
+    color-mix(in srgb, var(--lg-glare) 40%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim-hi),
+    inset 0 -1px 0.5px var(--lg-rim-lo),
+    inset 0 0 0 1px color-mix(in srgb, var(--lg-rim-lo) 60%, transparent),
+    inset 0 -10px 18px -14px var(--lg-rim-hi);
+}
+/* Angled gradient rim - light catching opposite edges. */
+.hb-liquid-glass__sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    var(--lg-rim-hi) 0%,
+    transparent 28%,
+    transparent 68%,
+    var(--lg-rim-lo) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* Light that follows the pointer across the glass. */
+.hb-liquid-glass__sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    160px 90px at var(--hb-mx, 50%) var(--hb-my, 0%),
+    var(--lg-spot),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+.hb-liquid-glass:hover .hb-liquid-glass__sheen::after {
+  opacity: 1;
+}
+
+.hb-liquid-glass__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Navbar bar - flat edge-to-edge glass: only the bottom rim catches light,
+   and it turns a touch denser once content scrolls beneath it. */
+.hb-nav-glass {
+  box-shadow: 0 8px 24px -18px rgba(120, 24, 24, 0.35);
+  transition: box-shadow 300ms ease-out;
+}
+.hb-nav-glass .hb-liquid-glass__sheen {
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    color-mix(in srgb, var(--lg-glare) 45%, transparent) 100%
+  );
+  box-shadow:
+    inset 0 -1px 0 var(--lg-rim-hi),
+    inset 0 -2px 0 color-mix(in srgb, var(--lg-rim-lo) 60%, transparent);
+}
+.hb-nav-glass .hb-liquid-glass__sheen::before {
+  display: none;
+}
+.hb-nav-glass[data-scrolled] {
+  box-shadow: 0 10px 28px -16px rgba(120, 24, 24, 0.4);
+}
+[data-mantine-color-scheme="dark"] .hb-nav-glass {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -18px rgba(0, 0, 0, 0.8);
+}
+.hb-nav-glass[data-scrolled] {
+  --lg-tint-a: rgba(255, 255, 255, 0.62);
+  --lg-tint-b: rgba(255, 255, 255, 0.3);
+}
+[data-mantine-color-scheme="dark"] .hb-nav-glass[data-scrolled] {
+  --lg-tint-a: rgba(50, 43, 38, 0.68);
+  --lg-tint-b: rgba(31, 27, 24, 0.45);
+}
+
+/* Action chips (language, theme, cart, memo, avatar) become small glass
+   beads instead of opaque white circles. */
+.hb-nav-actions :is(.bg-surface\!, .hb-glass-chip) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.2)
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px -3px rgba(120, 24, 24, 0.25);
+  transition:
+    background 200ms ease-out,
+    scale 200ms ease-out;
+}
+.hb-nav-actions .hb-glass-chip {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.hb-nav-actions :is(.bg-surface\!, .hb-glass-chip):hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 240, 232, 0.45)
+  ) !important;
+}
+.hb-nav-actions :is(a, button).bg-surface\!:active {
+  scale: 0.94;
+}
+[data-mantine-color-scheme="dark"]
+  .hb-nav-actions
+  :is(.bg-surface\!, .hb-glass-chip) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.03)
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px -3px rgba(0, 0, 0, 0.5);
+}
+[data-mantine-color-scheme="dark"]
+  .hb-nav-actions
+  :is(.bg-surface\!, .hb-glass-chip):hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.06)
+  ) !important;
+}
+
+/* Flowing lens behind the primary nav links (lensing + fluid motion). */
+.hb-nav-lens {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 36px;
+  width: var(--lens-w, 0px);
+  translate: var(--lens-x, 0px) -50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7),
+    color-mix(in srgb, var(--mantine-color-hongbao-red-1) 55%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 -6px 10px -8px var(--mantine-color-hongbao-red-3),
+    0 6px 14px -8px rgba(200, 30, 40, 0.45);
+  -webkit-backdrop-filter: blur(2px) saturate(200%) brightness(1.06);
+  backdrop-filter: blur(2px) saturate(200%) brightness(1.06);
+  transition: opacity 220ms ease-out;
+}
+.hb-nav-lens[data-visible] {
+  opacity: 1;
+}
+.hb-nav-lens[data-ready] {
+  transition:
+    translate 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 600ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 220ms ease-out;
+}
+[data-mantine-color-scheme="dark"] .hb-nav-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(235, 154, 143, 0.1)
+  );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 6px 14px -8px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(2px) saturate(160%) brightness(1.15);
+  backdrop-filter: blur(2px) saturate(160%) brightness(1.15);
+}
+
+/* Chromium: the lens also wobbles what's behind it, like a water droplet. */
+.hb-nav-lens[style*="--hb-lens-filter"] {
+  backdrop-filter: blur(1px) var(--hb-lens-filter) saturate(200%)
+    brightness(1.06);
+}
+[data-mantine-color-scheme="dark"] .hb-nav-lens[style*="--hb-lens-filter"] {
+  backdrop-filter: blur(1px) var(--hb-lens-filter) saturate(160%)
+    brightness(1.15);
+}
+
+/* User menu dropdown - same glass family as the bar. */
+.hb-glass-dropdown {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 44px -18px rgba(120, 24, 24, 0.35) !important;
+}
+[data-mantine-color-scheme="dark"] .hb-glass-dropdown {
+  background: rgba(37, 32, 28, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px -18px rgba(0, 0, 0, 0.8) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-nav-lens[data-ready],
+  .hb-nav-glass {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hb-liquid-glass__refract {
+    background: var(--hb-surface);
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- HongBao Word Defense ---------- */
+@keyframes hb-wd-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+.hb-wd-float {
+  animation: hb-wd-float 3.2s ease-in-out infinite;
+}
+
+@keyframes hb-wd-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.hb-wd-feedback {
+  animation: hb-wd-feedback-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-wd-float,
+  .hb-wd-feedback {
+    animation: none;
+  }
+}
+
+/* Reels - play button pop, loading shimmer, now-playing equaliser */
+@keyframes hb-reel-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.hb-reel-pop {
+  animation: hb-reel-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes hb-reel-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.hb-reel-shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 208, 77, 0.08) 50%,
+    transparent 70%
+  );
+  animation: hb-reel-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes hb-reel-eq {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+.hb-reel-eq {
+  height: 30%;
+  animation: hb-reel-eq 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-reel-pop,
+  .hb-reel-shimmer,
+  .hb-reel-eq {
+    animation: none;
+  }
 }

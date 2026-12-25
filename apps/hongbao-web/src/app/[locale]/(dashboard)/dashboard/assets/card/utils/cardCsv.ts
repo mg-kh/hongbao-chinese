@@ -8,7 +8,10 @@ const CARD_COLUMNS = [
   "meaningEn",
   "meaningMm",
 ] as const;
-const EXAMPLE_FIELDS = ["chinese", "pinyin", "meaningEn", "meaningMm"] as const;
+/** Fields of one numbered group: example1_chinese, phrase1_pinyin, ... */
+const GROUP_FIELDS = ["chinese", "pinyin", "meaningEn", "meaningMm"] as const;
+type TGroupField = (typeof GROUP_FIELDS)[number];
+type TGroup = { n: number; values: Record<TGroupField, string> };
 
 export type TCsvCardRow = {
   /** Line number in the CSV file (header is line 1). */
@@ -19,13 +22,21 @@ export type TCsvCardRow = {
   error?: string;
 };
 
-const exampleHeader = (n: number, field: (typeof EXAMPLE_FIELDS)[number]) =>
-  `example${n}_${field}`;
+const groupHeader = (
+  prefix: "example" | "phrase",
+  n: number,
+  field: TGroupField,
+) => `${prefix}${n}_${field}`;
 
 export const buildCardCsvTemplate = () => {
   const header = [
     ...CARD_COLUMNS,
-    ...[1, 2].flatMap((n) => EXAMPLE_FIELDS.map((f) => exampleHeader(n, f))),
+    ...[1, 2].flatMap((n) =>
+      GROUP_FIELDS.map((f) => groupHeader("example", n, f)),
+    ),
+    ...[1, 2].flatMap((n) =>
+      GROUP_FIELDS.map((f) => groupHeader("phrase", n, f)),
+    ),
   ];
   const sample = [
     "你好",
@@ -41,6 +52,14 @@ export const buildCardCsvTemplate = () => {
     "",
     "",
     "",
+    "你好吗",
+    "nǐ hǎo ma",
+    "How are you?",
+    "နေကောင်းလား",
+    "",
+    "",
+    "",
+    "",
   ];
   return [header, sample].map((r) => r.map(toCsvCell).join(",")).join("\r\n");
 };
@@ -49,7 +68,8 @@ export const buildCardCsvTemplate = () => {
  * Turn CSV text into card rows. Headers are matched case-insensitively.
  * Examples come from numbered column groups (example1_chinese,
  * example1_pinyin, example1_meaningEn, example1_meaningMm, example2_..., any
- * count); a group with every cell empty is skipped.
+ * count); a group with every cell empty is skipped. Phrases work the same
+ * way (phrase1_chinese, phrase1_pinyin, ...) but are optional.
  */
 export const parseCardCsv = (text: string): TCsvCardRow[] => {
   const [headerRow, ...dataRows] = parseCsv(text);
@@ -63,27 +83,33 @@ export const parseCardCsv = (text: string): TCsvCardRow[] => {
     throw new Error(`Missing column(s): ${missing.join(", ")}`);
   }
 
-  const exampleNumbers = Array.from(
-    new Set(
-      headerRow
-        .map((h) => /^example(\d+)_/i.exec(h.trim())?.[1])
-        .filter((n): n is string => !!n)
-        .map(Number),
-    ),
-  ).sort((a, b) => a - b);
+  const groupNumbers = (prefix: "example" | "phrase") =>
+    Array.from(
+      new Set(
+        headerRow
+          .map((h) => new RegExp(`^${prefix}(\\d+)_`, "i").exec(h.trim())?.[1])
+          .filter((n): n is string => !!n)
+          .map(Number),
+      ),
+    ).sort((a, b) => a - b);
+  const exampleNumbers = groupNumbers("example");
+  const phraseNumbers = groupNumbers("phrase");
 
   return dataRows.map((cells, i) => {
     const get = (column: string) =>
       (cells[index.get(column.toLowerCase()) ?? -1] ?? "").trim();
 
-    const exampleUsage = exampleNumbers
-      .map((n) => ({
-        n,
-        values: Object.fromEntries(
-          EXAMPLE_FIELDS.map((f) => [f, get(exampleHeader(n, f))]),
-        ) as Record<(typeof EXAMPLE_FIELDS)[number], string>,
-      }))
-      .filter(({ values }) => Object.values(values).some(Boolean));
+    const readGroups = (prefix: "example" | "phrase", numbers: number[]) =>
+      numbers
+        .map((n): TGroup => ({
+          n,
+          values: Object.fromEntries(
+            GROUP_FIELDS.map((f) => [f, get(groupHeader(prefix, n, f))]),
+          ) as TGroup["values"],
+        }))
+        .filter(({ values }) => Object.values(values).some(Boolean));
+    const exampleUsage = readGroups("example", exampleNumbers);
+    const phrases = readGroups("phrase", phraseNumbers);
 
     const payload = {
       cnWord: get("cnWord"),
@@ -92,20 +118,22 @@ export const parseCardCsv = (text: string): TCsvCardRow[] => {
       meaningEn: get("meaningEn"),
       meaningMm: get("meaningMm"),
       exampleUsage: exampleUsage.map(({ values }) => values),
+      phrases: phrases.map(({ values }) => values),
     };
 
     return {
       line: i + 2,
       cnWord: payload.cnWord,
       payload,
-      error: validateRow(payload, exampleUsage),
+      error: validateRow(payload, exampleUsage, phrases),
     };
   });
 };
 
 const validateRow = (
   payload: TCsvCardRow["payload"],
-  examples: { n: number; values: Record<string, string> }[],
+  examples: TGroup[],
+  phrases: TGroup[],
 ): string | undefined => {
   const emptyColumns = CARD_COLUMNS.filter((c) => !payload[c]);
   if (emptyColumns.length) return `Empty: ${emptyColumns.join(", ")}`;
@@ -116,6 +144,12 @@ const validateRow = (
     Object.values(values).some((v) => !v),
   );
   if (partial) return `Example ${partial.n} is incomplete`;
+
+  // Phrases are optional, but one that is started must be complete.
+  const partialPhrase = phrases.find(({ values }) =>
+    Object.values(values).some((v) => !v),
+  );
+  if (partialPhrase) return `Phrase ${partialPhrase.n} is incomplete`;
 
   const result = CreateCardSchema.safeParse(payload);
   if (!result.success) {

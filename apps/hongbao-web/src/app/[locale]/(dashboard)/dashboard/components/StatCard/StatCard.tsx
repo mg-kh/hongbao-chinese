@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "@/i18n/navigation";
 import { Group, Paper, Skeleton, Stack, Text, ThemeIcon } from "@mantine/core";
 import { IconArrowDownRight, IconArrowUpRight } from "@tabler/icons-react";
@@ -12,6 +13,8 @@ interface Props {
   isLoading?: boolean;
   /** Makes the card clickable, linking through to a more detailed report page. */
   href?: string;
+  /** Small note under the value, e.g. what the delta is compared against. */
+  caption?: string;
 }
 
 const StatCard: React.FC<Props> = ({
@@ -22,6 +25,7 @@ const StatCard: React.FC<Props> = ({
   color,
   isLoading,
   href,
+  caption,
 }) => {
   const isUp = deltaPct >= 0;
 
@@ -30,6 +34,7 @@ const StatCard: React.FC<Props> = ({
       withBorder
       radius="lg"
       p="md"
+      h="100%"
       className={`transition-shadow duration-200 hover:shadow-md ${href ? "cursor-pointer" : ""}`}
     >
       {isLoading ? (
@@ -72,13 +77,18 @@ const StatCard: React.FC<Props> = ({
           <Text size="xl" fw={700} lh={1.2}>
             {value}
           </Text>
+          {caption && (
+            <Text size="xs" c="dimmed">
+              {caption}
+            </Text>
+          )}
         </Stack>
       )}
     </Paper>
   );
 
   return href ? (
-    <Link href={href} className="block">
+    <Link href={href} className="block h-full">
       {card}
     </Link>
   ) : (
@@ -86,4 +96,4 @@ const StatCard: React.FC<Props> = ({
   );
 };
 
-export default StatCard;
+export default memo(StatCard);

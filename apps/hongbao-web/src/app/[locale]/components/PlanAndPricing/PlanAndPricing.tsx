@@ -1,60 +1,33 @@
 "use client";
 
 import RubyButtonComponent from "@/components/Buttons/RubyButtonComponent/RubyButtonComponent";
+import SectionTitle from "@/components/SectionTitle/SectionTitle";
+import PlanGrid from "@/components/Subscription/PlanGrid/PlanGrid";
 import { Link } from "@/i18n/navigation";
-import { Box, Container, Group, Space } from "@mantine/core";
+import { Container } from "@mantine/core";
 import { IconArrowRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import PricingCard, { PricingAccent } from "./component/PricingCard";
-import useContainer from "./useContainer";
-import React from "react";
-import SectionTitle from "../../../../components/SectionTitle/SectionTitle";
-
-const accentOrder: PricingAccent[] = [
-  "red",
-  "gold",
-  "orange",
-  "maroon",
-  "brown",
-];
 
 const PlanAndPricing = () => {
   const t = useTranslations("Home.PlanAndPricing");
-  const { courses } = useContainer();
   return (
-    <Container size={"xl"} px={{ base: 16, sm: 24 }}>
-      <Box py={20} id="pricing" className="scroll-mt-24!">
-        <SectionTitle
-          title={t("title")}
-          subtitle={t("subtitle")}
-        />
-
-        <Space h={30} />
-        <div className="grid grid-cols-1! sm:grid-cols-2! lg:grid-cols-3! gap-6! lg:gap-8!">
-          {courses?.map((c, index) => {
-            return (
-              <React.Fragment key={c?.id}>
-                <PricingCard
-                  data={c}
-                  accent={accentOrder[index % accentOrder.length]}
-                />
-              </React.Fragment>
-            );
-          })}
-        </div>
-
-        <Group justify="center" mt={40}>
+    // Full width: the page Stack would otherwise shrink it to its content.
+    <Container size={"xl"} w="100%" px={{ base: 16, sm: 24 }}>
+      <div id="pricing" className="flex! scroll-mt-24! flex-col! gap-8! py-5!">
+        <div className="flex! flex-wrap! items-end! justify-between! gap-5!">
+          <SectionTitle title={t("title")} subtitle={t("subtitle")} />
           <RubyButtonComponent
             component={Link}
-            href="/shop?type=course"
-            size="lg"
+            href="/shop"
+            size="md"
             radius="xl"
             rightSection={<IconArrowRight size={18} />}
           >
-            {t("see_all_courses")}
+            {t("see_all_products")}
           </RubyButtonComponent>
-        </Group>
-      </Box>
+        </div>
+        <PlanGrid />
+      </div>
     </Container>
   );
 };

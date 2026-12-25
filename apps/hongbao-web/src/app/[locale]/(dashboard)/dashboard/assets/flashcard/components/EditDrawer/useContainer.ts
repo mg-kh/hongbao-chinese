@@ -8,8 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useCategories from "../../../../hooks/data-fetching/useCategories";
-import { TFlashcardRes } from "../../types/flashcard.type";
+import useCategories from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCategories";
+import { TFlashcardRes } from "@/app/[locale]/(dashboard)/dashboard/assets/flashcard/types/flashcard.type";
 
 const schema = z.object({
   name: z
@@ -17,8 +17,9 @@ const schema = z.object({
     .min(1)
     .max(200)
     .transform((v) => v.trim()),
+  description: z.string().nullish(),
   categoryId: z.string().min(1),
-  price: z.number().int().nonnegative(),
+  imageUrl: z.string().nullable(),
   published: z.boolean(),
 });
 type FormField = z.infer<typeof schema>;
@@ -30,8 +31,9 @@ const useContainer = () => {
     resolver: zodResolver(schema),
     defaultValues: {
       name: "",
+      description: "",
       categoryId: "",
-      price: 0,
+      imageUrl: null,
       published: false,
     },
   });
@@ -89,11 +91,12 @@ const useContainer = () => {
   };
 
   useEffect(() => {
-    if (currentId) {
+    if (currentId && flashcardDetail) {
       reset({
         name: flashcardDetail?.name || "",
+        description: flashcardDetail?.description || "",
         categoryId: flashcardDetail?.categoryId || "",
-        price: flashcardDetail?.price || 0,
+        imageUrl: flashcardDetail?.imageUrl ?? null,
         published: flashcardDetail?.published || false,
       });
     }

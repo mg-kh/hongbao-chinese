@@ -19,7 +19,7 @@ const useContainer = (purchase: TPurchaseActionTarget) => {
       type: item.type,
       meta: [
         PURCHASE_ITEM_TYPE_LABEL[item.type],
-        durationLabel(item.durationDays),
+        durationLabel(item.durationDays, item.durationMonths),
         item.quantity > 1 ? `×${item.quantity}` : null,
       ]
         .filter(Boolean)

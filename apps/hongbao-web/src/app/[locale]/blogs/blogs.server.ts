@@ -15,7 +15,7 @@ const REVALIDATE_SECONDS = 300;
 const apiUrl = (path: string) =>
   new URL(path, process.env.NEXT_PUBLIC_BASE_API_URL).toString();
 
-const getJson = async <T>(path: string): Promise<T | null> => {
+export const getJson = async <T>(path: string): Promise<T | null> => {
   try {
     const res = await fetch(apiUrl(path), {
       next: { revalidate: REVALIDATE_SECONDS },

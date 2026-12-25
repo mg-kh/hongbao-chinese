@@ -1,5 +1,5 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TPublicBankAccount } from "../types/bank-account.type";
+import { TPublicBankAccount } from "@/app/[locale]/shop/checkout/components/CheckoutSteps/types/bank-account.type";
 
 /** Accounts users transfer to at checkout; managed in Dashboard > General. */
 const usePublicBankAccounts = () => {

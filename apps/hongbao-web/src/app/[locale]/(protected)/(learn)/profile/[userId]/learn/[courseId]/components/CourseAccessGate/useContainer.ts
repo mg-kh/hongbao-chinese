@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 
 /**
  * Access comes from the learn course-detail response itself: a 403 carries
- * `errors.code` (expired / pending / not enrolled), anything else is let
+ * `errors.code` (expired / pending / not subscribed), anything else is let
  * through so the pages handle it as before.
  */
 const useContainer = () => {
@@ -14,13 +14,13 @@ const useContainer = () => {
   return {
     isLoading,
     accessError,
-    isExpired: accessError?.code === "ENROLLMENT_EXPIRED",
-    isPending: accessError?.code === "ENROLLMENT_PENDING",
+    isExpired: accessError?.code === "SUBSCRIPTION_EXPIRED",
+    isPending: accessError?.code === "SUBSCRIPTION_PENDING",
     expiredOn: accessError?.expiredAt
       ? format(new Date(accessError.expiredAt), "dd MMM yyyy")
       : null,
-    myCoursesHref: `/profile/${userId}/my-courses`,
-    renewHref: "/shop?type=course",
+    myCoursesHref: `/profile/${userId}/my-purchases?type=course`,
+    plansHref: "/plans",
   };
 };
 

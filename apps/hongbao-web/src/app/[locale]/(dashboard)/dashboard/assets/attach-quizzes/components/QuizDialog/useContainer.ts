@@ -1,12 +1,12 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { useAtom } from "jotai";
 import { useMemo, useState } from "react";
-import { TQuiz } from "../../../quizzes/types/quiz.type";
-import useQuizAttachment from "../../hooks/useQuizAttachment";
+import { TQuiz } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/types/quiz.type";
+import useQuizAttachment from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/hooks/useQuizAttachment";
 import {
   ATTACH_LEVEL_LABEL,
   AttachTargetAtom,
-} from "../../types/attach-quizzes.type";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/attach-quizzes/types/attach-quizzes.type";
 
 const useContainer = () => {
   const [target, setTarget] = useAtom(AttachTargetAtom);

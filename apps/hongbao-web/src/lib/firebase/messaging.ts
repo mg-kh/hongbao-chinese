@@ -1,10 +1,11 @@
 import {
+  deleteToken,
   getMessaging,
   getToken,
   isSupported,
   onMessage,
 } from "firebase/messaging";
-import { app } from "./config";
+import { app } from "@/lib/firebase/config";
 
 export async function getFCMToken(
   serviceWorkerRegistration?: ServiceWorkerRegistration,
@@ -40,11 +41,17 @@ export async function getFCMToken(
   return token;
 }
 
+/**
+ * Deletes this browser's push token in Firebase, so nothing more is
+ * delivered to it (used on sign-out). Safe to call when push isn't set up.
+ */
+export async function deleteFCMToken() {
+  if (typeof window === "undefined" || !(await isSupported())) return;
+  await deleteToken(getMessaging(app));
+}
+
 export function listenForForegroundMessages(
-  onReceive: (payload: {
-    title?: string;
-    body?: string;
-  }) => void,
+  onReceive: (payload: { title?: string; body?: string }) => void,
 ) {
   if (typeof window === "undefined") {
     return () => {};

@@ -1,21 +1,32 @@
 import { useParams } from "next/navigation";
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TCourseDetail = {
   id: string;
   title: string;
   description: string;
+  /** Only returned by the learn endpoint (users with access). */
+  descriptionDetail?: string | null;
+  /** Only returned by the learn endpoint (users with access). */
+  announcement?: string | null;
+  imageUrl: string | null;
   includedAssets: string[];
   level: string;
   isFree: boolean;
-  price: number;
-  perTime: number;
-  discount: number;
   lessons: TCourseLesson[];
   quizzes: TQuiz[];
   videos: TCourseVideos[];
   videoCount: number;
   lessonCount: number;
+  /** Only returned by the learn endpoint (users with access). */
+  resources?: TCourseResource[];
+};
+
+export type TCourseResource = {
+  id: string;
+  title: string;
+  fileUrl: string;
+  fileName: string | null;
 };
 
 export type TCourseVideos = {

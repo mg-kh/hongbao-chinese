@@ -5,10 +5,11 @@ import {
   TExamStatus,
   TMockTestQuiz,
   TPartResult,
+  TPlaygroundConfig,
 } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
-import { toAccessError } from "@/hooks/global-data-fetching/useLearnMockTestDetail";
+import { toSubscriptionAccessError } from "@/hooks/global-data-fetching/useMySubscription";
 import { useRouter } from "@/i18n/navigation";
 import {
   answerLabelOf,
@@ -21,7 +22,6 @@ import { notifications } from "@mantine/notifications";
 import { SubmitQuizAnswersRequest, TQuizSubmitResult } from "@repo/shared";
 import { isAxiosError } from "axios";
 import { useTranslations } from "next-intl";
-import { useParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
@@ -86,14 +86,9 @@ const formatClock = (seconds: number) => {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 };
 
-const useContainer = () => {
+const useContainer = (config: TPlaygroundConfig) => {
   const t = useTranslations("MockTestPlay");
   const router = useRouter();
-  const { userId, mockTestId, quizId } = useParams<{
-    userId: string;
-    mockTestId: string;
-    quizId: string;
-  }>();
 
   // ---------- data ----------
   const {
@@ -101,20 +96,22 @@ const useContainer = () => {
     error,
     isLoading,
   } = useApiQuery<{ data: TMockTestQuiz }, TMockTestQuiz>({
-    url: `learn/mock-test-detail/${mockTestId}/quiz/${quizId}`,
-    enabled: !!mockTestId && !!quizId,
+    url: config.quizUrl,
     select: (data) => data?.data,
-    key: ["learn-mock-test-quiz", mockTestId, quizId],
+    key: config.queryKey,
     staleTime: QUIZ_STALE_TIME,
     refetchOnWindowFocus: false,
     // 403/404 won't change by retrying.
     retry: (count, err) =>
-      !toAccessError(err) &&
+      !toSubscriptionAccessError(err) &&
       !(isAxiosError(err) && err.response?.status === 404) &&
       count < 2,
   });
 
-  const accessError = useMemo(() => toAccessError(error), [error]);
+  const accessError = useMemo(
+    () => (config.accessHref ? toSubscriptionAccessError(error) : null),
+    [config.accessHref, error],
+  );
   const isNotFound = isAxiosError(error) && error.response?.status === 404;
   // Anything else (5xx, network) gets a generic message, not "not found".
   const isError = !!error && !accessError && !isNotFound;
@@ -192,7 +189,7 @@ const useContainer = () => {
   } | null>(null);
   const { mutateAsync: submitAnswers, isPending: isSubmitting } =
     useMutationQuery<{ data: TQuizSubmitResult }, SubmitQuizAnswersRequest>({
-      url: `learn/mock-test-detail/${mockTestId}/quiz/${quizId}/submit`,
+      url: config.submitUrl,
     });
 
   /** Sends the answers for grading. Returns whether the results are in; on a
@@ -216,6 +213,7 @@ const useContainer = () => {
       });
       return false;
     }
+    config.onSubmitted?.();
     setConfirm(null);
     setElapsed(Math.round((Date.now() - startedAt.current) / 1000));
     setStatus("submitted");
@@ -281,7 +279,7 @@ const useContainer = () => {
   const remaining =
     deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
 
-  const backHref = `/profile/${userId}/mock-tests/${mockTestId}`;
+  const { backHref } = config;
 
   const requestConfirm = (kind: TExamConfirm) => setConfirm(kind);
   const closeConfirm = () => setConfirm(null);
@@ -399,7 +397,7 @@ const useContainer = () => {
     elapsed,
     // links
     backHref,
-    mockTestsHref: `/profile/${userId}/mock-tests`,
+    accessHref: config.accessHref ?? backHref,
   };
 };
 

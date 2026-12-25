@@ -1,24 +1,30 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { TDashboardOverviewRes } from "../../types/dashboardOverview.type";
-import { MOCK_DASHBOARD_OVERVIEW } from "./mockDashboardOverview";
+import { TDashboardOverviewRes } from "@/app/[locale]/(dashboard)/dashboard/types/dashboardOverview.type";
+
+/**
+ * Aggregates change slowly, so a minute-old copy is served instantly when the
+ * admin navigates back here instead of refetching on every visit.
+ */
+const OVERVIEW_STALE_TIME = 60_000;
+
+const selectOverview = (res: { data: TDashboardOverviewRes }) => res.data;
 
 const useContainer = () => {
-  // TODO(api): backend endpoint isn't built yet. Flip `enabled` to `true`
-  // once GET /dashboard/overview ships, then drop the `?? MOCK_DASHBOARD_OVERVIEW`
-  // fallback below - the response shape already matches TDashboardOverviewRes
-  // so nothing else in this page needs to change.
-  const { data, isLoading, isFetching } = useApiQuery<TDashboardOverviewRes>({
-    url: "dashboard/overview",
-    key: "dashboard-overview",
-    enabled: false,
-  });
-
-  const overview = data ?? MOCK_DASHBOARD_OVERVIEW;
+  const { data, isLoading, isFetching, isError, refetch, dataUpdatedAt } =
+    useApiQuery<{ data: TDashboardOverviewRes }, TDashboardOverviewRes>({
+      url: "dashboard/overview",
+      key: ["dashboard-overview"],
+      select: selectOverview,
+      staleTime: OVERVIEW_STALE_TIME,
+    });
 
   return {
-    overview,
+    overview: data,
     isLoading,
     isFetching,
+    isError,
+    refetch,
+    dataUpdatedAt,
   };
 };
 

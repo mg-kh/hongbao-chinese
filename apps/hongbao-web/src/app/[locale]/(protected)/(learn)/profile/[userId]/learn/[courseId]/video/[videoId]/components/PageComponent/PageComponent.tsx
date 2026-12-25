@@ -1,8 +1,6 @@
 import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import { Link } from "@/i18n/navigation";
-import { formatDuration } from "@/utils/formatDuration";
 import {
-  Badge,
   Box,
   Button,
   CloseButton,
@@ -15,8 +13,6 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CheckCircleIcon,
-  ClockIcon,
-  PlayCircleIcon,
   SealQuestionIcon,
   VideoIcon,
 } from "@phosphor-icons/react";
@@ -27,7 +23,7 @@ import {
 } from "@vidstack/react/player/layouts/default";
 import CustomBreadCrumb from "@/components/CustomBreadCrumb/CustomBreadCrumb";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/video/[videoId]/components/PageComponent/useContainer";
 
 const PageComponent = () => {
   const {
@@ -51,14 +47,16 @@ const PageComponent = () => {
   const t = useTranslations("Learn.Video");
   const tc = useTranslations("Learn.Common");
 
-  const duration = formatDuration(video?.duration);
-
   return (
     <Stack gap={18} className="w-full!">
       <CustomBreadCrumb
         links={[
           { label: tc("my_courses"), href: myCoursesHref, isActive: true },
-          { label: courseTitle || tc("course"), href: courseHref, isActive: true },
+          {
+            label: courseTitle || tc("course"),
+            href: courseHref,
+            isActive: true,
+          },
           { label: video?.title || tc("video"), href: "", isActive: false },
         ]}
       />
@@ -84,15 +82,15 @@ const PageComponent = () => {
         <>
           {/* video player */}
           <Paper
-            withBorder
             bdrs={20}
             pos="relative"
-            className="overflow-hidden! border-gray-200! shadow-sm! bg-black!"
+            className="overflow-hidden! shadow-sm! bg-black!"
           >
             <MediaPlayer
               src={video?.url || ""}
               viewType="video"
-              className="aspect-video!"
+              // drop vidstack's default 1px player border
+              className="aspect-video! [--video-border:none]!"
               onTimeUpdate={handleTimeUpdate}
               onDurationChange={handleDurationChange}
               onEnded={handleEnded}
@@ -174,20 +172,6 @@ const PageComponent = () => {
           {/* lesson info */}
           <Stack gap={10}>
             <Group gap={10} wrap="wrap">
-              <Box className="flex! items-center! justify-center! shrink-0! w-9! h-9! rounded-xl! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!">
-                <VideoIcon size={18} weight="fill" />
-              </Box>
-              {duration && (
-                <Badge
-                  size="sm"
-                  radius="sm"
-                  variant="light"
-                  color="gray"
-                  leftSection={<ClockIcon size={11} weight="fill" />}
-                >
-                  {duration}
-                </Badge>
-              )}
               <Button
                 ml="auto"
                 size="xs"
@@ -241,7 +225,7 @@ const PageComponent = () => {
                 <Group gap={12} wrap="nowrap" className="min-w-0! flex-1!">
                   <Box className="flex! items-center! justify-center! shrink-0! w-10! h-10! rounded-xl! bg-gradient-to-br! from-hongbao-red-500! to-hongbao-maroon-600! text-white!">
                     {nextItem.type === "video" ? (
-                      <PlayCircleIcon size={19} weight="fill" />
+                      <VideoIcon size={19} weight="fill" />
                     ) : (
                       <SealQuestionIcon size={19} weight="fill" />
                     )}

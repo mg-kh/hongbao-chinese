@@ -6,8 +6,8 @@ import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionType
 import { decodeEscapedHtml } from "@/utils/decodeEscapedHtml";
 import { normalizeRearrange } from "@/utils/normalizeRearrange";
 import { htmlToPlainText } from "@/utils/questionPreview";
-import { QuizAnswersFormField } from "../../quiz-answers-schema";
-import { QuestionType, TAnswer, TQuizQuestion } from "../../types/quiz.type";
+import { QuizAnswersFormField } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/quiz-answers-schema";
+import { QuestionType, TAnswer, TQuizQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 import FillInTheBlankAnswer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/FillInTheBlankAnswer/FillInTheBlankAnswer";
 import MultipleChoiceAnswer from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/MultipleChoiceAnswer/MultipleChoiceAnswer";
 import ChoiceOption from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/components/QuestionCard/components/ChoiceOption/ChoiceOption";

@@ -1,30 +1,31 @@
 "use client";
 
-import useCart from "@/hooks/useCart";
-import { useRouter } from "@/i18n/navigation";
+import usePlanCheckout from "@/app/[locale]/shop/checkout/hooks/usePlanCheckout";
+import useMySubscription from "@/hooks/global-data-fetching/useMySubscription";
 import { useMounted } from "@mantine/hooks";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+export type TCheckoutView =
+  "submitted" | "loading" | "pending" | "no_plan" | "form";
 
 const useContainer = () => {
-  const { count } = useCart();
+  const { plan, isLoading } = usePlanCheckout();
+  const { hasPendingOrder, isLoading: isLoadingMine } = useMySubscription();
+  // The applied promo code is read from localStorage, so wait for the client.
   const mounted = useMounted();
-  const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
 
-  // An empty cart has nothing to check out - send them back to browse.
-  // Skip the redirect once the order is placed (the cart clears on success).
-  useEffect(() => {
-    if (mounted && count === 0 && !submitted) {
-      router.replace("/shop/cart");
-    }
-  }, [mounted, count, submitted, router]);
+  const view: TCheckoutView = submitted
+    ? "submitted"
+    : !mounted || isLoading || isLoadingMine
+      ? "loading"
+      : hasPendingOrder
+        ? "pending"
+        : !plan
+          ? "no_plan"
+          : "form";
 
-  return {
-    isReady: mounted,
-    isEmpty: mounted && count === 0 && !submitted,
-    submitted,
-    onSubmitted: () => setSubmitted(true),
-  };
+  return { view, onSubmitted: () => setSubmitted(true) };
 };
 
 export default useContainer;

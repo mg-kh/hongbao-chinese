@@ -6,7 +6,7 @@ import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
 import { useParams } from "next/navigation";
-import { TQuestion } from "../../../../types/question.type";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/question.type";
 
 const useContainer = () => {
   const router = useRouter();

@@ -2,9 +2,9 @@ import PartScoreRow from "@/app/[locale]/(protected)/(mock-test)/profile/[userId
 import ReviewItem from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/components/ExamResult/components/ReviewItem/ReviewItem";
 import useContainer from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/components/ExamResult/useContainer";
 import { TPartResult } from "@/app/[locale]/(protected)/(mock-test)/profile/[userId]/mock-tests/[mockTestId]/quiz/[quizId]/components/PlaygroundPage/types/mock-test-play.type";
+import InfoChip from "@/components/InfoChip/InfoChip";
 import { Link } from "@/i18n/navigation";
 import {
-  Badge,
   Button,
   Paper,
   RingProgress,
@@ -14,10 +14,7 @@ import {
 import {
   ArrowCounterClockwiseIcon,
   ArrowLeftIcon,
-  CheckCircleIcon,
   ClockIcon,
-  MinusCircleIcon,
-  XCircleIcon,
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import React from "react";
@@ -37,6 +34,7 @@ interface Props {
   elapsed: number;
   onRetake: () => void;
   backHref: string;
+  backLabel: string;
 }
 
 const toneStyles = {
@@ -61,6 +59,7 @@ const ExamResult: React.FC<Props> = ({
   elapsed,
   onRetake,
   backHref,
+  backLabel,
 }) => {
   const t = useTranslations("MockTestPlay.Result");
   const tp = useTranslations("MockTestPlay");
@@ -117,51 +116,27 @@ const ExamResult: React.FC<Props> = ({
               {band.body}
             </Text>
             <div className="mt-1! flex! flex-wrap! justify-center! gap-2! sm:justify-start!">
-              <Badge
-                size="sm"
-                radius="sm"
-                variant="light"
-                color="green"
-                leftSection={<CheckCircleIcon size={11} weight="fill" />}
-              >
+              <InfoChip tone="success">
                 {t("correct_count", { count: score })}
-              </Badge>
+              </InfoChip>
               {wrongCount > 0 && (
-                <Badge
-                  size="sm"
-                  radius="sm"
-                  variant="light"
-                  color="red"
-                  leftSection={<XCircleIcon size={11} weight="fill" />}
-                >
+                <InfoChip tone="danger">
                   {t("wrong_count", { count: wrongCount })}
-                </Badge>
+                </InfoChip>
               )}
               {skippedCount > 0 && (
-                <Badge
-                  size="sm"
-                  radius="sm"
-                  variant="light"
-                  color="gray"
-                  leftSection={<MinusCircleIcon size={11} weight="fill" />}
-                >
+                <InfoChip tone="neutral">
                   {t("skipped_count", { count: skippedCount })}
-                </Badge>
+                </InfoChip>
               )}
-              <Badge
-                size="sm"
-                radius="sm"
-                variant="light"
-                color="gray"
-                leftSection={<ClockIcon size={11} weight="fill" />}
-              >
+              <InfoChip tone="neutral" icon={ClockIcon}>
                 {elapsedMinutes > 0
                   ? t("elapsed_minutes", {
                       minutes: elapsedMinutes,
                       seconds: elapsedSeconds,
                     })
                   : t("elapsed_seconds", { seconds: elapsedSeconds })}
-              </Badge>
+              </InfoChip>
             </div>
           </div>
         </div>
@@ -187,7 +162,7 @@ const ExamResult: React.FC<Props> = ({
             radius="md"
             leftSection={<ArrowLeftIcon size={15} weight="bold" />}
           >
-            {tp("back_to_sets")}
+            {backLabel}
           </Button>
           <Button
             onClick={onRetake}
@@ -219,7 +194,8 @@ const ExamResult: React.FC<Props> = ({
             onChange={setFilter}
             data={[
               { value: "all", label: t("filter_all") },
-              { value: "wrong", label: t("filter_missed") },
+              { value: "missed", label: t("filter_missed") },
+              { value: "wrong", label: t("filter_wrong") },
             ]}
           />
         </div>
@@ -231,7 +207,7 @@ const ExamResult: React.FC<Props> = ({
             className="border-dashed! border-gray-300! bg-gray-50/60! p-6!"
           >
             <Text ta="center" size="sm" c="gray.6">
-              {t("nothing_missed")}
+              {filter === "wrong" ? t("nothing_wrong") : t("nothing_missed")}
             </Text>
           </Paper>
         ) : (

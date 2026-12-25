@@ -9,8 +9,8 @@ import { useParams } from "next/navigation";
 import {
   TQuestion,
   TSectionDetail,
-} from "../../../../../../types/question.type";
-import { TSectionFormField } from "../EditSectionDrawer/useContainer";
+} from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/types/question.type";
+import { TSectionFormField } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/[quizzId]/[sectionId]/components/EditSectionDrawer/useContainer";
 
 const useContainer = () => {
   const { quizzId, sectionId } = useParams();

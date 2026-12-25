@@ -14,7 +14,7 @@ import {
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { Controller } from "react-hook-form";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/shop/checkout/components/CheckoutSteps/components/PaymentMethod/useContainer";
 
 const Row: React.FC<{ label: string; children: React.ReactNode }> = ({
   label,
@@ -68,7 +68,7 @@ const PaymentMethod = () => {
       ) : (
         <Controller
           control={control}
-          name="payment_type"
+          name="bank_account_id"
           render={({ field: { value, onChange } }) => {
             const selected =
               accounts.find((a) => a.id === value) ?? accounts[0];

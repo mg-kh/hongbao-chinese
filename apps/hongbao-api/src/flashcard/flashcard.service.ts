@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { R2Service } from '../r2/r2.service';
 import { successResponse } from '../utils/response';
 import { withErrorHandling } from '../utils/withErrorHandling';
 import { CreateFlashcardDto } from './dto/create-flashcard.dto';
@@ -13,7 +14,10 @@ const flashcardInclude = {
 
 @Injectable()
 export class FlashcardService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly r2Service: R2Service,
+  ) {}
 
   async create(data: CreateFlashcardDto) {
     return withErrorHandling(async () => {
@@ -29,7 +33,7 @@ export class FlashcardService {
     return withErrorHandling(async () => {
       const res = await this.prisma.flashcard.findMany({
         where: categoryId ? { categoryId } : undefined,
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: 'asc' },
         include: flashcardInclude,
       });
       return successResponse({ data: res });
@@ -42,7 +46,7 @@ export class FlashcardService {
         where: { id },
         include: {
           ...flashcardInclude,
-          cards: { orderBy: { createdAt: 'desc' } },
+          cards: { orderBy: { createdAt: 'asc' } },
         },
       });
       if (!flashcard) throw new NotFoundException('Flashcard not found');
@@ -52,11 +56,26 @@ export class FlashcardService {
 
   async update(id: string, data: UpdateFlashcardDto) {
     return withErrorHandling(async () => {
+      const existing = await this.prisma.flashcard.findUnique({
+        where: { id },
+        select: { imageUrl: true },
+      });
+      if (!existing) throw new NotFoundException('Flashcard not found');
+
       const res = await this.prisma.flashcard.update({
         where: { id },
         data,
         include: flashcardInclude,
       });
+
+      // The image was replaced or removed: drop the old file from R2.
+      if (
+        data.imageUrl !== undefined &&
+        existing.imageUrl &&
+        existing.imageUrl !== res.imageUrl
+      ) {
+        await this.r2Service.deleteByPublicUrl(existing.imageUrl);
+      }
       return successResponse({ data: res });
     });
   }
@@ -65,6 +84,7 @@ export class FlashcardService {
   async remove(id: string) {
     return withErrorHandling(async () => {
       const res = await this.prisma.flashcard.delete({ where: { id } });
+      await this.r2Service.deleteByPublicUrl(res.imageUrl);
       return successResponse({ data: res });
     });
   }

@@ -3,9 +3,16 @@
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/users/purchases/[purchaseId]/components/TransactionImage/useContainer";
 import { Image, Modal, UnstyledButton } from "@mantine/core";
 
+interface Props {
+  /** Payment slip uploaded at checkout; older orders have none. */
+  src: string | null;
+}
+
 /** Payment slip thumbnail; click to view it full size. */
-const TransactionImage: React.FC = () => {
-  const { src, opened, open, close } = useContainer();
+const TransactionImage: React.FC<Props> = ({ src }) => {
+  const { opened, open, close } = useContainer();
+
+  if (!src) return "-";
 
   return (
     <>

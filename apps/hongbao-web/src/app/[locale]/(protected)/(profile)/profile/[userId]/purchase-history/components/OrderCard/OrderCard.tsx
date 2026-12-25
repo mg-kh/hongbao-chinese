@@ -23,7 +23,12 @@ const OrderCard: React.FC<Props> = ({ order }) => {
   return (
     <PurchaseOrderCard
       order={order}
-      badge={<OrderStatusBadge status={order.status} size="sm" />}
+      badge={
+        // No chip for approved orders: they're simply part of the record.
+        order.status !== "APPROVED" && (
+          <OrderStatusBadge status={order.status} size="sm" />
+        )
+      }
       surfaceClassName={
         (statusMeta[order.status] ?? statusMeta.PENDING).surface
       }
@@ -46,17 +51,17 @@ const OrderCard: React.FC<Props> = ({ order }) => {
         >
           {primaryAction.label}
         </Button>
-        {primaryAction.href !== "/shop" && (
+        {order.status === "APPROVED" && (
           <Button
             component={Link}
-            href="/shop"
+            href="/plans"
             variant="subtle"
             color="gray"
             radius="xl"
             size="sm"
             className="flex-1! sm:flex-none!"
           >
-            {t("buy_again")}
+            {t("renew")}
           </Button>
         )}
       </div>

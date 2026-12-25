@@ -1,13 +1,23 @@
 "use client";
 
-import LoaderComponent from "@/components/LoaderComponent/LoaderComponent";
 import MobileBottomNav from "@/components/Navbar/MobileBottomNav/MobileBottomNav";
 import { publicBottomNavItems } from "@/components/Navbar/MobileBottomNav/publicNavItems";
+import SubscriptionStatusCard from "@/components/Subscription/SubscriptionStatusCard/SubscriptionStatusCard";
 import ClientLayout from "@/layouts/ClientLayout/ClientLayout";
-import { Box, Button, Container, Drawer, Stack, Text } from "@mantine/core";
+import {
+  Box,
+  Button,
+  Container,
+  Drawer,
+  Skeleton,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { StorefrontIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import FlashDeals from "@/app/[locale]/shop/components/ShopPage/components/FlashDeals/FlashDeals";
+import LoadMore from "@/app/[locale]/shop/components/ShopPage/components/LoadMore/LoadMore";
+import QuickFilters from "@/app/[locale]/shop/components/ShopPage/components/QuickFilters/QuickFilters";
+import ShopHeader from "@/app/[locale]/shop/components/ShopPage/components/ShopHeader/ShopHeader";
 import ProductCard from "@/app/[locale]/shop/components/ShopPage/components/ProductCard/ProductCard";
 import ResultsToolbar from "@/app/[locale]/shop/components/ShopPage/components/ResultsToolbar/ResultsToolbar";
 import ShopFilters from "@/app/[locale]/shop/components/ShopPage/components/ShopFilters/ShopFilters";
@@ -22,23 +32,24 @@ interface Props {
 const ShopPage: React.FC<Props> = ({ initialType }) => {
   const t = useTranslations("Shop.ShopPage");
   const {
-    isFetching,
+    isLoading,
+    isRefreshing,
+    typeCounts,
     search,
     setSearch,
     type,
     setType,
     categoryId,
     toggleCategory,
-    onSaleOnly,
-    setOnSaleOnly,
     sort,
     setSort,
     clearFilters,
     categoryOptions,
     appliedFilters,
-    flashDeals,
     results,
     total,
+    shownCount,
+    loadMore,
     activeFilterCount,
     drawerOpened,
     openDrawer,
@@ -52,8 +63,7 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     setType,
     categoryId,
     toggleCategory,
-    onSaleOnly,
-    setOnSaleOnly,
+    typeCounts,
     activeFilterCount,
     clearFilters,
     categoryOptions,
@@ -63,26 +73,53 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
     <ClientLayout size={"100%"} p={0} hideFooterOnMobile>
       <Container size={"xl"} px={{ base: 12, sm: 24 }}>
         <Stack gap={16} pt={{ base: 14, md: 20 }} pb={{ base: 32, md: 44 }}>
-          <FlashDeals deals={flashDeals} />
-
+          <ShopHeader />
+          <SubscriptionStatusCard />
           <div className="grid! grid-cols-1! items-start! gap-6! lg:grid-cols-[260px_1fr]! lg:gap-8!">
             {/* desktop filter sidebar */}
-            <Box className="hidden! self-start! rounded-2xl! bg-surface! px-4! pt-4! pb-1! ring-1! ring-gray-200! lg:sticky! lg:top-36! lg:block! lg:max-h-[calc(100vh-10rem)]! lg:overflow-y-auto!">
+            <Box className="hidden! self-start! rounded-2xl! bg-surface! px-4! pt-4! pb-1! ring-1! ring-gray-200! lg:sticky! lg:top-24! lg:block! lg:max-h-[calc(100vh-7rem)]! lg:overflow-y-auto!">
               <ShopFilters {...filterProps} />
             </Box>
 
             <div>
               <ResultsToolbar
                 total={total}
+                search={search}
+                setSearch={setSearch}
                 sort={sort}
                 setSort={setSort}
                 appliedFilters={appliedFilters}
                 clearFilters={clearFilters}
                 openDrawer={openDrawer}
+                quickFilters={
+                  <QuickFilters
+                    type={type}
+                    setType={setType}
+                    typeCounts={categoryId ? undefined : typeCounts}
+                  />
+                }
               />
 
-              {isFetching && results.length === 0 ? (
-                <LoaderComponent />
+              {isLoading ? (
+                <div
+                  aria-busy
+                  className="grid! grid-cols-2! gap-3! sm:gap-4! md:grid-cols-3! xl:grid-cols-4!"
+                >
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <div
+                      key={i}
+                      className="overflow-hidden! rounded-xl! bg-surface! ring-1! ring-gray-200!"
+                    >
+                      <Skeleton className="aspect-[4/3]! h-auto!" radius={0} />
+                      <Stack gap={8} p={12}>
+                        <Skeleton h={12} radius="sm" />
+                        <Skeleton h={12} w="60%" radius="sm" />
+                        <Skeleton h={18} w="45%" radius="sm" mt={4} />
+                        <Skeleton h={32} radius="md" mt={6} />
+                      </Stack>
+                    </div>
+                  ))}
+                </div>
               ) : results.length === 0 ? (
                 <Box className="rounded-2xl! bg-surface! px-6! py-16! text-center! ring-1! ring-gray-200!">
                   <Box className="mx-auto! mb-4! flex! h-14! w-14! items-center! justify-center! rounded-2xl! bg-hongbao-red-50! text-hongbao-red-600! dark:text-night-red!">
@@ -105,11 +142,24 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
                   </Button>
                 </Box>
               ) : (
-                <div className="grid! grid-cols-2! gap-3! sm:gap-4! md:grid-cols-3! xl:grid-cols-4!">
+                <div
+                  aria-busy={isRefreshing || undefined}
+                  className={`grid! grid-cols-2! gap-3! sm:gap-4! md:grid-cols-3! xl:grid-cols-4! transition-opacity! duration-200! ${
+                    isRefreshing ? "pointer-events-none! opacity-60!" : ""
+                  }`}
+                >
                   {results.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
+              )}
+
+              {!isLoading && (
+                <LoadMore
+                  shown={shownCount}
+                  total={total}
+                  onLoadMore={loadMore}
+                />
               )}
             </div>
           </div>
@@ -131,8 +181,10 @@ const ShopPage: React.FC<Props> = ({ initialType }) => {
         classNames={{ body: "pb-6!" }}
       >
         <Stack gap={20}>
-          <ShopFilters {...filterProps} />
+          <ShopFilters {...filterProps} showSearch={false} />
+          {/* stays in reach however long the filter list gets */}
           <Button
+            className="sticky! bottom-0! shadow-[0_-12px_12px_-4px_var(--mantine-color-body)]!"
             onClick={closeDrawer}
             size="md"
             radius="xl"

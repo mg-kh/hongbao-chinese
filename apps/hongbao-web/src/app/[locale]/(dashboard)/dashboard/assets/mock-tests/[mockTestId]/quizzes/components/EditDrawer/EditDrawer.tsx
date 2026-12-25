@@ -8,9 +8,9 @@ import useDisclosureAtom from "@/hooks/useDisclosureAtom";
 import { ActionIcon, Button, Flex, Stack, Text } from "@mantine/core";
 import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { isEmpty, isUndefined } from "lodash";
-import { SectionDialogAtom } from "../../store/quizzes.store";
-import SectionDialog from "../SectionDialog/SectionDialog";
-import useContainer from "./useContainer";
+import { SectionDialogAtom } from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/store/quizzes.store";
+import SectionDialog from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/components/SectionDialog/SectionDialog";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/mock-tests/[mockTestId]/quizzes/components/EditDrawer/useContainer";
 
 const EditDrawer = () => {
   const {

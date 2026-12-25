@@ -11,37 +11,41 @@ import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
 import AnnotationPopup from "@/components/AnnotationPopup/AnnotationPopup";
 import { useEffect, useState } from "react";
-import Advertisement from "../../extensions/Advertisement";
-import Annotation from "../../extensions/Annotation";
-import Audio from "../../extensions/Audio";
-import AudioPlaceholder from "../../extensions/AudioPlaceholder";
-import { Column, Columns } from "../../extensions/Columns";
-import ImagePlaceholder from "../../extensions/ImagePlaceholder";
-import PdfAttachment from "../../extensions/PdfAttachment";
-import PdfPlaceholder from "../../extensions/PdfPlaceholder";
-import ResizableImage from "../../extensions/ResizableImage";
-import Ruby from "../../extensions/Ruby";
-import TextColor from "../../extensions/TextColor";
-import TextHighlight from "../../extensions/TextHighlight";
+import Advertisement from "@/components/Inputs/CustomRichTextEditor/extensions/Advertisement";
+import Annotation from "@/components/Inputs/CustomRichTextEditor/extensions/Annotation";
+import Audio from "@/components/Inputs/CustomRichTextEditor/extensions/Audio";
+import AudioPlaceholder from "@/components/Inputs/CustomRichTextEditor/extensions/AudioPlaceholder";
+import { Column, Columns } from "@/components/Inputs/CustomRichTextEditor/extensions/Columns";
+import ImagePlaceholder from "@/components/Inputs/CustomRichTextEditor/extensions/ImagePlaceholder";
+import PdfAttachment from "@/components/Inputs/CustomRichTextEditor/extensions/PdfAttachment";
+import PdfPlaceholder from "@/components/Inputs/CustomRichTextEditor/extensions/PdfPlaceholder";
+import ResizableImage from "@/components/Inputs/CustomRichTextEditor/extensions/ResizableImage";
+import Ruby from "@/components/Inputs/CustomRichTextEditor/extensions/Ruby";
+import Subtitle from "@/components/Inputs/CustomRichTextEditor/extensions/Subtitle";
+import { TEXT_STYLE_COMMANDS } from "@/components/Inputs/CustomRichTextEditor/extensions/textStyles";
+import Title from "@/components/Inputs/CustomRichTextEditor/extensions/Title";
+import TextColor from "@/components/Inputs/CustomRichTextEditor/extensions/TextColor";
+import TextHighlight from "@/components/Inputs/CustomRichTextEditor/extensions/TextHighlight";
 import SlashCommand, {
   setSlashCommandEnabledCommands,
-} from "../../extensions/SlashCommand";
-import useMediaStorage from "../../services/mediaStorage";
+} from "@/components/Inputs/CustomRichTextEditor/extensions/SlashCommand";
+import useMediaStorage from "@/components/Inputs/CustomRichTextEditor/services/mediaStorage";
 import {
   ALL_RICH_TEXT_EDITOR_COMMANDS,
   RichTextEditorCommand,
-} from "../../types/richTextEditor.type";
-import AdvertisementControl from "./components/AdvertisementControl/AdvertisementControl";
-import AnnotationControl from "./components/AnnotationControl/AnnotationControl";
-import AudioControl from "./components/AudioControl/AudioControl";
-import ColumnsControl from "./components/ColumnsControl/ColumnsControl";
-import TextColorControl from "./components/TextColorControl/TextColorControl";
-import HighlightControl from "./components/HighlightControl/HighlightControl";
-import FontSizeControl from "./components/FontSizeControl/FontSizeControl";
-import ImageControl from "./components/ImageControl/ImageControl";
-import ImageWrapControl from "./components/ImageWrapControl/ImageWrapControl";
-import PdfControl from "./components/PdfControl/PdfControl";
-import RubyControl from "./components/RubyControl/RubyControl";
+} from "@/components/Inputs/CustomRichTextEditor/types/richTextEditor.type";
+import AdvertisementControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/AdvertisementControl/AdvertisementControl";
+import AnnotationControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/AnnotationControl/AnnotationControl";
+import AudioControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/AudioControl/AudioControl";
+import ColumnsControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ColumnsControl/ColumnsControl";
+import TextColorControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/TextColorControl/TextColorControl";
+import HighlightControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/HighlightControl/HighlightControl";
+import FontSizeControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/FontSizeControl/FontSizeControl";
+import ImageControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ImageControl/ImageControl";
+import ImageWrapControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/ImageWrapControl/ImageWrapControl";
+import PdfControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/PdfControl/PdfControl";
+import TextStyleControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/TextStyleControl/TextStyleControl";
+import RubyControl from "@/components/Inputs/CustomRichTextEditor/components/RichTextEditorField/components/RubyControl/RubyControl";
 
 // Nodes whose deletion (button, backspace, cut, selection replace...) should
 // delete the underlying R2 object - each carries a `mediaId` attribute.
@@ -70,11 +74,13 @@ const editorExtensions = [
   StarterKit.configure({
     code: false,
     codeBlock: false,
-    heading: false,
+    heading: { levels: [1, 2, 3] },
     link: {
       openOnClick: false,
     },
   }),
+  Title,
+  Subtitle,
   Ruby,
   Annotation,
   TextHighlight,
@@ -101,7 +107,7 @@ const editorExtensions = [
     lineHeight: false,
   }),
   TextAlign.configure({
-    types: ["paragraph", "blockquote", "image"],
+    types: ["paragraph", "heading", "title", "subtitle", "blockquote", "image"],
     alignments: ["left", "center", "right"],
   }),
 ];
@@ -234,7 +240,7 @@ const RichTextEditorField: React.FC<Props> = ({
   return (
     <Input.Wrapper
       label={
-        <Group justify="space-between" wrap="nowrap">
+        <Group justify="space-between" wrap="nowrap" mb={8}>
           <Input.Label>{label}</Input.Label>
           <Switch
             size="xs"
@@ -252,6 +258,12 @@ const RichTextEditorField: React.FC<Props> = ({
           <>
             {showHeader && (
               <RichTextEditor.Toolbar sticky stickyOffset={0}>
+                {anyEnabled(...TEXT_STYLE_COMMANDS) && (
+                  <RichTextEditor.ControlsGroup>
+                    <TextStyleControl enabledCommands={commands} />
+                  </RichTextEditor.ControlsGroup>
+                )}
+
                 {anyEnabled(
                   "bold",
                   "italic",
@@ -329,6 +341,12 @@ const RichTextEditorField: React.FC<Props> = ({
         {editor && !isPreview && (
           <BubbleMenu editor={editor} className="z-1000! rte-bubble-menu">
             <RichTextEditor.Toolbar className="rounded-b-(--mantine-radius-default)!">
+              {anyEnabled(...TEXT_STYLE_COMMANDS) && (
+                <RichTextEditor.ControlsGroup>
+                  <TextStyleControl enabledCommands={commands} />
+                </RichTextEditor.ControlsGroup>
+              )}
+
               {anyEnabled(
                 "bold",
                 "italic",

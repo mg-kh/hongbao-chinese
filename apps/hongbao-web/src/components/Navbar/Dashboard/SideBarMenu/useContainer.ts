@@ -1,53 +1,70 @@
-import { compact, includes, isEqual, split } from "lodash";
+import { canAccessSection } from "@/constants/dashboardAccess";
+import { useAuth } from "@clerk/nextjs";
+import { compact, includes, max, split, startsWith } from "lodash";
 import { useTranslations } from "next-intl";
-import { useParams, usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
-import { getSidebarSections } from "./sidebarSections";
+import { getSidebarSections } from "@/components/Navbar/Dashboard/SideBarMenu/sidebarSections";
 import {
   isLinkGroup,
   type NavItem,
   type NavLink,
   type NavLinkGroup,
-} from "./types/sideBarMenu.type";
+} from "@/components/Navbar/Dashboard/SideBarMenu/types/sideBarMenu.type";
 
 const flattenLinks = (items: NavItem[]): NavLink[] =>
   items.flatMap((item) => (isLinkGroup(item) ? item.links : [item]));
 
+/**
+ * The path a link "owns". Normally its href; with `segment`, the href cut
+ * after that segment, so e.g. Purchases (href .../purchases/approved) also
+ * owns .../purchases/pending-approved and .../purchases/:id.
+ */
+const linkBasePath = (link: NavLink) => {
+  if (!link.segment) return link.href;
+  const hrefSegments = compact(split(link.href, "/"));
+  const index = hrefSegments.indexOf(link.segment);
+  if (index === -1) return link.href;
+  return `/${hrefSegments.slice(0, index + 1).join("/")}`;
+};
+
 const useContainer = () => {
   const t = useTranslations();
-  const pathname = usePathname();
-  const { locale } = useParams();
-  const segments = split(pathname, "/");
-  const pathSegmentsAfterLocale = segments.slice(2);
+  // locale-free path, e.g. /dashboard/users/123
+  const path = usePathname();
+  const segments = split(path, "/");
 
-  const isLinkActive = (link: NavLink) => {
-    if (link.segment) {
-      // match the segment only at the same depth it occupies in the
-      // link's own href, so an unrelated nested route that happens to
-      // reuse the same segment name (e.g. mock-tests/[id]/quizzes vs
-      // assets/quizzes) doesn't also light up this link
-      const hrefSegments = compact(split(link.href, "/"));
-      const segmentIndex = hrefSegments.indexOf(link.segment);
-      if (segmentIndex === -1) return includes(segments, link.segment);
-      return (
-        pathSegmentsAfterLocale.length > segmentIndex &&
-        isEqual(
-          pathSegmentsAfterLocale.slice(0, segmentIndex + 1),
-          hrefSegments.slice(0, segmentIndex + 1),
-        )
-      );
-    }
-    return pathname === `/${locale}${link.href}`;
+  const { sessionClaims } = useAuth();
+  const role = sessionClaims?.metadata?.role;
+
+  // only show sections the role may open; proxy.ts blocks the routes too
+  const sections = getSidebarSections(t).filter((section) =>
+    canAccessSection(role, section.id),
+  );
+
+  const allLinks = sections.flatMap((section) => flattenLinks(section.links));
+
+  // longest-prefix match: a link stays active on every route nested under
+  // its base path (e.g. "All Users" on /dashboard/users/:id), and when two
+  // links both contain the route the more specific one wins (Purchases over
+  // All Users on /dashboard/users/purchases/...)
+  const matchLength = (link: NavLink) => {
+    const base = linkBasePath(link);
+    if (link.exact) return path === base ? base.length : -1;
+    return path === base || startsWith(path, `${base}/`) ? base.length : -1;
   };
 
-  const sections = getSidebarSections(t);
+  const bestMatch = max(allLinks.map(matchLength)) ?? -1;
+
+  const isLinkActive = (link: NavLink) =>
+    bestMatch >= 0 && matchLength(link) === bestMatch;
 
   const routeSectionId =
     sections.find(
       (section) =>
         flattenLinks(section.links).some(isLinkActive) ||
         (section.segment && includes(segments, section.segment)),
-    )?.id ?? sections[0].id;
+    )?.id ?? sections[0]?.id;
 
   const [activeId, setActiveId] = useState(routeSectionId);
 
@@ -60,7 +77,7 @@ const useContainer = () => {
 
   // cluster consecutive ungrouped links into one unlabeled block so they
   // render as a plain list instead of one wrapper per link
-  const linkGroups = activeSection.links.reduce<NavLinkGroup[]>(
+  const linkGroups = (activeSection?.links ?? []).reduce<NavLinkGroup[]>(
     (groups, item) => {
       if (isLinkGroup(item)) {
         groups.push(item);

@@ -7,11 +7,12 @@ import DeleteDialog from "@/components/Modals/DeleteDialog/DeleteDialog";
 import { DASHBOARD, QUIZZES_LIST } from "@/constants/DashboardRoutes";
 import { ActionIcon, Box, Button, Group } from "@mantine/core";
 import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
-import { TQuestion } from "../../types/question.type";
+import { TQuestion } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/types/question.type";
 import QuestionTypeBadge from "@/components/MiscellaneousComponents/QuestionTypeBadge/QuestionTypeBadge";
 import QuestionPreviewCell from "@/components/MiscellaneousComponents/QuestionPreviewCell/QuestionPreviewCell";
 import QuestionOverviewButton from "@/components/MiscellaneousComponents/QuestionOverviewButton/QuestionOverviewButton";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/[quizzId]/questions/useContainer";
+import QuizSectionsPanel from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/[quizzId]/questions/components/QuizSectionsPanel/QuizSectionsPanel";
 
 const Questions = () => {
   const {
@@ -56,6 +57,8 @@ const Questions = () => {
           </Button>
         </Group>
 
+        <QuizSectionsPanel />
+
         <Box pt={10}>
           {isLoading ? (
             <LoaderComponent />
@@ -89,7 +92,7 @@ const Questions = () => {
                   headerClass: "text-right!",
                   element: (v) => {
                     return (
-                      <Group justify="end">
+                      <Group justify="end" gap={4} wrap="nowrap">
                         <ActionIcon
                           onClick={(e) => {
                             e.stopPropagation();

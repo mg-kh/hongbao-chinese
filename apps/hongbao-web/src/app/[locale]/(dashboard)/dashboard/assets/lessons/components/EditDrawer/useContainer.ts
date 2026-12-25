@@ -6,9 +6,9 @@ import { showErrorNoti, showSuccessNoti } from "@/utils/notifications-helper";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import useCourse from "../../../../hooks/data-fetching/useCourses";
+import useCourse from "@/app/[locale]/(dashboard)/dashboard/hooks/data-fetching/useCourses";
 import { useEffect } from "react";
-import { TLessonRes } from "../../types/lessons.type";
+import { TLessonRes } from "@/app/[locale]/(dashboard)/dashboard/assets/lessons/types/lessons.type";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 const schema = z.object({

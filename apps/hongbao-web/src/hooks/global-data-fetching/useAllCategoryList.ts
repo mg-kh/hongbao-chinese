@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import useApiQuery from "../fetching/useApiQuery";
+import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TCategory = {
   id: string;

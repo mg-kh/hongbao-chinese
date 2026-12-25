@@ -1,29 +1,18 @@
 "use client";
 
 import FeedbackCard from "@/app/[locale]/components/StudentReview/components/FeedbackCard/FeedbackCard";
-import StarRow from "@/app/[locale]/components/StudentReview/components/StarRow/StarRow";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
-import {
-  Avatar,
-  Box,
-  Container,
-  Divider,
-  Group,
-  Space,
-  Text,
-} from "@mantine/core";
+import { Box, Container, Space } from "@mantine/core";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import useContainer from "./useContainer";
+import useContainer from "@/app/[locale]/components/StudentReview/useContainer";
 
 const StudentReview = () => {
   const t = useTranslations("Home.StudentReview");
   const {
     page,
     setPage,
-    feedbacks,
     isEmpty,
-    averageRating,
     totalPages,
     visibleFeedbacks,
   } = useContainer();
@@ -49,53 +38,6 @@ const StudentReview = () => {
               subtitle={t("subtitle")}
               align="center"
             />
-
-            <Space h={28} />
-
-            {/* trust bar */}
-            <div className="flex! justify-center!">
-              <div className="flex! flex-col! sm:flex-row! items-center! gap-3! sm:gap-4! max-w-full! rounded-2xl! sm:rounded-full! border! border-gray-200! bg-surface! px-5! sm:px-6! py-4! sm:py-3! shadow-sm!">
-                <div className="flex! shrink-0!">
-                  {feedbacks.slice(0, 5).map((item, index) => (
-                    <Avatar
-                      key={item.id}
-                      src="./assets/logo-head.svg"
-                      imageProps={{ loading: "lazy" }}
-                      size={34}
-                      radius="xl"
-                      bg="var(--hb-tint-red)"
-                      p={5}
-                      className={`ring-2! ring-surface! ${index === 0 ? "" : "-ml-2.5!"}`}
-                      style={{ zIndex: 5 - index }}
-                    />
-                  ))}
-                </div>
-                <Divider
-                  orientation="vertical"
-                  className="hidden! sm:block!"
-                  color="gray.2"
-                />
-                {/* rating stacks above the label on mobile so the sentence never
-                    breaks mid-phrase inside the pill */}
-                <div className="flex! flex-col! sm:flex-row! items-center! gap-1! sm:gap-2! min-w-0!">
-                  <Group gap={8} wrap="nowrap">
-                    <StarRow rating={averageRating} size={15} />
-                    <Text size="sm" fw={800} c="gray.8">
-                      {averageRating.toFixed(1)}
-                    </Text>
-                  </Group>
-                  <Text
-                    size="sm"
-                    c="gray.5"
-                    ta="center"
-                    className="text-balance!"
-                  >
-                    <span className="hidden! sm:inline!">· </span>
-                    {t("loved_by", { count: feedbacks.length })}
-                  </Text>
-                </div>
-              </div>
-            </div>
 
             <Space h={48} />
 

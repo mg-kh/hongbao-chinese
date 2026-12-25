@@ -5,7 +5,7 @@ import { TErrorOptions } from "@/types/general.type";
 import { showErrorNoti } from "@/utils/notifications-helper";
 import { useState } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
-import { BlogFormField } from "../../blog-editor-schema";
+import { BlogFormField } from "@/app/[locale]/(dashboard)/dashboard/assets/blogs/components/BlogEditor/blog-editor-schema";
 
 type TUploadedAudio = UploadedMedia & { name: string; size: number };
 

@@ -21,6 +21,7 @@ Table Blog {
   category BlogCategory [not null]
   subCategory BlogSubCategory
   author User
+  bookmarks BlogBookmark [not null]
 }
 
 Table BlogCategory {
@@ -48,6 +49,18 @@ Table BlogSubCategory {
   }
 }
 
+Table BlogBookmark {
+  userId String [not null]
+  blogId String [not null]
+  createdAt DateTime [default: `now()`, not null]
+  user User [not null]
+  blog Blog [not null]
+
+  indexes {
+    (userId, blogId) [pk]
+  }
+}
+
 Table Card {
   id String [pk]
   cnWord String [not null]
@@ -59,7 +72,31 @@ Table Card {
   createdAt DateTime [default: `now()`, not null]
   updatedAt DateTime [not null]
   exampleUsage Json [not null, default: '[]']
+  phrases Json [not null, default: '[]']
   flashcard Flashcard
+  reviews CardReview [not null]
+}
+
+Table CardReview {
+  id String [pk]
+  userId String [not null]
+  cardId String [not null]
+  interval Int [not null, default: 0]
+  stability Float [not null]
+  difficulty Float [not null]
+  reps Int [not null, default: 0]
+  lapses Int [not null, default: 0]
+  lastRating String
+  dueAt DateTime [default: `now()`, not null]
+  lastReviewedAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  user User [not null]
+  card Card [not null]
+
+  indexes {
+    (userId, cardId) [unique]
+  }
 }
 
 Table Category {
@@ -73,107 +110,57 @@ Table Category {
   mockTests MockTest [not null]
 }
 
-Table Coupon {
-  id String [pk]
-  code String [unique, not null]
-  description String
-  discountType DiscountType [not null, default: 'PERCENTAGE']
-  discountValue Int [not null]
-  usageLimit Int
-  usedCount Int [not null, default: 0]
-  perUserLimit Int [default: 1]
-  isActive Boolean [not null, default: true]
-  startsAt DateTime
-  expiresAt DateTime
-  createdAt DateTime [default: `now()`, not null]
-  updatedAt DateTime [not null]
-  courses CouponCourse [not null]
-  mockTests CouponMockTest [not null]
-  flashcards CouponFlashcard [not null]
-  redemptions CouponRedemption [not null]
-  userCoupons UserCoupon [not null]
-}
-
-Table CouponCourse {
-  couponId String [not null]
-  courseId String [not null]
-  coupon Coupon [not null]
-  course Course [not null]
-
-  indexes {
-    (couponId, courseId) [pk]
-  }
-}
-
-Table CouponMockTest {
-  couponId String [not null]
-  mockTestId String [not null]
-  coupon Coupon [not null]
-  mockTest MockTest [not null]
-
-  indexes {
-    (couponId, mockTestId) [pk]
-  }
-}
-
-Table CouponFlashcard {
-  couponId String [not null]
-  flashcardId String [not null]
-  coupon Coupon [not null]
-  flashcard Flashcard [not null]
-
-  indexes {
-    (couponId, flashcardId) [pk]
-  }
-}
-
-Table CouponRedemption {
-  id String [pk]
-  couponId String [not null]
-  userId String [not null]
-  courseId String
-  mockTestId String
-  flashcardId String
-  discount Int [not null]
-  createdAt DateTime [default: `now()`, not null]
-  coupon Coupon [not null]
-  user User [not null]
-  purchaseItem PurchaseItem
-}
-
-Table UserCoupon {
-  userId String [not null]
-  couponId String [not null]
-  assignedAt DateTime [default: `now()`, not null]
-  user User [not null]
-  coupon Coupon [not null]
-
-  indexes {
-    (userId, couponId) [pk]
-  }
-}
-
 Table Course {
   id String [pk]
   title String [not null]
   description String [not null]
+  descriptionDetail String [note: 'Shown only to enrolled users on the learn page.']
+  announcement String [note: 'Notice shown to enrolled users above the poster on the learn page.']
+  showAnnouncement Boolean [not null, default: false, note: 'Hides the announcement without deleting its text.']
+  imageUrl String
   includedAssets String[] [not null]
-  isFree Boolean [not null, default: false]
-  price Int [default: 0]
+  isFree Boolean [not null, default: false, note: 'Open to every signed-in user, without a subscription.']
+  price Int [default: 0, note: 'Legacy: courses are no longer sold on their own (see SubscriptionPlan).']
   published Boolean [not null, default: false]
   createdAt DateTime [default: `now()`, not null]
   userId String [not null]
-  perTime Int [default: 0]
+  perTime Int [default: 0, note: 'Legacy, see `price`.']
   updatedAt DateTime [not null]
   categoryId String
-  coupons CouponCourse [not null]
+  promoCodes PromoCodeCourse [not null]
   category Category
   user User [not null]
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
+  promotionItems PromotionItem [not null]
   quizzes CourseQuiz [not null]
   lessons Lesson [not null]
   videos Video [not null]
+  resources CourseResource [not null]
+}
+
+Table CourseResource {
+  id String [pk]
+  courseId String [not null]
+  title String [not null]
+  fileUrl String [not null]
+  fileName String
+  sortOrder Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  course Course [not null]
+
+  Note: 'Downloadable file attached to a course (worksheet, PDF, slides, ...).'
+}
+
+Table DailyLesson {
+  id String [pk]
+  type QuestionType [not null]
+  title String [not null]
+  data Json [not null]
+  isActive Boolean [not null, default: true]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
 }
 
 Table FcmToken {
@@ -198,7 +185,9 @@ Table Feedback {
 Table Flashcard {
   id String [pk]
   name String [not null]
-  price Int [not null, default: 0]
+  description String
+  imageUrl String
+  price Int [not null, default: 0, note: 'Legacy: decks are no longer sold on their own.']
   published Boolean [not null, default: false]
   categoryId String [not null]
   createdAt DateTime [default: `now()`, not null]
@@ -207,7 +196,8 @@ Table Flashcard {
   cards Card [not null]
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
-  coupons CouponFlashcard [not null]
+  promoCodes PromoCodeFlashcard [not null]
+  promotionItems PromotionItem [not null]
 }
 
 Table BankAccount {
@@ -221,6 +211,7 @@ Table BankAccount {
   sortOrder Int [not null, default: 0]
   createdAt DateTime [default: `now()`, not null]
   updatedAt DateTime [not null]
+  purchases Purchase [not null]
 }
 
 Table ReviewFormLink {
@@ -228,6 +219,53 @@ Table ReviewFormLink {
   title String [not null]
   url String [not null]
   description String
+  isActive Boolean [not null, default: true]
+  sortOrder Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table HowItWorksVideo {
+  id String [pk]
+  title String [not null]
+  url String [not null]
+  description String
+  isActive Boolean [not null, default: true]
+  sortOrder Int [not null, default: 0]
+  showOnHomePage Boolean [not null, default: false]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table FestiveGreeting {
+  id String [pk]
+  title String [not null]
+  colorFrom String [not null, default: '#8c1515']
+  colorTo String [not null, default: '#d91e26']
+  greeting String [not null]
+  pinyin String
+  message String
+  imageUrl String
+  startDate DateTime [not null]
+  endDate DateTime [not null]
+  isActive Boolean [not null, default: true]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table PrivacyPolicy {
+  locale String [pk]
+  content String [not null, default: '']
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+}
+
+Table Faq {
+  id String [pk]
+  questionEn String [not null]
+  answerEn String [not null]
+  questionMm String
+  answerMm String
   isActive Boolean [not null, default: true]
   sortOrder Int [not null, default: 0]
   createdAt DateTime [default: `now()`, not null]
@@ -250,7 +288,8 @@ Table MockTest {
   id String [pk]
   title String [not null]
   description String
-  price Int [default: 0]
+  imageUrl String
+  price Int [default: 0, note: 'Legacy: mock tests are no longer sold on their own.']
   perTime Int [default: 0]
   published Boolean [not null, default: false]
   categoryId String [not null]
@@ -260,7 +299,8 @@ Table MockTest {
   quizzes MockTestQuiz [not null]
   enrollments Enrollment [not null]
   purchaseItems PurchaseItem [not null]
-  coupons CouponMockTest [not null]
+  promoCodes PromoCodeMockTest [not null]
+  promotionItems PromotionItem [not null]
 }
 
 Table MockTestQuiz {
@@ -290,6 +330,137 @@ Table UserProgress {
   }
 }
 
+Table PromoCode {
+  id String [pk]
+  code String [unique, not null]
+  description String
+  discountType DiscountType [not null, default: 'PERCENTAGE']
+  discountValue Int [not null]
+  usageLimit Int
+  usedCount Int [not null, default: 0]
+  perUserLimit Int [default: 1]
+  isActive Boolean [not null, default: true]
+  startsAt DateTime
+  expiresAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  plans PromoCodePlan [not null]
+  courses PromoCodeCourse [not null]
+  mockTests PromoCodeMockTest [not null]
+  flashcards PromoCodeFlashcard [not null]
+  redemptions PromoCodeRedemption [not null]
+  userPromoCodes UserPromoCode [not null]
+}
+
+Table PromoCodePlan {
+  promoCodeId String [not null]
+  planId String [not null]
+  promoCode PromoCode [not null]
+  plan SubscriptionPlan [not null]
+
+  indexes {
+    (promoCodeId, planId) [pk]
+  }
+}
+
+Table PromoCodeCourse {
+  promoCodeId String [not null]
+  courseId String [not null]
+  promoCode PromoCode [not null]
+  course Course [not null]
+
+  indexes {
+    (promoCodeId, courseId) [pk]
+  }
+}
+
+Table PromoCodeMockTest {
+  promoCodeId String [not null]
+  mockTestId String [not null]
+  promoCode PromoCode [not null]
+  mockTest MockTest [not null]
+
+  indexes {
+    (promoCodeId, mockTestId) [pk]
+  }
+}
+
+Table PromoCodeFlashcard {
+  promoCodeId String [not null]
+  flashcardId String [not null]
+  promoCode PromoCode [not null]
+  flashcard Flashcard [not null]
+
+  indexes {
+    (promoCodeId, flashcardId) [pk]
+  }
+}
+
+Table PromoCodeRedemption {
+  id String [pk]
+  promoCodeId String [not null]
+  userId String [not null]
+  courseId String
+  mockTestId String
+  flashcardId String
+  planId String
+  discount Int [not null]
+  createdAt DateTime [default: `now()`, not null]
+  promoCode PromoCode [not null]
+  user User [not null]
+  plan SubscriptionPlan
+  purchaseItem PurchaseItem
+}
+
+Table UserPromoCode {
+  userId String [not null]
+  promoCodeId String [not null]
+  assignedAt DateTime [default: `now()`, not null]
+  user User [not null]
+  promoCode PromoCode [not null]
+
+  indexes {
+    (userId, promoCodeId) [pk]
+  }
+}
+
+Table Promotion {
+  id String [pk]
+  name String [not null]
+  description String
+  discountType PromotionType [not null, default: 'PERCENTAGE']
+  discountValue Int [not null, note: 'PERCENTAGE: percent off (1-99). AMOUNT_OFF: MMK taken off the list price.']
+  isActive Boolean [not null, default: true]
+  startsAt DateTime
+  endsAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  items PromotionItem [not null]
+  purchaseItems PurchaseItem [not null]
+}
+
+Table PromotionItem {
+  id String [pk]
+  promotionId String [not null]
+  courseId String
+  mockTestId String
+  flashcardId String
+  planId String
+  createdAt DateTime [default: `now()`, not null]
+  promotion Promotion [not null]
+  course Course
+  mockTest MockTest
+  flashcard Flashcard
+  plan SubscriptionPlan
+
+  indexes {
+    (promotionId, courseId) [unique]
+    (promotionId, mockTestId) [unique]
+    (promotionId, flashcardId) [unique]
+    (promotionId, planId) [unique]
+  }
+}
+
 Table Purchase {
   id String [pk]
   userId String [not null]
@@ -297,13 +468,16 @@ Table Purchase {
   status PurchaseStatus [not null, default: 'PENDING']
   totalAmount Int [not null]
   currency String [not null, default: 'MMK']
+  bankAccountId String
   paymentType String
   transactionNo String [unique]
+  paymentScreenshotUrl String
   createdAt DateTime [default: `now()`, not null]
   paidAt DateTime
   rejectReason String
   updatedAt DateTime [not null]
   user User [not null]
+  bankAccount BankAccount
   items PurchaseItem [not null]
 }
 
@@ -313,19 +487,26 @@ Table PurchaseItem {
   courseId String
   mockTestId String
   flashcardId String
+  planId String
   productName String [not null]
   price Int [not null]
   durationDays Int
+  durationMonths Int
   quantity Int [not null, default: 1]
-  couponCode String
-  couponDiscount Int [not null, default: 0]
-  couponRedemptionId String [unique]
+  promoCodeCode String
+  promoCodeDiscount Int [not null, default: 0]
+  promoCodeRedemptionId String [unique]
+  promotionId String
+  promotionName String
+  promotionDiscount Int [not null, default: 0]
   createdAt DateTime [default: `now()`, not null]
   purchase Purchase [not null]
-  couponRedemption CouponRedemption
+  promoCodeRedemption PromoCodeRedemption
+  promotion Promotion
   course Course
   mockTest MockTest
   flashcard Flashcard
+  plan SubscriptionPlan
 }
 
 Table Enrollment {
@@ -433,6 +614,65 @@ Table QuizSection {
   quiz Quiz [not null]
 }
 
+Table ReelCategory {
+  id String [pk]
+  name String [unique, not null]
+  description String
+  sortOrder Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  reels Reel [not null]
+}
+
+Table Reel {
+  id String [pk]
+  title String [not null]
+  description String
+  coverImage String
+  categoryId String [not null]
+  published Boolean [not null, default: false]
+  publishedAt DateTime
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  category ReelCategory [not null]
+  seasons ReelSeason [not null]
+}
+
+Table ReelSeason {
+  id String [pk]
+  reelId String [not null]
+  number Int [not null]
+  title String
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  reel Reel [not null]
+  episodes ReelEpisode [not null]
+
+  indexes {
+    (reelId, number) [unique]
+  }
+}
+
+Table ReelEpisode {
+  id String [pk]
+  seasonId String [not null]
+  number Int [not null]
+  title String [not null]
+  description String
+  videoUrl String [not null]
+  thumbnailUrl String
+  duration Int
+  published Boolean [not null, default: true]
+  viewCount Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  season ReelSeason [not null]
+
+  indexes {
+    (seasonId, number) [unique]
+  }
+}
+
 Table SubLesson {
   id String [pk]
   lessonId String [not null]
@@ -445,6 +685,38 @@ Table SubLesson {
   videos Video [not null]
 }
 
+Table SubscriptionPlan {
+  id String [pk]
+  name String [not null]
+  description String
+  includes String[] [not null, note: '"What\'s included" lines on the plan card; empty hides the list.']
+  months Int [not null, note: 'Months of access one purchase adds; each is a fixed 30 days.']
+  price Int [not null, note: 'Price in MMK for the whole period.']
+  isActive Boolean [not null, default: true, note: 'Inactive plans are hidden from the storefront and can\'t be ordered.']
+  isPopular Boolean [not null, default: false, note: 'Highlighted as "Most popular" on the storefront; one plan at a time.']
+  sortOrder Int [not null, default: 0]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  purchaseItems PurchaseItem [not null]
+  promotionItems PromotionItem [not null]
+  promoCodes PromoCodePlan [not null]
+  redemptions PromoCodeRedemption [not null]
+  subscriptions Subscription [not null]
+}
+
+Table Subscription {
+  id String [pk]
+  userId String [unique, not null]
+  planId String
+  orderNo String [not null]
+  startedAt DateTime [not null]
+  expiredAt DateTime [not null]
+  createdAt DateTime [default: `now()`, not null]
+  updatedAt DateTime [not null]
+  user User [not null]
+  plan SubscriptionPlan
+}
+
 Table User {
   id String [pk]
   name String [not null]
@@ -453,16 +725,24 @@ Table User {
   role Role [not null, default: 'STUDENT']
   createdAt DateTime [default: `now()`, not null]
   imageUrl String
-  couponRedemptions CouponRedemption [not null]
-  userCoupons UserCoupon [not null]
+  bio String [note: 'Short self-description the user writes on their settings page. Name and
+avatar live in Clerk (synced here); bio exists only in our database.']
+  deletedAt DateTime [note: 'Set when the Clerk account is deleted (user.deleted webhook). The row is
+kept so purchases and enrollments stay; signing up again with the same
+verified email restores it.']
+  promoCodeRedemptions PromoCodeRedemption [not null]
+  userPromoCodes UserPromoCode [not null]
   courses Course [not null]
-  enrollments Enrollment [not null]
+  enrollments Enrollment [not null, note: 'What the user added to My learning. Lists only; access is `subscription`.']
+  subscription Subscription
   purchases Purchase [not null]
   fcmTokens FcmToken [not null]
   questions Question [not null]
   quizzes Quiz [not null]
   progresses UserProgress [not null]
+  cardReviews CardReview [not null]
   blogs Blog [not null]
+  blogBookmarks BlogBookmark [not null]
 }
 
 Table Video {
@@ -480,11 +760,6 @@ Table Video {
   subLesson SubLesson
 }
 
-Enum DiscountType {
-  PERCENTAGE
-  FIXED
-}
-
 Enum ProgressEntityType {
   COURSE
   LESSON
@@ -498,6 +773,16 @@ Enum ProgressEntityType {
 Enum ProgressStatus {
   IN_PROGRESS
   COMPLETED
+}
+
+Enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+Enum PromotionType {
+  PERCENTAGE
+  AMOUNT_OFF
 }
 
 Enum PurchaseStatus {
@@ -535,31 +820,21 @@ Ref: Blog.authorId > User.id [delete: Set Null]
 
 Ref: BlogSubCategory.categoryId > BlogCategory.id [delete: Cascade]
 
+Ref: BlogBookmark.userId > User.id [delete: Cascade]
+
+Ref: BlogBookmark.blogId > Blog.id [delete: Cascade]
+
 Ref: Card.flashcardId > Flashcard.id [delete: Set Null]
 
-Ref: CouponCourse.couponId > Coupon.id [delete: Cascade]
+Ref: CardReview.userId > User.id [delete: Cascade]
 
-Ref: CouponCourse.courseId > Course.id [delete: Cascade]
-
-Ref: CouponMockTest.couponId > Coupon.id [delete: Cascade]
-
-Ref: CouponMockTest.mockTestId > MockTest.id [delete: Cascade]
-
-Ref: CouponFlashcard.couponId > Coupon.id [delete: Cascade]
-
-Ref: CouponFlashcard.flashcardId > Flashcard.id [delete: Cascade]
-
-Ref: CouponRedemption.couponId > Coupon.id [delete: Cascade]
-
-Ref: CouponRedemption.userId > User.id [delete: Cascade]
-
-Ref: UserCoupon.userId > User.id [delete: Cascade]
-
-Ref: UserCoupon.couponId > Coupon.id [delete: Cascade]
+Ref: CardReview.cardId > Card.id [delete: Cascade]
 
 Ref: Course.categoryId > Category.id
 
 Ref: Course.userId > User.id
+
+Ref: CourseResource.courseId > Course.id [delete: Cascade]
 
 Ref: FcmToken.userId > User.id [delete: Cascade]
 
@@ -575,17 +850,59 @@ Ref: MockTestQuiz.quizId - Quiz.id [delete: Cascade]
 
 Ref: UserProgress.userId > User.id [delete: Cascade]
 
+Ref: PromoCodePlan.promoCodeId > PromoCode.id [delete: Cascade]
+
+Ref: PromoCodePlan.planId > SubscriptionPlan.id [delete: Cascade]
+
+Ref: PromoCodeCourse.promoCodeId > PromoCode.id [delete: Cascade]
+
+Ref: PromoCodeCourse.courseId > Course.id [delete: Cascade]
+
+Ref: PromoCodeMockTest.promoCodeId > PromoCode.id [delete: Cascade]
+
+Ref: PromoCodeMockTest.mockTestId > MockTest.id [delete: Cascade]
+
+Ref: PromoCodeFlashcard.promoCodeId > PromoCode.id [delete: Cascade]
+
+Ref: PromoCodeFlashcard.flashcardId > Flashcard.id [delete: Cascade]
+
+Ref: PromoCodeRedemption.promoCodeId > PromoCode.id [delete: Cascade]
+
+Ref: PromoCodeRedemption.userId > User.id [delete: Cascade]
+
+Ref: PromoCodeRedemption.planId > SubscriptionPlan.id [delete: Set Null]
+
+Ref: UserPromoCode.userId > User.id [delete: Cascade]
+
+Ref: UserPromoCode.promoCodeId > PromoCode.id [delete: Cascade]
+
+Ref: PromotionItem.promotionId > Promotion.id [delete: Cascade]
+
+Ref: PromotionItem.courseId > Course.id [delete: Cascade]
+
+Ref: PromotionItem.mockTestId > MockTest.id [delete: Cascade]
+
+Ref: PromotionItem.flashcardId > Flashcard.id [delete: Cascade]
+
+Ref: PromotionItem.planId > SubscriptionPlan.id [delete: Cascade]
+
 Ref: Purchase.userId > User.id [delete: Restrict]
+
+Ref: Purchase.bankAccountId > BankAccount.id [delete: Set Null]
 
 Ref: PurchaseItem.purchaseId > Purchase.id [delete: Cascade]
 
-Ref: PurchaseItem.couponRedemptionId - CouponRedemption.id [delete: Set Null]
+Ref: PurchaseItem.promoCodeRedemptionId - PromoCodeRedemption.id [delete: Set Null]
+
+Ref: PurchaseItem.promotionId > Promotion.id [delete: Set Null]
 
 Ref: PurchaseItem.courseId > Course.id [delete: Set Null]
 
 Ref: PurchaseItem.mockTestId > MockTest.id [delete: Set Null]
 
 Ref: PurchaseItem.flashcardId > Flashcard.id [delete: Set Null]
+
+Ref: PurchaseItem.planId > SubscriptionPlan.id [delete: Restrict]
 
 Ref: Enrollment.userId > User.id [delete: Cascade]
 
@@ -617,7 +934,17 @@ Ref: SubLessonQuiz.subLessonId > SubLesson.id [delete: Cascade]
 
 Ref: QuizSection.quizId > Quiz.id [delete: Cascade]
 
+Ref: Reel.categoryId > ReelCategory.id [delete: Restrict]
+
+Ref: ReelSeason.reelId > Reel.id [delete: Cascade]
+
+Ref: ReelEpisode.seasonId > ReelSeason.id [delete: Cascade]
+
 Ref: SubLesson.lessonId > Lesson.id [delete: Cascade]
+
+Ref: Subscription.userId - User.id [delete: Cascade]
+
+Ref: Subscription.planId > SubscriptionPlan.id [delete: Set Null]
 
 Ref: Video.courseId > Course.id [delete: Cascade]
 

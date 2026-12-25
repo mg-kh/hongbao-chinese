@@ -1,48 +1,10 @@
-import useApiQuery from "@/hooks/fetching/useApiQuery";
-import { useState } from "react";
-import { TPurchaseRes } from "../../../types/purchases.type";
-import { DEFAULT_PAGE_SIZE } from "@/constants/pagination";
+import usePurchaseOrders from "@/app/[locale]/(dashboard)/dashboard/users/purchases/hooks/usePurchaseOrders";
 
-const useContainer = () => {
-  const [params, setParams] = useState({
-    limit: DEFAULT_PAGE_SIZE,
-    page: 1,
-    search: "",
+const useContainer = () =>
+  usePurchaseOrders({
+    url: "dashboard/purchases/approved",
+    // usePurchaseActions invalidates this key after approve / reject.
+    queryKey: "purchase-approved-list",
   });
-  const { data, isLoading } = useApiQuery<{ data: TPurchaseRes }, TPurchaseRes>(
-    {
-      url: `dashboard/purchases/approved`,
-      key: "purchase-approved-list",
-      params: {
-        ...params,
-      },
-      select: (res) => res.data,
-    },
-  );
-
-  const handleSearch = (value: string) => {
-    setParams((prev) => ({
-      ...prev,
-      search: value,
-    }));
-  };
-
-  const handleSearchClear = () => {
-    setParams((prev) => ({
-      ...prev,
-      search: "",
-    }));
-  };
-
-  return {
-    approvedList: data?.items || [],
-    isLoading,
-    params,
-    setParams,
-    totalPages: data?.totalPage || 1,
-    handleSearch,
-    handleSearchClear,
-  };
-};
 
 export default useContainer;

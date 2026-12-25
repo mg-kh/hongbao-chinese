@@ -7,7 +7,7 @@ import { Group, Radio, Text } from "@mantine/core";
 import { Controller } from "react-hook-form";
 import useContainer from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/components/QuestionTypeSelector/useContainer";
 import { QuestionType } from "@repo/shared";
-import { getEmptyValues } from "../../quiz-editor-schema";
+import { getEmptyValues } from "@/app/[locale]/(dashboard)/dashboard/assets/quizzes/components/QuestionEngineEditor/quiz-editor-schema";
 
 export { QuestionType };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import EditDrawerProvider from "@/providers/EditDrawerProvider";
-import ReviewFormLinkPage from "./components/ReviewFormLinkPage/ReviewFormLinkPage";
+import ReviewFormLinkPage from "@/app/[locale]/(dashboard)/dashboard/general/review-form-links/components/ReviewFormLinkPage/ReviewFormLinkPage";
 
 const ReviewFormLinks = () => {
   return (

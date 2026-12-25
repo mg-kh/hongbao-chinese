@@ -1,81 +1,66 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
+import { useLocalStorage } from "@mantine/hooks";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import useDb from "./hooks/useDb";
+import { getData } from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/hooks/useDb";
 import {
   CreateHanziGridSchema,
+  emptyPage,
   FormField,
-} from "./schemas/CreateHanziGridSchema";
+  normalizePos,
+} from "@/app/[locale]/(dashboard)/dashboard/create-hanzi-grid/schemas/CreateHanziGridSchema";
 
 const useContainer = () => {
-  const { db, getData } = useDb();
+  const [isRestored, setIsRestored] = useState(false);
+  // Remembered across visits; hiding also stops PDF re-rendering while typing.
+  const [showPreview, setShowPreview] = useLocalStorage({
+    key: "hanzi-grid-show-preview",
+    defaultValue: true,
+  });
+  const togglePreview = () => setShowPreview((v) => !v);
   const form = useForm<FormField>({
-    mode: "onChange",
+    // Validate on blur first, then live once a field has been touched:
+    // avoids flashing "required" errors on a freshly added empty row.
+    mode: "onTouched",
     resolver: zodResolver(CreateHanziGridSchema),
     defaultValues: {
       website_name: "Hong Bao",
       website_type: "Chinese Online Class",
-      pages: [
-        // {
-        //   rows: [
-        //     {
-        //       text: "狗",
-        //       type: "noun",
-        //       phinyin: "gǒu",
-        //       meaning_english: "dog",
-        //       meaning_my: "ေခွးမ",
-        //     },
-        //     {
-        //       text: "暴",
-        //       type: "adjective",
-        //       phinyin: "Bào",
-        //       meaning_english: "sudden and violent",
-        //       meaning_my: "ရုတ်တရက်",
-        //     },
-        //     {
-        //       text: "二",
-        //       type: "noun",
-        //       phinyin: "èr",
-        //       meaning_english: "two",
-        //       meaning_my: "နှစ်",
-        //     },
-        //     {
-        //       text: "难",
-        //       type: "adjective",
-        //       phinyin: "nán",
-        //       meaning_english: "difficult",
-        //       meaning_my: "ခက်ခဲေသာ",
-        //     },
-        //   ],
-        // },
-        // {
-        //   rows: [
-        //     {
-        //       text: "懂",
-        //       type: "verb",
-        //       phinyin: "dǒng",
-        //       meaning_english: "understand",
-        //       meaning_my: "နားလည်သည်",
-        //     },
-        //   ],
-        // },
-      ],
+      hide_pinyin: false,
+      pages: [emptyPage()],
     },
   });
   const { reset } = form;
 
   useEffect(() => {
-    getData()?.then((d) => {
-      if (!d) return;
-      reset(d);
-    });
-  }, [reset, db]);
+    let cancelled = false;
+    getData()
+      .then((d) => {
+        if (!cancelled && d) {
+          // Older drafts may have several pages: merge them into one list.
+          const rows = (d.pages ?? [])
+            .flatMap((p) => p?.rows ?? [])
+            .map((r) => ({ ...r, pos: normalizePos(r.pos) }));
+          reset({
+            ...d,
+            // Older drafts predate hide_pinyin.
+            hide_pinyin: d.hide_pinyin ?? false,
+            pages: [rows.length ? { rows } : emptyPage()],
+          });
+        }
+      })
+      .catch((e) => console.warn("Could not restore hanzi grid draft", e))
+      .finally(() => {
+        if (!cancelled) setIsRestored(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reset]);
 
-  return {
-    form,
-  };
+  return { form, isRestored, showPreview, togglePreview };
 };
 
 export default useContainer;
