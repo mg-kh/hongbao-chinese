@@ -15,6 +15,8 @@ const useAllCategoryList = () => {
     TCategory[]
   >({
     url: `all-categories`,
+    isPublic: true,
+    staleTime: 5 * 60_000,
     key: "all-categories",
     select: (data) => data?.data,
   });

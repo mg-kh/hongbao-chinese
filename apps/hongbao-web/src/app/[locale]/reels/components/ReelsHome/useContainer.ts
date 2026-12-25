@@ -20,6 +20,7 @@ const useContainer = () => {
     TReelCategory[]
   >({
     url: "reels/categories",
+    isPublic: true,
     key: ["public_reels", "categories"],
     select: (res) => res?.data,
     staleTime: STALE_TIME,
@@ -32,6 +33,7 @@ const useContainer = () => {
     refetch,
   } = useApiQuery<{ data: TReelListItem[] }, TReelListItem[]>({
     url: "reels",
+    isPublic: true,
     key: ["public_reels", "list", categoryId ?? "all"],
     params: categoryId ? { categoryId } : undefined,
     select: (res) => res?.data,

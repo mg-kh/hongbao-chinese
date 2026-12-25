@@ -1,5 +1,11 @@
 import { useDisclosure } from "@mantine/hooks";
-import React, { createContext, useContext, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 
 type TId = number | string | undefined;
 
@@ -32,20 +38,26 @@ const EditDrawerProvider: React.FC<Props> = ({ children }) => {
     useDisclosure(false);
   const [currentId, setCurrentId] = useState<TId>(undefined);
 
-  const open = (courseId?: TId) => {
-    setCurrentId(courseId);
-    openDrawer();
-  };
+  const open = useCallback(
+    (courseId?: TId) => {
+      setCurrentId(courseId);
+      openDrawer();
+    },
+    [openDrawer],
+  );
 
-  const close = () => {
+  const close = useCallback(() => {
     setCurrentId(undefined);
     closeDrawer();
-  };
+  }, [closeDrawer]);
+
+  const value = useMemo(
+    () => ({ opened, open, close, toggle, currentId }),
+    [opened, open, close, toggle, currentId],
+  );
 
   return (
-    <DrawerContext.Provider value={{ opened, open, close, toggle, currentId }}>
-      {children}
-    </DrawerContext.Provider>
+    <DrawerContext.Provider value={value}>{children}</DrawerContext.Provider>
   );
 };
 

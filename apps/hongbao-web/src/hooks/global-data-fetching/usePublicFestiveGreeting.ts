@@ -19,6 +19,7 @@ const usePublicFestiveGreeting = () => {
     TPublicFestiveGreeting | null
   >({
     url: "festive-greeting",
+    isPublic: true,
     key: "public_festive_greeting",
     select: (res) => res?.data ?? null,
     staleTime: 5 * 60 * 1000,

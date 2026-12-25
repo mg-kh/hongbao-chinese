@@ -19,6 +19,7 @@ import {
 } from "@phosphor-icons/react";
 import { MediaPlayer, MediaProvider } from "@vidstack/react";
 import { useTranslations } from "next-intl";
+import { memo } from "react";
 import RailButton from "@/app/[locale]/reels/components/ReelSlide/components/RailButton/RailButton";
 import useContainer from "@/app/[locale]/reels/components/ReelSlide/useContainer";
 
@@ -31,10 +32,11 @@ interface Props {
   muted: boolean;
   onToggleMute: () => void;
   onProgress: (episodeId: string, seconds: number) => void;
-  onEnded: () => void;
-  onOpenEpisodes: () => void;
-  onWatchSeries: () => void;
-  onShare: () => void;
+  /** Only for the active slide, so the others keep the same props. */
+  onEnded?: () => void;
+  onOpenEpisodes: (episode: TReelFeedEpisode) => void;
+  onWatchSeries: (episode: TReelFeedEpisode) => void;
+  onShare: (episode: TReelFeedEpisode) => void;
 }
 
 const ReelSlide: React.FC<Props> = ({
@@ -278,7 +280,7 @@ const ReelSlide: React.FC<Props> = ({
         <div className="absolute bottom-24 right-3 flex flex-col items-center gap-4 lg:bottom-2 lg:left-full lg:right-auto lg:ml-6">
           <button
             type="button"
-            onClick={onWatchSeries}
+            onClick={() => onWatchSeries(episode)}
             aria-label={t("watch_series")}
             className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-hongbao-red-500 to-hongbao-red-700 ring-2 ring-hongbao-gold-300 transition-transform duration-200 active:scale-90 lg:hover:-translate-y-0.5"
           >
@@ -300,10 +302,10 @@ const ReelSlide: React.FC<Props> = ({
               )}
             </span>
           </button>
-          <RailButton label={t("episodes")} onClick={onOpenEpisodes}>
+          <RailButton label={t("episodes")} onClick={() => onOpenEpisodes(episode)}>
             <PlaylistIcon size={22} weight="bold" />
           </RailButton>
-          <RailButton label={t("share")} onClick={onShare}>
+          <RailButton label={t("share")} onClick={() => onShare(episode)}>
             <ShareFatIcon size={22} weight="fill" />
           </RailButton>
           <RailButton
@@ -323,4 +325,5 @@ const ReelSlide: React.FC<Props> = ({
   );
 };
 
-export default ReelSlide;
+// Every loaded video stays mounted: without memo, each swipe re-renders all.
+export default memo(ReelSlide);

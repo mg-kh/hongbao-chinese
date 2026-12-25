@@ -2,7 +2,8 @@
 
 import useSignOut from "@/hooks/auth/useSignOut";
 import useProfile from "@/hooks/global-data-fetching/useProfile";
-import { useDisclosure, useWindowScroll } from "@mantine/hooks";
+import useIsScrolled from "@/hooks/useIsScrolled";
+import { useDisclosure } from "@mantine/hooks";
 
 /** Navbar state: profile, mobile drawer, and whether the page is scrolled
  *  (the glass bar tightens into a compact capsule once content slides under). */
@@ -10,7 +11,7 @@ const useContainer = () => {
   const [menuOpened, { open: openMenu, close: closeMenu }] =
     useDisclosure(false);
   const { data: user } = useProfile();
-  const [scroll] = useWindowScroll();
+  const scrolled = useIsScrolled(8);
   const { handleSignOut, isSigningOut } = useSignOut();
 
   return {
@@ -18,7 +19,7 @@ const useContainer = () => {
     menuOpened,
     openMenu,
     closeMenu,
-    scrolled: scroll.y > 8,
+    scrolled,
     handleSignOut,
     isSigningOut,
   };

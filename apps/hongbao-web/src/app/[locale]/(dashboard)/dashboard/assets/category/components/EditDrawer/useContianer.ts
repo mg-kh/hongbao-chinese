@@ -40,12 +40,12 @@ const useContainer = () => {
   const { mutate: save, isPending } = useMutationQuery({
     url: currentId ? `dashboard/category/${currentId}` : `dashboard/category`,
     method: currentId ? "patch" : "post",
-    invalidateKeys: ["category"],
+    invalidateKeys: ["category", "all-categories"],
   });
   const { mutate: deleteItem, isPending: isDeletePending } = useMutationQuery({
     url: `dashboard/category/${currentId}`,
     method: "delete",
-    invalidateKeys: ["category"],
+    invalidateKeys: ["category", "all-categories"],
   });
 
   const handleFormSubmit = handleSubmit((data) => {

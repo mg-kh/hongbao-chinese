@@ -19,6 +19,8 @@ const useAllCourseList = () => {
     TCourseRes[]
   >({
     url: `all-courses`,
+    isPublic: true,
+    staleTime: 60_000,
     select: (data) => data?.data,
   });
 

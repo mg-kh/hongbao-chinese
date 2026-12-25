@@ -32,6 +32,8 @@ const useMockTestDetail = () => {
     isLoading,
   } = useApiQuery<{ data: TMockTestDetail }, TMockTestDetail>({
     url: `mock-test-detail/${mockTestId}`,
+    isPublic: true,
+    staleTime: 60_000,
     enabled: !!mockTestId,
     select: (data) => data?.data,
     key: ["mock-test-detail", mockTestId],

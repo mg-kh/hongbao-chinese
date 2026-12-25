@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -61,10 +68,10 @@ const PwaInstallProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   }, []);
 
-  const open = () => setOpened(true);
-  const close = () => setOpened(false);
+  const open = useCallback(() => setOpened(true), []);
+  const close = useCallback(() => setOpened(false), []);
 
-  const handleInstall = async () => {
+  const handleInstall = useCallback(async () => {
     if (!deferredPrompt) return;
 
     setIsInstalling(true);
@@ -75,19 +82,22 @@ const PwaInstallProvider: React.FC<{ children: React.ReactNode }> = ({
     setIsInstalling(false);
     setDeferredPrompt(null);
     setOpened(false);
-  };
+  }, [deferredPrompt]);
+
+  const value = useMemo(
+    () => ({
+      canInstall: !!deferredPrompt,
+      opened,
+      isInstalling,
+      open,
+      close,
+      handleInstall,
+    }),
+    [deferredPrompt, opened, isInstalling, open, close, handleInstall],
+  );
 
   return (
-    <PwaInstallContext.Provider
-      value={{
-        canInstall: !!deferredPrompt,
-        opened,
-        isInstalling,
-        open,
-        close,
-        handleInstall,
-      }}
-    >
+    <PwaInstallContext.Provider value={value}>
       {children}
     </PwaInstallContext.Provider>
   );

@@ -18,6 +18,7 @@ const useContainer = () => {
     TBlogDetail
   >({
     url: `blogs/${encodeURIComponent(String(slug))}`,
+    isPublic: true,
     key: ["public_blog_detail", slug],
     enabled: !!slug,
     select: (data) => data?.data,

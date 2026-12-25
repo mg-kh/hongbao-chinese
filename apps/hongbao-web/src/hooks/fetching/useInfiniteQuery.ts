@@ -24,6 +24,8 @@ interface UseApiInfiniteQueryProps<
   url: string;
   method?: Method;
   params?: Record<string, unknown> | URLSearchParams;
+  /** For `@Public()` API routes: skips the token (see `useBaseRequest`). */
+  isPublic?: boolean;
 }
 
 function useApiInfiniteQuery<
@@ -35,6 +37,7 @@ function useApiInfiniteQuery<
   url,
   method = "GET",
   params,
+  isPublic,
   enabled = true,
   ...options
 }: UseApiInfiniteQueryProps<
@@ -64,6 +67,7 @@ function useApiInfiniteQuery<
         url,
         method,
         params: { ...serializedParams, page: pageParam },
+        isPublic,
       }),
     enabled,
     ...options,

@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { type User } from '@prisma/client';
 import { CurrentUser } from '../../decorators/current-user.decorator';
@@ -12,6 +12,13 @@ export class ClientCardReviewController {
   constructor(
     private readonly clientCardReviewService: ClientCardReviewService,
   ) {}
+
+  // When each rated card is due, without the cards themselves: enough for the
+  // navbar's "cards due" dot, which every signed-in page shows.
+  @Get('due-dates')
+  findDueDates(@CurrentUser() user: User) {
+    return this.clientCardReviewService.findDueDates(user.id);
+  }
 
   // Save an Again / Hard / Good / Easy rating; returns the card's new
   // schedule (when it appears again). Cards and their current review state

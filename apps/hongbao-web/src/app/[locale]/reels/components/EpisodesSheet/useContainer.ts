@@ -10,6 +10,7 @@ const useContainer = (reelId: string, currentEpisodeId?: string) => {
     TPublicReel
   >({
     url: `reels/${reelId}`,
+    isPublic: true,
     key: ["public_reels", "detail", reelId],
     select: (res) => res?.data,
     staleTime: 5 * 60 * 1000,

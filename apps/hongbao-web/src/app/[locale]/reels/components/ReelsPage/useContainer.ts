@@ -53,6 +53,7 @@ const useContainer = () => {
     TReelCategory[]
   >({
     url: "reels/categories",
+    isPublic: true,
     key: ["public_reels", "categories"],
     select: (res) => res?.data,
     staleTime: STALE_TIME,
@@ -76,6 +77,7 @@ const useContainer = () => {
     queryFn: ({ pageParam }) =>
       request<{ data: TReelFeedPage }>({
         url: "reels/feed",
+        isPublic: true,
         params: { ...feedParams, ...(pageParam && { cursor: pageParam }) },
       }).then((res) => res.data),
     initialPageParam: null as string | null,
@@ -167,6 +169,7 @@ const useContainer = () => {
       viewed.current.add(episodeId);
       request({
         url: `reels/episodes/${episodeId}/view`,
+        isPublic: true,
         method: "POST",
       }).catch(() => viewed.current.delete(episodeId));
     },
@@ -181,8 +184,19 @@ const useContainer = () => {
 
   const [sheetReelId, setSheetReelId] = useState<string | null>(null);
 
-  const watchSeries = (episode: TReelFeedEpisode) =>
-    setQuery({ reel: episode.season.reel.id, ep: episode.id });
+  // Stable, so memoised slides don't re-render on every swipe.
+  const openEpisodes = useCallback(
+    (episode: TReelFeedEpisode) => setSheetReelId(episode.season.reel.id),
+    [],
+  );
+  /** Plays the series, or lists its episodes when it is already playing. */
+  const watchSeries = useCallback(
+    (episode: TReelFeedEpisode) => {
+      if (reelId) setSheetReelId(reelId);
+      else setQuery({ reel: episode.season.reel.id, ep: episode.id });
+    },
+    [reelId, setQuery],
+  );
 
   const playEpisode = (seriesId: string, episodeId: string) => {
     setSheetReelId(null);
@@ -199,24 +213,27 @@ const useContainer = () => {
     setQuery({ view: "feed", category: id });
 
   // ---------- share ----------
-  const share = async (episode: TReelFeedEpisode) => {
-    const url = `${window.location.origin}${window.location.pathname.replace(
-      /\/reels.*$/,
-      "/reels",
-    )}?reel=${episode.season.reel.id}&ep=${episode.id}`;
-    const title = `${episode.season.reel.title} · ${episode.title}`;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title, url });
-        return;
+  const share = useCallback(
+    async (episode: TReelFeedEpisode) => {
+      const url = `${window.location.origin}${window.location.pathname.replace(
+        /\/reels.*$/,
+        "/reels",
+      )}?reel=${episode.season.reel.id}&ep=${episode.id}`;
+      const title = `${episode.season.reel.title} · ${episode.title}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        showSuccessNoti(t("link_copied"));
+      } catch (e) {
+        // Closing the share sheet is not an error.
+        if ((e as DOMException)?.name !== "AbortError") showErrorNoti();
       }
-      await navigator.clipboard.writeText(url);
-      showSuccessNoti(t("link_copied"));
-    } catch (e) {
-      // Closing the share sheet is not an error.
-      if ((e as DOMException)?.name !== "AbortError") showErrorNoti();
-    }
-  };
+    },
+    [t],
+  );
 
   const seriesTitle = reelId
     ? episodes.find((e) => e.season.reel.id === reelId)?.season.reel.title
@@ -242,7 +259,7 @@ const useContainer = () => {
     handleProgress,
     handleEnded,
     sheetReelId,
-    openSheet: setSheetReelId,
+    openEpisodes,
     closeSheet: () => setSheetReelId(null),
     watchSeries,
     playEpisode,

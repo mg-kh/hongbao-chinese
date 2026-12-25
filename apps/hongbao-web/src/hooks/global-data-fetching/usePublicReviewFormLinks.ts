@@ -14,6 +14,7 @@ const usePublicReviewFormLinks = () => {
     TPublicReviewFormLink[]
   >({
     url: "review-form-links",
+    isPublic: true,
     key: "public_review_form_links",
     select: (res) => res?.data,
     staleTime: 5 * 60 * 1000,

@@ -26,6 +26,8 @@ const useShopProducts = ({ type, categoryId }: Filters) => {
     isFetching,
   } = useApiQuery<{ data: TShopProductRes[] }, TShopProductRes[]>({
     url: `shop/all-products`,
+    isPublic: true,
+    staleTime: 60_000,
     params: { type, ...(categoryId ? { categoryId } : {}) },
     select: (data) => data?.data,
     // Keep showing the previous result while a new filter loads.

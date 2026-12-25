@@ -1,5 +1,6 @@
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
+import { CARD_DUE_DATES_KEY } from "@/hooks/global-data-fetching/useCardDueDates";
 import { MY_FLASHCARDS_KEY } from "@/hooks/global-data-fetching/useMyFlashcards";
 import { MY_SUBSCRIPTION_KEY } from "@/hooks/global-data-fetching/useMySubscription";
 import { useAuth } from "@clerk/nextjs";
@@ -32,6 +33,6 @@ export const useEnroll = (type: EnrollRequest["type"]) =>
     url: "subscription/enrollments",
     invalidateKeys: [
       [MY_SUBSCRIPTION_KEY],
-      ...(type === "flashcard" ? [MY_FLASHCARDS_KEY] : []),
+      ...(type === "flashcard" ? [MY_FLASHCARDS_KEY, CARD_DUE_DATES_KEY] : []),
     ],
   });

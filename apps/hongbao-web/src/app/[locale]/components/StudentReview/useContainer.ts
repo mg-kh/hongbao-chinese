@@ -11,6 +11,8 @@ const useContainer = () => {
     TPublicFeedback[]
   >({
     url: "all-feedbacks",
+    isPublic: true,
+    staleTime: 5 * 60_000,
     key: "all-feedbacks",
     select: (data) => data?.data ?? [],
   });

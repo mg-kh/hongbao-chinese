@@ -42,6 +42,8 @@ const useMyLibrary = (
     params: { page, limit, type },
     select: (res) => res?.data,
     placeholderData: keepPreviousData,
+    // Enrolling invalidates it (see `useEnroll`).
+    staleTime: 60_000,
   });
 
   return {

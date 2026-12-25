@@ -1,4 +1,5 @@
 import useBaseRequest from "@/hooks/fetching/useBaseRequest";
+import { setCardDueDateInCache } from "@/hooks/global-data-fetching/useCardDueDates";
 import {
   MY_FLASHCARDS_KEY,
   type TCardReview,
@@ -26,8 +27,9 @@ const withReview = (
 
 /**
  * Saves an Again / Hard / Good / Easy rating (`POST card-review`). The saved
- * schedule is written straight into every cached `my-flashcards` query rather
- * than refetching, so rating cards quickly stays one request per card.
+ * schedule is written straight into every cached `my-flashcards` query and the
+ * navbar's due dates rather than refetching, so rating cards quickly stays one
+ * request per card.
  */
 const useReviewCard = () => {
   const queryClient = useQueryClient();
@@ -37,6 +39,7 @@ const useReviewCard = () => {
     mutationFn: (data) =>
       request<TReviewResponse>({ url: "card-review", method: "POST", data }),
     onSuccess: ({ data: { cardId, review } }) => {
+      setCardDueDateInCache(queryClient, { cardId, dueAt: review.dueAt });
       queryClient.setQueriesData<TCachedFlashcards>(
         { queryKey: MY_FLASHCARDS_KEY },
         (old) => {

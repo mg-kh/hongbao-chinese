@@ -39,6 +39,7 @@ const useLearnMockTestDetail = () => {
     enabled: !!mockTestId,
     select: (data) => data?.data,
     key: ["learn-mock-test-detail", mockTestId],
+    staleTime: 60_000,
     // A 403 won't change by retrying.
     retry: (count, err) => !toSubscriptionAccessError(err) && count < 2,
   });

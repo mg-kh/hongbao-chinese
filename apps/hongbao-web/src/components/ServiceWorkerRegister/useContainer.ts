@@ -1,8 +1,4 @@
 import useMutationQuery from "@/hooks/fetching/useMutationQuery";
-import {
-  getFCMToken,
-  listenForForegroundMessages,
-} from "@/lib/firebase/messaging";
 import { saveFcmToken } from "@/utils/auth/fcmTokenStore";
 import { playNotificationSound } from "@/utils/play-notification-sound";
 import { useAuth } from "@clerk/nextjs";
@@ -22,6 +18,14 @@ const useContainer = () => {
   >({
     url: "dashboard/notifications/save-noti-token",
   });
+
+  // Firebase is loaded on demand to keep it out of every page's first load.
+  // Importing the config also starts Firebase Analytics, for everyone.
+  useEffect(() => {
+    import("@/lib/firebase/config").catch((error) =>
+      console.error("Firebase setup failed:", error),
+    );
+  }, []);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
@@ -52,6 +56,10 @@ const useContainer = () => {
         );
 
         if (!isSignedIn || !isCurrent) return;
+
+        const { getFCMToken, listenForForegroundMessages } =
+          await import("@/lib/firebase/messaging");
+        if (!isCurrent) return;
 
         // 2. Get FCM token, bound to the registered service worker
         const fcmToken = await getFCMToken(registration);

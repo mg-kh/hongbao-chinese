@@ -1,0 +1,11 @@
+{
+  // ES modules for the web app, so bundlers can drop unused schemas (and zod
+  // with them). The API is CommonJS and uses the default build.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "declaration": false,
+    "outDir": "dist/esm"
+  }
+}

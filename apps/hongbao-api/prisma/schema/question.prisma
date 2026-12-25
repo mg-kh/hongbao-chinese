@@ -13,6 +13,9 @@ model Question {
   quiz        Quiz?        @relation(fields: [quizId], references: [id])
   section     QuizSection? @relation(fields: [sectionId], references: [id])
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([quizId])
+  @@index([sectionId])
 }
 
 enum QuestionType {

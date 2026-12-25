@@ -11,6 +11,7 @@ const useGameLevels = () => {
   const { data, isLoading } = useApiQuery<{ data: TGameLevel[] }, TGameLevel[]>(
     {
       url: "game-levels",
+      isPublic: true,
       key: "game-levels",
       select: (res) => res?.data,
       staleTime: 10 * 60_000,

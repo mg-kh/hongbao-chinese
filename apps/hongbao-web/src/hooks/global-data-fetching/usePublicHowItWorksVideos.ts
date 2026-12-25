@@ -19,6 +19,7 @@ const usePublicHowItWorksVideos = ({ homePage = false }: Options = {}) => {
     TPublicHowItWorksVideo[]
   >({
     url: "how-it-works-videos",
+    isPublic: true,
     key: homePage
       ? "public_home_how_it_works_videos"
       : "public_how_it_works_videos",

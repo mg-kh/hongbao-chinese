@@ -1,7 +1,6 @@
 "use client";
 
-import { buildReviewQueue } from "@/app/[locale]/(protected)/(profile)/profile/[userId]/memo-space/review";
-import useMyFlashcards from "@/hooks/global-data-fetching/useMyFlashcards";
+import useCardDueDates from "@/hooks/global-data-fetching/useCardDueDates";
 import useProfile from "@/hooks/global-data-fetching/useProfile";
 import { useEffect, useMemo, useState } from "react";
 
@@ -14,7 +13,7 @@ const RECHECK_MS = 60_000;
  */
 const useContainer = () => {
   const { data: user } = useProfile();
-  const { cards } = useMyFlashcards();
+  const { dueDates } = useCardDueDates();
 
   const [now, setNow] = useState(0);
   useEffect(() => {
@@ -22,11 +21,14 @@ const useContainer = () => {
     setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), RECHECK_MS);
     return () => window.clearInterval(id);
-  }, [cards]);
+  }, [dueDates]);
 
   const dueCount = useMemo(
-    () => (now ? buildReviewQueue(cards, now).length : 0),
-    [cards, now],
+    () =>
+      now
+        ? dueDates.filter((d) => new Date(d.dueAt).getTime() <= now).length
+        : 0,
+    [dueDates, now],
   );
 
   return {

@@ -86,17 +86,7 @@ export class ClientLearningProgressService {
 
   async findVideo(id: string, userId: string) {
     return withErrorHandling(async () => {
-      await this.assertVideoAccess(id, userId);
-      const video = await this.prisma.video.findUniqueOrThrow({
-        where: { id },
-        select: selectFromResponse([
-          'id',
-          'title',
-          'description',
-          'url',
-          'duration',
-        ]),
-      });
+      const video = await this.assertVideoAccess(id, userId);
       return successResponse({ data: video });
     });
   }
@@ -120,34 +110,25 @@ export class ClientLearningProgressService {
       // The final assessment is graded by the server: its answers are only
       // served through the play/submit routes, never here.
       if (isFinalAssessment) throw new NotFoundException('Quiz not found');
-      const quiz = await this.prisma.quiz.findUniqueOrThrow({
-        where: { id },
-        select: selectFromResponse(['id', 'title', 'description']),
-      });
-      // A question belongs to a quiz either directly (quizId) or through one
-      // of its sections (sectionId only, quizId null) - the dashboard and the
-      // seed create the latter, so `quiz.questions` alone misses them.
-      const questions = await this.prisma.question.findMany({
-        where: { OR: [{ quizId: id }, { section: { quizId: id } }] },
-        orderBy: [{ createdAt: 'asc' }, { order: 'asc' }],
-        select: selectFromResponse([
-          'id',
-          'title',
-          'explanation',
-          'order',
-          'type',
-          'data',
-          'sectionId',
-        ]),
-      });
+      const [quiz, questions] = await Promise.all([
+        this.prisma.quiz.findUniqueOrThrow({
+          where: { id },
+          select: selectFromResponse(['id', 'title', 'description']),
+        }),
+        this.findQuizQuestions(id),
+      ]);
       return successResponse({ data: { ...quiz, questions } });
     });
   }
 
   // ---------- played like a mock test ----------
 
-  /** Every question of a quiz: filed under it directly or under one of its
-   * sections (see findQuiz). */
+  /**
+   * Every question of a quiz. One belongs to a quiz either directly (quizId)
+   * or through one of its sections (sectionId only, quizId null) - the
+   * dashboard and the seed create the latter, so `quiz.questions` alone
+   * misses them.
+   */
   private findQuizQuestions(quizId: string) {
     return this.prisma.question.findMany({
       where: { OR: [{ quizId }, { section: { quizId } }] },
@@ -278,19 +259,26 @@ export class ClientLearningProgressService {
   /**
    * Throws unless the user may open the video: it must belong to a course
    * (as its intro video or through a sub lesson) that the user can access.
-   * 404 for unknown or course-less videos.
+   * 404 for unknown or course-less videos. Returns the playable video.
    */
   private async assertVideoAccess(videoId: string, userId: string) {
     const video = await this.prisma.video.findUnique({
       where: { id: videoId },
       select: {
+        id: true,
+        title: true,
+        description: true,
+        url: true,
+        duration: true,
         courseId: true,
         subLesson: { select: { lesson: { select: { courseId: true } } } },
       },
     });
     const courseId = video?.courseId ?? video?.subLesson?.lesson.courseId;
-    if (!courseId) throw new NotFoundException('Video not found');
+    if (!video || !courseId) throw new NotFoundException('Video not found');
     await assertCourseAccess(this.prisma, userId, courseId);
+    const { id, title, description, url, duration } = video;
+    return { id, title, description, url, duration };
   }
 
   /**

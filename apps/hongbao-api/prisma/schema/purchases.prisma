@@ -26,6 +26,8 @@ model Purchase {
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
+  // Revenue reports sum approved orders by the time they were paid.
+  @@index([status, paidAt])
   @@index([bankAccountId])
 }
 

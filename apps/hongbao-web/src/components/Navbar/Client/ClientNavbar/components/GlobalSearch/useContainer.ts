@@ -73,6 +73,7 @@ const useContainer = () => {
     TGlobalSearchRes
   >({
     url: "search",
+    isPublic: true,
     params: { q: debounced, limit: RESULTS_PER_GROUP },
     enabled: opened && hasQuery,
     select: (res) => res.data,

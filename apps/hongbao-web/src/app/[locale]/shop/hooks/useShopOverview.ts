@@ -12,6 +12,8 @@ const useShopOverview = () => {
     TShopOverviewRes
   >({
     url: `shop/product-overview`,
+    isPublic: true,
+    staleTime: 60_000,
     select: (data) => data?.data,
   });
 

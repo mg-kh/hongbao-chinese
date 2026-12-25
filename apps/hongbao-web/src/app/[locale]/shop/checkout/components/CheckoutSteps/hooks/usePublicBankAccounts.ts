@@ -8,6 +8,7 @@ const usePublicBankAccounts = () => {
     TPublicBankAccount[]
   >({
     url: "bank-accounts",
+    isPublic: true,
     key: "public_bank_accounts",
     select: (res) => res?.data,
   });

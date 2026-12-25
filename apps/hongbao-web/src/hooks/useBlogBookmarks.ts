@@ -54,12 +54,20 @@ const useBlogBookmarks = () => {
       await clearLocalBookmarks().catch(() => undefined);
       return res.data;
     },
+    // Every bookmark button mounts this query, and toggles are written
+    // straight into the cache, so it needn't refetch per mount.
+    staleTime: 5 * 60_000,
   });
 
   const bookmarks = useMemo(() => data ?? [], [data]);
   const ids = useMemo(() => new Set(bookmarks.map((b) => b.id)), [bookmarks]);
 
-  const { mutate } = useMutation<void, Error, TToggleVars, TBookmarkedBlog[]>({
+  const { mutate } = useMutation<
+    void,
+    Error,
+    TToggleVars,
+    TBookmarkedBlog[] | undefined
+  >({
     mutationFn: async ({ blog, bookmarked }) => {
       if (isSignedIn) {
         await request({
@@ -78,9 +86,8 @@ const useBlogBookmarks = () => {
     // Flip the icon right away; roll back if saving fails.
     onMutate: async ({ blog, bookmarked }) => {
       await queryClient.cancelQueries({ queryKey });
-      const previous =
-        queryClient.getQueryData<TBookmarkedBlog[]>(queryKey) ?? [];
-      const without = previous.filter((b) => b.id !== blog.id);
+      const previous = queryClient.getQueryData<TBookmarkedBlog[]>(queryKey);
+      const without = (previous ?? []).filter((b) => b.id !== blog.id);
       queryClient.setQueryData<TBookmarkedBlog[]>(
         queryKey,
         bookmarked
@@ -92,6 +99,11 @@ const useBlogBookmarks = () => {
     onError: (_err, _vars, previous) => {
       if (previous) queryClient.setQueryData(queryKey, previous);
       showErrorNoti(t("error"));
+    },
+    // Toggled before the list had loaded: the cache only holds this one
+    // post, so load the rest.
+    onSettled: (_data, _err, _vars, previous) => {
+      if (!previous) return queryClient.invalidateQueries({ queryKey });
     },
   });
 

@@ -13,6 +13,7 @@ export type TGameWord = {
 const useGameWords = (categoryId: string | null) => {
   const { data, isLoading } = useApiQuery<{ data: TGameWord[] }, TGameWord[]>({
     url: "game-words",
+    isPublic: true,
     key: ["game-words", categoryId],
     params: { categoryId },
     select: (res) => res?.data,

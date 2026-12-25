@@ -9,7 +9,7 @@ import HeroSection from "@/app/[locale]/components/HeroSection/HeroSection";
 import InstallAppSection from "@/app/[locale]/components/InstallAppSection/InstallAppSection";
 import PlanAndPricing from "@/app/[locale]/components/PlanAndPricing/PlanAndPricing";
 import StudentReview from "@/app/[locale]/components/StudentReview/StudentReview";
-import UserGuideVideo from "@/app/[locale]/components/UserGuideVideo/UserGuideVideo";
+import UserGuideVideo from "@/app/[locale]/components/UserGuideVideo/LazyUserGuideVideo";
 import WeOffer from "@/app/[locale]/components/WeOffer/WeOffer";
 import {
   getHomeFaqs,

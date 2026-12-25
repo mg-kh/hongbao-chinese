@@ -31,6 +31,7 @@ const useContainer = () => {
     TBlog[]
   >({
     url: "blogs",
+    isPublic: true,
     key: "public_blogs",
     select: (data) => data?.data,
     staleTime: PUBLIC_BLOG_STALE_TIME,

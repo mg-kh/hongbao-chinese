@@ -13,6 +13,7 @@ const usePublicPrivacyPolicy = (locale: string) => {
     TPublicPrivacyPolicy | null
   >({
     url: `privacy-policy/${locale}`,
+    isPublic: true,
     key: ["public_privacy_policy", locale],
     select: (res) => res?.data ?? null,
     staleTime: 5 * 60 * 1000,

@@ -1,3 +1,4 @@
+import { useAuth } from "@clerk/nextjs";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 
 export type TProfileRes = {
@@ -11,16 +12,23 @@ export type TProfileRes = {
   createdAt: string;
 };
 
+/**
+ * The signed-in user's own profile (`me`). Signed-out visitors get no profile
+ * without a request (it would only 401). Mounted by the navbar and by every
+ * product card; it changes through Settings, which invalidates it.
+ */
 const useProfile = () => {
-  const { data, isLoading } = useApiQuery<TProfileRes, TProfileRes>({
+  const { isLoaded, isSignedIn } = useAuth();
+  const { data, isLoading } = useApiQuery<TProfileRes>({
     url: `me`,
     key: "profile",
-    select: (data) => data,
+    enabled: !!isSignedIn,
+    staleTime: 5 * 60_000,
   });
 
   return {
     data,
-    isLoading,
+    isLoading: !isLoaded || isLoading,
   };
 };
 

@@ -1,5 +1,4 @@
 import useBaseRequest from "@/hooks/fetching/useBaseRequest";
-import { deleteFCMToken } from "@/lib/firebase/messaging";
 import { appliedPromoCodesAtom } from "@/store/promoCode.store";
 import { forgetFcmToken, readFcmToken } from "@/utils/auth/fcmTokenStore";
 import { authUrls } from "@/utils/auth/locale";
@@ -36,6 +35,7 @@ const useSignOut = () => {
           }),
         forgetFcmTokenOnDevice: async () => {
           forgetFcmToken();
+          const { deleteFCMToken } = await import("@/lib/firebase/messaging");
           await deleteFCMToken();
         },
         signOutOfClerk: () => signOut(),

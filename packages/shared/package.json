@@ -4,15 +4,18 @@
   "private": true,
   "description": "Types, enums and zod schemas shared between apps/hongbao-api and apps/hongbao-web",
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch --preserveWatchOutput",
-    "check-types": "tsc --noEmit"
+    "build": "pnpm run build:esm-package && tsc && tsc -p tsconfig.esm.json",
+    "dev": "pnpm run build:esm-package && (tsc --watch --preserveWatchOutput & tsc -p tsconfig.esm.json --watch --preserveWatchOutput)",
+    "check-types": "tsc --noEmit",
+    "build:esm-package": "node -e \"fs.mkdirSync('dist/esm',{recursive:true});fs.writeFileSync('dist/esm/package.json',JSON.stringify({type:'module',sideEffects:false}))\""
   },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./src/index.ts",
   "exports": {
     ".": {
       "types": "./src/index.ts",
+      "import": "./dist/esm/index.js",
       "default": "./dist/index.js"
     }
   },

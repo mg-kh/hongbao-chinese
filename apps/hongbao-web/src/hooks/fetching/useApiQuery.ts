@@ -14,6 +14,8 @@ interface UseApiQueryProps<T = unknown, TSelected = T> extends Omit<
   url: string;
   method?: Method;
   params?: Record<string, unknown> | URLSearchParams;
+  /** For `@Public()` API routes: skips the token (see `useBaseRequest`). */
+  isPublic?: boolean;
 }
 
 function useApiQuery<T = unknown, TSelected = T>({
@@ -21,6 +23,7 @@ function useApiQuery<T = unknown, TSelected = T>({
   url,
   method = "GET",
   params,
+  isPublic,
   enabled = true,
   ...options
 }: UseApiQueryProps<T, TSelected>): UseQueryResult<TSelected, Error> {
@@ -35,6 +38,7 @@ function useApiQuery<T = unknown, TSelected = T>({
         url,
         method,
         params,
+        isPublic,
       }),
     enabled,
     ...options,

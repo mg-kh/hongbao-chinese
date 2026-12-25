@@ -2,7 +2,9 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { scheduleCardReview, type TReviewCard } from '@repo/shared';
 import { PrismaService } from '../../prisma/prisma.service';
 import { assertSubscribed } from '../../utils/content-access';
+import { enrolledWhere } from '../../utils/enrollment';
 import { successResponse } from '../../utils/response';
+import { hasActiveSubscription } from '../../utils/subscription';
 import { withErrorHandling } from '../../utils/withErrorHandling';
 
 export const cardReviewSelect = {
@@ -19,6 +21,31 @@ export const cardReviewSelect = {
 @Injectable()
 export class ClientCardReviewService {
   constructor(private readonly prisma: PrismaService) {}
+
+  /**
+   * `cardId` + `dueAt` of every card the user has rated, over the same decks
+   * as `my-flashcards` (published, enrolled); empty without a subscription.
+   */
+  async findDueDates(userId: string) {
+    return withErrorHandling(async () => {
+      if (!(await hasActiveSubscription(this.prisma, userId))) {
+        return successResponse({ data: [] });
+      }
+      const data = await this.prisma.cardReview.findMany({
+        where: {
+          userId,
+          card: {
+            flashcard: {
+              published: true,
+              enrollments: { some: enrolledWhere(userId) },
+            },
+          },
+        },
+        select: { cardId: true, dueAt: true },
+      });
+      return successResponse({ data });
+    });
+  }
 
   async review(userId: string, { cardId, rating }: TReviewCard) {
     return withErrorHandling(async () => {

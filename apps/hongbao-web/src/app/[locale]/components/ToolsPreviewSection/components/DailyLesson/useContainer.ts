@@ -2,7 +2,7 @@ import { QuizAnswersFormField } from "@/app/[locale]/(protected)/(learn)/profile
 import { TQuizQuestion } from "@/app/[locale]/(protected)/(learn)/profile/[userId]/learn/[courseId]/quiz/[quizId]/components/PageComponent/types/quiz.type";
 import useApiQuery from "@/hooks/fetching/useApiQuery";
 import { gradeAnswer, isAnswerGiven, TAnswer, TAnswerGrade } from "@repo/shared";
-import confetti from "canvas-confetti";
+import type { CreateTypes } from "canvas-confetti";
 import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
@@ -18,6 +18,7 @@ const useContainer = () => {
   >({
     // Comes with its answer, so it's graded right here - no check request.
     url: "daily-lesson/random",
+    isPublic: true,
     key: ["public_daily_lesson", round],
     params: exclude ? { exclude } : undefined,
     select: (res) => res?.data ?? null,
@@ -36,17 +37,26 @@ const useContainer = () => {
 
   // ---------- confetti on a correct answer ----------
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const confettiRef = useRef<ReturnType<typeof confetti.create> | null>(null);
+  const confettiRef = useRef<CreateTypes | null>(null);
 
   // The canvas only mounts once a question is shown, so re-run on that.
   const hasQuestion = !!question;
   useEffect(() => {
-    if (!canvasRef.current) return;
-    confettiRef.current = confetti.create(canvasRef.current, {
-      resize: true,
-      useWorker: true,
-    });
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let isCurrent = true;
+    // Loaded once a question is up, not with the page.
+    import("canvas-confetti")
+      .then(({ default: confetti }) => {
+        if (!isCurrent) return;
+        confettiRef.current = confetti.create(canvas, {
+          resize: true,
+          useWorker: true,
+        });
+      })
+      .catch(() => undefined); // decoration only
     return () => {
+      isCurrent = false;
       confettiRef.current?.reset();
       confettiRef.current = null;
     };

@@ -49,7 +49,7 @@ const ReelsPage = () => {
     handleProgress,
     handleEnded,
     sheetReelId,
-    openSheet,
+    openEpisodes,
     closeSheet,
     watchSeries,
     playEpisode,
@@ -138,14 +138,10 @@ const ReelsPage = () => {
                           muted={muted}
                           onToggleMute={toggleMute}
                           onProgress={handleProgress}
-                          onEnded={handleEnded}
-                          onOpenEpisodes={() =>
-                            openSheet(episode.season.reel.id)
-                          }
-                          onWatchSeries={() =>
-                            reelId ? openSheet(reelId) : watchSeries(episode)
-                          }
-                          onShare={() => share(episode)}
+                          onEnded={i === activeIndex ? handleEnded : undefined}
+                          onOpenEpisodes={openEpisodes}
+                          onWatchSeries={watchSeries}
+                          onShare={share}
                         />
                       </div>
                     ))}

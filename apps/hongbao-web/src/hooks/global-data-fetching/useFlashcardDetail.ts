@@ -23,6 +23,8 @@ const useFlashcardDetail = () => {
     isLoading,
   } = useApiQuery<{ data: TFlashcardDetail }, TFlashcardDetail>({
     url: `all-flashcards/${flashcardId}`,
+    isPublic: true,
+    staleTime: 60_000,
     enabled: !!flashcardId,
     select: (data) => data?.data,
     key: ["flashcard-detail", flashcardId],

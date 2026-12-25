@@ -13,4 +13,5 @@ model Video {
   subLesson    SubLesson? @relation(fields: [subLessonId], references: [id], onDelete: Cascade)
 
   @@index([subLessonId])
+  @@index([courseId])
 }

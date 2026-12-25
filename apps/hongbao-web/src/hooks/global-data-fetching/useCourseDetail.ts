@@ -78,6 +78,8 @@ const useCourseDetail = () => {
     isLoading,
   } = useApiQuery<{ data: TCourseDetail }, TCourseDetail>({
     url: `course-detail/${courseId}`,
+    isPublic: true,
+    staleTime: 60_000,
     enabled: !!courseId,
     select: (data) => data?.data,
     key: ["course-detail", courseId],

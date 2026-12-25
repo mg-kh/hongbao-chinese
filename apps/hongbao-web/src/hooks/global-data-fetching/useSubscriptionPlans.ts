@@ -18,6 +18,7 @@ const useSubscriptionPlans = () => {
     SubscriptionPlan[]
   >({
     url: "subscription-plans",
+    isPublic: true,
     key: [SUBSCRIPTION_PLANS_KEY],
     select: selectData,
     staleTime: 30_000,
